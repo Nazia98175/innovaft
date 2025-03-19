@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Alata&display=swap");
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  --Alata: "Alata", "sans-serif";
+}
+
+body {
+}
