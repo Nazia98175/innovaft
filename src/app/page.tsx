@@ -6,7 +6,6 @@ import {
   SquareIcon3,
   SquareIcon4,
   SquareIcon5,
-  SquareIcon6,
 } from "@/components/Common/Icons";
 import Logo from "@/components/Common/Logo";
 import PrimaryButton from "@/components/Common/PrimaryButton";
@@ -97,16 +96,15 @@ const ComminSoonPage = () => {
       <div className="grid h-full w-full max-w-[1035px] mx-auto place-content-center px-4 relative z-20">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
-          <Link
-            href={"/"}
-            className={`transition-all duration-700 transform relative z-50 ${
+          <div
+            className={`transition-all duration-700 transform  ${
               visible.logo
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-4"
             }`}
           >
             <Logo />
-          </Link>
+          </div>
           {/* Heading with animation */}
           <h1
             className={`sm:mb-5 mb-2.5 sm:mt-[26px] mt-3 page-heading transition-all duration-700 transform relative ${
@@ -118,10 +116,16 @@ const ComminSoonPage = () => {
             We are launching {""}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
-              <span className="bg-primary h-2 rounded-full w-full -z-10 absolute bottom-0 left-0 md:h-2.5 pointer-events-none"></span>
+              <span
+                className={`absolute md:bottom-1 pointer-events-none transition-all duration-1000 transform bg-primary h-2 rounded-full w-full -z-10 left-0 md:h-2.5 ${
+                  visible.title
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 -translate-y-48"
+                }`}
+              ></span>
             </div>
             <InnovaftIcon
-              className={`absolute md:top-7 top-0 pointer-events-none transition-all duration-1000 transform  ${
+              className={`absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform  ${
                 visible.title
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 -translate-y-48"
