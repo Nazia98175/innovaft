@@ -7,7 +7,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="font-Alata">{children}</body>
+      <body className="bg-white font-Alata">{children}</body>
     </html>
   );
 }

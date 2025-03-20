@@ -1,14 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Alata&display=swap");
 @import "tailwindcss";
 
-@import url("https://fonts.googleapis.com/css2?family=Alata&display=swap");
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
 @theme {
+  --color-primary: #3a5aff;
+  --color-secondary: #1c1a26;
+  --color-brown-orange: #b56902;
+  --color-tingle: #e55119;
+  --color-iron: #5d5d5d;
+  --color-fogOfWar: #111c2d;
+  --color-verifiedBlack: #212123;
+  --color-newMint: #a2ffd3;
   --Alata: "Alata", "sans-serif";
 }
 
-body {
+.primary-button {
+  @apply text-white border-primary border-2 px-4 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-primary cursor-pointer;
+}
+.secondary-button {
+  @apply text-primary border-primary border-2 px-4 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-white cursor-pointer;
+}
+.page-heading {
+  @apply text-black text-[124px] leading-[100%] capitalize;
+}
+.page-subheading {
+  @apply text-black text-[26px] leading-[100%];
+}
+.logo {
+  @apply text-primary text-[65px] leading-[100%] lowercase;
 }
