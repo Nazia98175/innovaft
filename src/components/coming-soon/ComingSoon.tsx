@@ -9,7 +9,7 @@ import {
 } from "@/components/Common/Icons";
 import Logo from "@/components/Common/Logo";
 import PrimaryButton from "@/components/Common/PrimaryButton";
-import React, { useEffect, useReducer, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
 import gsap from "gsap";
 

@@ -1,5 +1,10 @@
 import ComminSoon from "@/components/coming-soon/ComingSoon";
-
+export const metadata = {
+  title: "InnovaFT - Coming Soon",
+  description:
+    "InnovaFT is launching soon. Stay tuned for innovative financial technology solutions.",
+  keywords: "fintech, financial technology, innovation, coming soon",
+};
 const page = () => {
   return (
     <>
