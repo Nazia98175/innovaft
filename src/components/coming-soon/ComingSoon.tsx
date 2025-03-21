@@ -9,149 +9,124 @@ import {
 } from "@/components/Common/Icons";
 import Logo from "@/components/Common/Logo";
 import PrimaryButton from "@/components/Common/PrimaryButton";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useReducer, useRef, useState } from "react";
 import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
+import gsap from "gsap";
 
 const ComminSoon = () => {
+  /** Reference to hold the logo element, of type HTMLImageElement or null */
+  const logoRef = useRef<HTMLImageElement | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [visible, setVisible] = useState({
-    logo: false,
-    title: false,
-    description: false,
-    buttons: false,
-    shapes: false,
-  });
-
-  useEffect(() => {
-    // Staggered animation sequence
-    const timers = [
-      setTimeout(() => setVisible((prev) => ({ ...prev, shapes: true })), 300),
-      setTimeout(() => setVisible((prev) => ({ ...prev, logo: true })), 500),
-      setTimeout(() => setVisible((prev) => ({ ...prev, title: true })), 900),
-      setTimeout(
-        () => setVisible((prev) => ({ ...prev, description: true })),
-        1200
-      ),
-      setTimeout(
-        () => setVisible((prev) => ({ ...prev, buttons: true })),
-        1400
-      ),
-    ];
-
-    // Clean up timers on unmount
-    return () => timers.forEach((timer) => clearTimeout(timer));
-  }, []);
 
   const closeModal = () => {
     setIsModalOpen(false);
   };
+  useEffect(() => {
+    const tl = gsap.timeline();
+
+    tl.fromTo(
+      logoRef.current,
+      {
+        y: 100,
+        opacity: 0,
+        scale: 0.6,
+      },
+      {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 1,
+        ease: "expo.inOut",
+      }
+    )
+      .fromTo(
+        ".text_wrapper",
+        {
+          y: 100,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.1,
+          delay: -1,
+          duration: 1.5,
+          ease: "expo.inOut",
+        },
+        "same"
+      )
+      .to(
+        ".shapes",
+        {
+          scale: 1,
+          delay: -0.5,
+          duration: 2.5,
+          ease: "elastic.out(1,0.4)",
+        },
+        "same"
+      )
+      .to(".center_line", {
+        scaleX: 1,
+        duration: 2.5,
+        delay: -2,
+        ease: "elastic.out(1,0.2)",
+      });
+  }, []);
 
   return (
     <section className="h-dvh text-center w-full overflow-hidden relative">
       {/* Animated background shapes */}
-      <div
-        className={`absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full -translate-y-full transition-all duration-1000 !-z-10 pointer-events-none ${
-          visible.shapes ? "opacity-100 translate-y-0" : "opacity-0"
-        }`}
-      >
+      <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !-z-10 pointer-events-none">
         <SquareIcon />
       </div>
-      <div
-        className={`absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] transform -translate-y-full transition-all duration-1000 -z-10 pointer-events-none ${
-          visible.shapes ? "opacity-100  translate-y-0" : "opacity-0"
-        }`}
-      >
+      <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 -z-10 pointer-events-none">
         <SquareIcon2 />
       </div>
-      <div
-        className={`absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] transform transition-all duration-1000 -z-10 pointer-events-none lg:block hidden -translate-y-full ${
-          visible.shapes ? "opacity-100 translate-y-0" : "opacity-0 "
-        }`}
-      >
+      <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%]  opacity-100 translate-y-0 -z-10 pointer-events-none lg:block hidden">
         <SquareIcon3 />
       </div>
-      <div
-        className={`absolute -bottom-full xl:max-w-[303px] -z-10 pointer-events-none lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full right-1/2 transform -translate-y-full transition-all duration-1000 ${
-          visible.shapes
-            ? "opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0"
-            : "opacity-0"
-        }`}
-      >
+      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full right-1/2  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 -z-10 pointer-events-none">
         <SquareIcon4 />
       </div>
-      <div
-        className={`absolute -z-10 pointer-events-none lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full right-0 -bottom-full transform translate-x-0 -translate-y-full transition-all duration-1000 ${
-          visible.shapes
-            ? "opacity-100 -translate-x-1/4 translate-y-0 -right-1/2 bottom-0"
-            : "opacity-0"
-        }`}
-      >
+      <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 -z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
+
       <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-20">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
-          <div
-            className={`transition-all duration-700 transform  ${
-              visible.logo
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-4"
-            }`}
-          >
+          <div ref={logoRef} className="opacity-0">
             <Logo />
           </div>
           {/* Heading with animation */}
-          <h1
-            className={`sm:mb-5 mb-2.5 sm:mt-[26px] mt-3 page-heading transition-all duration-700 transform relative ${
-              visible.title
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-12"
-            }`}
-          >
+          <h1 className="text_wrapper opacity-0  sm:mb-5 mb-2.5 sm:mt-[26px] mt-3 page-heading relative">
             We are launching {""}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
-              <span
-                className={`absolute md:bottom-1 pointer-events-none transition-all duration-1000 transform bg-primary h-2 rounded-full w-full -z-10 left-0 md:h-2.5 ${
-                  visible.title
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-48"
-                }`}
-              ></span>
+              <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full -z-10 left-0 md:h-2.5"></span>
             </div>
-            <InnovaftIcon
-              className={`absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform  ${
-                visible.title
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 -translate-y-48"
-              }`}
-            />
+            <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>
           {/* Subheading with animation */}
-          <h2
-            className={`page-subheading transition-all duration-700 transform ${
-              visible.description
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-4"
-            }`}
-          >
-            InnovafT is an innovative IT company transforming businesses with
+          <h2 className="text_wrapper opacity-0 page-subheading">
+            Innovaft is an innovative IT company transforming businesses with
             cutting-edge solutions. As we launch in Hisar, we’re also training
             future tech professionals in Full Stack Development and UI/UX
-            Design. Excited to kickstart your tech journey? Register your
-            interest by filling out the form below!
+            Design.
           </h2>
-          <PrimaryButton
-            className={`md:mt-10 mt-5 transition-all duration-700 transform w-fit ${
-              visible.buttons
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-4"
-            }`}
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-          >
-            Get Early Access
-          </PrimaryButton>
+          <h3 className="text_wrapper opacity-0 page-subheading mt-4">
+            Excited to kickstart your tech journey? Register your interest by
+            filling out the form below!
+          </h3>
+          <div className="text_wrapper opacity-0">
+            <PrimaryButton
+              className=" md:mt-10 mt-5 w-fit "
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+            >
+              Get Early Access
+            </PrimaryButton>
+          </div>
           <GetEarlyAccessPopup
             isModalOpen={isModalOpen}
             handleCloseModal={closeModal}

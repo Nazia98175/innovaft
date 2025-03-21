@@ -10,10 +10,13 @@
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
+    "gsap": "^3.12.7",
+    "libphonenumber-js": "^1.12.6",
     "next": "15.2.3",
     "react": "^19.0.0",
     "react-bits": "^1.0.5",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "resend": "^4.1.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

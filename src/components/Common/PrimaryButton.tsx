@@ -4,20 +4,25 @@ interface PrimaryButtonProps {
   className?: string;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   children: React.ReactNode;
-  type: "submit" | "reset" | "button";
+  type?: "submit" | "reset" | "button";
+  disabled?: boolean;
 }
 
 const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   className = "",
   children,
   onClick,
-  type = "button", // Added default value for type
+  type = "button",
+  disabled = false,
 }) => {
   return (
     <button
       onClick={onClick}
       type={type}
-      className={`primary-button ${className}`}
+      disabled={disabled}
+      className={`primary-button ${
+        disabled ? "opacity-70 cursor-not-allowed" : ""
+      } ${className}`}
     >
       {children}
     </button>
