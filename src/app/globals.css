@@ -10,14 +10,17 @@
 @theme {
   --color-primary: #3a5aff;
   --color-secondary: #1c1a26;
+  --color-inputBorder: #cccdcd;
+  --color-molten: #666968;
+  --color-glaze: #000403;
   --Alata: "Alata", "sans-serif";
 }
 
 .primary-button {
-  @apply text-white border-primary hover:bg-transparent hover:text-primary border-2 px-12 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-primary cursor-pointer;
+  @apply text-white border-primary hover:bg-transparent hover:text-primary border-2 px-12 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-primary cursor-pointer duration-300 ease-in-out transition-all;
 }
 .secondary-button {
-  @apply text-primary border-primary border-2 px-12 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-white cursor-pointer;
+  @apply text-primary border-primary border-2 px-12 rounded-[8px] font-bold h-[58px] text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
 .page-heading {
   @apply text-black xl:text-[100px] lg:text-[80px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize;
@@ -27,6 +30,9 @@
 }
 .logo {
   @apply text-primary xl:text-[65px] lg:text-[55px] md:text-[45px] text-[32px] leading-[100%] lowercase;
+}
+.common-input {
+  @apply h-[58px] px-4 text-molten text-base leading-[150%] outline-0 rounded-lg w-full border border-inputBorder focus:border-primary;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;

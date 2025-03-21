@@ -8,12 +8,14 @@ import {
   TransitionChild,
 } from "@headlessui/react";
 import { Fragment } from "react";
+import { CrossIcon } from "./Icons";
 
 type ModalLayoutProps = {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
   children: React.ReactNode;
+  dialogPanelClassName?: string;
 };
 
 const ModalLayout: React.FC<ModalLayoutProps> = ({
@@ -21,6 +23,7 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
   onClose,
   title,
   children,
+  dialogPanelClassName,
 }) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
@@ -34,11 +37,11 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="bg-black bg-opacity-50 fixed inset-0" />
+          <div className="bg-black opacity-[0.3] backdrop-blur-3xl fixed inset-0" />
         </TransitionChild>
 
         <div className="fixed inset-0 overflow-y-auto">
-          <div className="flex justify-center p-4 items-center min-h-full">
+          <div className="flex justify-center p-4 items-center min-h-full relative">
             <TransitionChild
               as={Fragment}
               enter="ease-out duration-300"
@@ -48,24 +51,28 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <DialogPanel className="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md">
-                {title && (
-                  <DialogTitle
-                    as="h3"
-                    className="text-gray-900 text-lg font-medium leading-6"
-                  >
-                    {title}
-                  </DialogTitle>
-                )}
-                <div className="mt-4">{children}</div>
-                <div className="mt-4">
+              <DialogPanel
+                className={`bg-white p-6 rounded-2xl shadow-xl w-full  ${
+                  dialogPanelClassName || ""
+                }`}
+              >
+                <div className="flex items-center gap-2 justify-between w-full mb-[30px]">
+                  {title && (
+                    <DialogTitle
+                      as="h3"
+                      className="text-black text-[40px] font-bold leading-0"
+                    >
+                      {title}
+                    </DialogTitle>
+                  )}
                   <button
                     onClick={onClose}
-                    className="bg-blue-500 rounded text-white w-full hover:bg-blue-600 px-4 py-2"
+                    className="bg-primary rounded-full p-1 w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50"
                   >
-                    Close
+                    <CrossIcon className="fill-white" />
                   </button>
                 </div>
+                <div className="mt-4">{children}</div>
               </DialogPanel>
             </TransitionChild>
           </div>
