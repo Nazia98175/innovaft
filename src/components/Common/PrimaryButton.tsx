@@ -1,4 +1,4 @@
-import React from "react";
+import React, { forwardRef } from "react";
 
 interface PrimaryButtonProps {
   className?: string;
@@ -8,29 +8,33 @@ interface PrimaryButtonProps {
   disabled?: boolean;
 }
 
-const PrimaryButton: React.FC<PrimaryButtonProps> = ({
-  className = "",
-  children,
-  onClick,
-  type = "button",
-  disabled = false,
-}) => {
-  return (
-    <button
-      onClick={onClick}
-      type={type}
-      disabled={disabled}
-      className={`primary-button ${
-        disabled ? "opacity-70 cursor-not-allowed" : ""
-      } ${className}`}
-    >
-      {children}
-    </button>
-  );
-};
+// Using forwardRef to properly handle the ref
+const PrimaryButton = forwardRef<HTMLButtonElement, PrimaryButtonProps>(
+  (
+    { className = "", children, onClick, type = "button", disabled = false },
+    ref
+  ) => {
+    return (
+      <button
+        ref={ref}
+        onClick={onClick}
+        type={type}
+        disabled={disabled}
+        className={`primary-button ${
+          disabled ? "opacity-70 cursor-not-allowed" : ""
+        } ${className}`}
+      >
+        {children}
+      </button>
+    );
+  }
+);
 
-// Named export for selective importing
-export { PrimaryButton };
+// Add display name for debugging
+PrimaryButton.displayName = "PrimaryButton";
 
-// Default export for traditional importing
+// Default export
 export default PrimaryButton;
+
+// Named export
+export { PrimaryButton };

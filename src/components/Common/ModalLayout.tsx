@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogClose,
 } from "@/components/ui/dialog";
-import { X } from "lucide-react";
+import { CrossIcon } from "./Icons";
 
 type ModalLayoutProps = {
   title?: string;
@@ -21,23 +21,25 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
 }) => {
   return (
     <DialogContent
-      className={`p-6 rounded-2xl shadow-xl w-full bg-white ${
+      className={`p-4 flex h-full justify-content-center overflow-auto ${
         dialogPanelClassName || ""
       }`}
     >
-      <div className="flex items-center gap-2 justify-between w-full mb-[30px]">
-        {title && (
-          <DialogHeader className="p-0 space-y-0">
-            <DialogTitle className="text-black text-[40px] font-bold leading-0">
-              {title}
-            </DialogTitle>
-          </DialogHeader>
-        )}
-        <DialogClose className="bg-primary rounded-full p-1 w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50">
-          <X className="fill-white h-4 w-4" />
-        </DialogClose>
+      <div className="md:p-6 p-3 md:rounded-2xl rounded-lg shadow-xl w-full bg-white h-fit overflow-auto my-auto">
+        <div className="flex items-center gap-2 justify-between w-full ">
+          {title && (
+            <DialogHeader className="p-0">
+              <DialogTitle className="text-black xl:text-[40px] lg:text-3xl text-2xl font-bold">
+                {title}
+              </DialogTitle>
+            </DialogHeader>
+          )}
+          <DialogClose className="ml-auto rounded-full p-1 w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50">
+            <CrossIcon />
+          </DialogClose>
+        </div>
+        <div>{children}</div>
       </div>
-      <div className="mt-4">{children}</div>
     </DialogContent>
   );
 };

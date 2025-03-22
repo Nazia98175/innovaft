@@ -13,6 +13,7 @@ import React, { useEffect, useRef, useState } from "react";
 import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
 import gsap from "gsap";
 import { Dialog, DialogTrigger } from "../ui/dialog";
+import SocialLinks from "../Common/SocialLinks";
 
 const ComminSoon = () => {
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
@@ -83,26 +84,25 @@ const ComminSoon = () => {
   return (
     <section className="h-dvh text-center w-full overflow-hidden relative">
       {/* Animated background shapes */}
-      <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !-z-10 pointer-events-none">
+      <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !!-z-10 pointer-events-none">
         <SquareIcon />
       </div>
-      <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 -z-10 pointer-events-none">
+      <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 !!-z-10 pointer-events-none">
         <SquareIcon2 />
       </div>
-      <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%]  opacity-100 translate-y-0 -z-10 pointer-events-none lg:block hidden">
+      <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden ">
         <SquareIcon3 />
       </div>
-      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full right-1/2  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 -z-10 pointer-events-none">
+      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full right-1/2  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon4 />
       </div>
-      <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 -z-10 pointer-events-none">
+      <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-
-      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-20">
+      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 py-10">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
-          <div ref={logoRef} className="opacity-0">
+          <div ref={logoRef} className="opacity-0 z-50 relative">
             <Logo />
           </div>
           {/* Heading with animation */}
@@ -110,7 +110,7 @@ const ComminSoon = () => {
             We are launching {""}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
-              <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full -z-10 left-0 md:h-2.5"></span>
+              <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5"></span>
             </div>
             <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>
@@ -137,6 +137,9 @@ const ComminSoon = () => {
                 onSuccess={handleFormSuccess}
               />
             </Dialog>
+          </div>
+          <div className="text_wrapper">
+            <SocialLinks />
           </div>
         </div>
       </div>

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import ModalLayout from "../Common/ModalLayout";
 import PrimaryButton from "../Common/PrimaryButton";
 import { parsePhoneNumber, isValidPhoneNumber } from "libphonenumber-js";
+import { SubmissionIcon } from "../Common/Icons";
+import SubmissionSuccessful from "./SubmissionSuccessful";
 
 interface GetEarlyAccessPopupProps {
   onClose?: () => void;
@@ -32,13 +34,11 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
 
   // Real-time validation effect
   useEffect(() => {
-    // Don't validate empty phone numbers or very short inputs
     if (!formData.phoneNumber || formData.phoneNumber.length < 3) {
       setPhoneStatus("idle");
       return;
     }
 
-    // Add debounce for better user experience
     const timer = setTimeout(() => {
       isValidPhone(formData.phoneNumber);
     }, 400);
@@ -209,22 +209,10 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
         message: "",
       });
 
-      // Close modal after successful submission
-      setTimeout(() => {
-        if (onClose) {
-          onClose();
-        }
-
-        setTimeout(() => {
-          if (onSuccess) {
-            onSuccess();
-          }
-        }, 300);
-
-        setTimeout(() => {
-          setSubmitStatus(null);
-        }, 500);
-      }, 1500);
+      // Call onSuccess callback if provided
+      if (onSuccess) {
+        onSuccess();
+      }
     } catch (error) {
       console.error("Submission error:", error);
       setSubmitStatus("error");
@@ -233,25 +221,29 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     }
   };
 
+  const handleBackToHomepage = () => {
+    // Close the modal
+    if (onClose) {
+      onClose();
+    }
+
+    // Optionally redirect to homepage
+    window.location.href = "/";
+  };
+
   return (
     <ModalLayout
-      title="Get Early Access"
-      dialogPanelClassName="max-w-[650px] w-full"
+      title={submitStatus === "success" ? "" : "Get Early Access"}
+      dialogPanelClassName="max-w-[624px] w-full"
     >
       {submitStatus === "success" ? (
-        <div className="text-center py-8">
-          <div className="text-green-500 text-xl mb-4">
-            Thank you for your interest!
-          </div>
-          <div>
-            We've received your request for early access and will be in touch
-            soon.
-          </div>
+        <div className="flex flex-col items-center text-center relative">
+          <SubmissionSuccessful onClose={handleBackToHomepage} />
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-2 gap-y-6 gap-x-4"
+          className="grid grid-cols-2 gap-y-6 gap-x-4 mt-8"
         >
           {/* First name field only */}
           <div className="col-span-2 relative w-full">
