@@ -3,18 +3,17 @@ import ModalLayout from "../Common/ModalLayout";
 import PrimaryButton from "../Common/PrimaryButton";
 import { parsePhoneNumber, isValidPhoneNumber } from "libphonenumber-js";
 
-type GetEarlyAccessPopupProps = {
-  isModalOpen: boolean;
-  handleCloseModal: () => void;
-};
+interface GetEarlyAccessPopupProps {
+  onClose?: () => void;
+  onSuccess?: () => void;
+}
 
 const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
-  isModalOpen,
-  handleCloseModal,
+  onClose,
+  onSuccess,
 }) => {
   const [formData, setFormData] = useState({
     firstName: "",
-    lastName: "",
     phoneNumber: "",
     message: "",
   });
@@ -129,11 +128,26 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     }
   };
 
+  // Handle key press for Enter key submission
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      const form = e.currentTarget.closest("form");
+      if (form) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    }
+  };
+
   const validateForm = (): boolean => {
     let isValid = true;
 
     // Validate phone number
     if (!isValidPhone(formData.phoneNumber)) {
+      isValid = false;
+    }
+
+    if (!formData.firstName.trim()) {
       isValid = false;
     }
 
@@ -155,8 +169,9 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
 
     // Prepare data to send
     const dataToSend = {
-      ...formData,
+      firstName: formData.firstName,
       phoneNumber: phoneToSend,
+      message: formData.message,
     };
 
     setIsSubmitting(true);
@@ -190,16 +205,26 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
       setSubmitStatus("success");
       setFormData({
         firstName: "",
-        lastName: "",
         phoneNumber: "",
         message: "",
       });
 
       // Close modal after successful submission
       setTimeout(() => {
-        handleCloseModal();
-        setSubmitStatus(null);
-      }, 2000);
+        if (onClose) {
+          onClose();
+        }
+
+        setTimeout(() => {
+          if (onSuccess) {
+            onSuccess();
+          }
+        }, 300);
+
+        setTimeout(() => {
+          setSubmitStatus(null);
+        }, 500);
+      }, 1500);
     } catch (error) {
       console.error("Submission error:", error);
       setSubmitStatus("error");
@@ -210,8 +235,6 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
 
   return (
     <ModalLayout
-      isOpen={isModalOpen}
-      onClose={handleCloseModal}
       title="Get Early Access"
       dialogPanelClassName="max-w-[650px] w-full"
     >
@@ -230,39 +253,22 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
           onSubmit={handleSubmit}
           className="grid grid-cols-2 gap-y-6 gap-x-4"
         >
-          {/* First name and last name fields remain the same */}
-          <div className="relative w-full">
+          {/* First name field only */}
+          <div className="col-span-2 relative w-full">
             <label
               className="text-base text-glaze leading-[150%] absolute -top-3 bg-white px-[6px] left-4"
               htmlFor="firstName"
             >
-              First Name
+              Full Name
             </label>
             <input
               type="text"
               id="firstName"
-              placeholder="Enter your first name"
+              placeholder="Enter your full name"
               className="common-input"
               value={formData.firstName}
               onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="relative w-full">
-            <label
-              className="text-base text-glaze leading-[150%] absolute -top-3 bg-white px-[6px] left-4"
-              htmlFor="lastName"
-            >
-              Last Name
-            </label>
-            <input
-              type="text"
-              id="lastName"
-              placeholder="Enter your last name"
-              className="common-input"
-              value={formData.lastName}
-              onChange={handleChange}
+              onKeyPress={handleKeyPress}
               required
             />
           </div>
@@ -288,6 +294,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
               }`}
               value={formData.phoneNumber}
               onChange={handleChange}
+              onKeyPress={handleKeyPress}
               required
             />
             {/* Validation icons */}
@@ -342,9 +349,10 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
             <textarea
               id="message"
               placeholder="Enter your message"
-              className="pt-4 px-4 text-molten text-base leading-[150%] outline-0 rounded-lg border border-inputBorder focus:border-primary h-24 w-full"
+              className="pt-4 resize-none px-4 text-molten text-base leading-[150%] outline-0 rounded-lg border border-inputBorder focus:border-primary h-24 w-full"
               value={formData.message}
               onChange={handleChange}
+              onKeyPress={handleKeyPress}
             ></textarea>
           </div>
 

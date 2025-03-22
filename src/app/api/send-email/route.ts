@@ -23,10 +23,10 @@ export async function POST(request: NextRequest) {
   try {
     // Parse the request body
     const body = await request.json();
-    const { firstName, lastName, phoneNumber, message } = body;
+    const { firstName, phoneNumber, message } = body;
 
     // Validate required fields
-    if (!firstName || !lastName || !phoneNumber) {
+    if (!firstName || !phoneNumber) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -51,10 +51,7 @@ export async function POST(request: NextRequest) {
           <h2 style="color: #4361ee;">New Early Access Request (TEST)</h2>
           <p style="color: #888;">This is a test email using Resend</p>
           <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Name:</strong></td>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;">${firstName} ${lastName}</td>
-            </tr>
+           
             <tr>
               <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Phone:</strong></td>
               <td style="padding: 8px; border-bottom: 1px solid #eee;">${phoneNumber}</td>

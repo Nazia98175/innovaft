@@ -12,15 +12,22 @@ import PrimaryButton from "@/components/Common/PrimaryButton";
 import React, { useEffect, useRef, useState } from "react";
 import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
 import gsap from "gsap";
+import { Dialog, DialogTrigger } from "../ui/dialog";
 
 const ComminSoon = () => {
+  const [isFormModalOpen, setIsFormModalOpen] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const handleFormSuccess = () => {
+    setIsSuccessModalOpen(true);
+
+    // Auto-close success modal after 3 seconds
+    setTimeout(() => {
+      setIsSuccessModalOpen(false);
+    }, 3000);
+  };
   /** Reference to hold the logo element, of type HTMLImageElement or null */
   const logoRef = useRef<HTMLImageElement | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
   useEffect(() => {
     const tl = gsap.timeline();
 
@@ -119,18 +126,18 @@ const ComminSoon = () => {
             filling out the form below!
           </h3>
           <div className="text_wrapper opacity-0">
-            <PrimaryButton
-              className=" md:mt-10 mt-5 w-fit "
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-            >
-              Get Early Access
-            </PrimaryButton>
+            <Dialog open={isFormModalOpen} onOpenChange={setIsFormModalOpen}>
+              <DialogTrigger asChild>
+                <PrimaryButton className="md:mt-10 mt-5 w-fit" type="button">
+                  Get Early Access
+                </PrimaryButton>
+              </DialogTrigger>
+              <GetEarlyAccessPopup
+                onClose={() => setIsFormModalOpen(false)}
+                onSuccess={handleFormSuccess}
+              />
+            </Dialog>
           </div>
-          <GetEarlyAccessPopup
-            isModalOpen={isModalOpen}
-            handleCloseModal={closeModal}
-          />
         </div>
       </div>
     </section>
