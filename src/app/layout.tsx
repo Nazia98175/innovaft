@@ -9,7 +9,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" type="ico" href="/favicon.ico" />
+        <link rel="icon" type="ico" href="/images/favicon.ico" />
       </head>
       <body className="bg-white">
         {children}

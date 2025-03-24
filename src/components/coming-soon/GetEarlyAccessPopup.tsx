@@ -86,16 +86,16 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
           headerClassName="max-w-[624px] w-full mx-auto pt-14"
           titleClassName="text-start"
           title="Get Early Access"
-          dialogPanelClassName="max-w-[1121px] w-full overflow-hidden"
+          dialogPanelClassName="max-w-[1121px] w-full "
         >
           <div className="relative pb-14">
             <div className="-top-[42%] -left-6 absolute lg:max-w-[198px] md:max-w-[120px] max-w-20 w-full opacity-100 ">
               <SquareIcon />
             </div>
-            <div className="shapes origin-top absolute md:-top-[42%] -top-[36%] lg:max-w-[211px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0  pointer-events-none">
+            <div className="shapes absolute md:-top-[42%] -top-[36%] lg:max-w-[211px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0  pointer-events-none">
               <SquareIcon2 />
             </div>
-            <div className="shapes absolute max-w-[118px] w-full -top-[42%] right-[15.5%] opacity-100 translate-y-0 pointer-events-none m:block hidden ">
+            <div className="shapes absolute max-w-[118px] w-full -top-[42%] right-[15.5%] opacity-100 translate-y-0 pointer-events-none md:block hidden ">
               <SquareIcon3 />
             </div>
             <div className="shapes absolute md:max-w-[202px] max-w-[190px] w-full sm:left-1/12 opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 sm:-bottom-6 -bottom-3 pointer-events-none">
