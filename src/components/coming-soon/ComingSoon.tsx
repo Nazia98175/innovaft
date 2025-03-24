@@ -80,7 +80,7 @@ const ComingSoon = () => {
   }, []);
 
   return (
-    <section className="h-dvh text-center w-full overflow-hidden relative">
+    <section className="sm:h-dvh text-center w-full overflow-hidden relative">
       {/* Animated background shapes */}
       <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !!-z-10 pointer-events-none">
         <SquareIcon />
