@@ -46,22 +46,20 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
           <DialogHeader className="p-0 w-full">
             {title ? (
               <DialogTitle
-                className={`text-black xl:text-[40px] lg:text-3xl text-2xl font-bold w-full ${titleClassName}`}
+                className={`text-black xl:text-[40px] lg:text-3xl text-2xl font-bold w-full leading-normal ${titleClassName}`}
               >
                 {title}
               </DialogTitle>
             ) : (
-              // If no visible title is provided, add a screen-reader only title for accessibility
-              <DialogTitle className="sr-only">Dialog</DialogTitle>
+              <DialogTitle className="sr-only"></DialogTitle>
             )}
-            {/* Add a description for screen readers */}
             <DialogDescription className="sr-only">
               Modal dialog content
             </DialogDescription>
           </DialogHeader>
 
           {popupClose && (
-            <DialogClose className="ml-auto rounded-full p-1 w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50">
+            <DialogClose className="ml-auto rounded-full w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50">
               <CrossIcon />
             </DialogClose>
           )}

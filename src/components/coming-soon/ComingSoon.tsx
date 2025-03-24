@@ -16,19 +16,7 @@ import { Dialog, DialogTrigger } from "../ui/dialog";
 import SocialLinks from "../common/SocialLinks";
 
 const ComminSoon = () => {
-  const [isFormModalOpen, setIsFormModalOpen] = useState(false);
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const handleFormSuccess = () => {
-    setIsSuccessModalOpen(true);
-
-    // Auto-close success modal after 3 seconds
-    setTimeout(() => {
-      setIsSuccessModalOpen(false);
-    }, 3000);
-  };
-  /** Reference to hold the logo element, of type HTMLImageElement or null */
   const logoRef = useRef<HTMLImageElement | null>(null);
-
   useEffect(() => {
     const tl = gsap.timeline();
 
@@ -99,7 +87,7 @@ const ComminSoon = () => {
       <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 py-10">
+      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:py-16 py-24">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
           <div ref={logoRef} className="opacity-0 z-50 relative font-">
@@ -126,16 +114,13 @@ const ComminSoon = () => {
             interest by filling out the form below!
           </h3>
           <div className="text_wrapper opacity-0">
-            <Dialog open={isFormModalOpen} onOpenChange={setIsFormModalOpen}>
+            <Dialog>
               <DialogTrigger asChild>
                 <PrimaryButton className="md:mt-10 mt-5 w-fit" type="button">
                   Get Early Access
                 </PrimaryButton>
               </DialogTrigger>
-              <GetEarlyAccessPopup
-                onClose={() => setIsFormModalOpen(false)}
-                onSuccess={handleFormSuccess}
-              />
+              <GetEarlyAccessPopup />
             </Dialog>
           </div>
           <div className="text_wrapper">

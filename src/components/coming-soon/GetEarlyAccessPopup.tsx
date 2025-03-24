@@ -6,15 +6,13 @@ import CommonInput from "./CommonInput";
 import useEarlyAccess from "@/hooks/useEarlyAccess";
 
 interface GetEarlyAccessPopupProps {
-  onClose?: () => void;
   onSuccess?: () => void;
   autoHideDelay?: number; // Time in ms to auto-hide success modal
 }
 
 const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
-  onClose,
   onSuccess,
-  autoHideDelay = 3000, // Default to 3 seconds
+  autoHideDelay = 5000, // Default to 5 seconds
 }) => {
   const {
     formData,
@@ -39,26 +37,16 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
       // Set a timer to auto-hide the success modal
       const timer = setTimeout(() => {
         setShowSuccessModal(false);
-
-        // Call onClose to fully close the modal
-        if (onClose) {
-          onClose();
-        }
       }, autoHideDelay);
 
       // Clean up timer if component unmounts
       return () => clearTimeout(timer);
     }
-  }, [submitStatus, autoHideDelay, onClose]);
+  }, [submitStatus, autoHideDelay]);
 
   const handleBackToHomepage = () => {
     // Hide the success modal
     setShowSuccessModal(false);
-
-    // Close the modal
-    if (onClose) {
-      onClose();
-    }
 
     // Optionally redirect to homepage
     window.location.href = "/";
