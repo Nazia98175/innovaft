@@ -49,23 +49,50 @@ export async function POST(request: NextRequest) {
       to: ["kumarsuneel162@gmail.com"], // Your verified email
       subject: "New Early Access Request (TEST)",
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #4361ee;">New Early Access Request (TEST)</h2>
-          <p style="color: #888;">This is a test email using Resend</p>
-          <table style="width: 100%; border-collapse: collapse;">
-                   <tr>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Full Name:</strong></td>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;">${fullName}</td>
+     <style>
+          .email-container {
+            font-family: 'Alata', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+          }
+          .email-heading {
+            color: #3a5aff;
+          }
+          .email-subtitle { 
+            fontsize: 16px;
+            color: #888;
+          }
+          .email-table {
+            width: 100%;
+            border-collapse: collapse;
+          }
+          .email-cell { 
+            font-size: 14px; 
+            font-weight: 500;
+            padding: 8px;
+            border-bottom: 1px solid #1c1a26;
+          }
+          .label-cell {
+            font-size: 14px;
+            font-weight: bold;        
+            color: #000403;
+          }
+        </style>
+        <div class="email-container">
+          <h2 class="email-heading">New Early Access Request (TEST)</h2>
+          <p class="email-subtitle">This is a test email using Resend</p>
+          <table class="email-table">
+            <tr>
+              <td class="email-cell label-cell">Full Name:</td>
+              <td class="email-cell">${fullName}</td>
             </tr>
             <tr>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Phone:</strong></td>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;">${phoneNumber}</td>
+              <td class="email-cell label-cell">Phone:</td>
+              <td class="email-cell">${phoneNumber}</td>
             </tr>
             <tr>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Message:</strong></td>
-              <td style="padding: 8px; border-bottom: 1px solid #eee;">${
-                message || "No message provided"
-              }</td>
+              <td class="email-cell label-cell">Message:</td>
+              <td class="email-cell">${message || "No message provided"}</td>
             </tr>
           </table>
         </div>

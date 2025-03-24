@@ -4,15 +4,6 @@ import SubmissionSuccessful from "./SubmissionSuccessful";
 import CommonInput from "./CommonInput";
 import useEarlyAccess from "@/hooks/useEarlyAccess";
 import WaterFlowButton from "./WaterFlowButton";
-import {
-  SquareIcon,
-  SquareIcon2,
-  SquareIcon3,
-  SquareIcon4,
-  SquareIcon5,
-  SquareIcon6,
-  SquareIcon7,
-} from "../common/Icons";
 
 interface GetEarlyAccessPopupProps {
   onSuccess?: () => void;
@@ -86,105 +77,82 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
           headerClassName="max-w-[624px] w-full mx-auto pt-14"
           titleClassName="text-start"
           title="Get Early Access"
-          dialogPanelClassName="max-w-[1121px] w-full "
+          dialogPanelClassName="max-w-[634px] w-full "
         >
-          <div className="relative pb-14">
-            <div className="-top-[42%] -left-6 absolute lg:max-w-[198px] md:max-w-[120px] max-w-20 w-full opacity-100 ">
-              <SquareIcon />
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-2 gap-y-6 gap-x-4 mt-8 relative max-w-[624px] w-full mx-auto"
+          >
+            {/* First name field */}
+            <div className="col-span-2 relative w-full">
+              <CommonInput
+                label="Full Name"
+                type="text"
+                id="fullName"
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChange={handleChange}
+                onKeyPress={handleKeyPress}
+                required
+              />
             </div>
-            <div className="shapes absolute md:-top-[42%] -top-[36%] lg:max-w-[211px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0  pointer-events-none">
-              <SquareIcon2 />
-            </div>
-            <div className="shapes absolute max-w-[118px] w-full -top-[42%] right-[15.5%] opacity-100 translate-y-0 pointer-events-none md:block hidden ">
-              <SquareIcon3 />
-            </div>
-            <div className="shapes absolute md:max-w-[202px] max-w-[190px] w-full sm:left-1/12 opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 sm:-bottom-6 -bottom-3 pointer-events-none">
-              <SquareIcon4 />
-            </div>
-            <div className="shapes absolute max-w-[40px] w-full  opacity-100 -right-6 -bottom-6 pointer-events-none sm:block hidden">
-              <SquareIcon5 />
-            </div>
-            <div className="shapes absolute max-w-[70px] w-full  opacity-100 custom-bg-shadow -left-6 bottom-1/4 pointer-events-none lg:block hidden">
-              <SquareIcon6 />
-            </div>
-            <div className="shapes absolute max-w-[100px] w-full opacity-100 custom-bg-shadow -right-6 bottom-1/2 pointer-events-none lg:block hidden">
-              <SquareIcon7 />
-            </div>
-            <form
-              onSubmit={handleSubmit}
-              className="grid grid-cols-2 gap-y-6 gap-x-4 mt-8 relative max-w-[624px] w-full mx-auto"
-            >
-              {/* First name field */}
-              <div className="col-span-2 relative w-full">
-                <CommonInput
-                  label="Full Name"
-                  type="text"
-                  id="fullName"
-                  placeholder="Enter your full name"
-                  value={formData.fullName}
-                  onChange={handleChange}
-                  onKeyPress={handleKeyPress}
-                  required
-                />
-              </div>
-              {/* Phone number field with improved validation */}
-              <div className="col-span-2 relative w-full">
-                <CommonInput
-                  label="Phone Number"
-                  type="tel"
-                  id="phoneNumber"
-                  placeholder="Enter your 10 digit number"
-                  className={`${
-                    phoneStatus === "invalid"
-                      ? "border-red-500"
-                      : phoneStatus === "valid"
-                      ? "border-green-500"
-                      : ""
-                  }`}
-                  value={formData.phoneNumber}
-                  onChange={handleChange}
-                  onKeyPress={handleKeyPress}
-                  required
-                />
+            {/* Phone number field with improved validation */}
+            <div className="col-span-2 relative w-full">
+              <CommonInput
+                label="Phone Number"
+                type="tel"
+                id="phoneNumber"
+                placeholder="Enter your 10 digit number"
+                className={`${
+                  phoneStatus === "invalid"
+                    ? "border-red-500"
+                    : phoneStatus === "valid"
+                    ? "border-green-500"
+                    : ""
+                }`}
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                onKeyPress={handleKeyPress}
+                required
+              />
 
-                {errors.phoneNumber && (
-                  <div className="text-red-500 text-sm mt-1">
-                    {errors.phoneNumber}
-                  </div>
-                )}
-              </div>
-              {/* Message field */}
-              <div className="relative col-span-2 w-full">
-                <label
-                  htmlFor="message"
-                  className="md:text-base text-sm text-glaze leading-[150%] absolute font-alata -top-3 bg-white px-[6px] left-4"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  placeholder="Enter your message"
-                  className="pt-4 resize-none px-4 text-molten text-base leading-[150%] outline-0 rounded-lg border border-inputBorder focus:border-primary h-24 w-full"
-                  value={formData.message}
-                  onChange={handleChange}
-                  onKeyPress={handleKeyPress}
-                ></textarea>
-              </div>
-              {submitStatus === "error" && (
-                <div className="col-span-2 text-red-500">
-                  Something went wrong. Please try again.
+              {errors.phoneNumber && (
+                <div className="text-red-500 text-sm mt-1">
+                  {errors.phoneNumber}
                 </div>
               )}
-
-              <WaterFlowButton
-                type="submit"
-                className="primary-button col-span-2 mt-2"
-                isSubmitting={isSubmitting}
+            </div>
+            {/* Message field */}
+            <div className="relative col-span-2 w-full">
+              <label
+                htmlFor="message"
+                className="md:text-base text-sm text-glaze leading-[150%] absolute font-alata -top-3 bg-white px-[6px] left-4"
               >
-                Submit
-              </WaterFlowButton>
-            </form>
-          </div>
+                Message
+              </label>
+              <textarea
+                id="message"
+                placeholder="Enter your message"
+                className="pt-4 resize-none px-4 text-molten text-base leading-[150%] outline-0 rounded-lg border border-inputBorder focus:border-primary h-24 w-full"
+                value={formData.message}
+                onChange={handleChange}
+                onKeyPress={handleKeyPress}
+              ></textarea>
+            </div>
+            {submitStatus === "error" && (
+              <div className="col-span-2 text-red-500">
+                Something went wrong. Please try again.
+              </div>
+            )}
+
+            <WaterFlowButton
+              type="submit"
+              className="primary-button col-span-2 mt-2"
+              isSubmitting={isSubmitting}
+            >
+              Submit
+            </WaterFlowButton>
+          </form>
         </ModalLayout>
       )}
 

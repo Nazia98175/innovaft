@@ -96,7 +96,7 @@
 .water-flow-button .button-text {
   position: relative;
   z-index: 2;
-  transition: color 2s ease-out;
+  transition: color 5s ease-out;
 }
 
 /* When submitting, change text color */
