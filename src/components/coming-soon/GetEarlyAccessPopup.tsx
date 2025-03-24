@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ModalLayout from "../common/ModalLayout";
 import PrimaryButton from "../common/PrimaryButton";
 import SubmissionSuccessful from "./SubmissionSuccessful";
@@ -8,11 +8,13 @@ import useEarlyAccess from "@/hooks/useEarlyAccess";
 interface GetEarlyAccessPopupProps {
   onClose?: () => void;
   onSuccess?: () => void;
+  autoHideDelay?: number; // Time in ms to auto-hide success modal
 }
 
 const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
   onClose,
   onSuccess,
+  autoHideDelay = 3000, // Default to 3 seconds
 }) => {
   const {
     formData,
@@ -25,7 +27,34 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     handleSubmit,
   } = useEarlyAccess({ onSuccess });
 
+  // State to control modal visibility
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  // Effect to handle auto-hiding the success modal
+  useEffect(() => {
+    // When submitStatus changes to success, show the success modal
+    if (submitStatus === "success") {
+      setShowSuccessModal(true);
+
+      // Set a timer to auto-hide the success modal
+      const timer = setTimeout(() => {
+        setShowSuccessModal(false);
+
+        // Call onClose to fully close the modal
+        if (onClose) {
+          onClose();
+        }
+      }, autoHideDelay);
+
+      // Clean up timer if component unmounts
+      return () => clearTimeout(timer);
+    }
+  }, [submitStatus, autoHideDelay, onClose]);
+
   const handleBackToHomepage = () => {
+    // Hide the success modal
+    setShowSuccessModal(false);
+
     // Close the modal
     if (onClose) {
       onClose();
@@ -35,9 +64,14 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     window.location.href = "/";
   };
 
+  // When success modal is hidden but form was successfully submitted, consider the whole process complete
+  if (submitStatus === "success" && !showSuccessModal) {
+    return null;
+  }
+
   return (
     <>
-      {submitStatus === "success" ? (
+      {submitStatus === "success" && showSuccessModal ? (
         <ModalLayout title={""} dialogPanelClassName="max-w-[690px] w-full">
           <div className="flex flex-col items-center text-center relative">
             <SubmissionSuccessful onClose={handleBackToHomepage} />
@@ -70,7 +104,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
             {/* Phone number field with improved validation */}
             <div className="col-span-2 relative w-full">
               <CommonInput
-                label=" Phone Number"
+                label="Phone Number"
                 type="tel"
                 id="phoneNumber"
                 placeholder="Enter your 10 digit number (e.g., 9876543210)"
