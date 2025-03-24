@@ -18,6 +18,7 @@ type ModalLayoutProps = {
   titleClassName?: string;
   headerClassName?: string;
   open?: boolean;
+  onClose?: boolean;
 };
 
 const ModalLayout: React.FC<ModalLayoutProps> = ({
@@ -27,7 +28,6 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
   dialogPanelClassName,
   titleClassName,
   headerClassName,
-  open,
 }) => {
   return (
     <DialogContent

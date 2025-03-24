@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { parsePhoneNumber, isValidPhoneNumber } from "libphonenumber-js";
 
 interface FormData {
-  firstName: string;
+  fullName: string;
   phoneNumber: string;
   message: string;
 }
@@ -27,13 +27,14 @@ interface UseEarlyAccessReturn {
   handleKeyPress: (e: React.KeyboardEvent) => void;
   handleSubmit: (e: React.FormEvent) => Promise<void>;
   validateForm: () => boolean;
+  resetSubmitStatus: () => void; // New function to reset the submit status
 }
 
 const useEarlyAccess = ({
   onSuccess,
 }: UseEarlyAccessProps = {}): UseEarlyAccessReturn => {
   const [formData, setFormData] = useState<FormData>({
-    firstName: "",
+    fullName: "",
     phoneNumber: "",
     message: "",
   });
@@ -63,6 +64,22 @@ const useEarlyAccess = ({
 
     return () => clearTimeout(timer);
   }, [formData.phoneNumber]);
+
+  // Reset submit status function
+  const resetSubmitStatus = () => {
+    setSubmitStatus(null);
+  };
+
+  // Reset form fields
+  const resetForm = () => {
+    setFormData({
+      fullName: "",
+      phoneNumber: "",
+      message: "",
+    });
+    setErrors({ phoneNumber: "" });
+    setPhoneStatus("idle");
+  };
 
   // Phone validation function for Indian numbers
   const isValidPhone = (phone: string): boolean => {
@@ -165,7 +182,7 @@ const useEarlyAccess = ({
       isValid = false;
     }
 
-    if (!formData.firstName.trim()) {
+    if (!formData.fullName.trim()) {
       isValid = false;
     }
 
@@ -187,7 +204,7 @@ const useEarlyAccess = ({
 
     // Prepare data to send
     const dataToSend = {
-      firstName: formData.firstName,
+      fullName: formData.fullName,
       phoneNumber: phoneToSend,
       message: formData.message,
     };
@@ -220,11 +237,7 @@ const useEarlyAccess = ({
       }
 
       setSubmitStatus("success");
-      setFormData({
-        firstName: "",
-        phoneNumber: "",
-        message: "",
-      });
+      resetForm(); // Reset form after successful submission
 
       // Call onSuccess callback if provided
       if (onSuccess) {
@@ -248,6 +261,7 @@ const useEarlyAccess = ({
     handleKeyPress,
     handleSubmit,
     validateForm,
+    resetSubmitStatus, // Export the new reset function
   };
 };
 

@@ -1,14 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useRef } from "react";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkdhinIcon,
-  TwitterIcon,
-  YoutubeIcon,
-  WhatappIcon,
-} from "./Icons";
+
 import {
   Tooltip,
   TooltipContent,
@@ -16,6 +9,14 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import gsap from "gsap";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkdhinIcon,
+  TwitterIcon,
+  WhatappIcon,
+  YoutubeIcon,
+} from "./Icons";
 
 const socialMediaLinks = [
   {
@@ -122,8 +123,8 @@ const SocialLinks = () => {
   }, []);
 
   return (
-    <div className="max-w-[271px] w-full mx-auto mt-8">
-      <h4 className="text-[26px] text-black text-center mb-3 text_wrapper opacity-0 font-inter">
+    <div className="max-w-[271px] w-full mx-auto mt-5">
+      <h4 className="text-[26px] text-black text-center mb-2 text_wrapper opacity-0 font-alata">
         Follow Us
       </h4>
       <TooltipProvider>

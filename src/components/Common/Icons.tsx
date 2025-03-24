@@ -91,6 +91,120 @@ export const SquareIcon5 = () => (
     />
   </svg>
 );
+export const SquareIcon6 = () => (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 138 237"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className=" fill-white"
+  >
+    <g filter="url(#filter0_d_134_38)">
+      <path
+        d="M8.48016 193.509L-55.1707 129.882C-58.2101 126.823 -59.916 122.687 -59.916 118.375C-59.916 114.063 -58.2101 109.926 -55.1707 106.868L8.48016 43.2461C11.5379 40.2052 15.675 38.4983 19.9874 38.4983C24.2998 38.4983 28.4369 40.2052 31.4947 43.2461L95.1161 106.868C98.157 109.925 99.8639 114.062 99.8639 118.375C99.8639 122.687 98.157 126.824 95.1161 129.882L31.4947 193.509C28.4361 196.549 24.2993 198.255 19.9874 198.255C15.6755 198.255 11.5387 196.549 8.48016 193.509Z"
+        stroke="white"
+        strokeWidth="34.6157"
+        strokeMiterlimit="10"
+        shapeRendering="crispEdges"
+      />
+    </g>
+    <defs>
+      <filter
+        id="filter0_d_134_38"
+        x="-98.0552"
+        y="0.358831"
+        width="236.059"
+        height="236.035"
+        filterUnits="userSpaceOnUse"
+        colorInterpolationFilters="sRGB"
+      >
+        <feFlood floodOpacity="0" result="BackgroundImageFix" />
+        <feColorMatrix
+          in="SourceAlpha"
+          type="matrix"
+          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+          result="hardAlpha"
+        />
+        <feOffset />
+        <feGaussianBlur stdDeviation="10.4158" />
+        <feComposite in2="hardAlpha" operator="out" />
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
+        />
+        <feBlend
+          mode="normal"
+          in2="BackgroundImageFix"
+          result="effect1_dropShadow_134_38"
+        />
+        <feBlend
+          mode="normal"
+          in="SourceGraphic"
+          in2="effect1_dropShadow_134_38"
+          result="shape"
+        />
+      </filter>
+    </defs>
+  </svg>
+);
+export const SquareIcon7 = () => (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 161 379"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className=" fill-white"
+  >
+    <g filter="url(#filter0_d_134_37)">
+      <path
+        d="M169.009 319.163L59.2063 209.355C53.9602 204.077 51.0156 196.938 51.0156 189.497C51.0156 182.056 53.9602 174.917 59.2063 169.64L169.009 59.8365C174.287 54.5905 181.426 51.6459 188.867 51.6459C196.308 51.6459 203.447 54.5905 208.724 59.8365L318.533 169.64C323.779 174.917 326.724 182.056 326.724 189.497C326.724 196.938 323.779 204.077 318.533 209.355L208.724 319.163C203.447 324.41 196.308 327.354 188.867 327.354C181.426 327.354 174.287 324.41 169.009 319.163Z"
+        stroke="white"
+        strokeWidth="59.7368"
+        strokeMiterlimit="10"
+        shapeRendering="crispEdges"
+      />
+    </g>
+    <defs>
+      <filter
+        id="filter0_d_134_37"
+        x="0.315863"
+        y="0.945868"
+        width="377.109"
+        height="377.108"
+        filterUnits="userSpaceOnUse"
+        colorInterpolationFilters="sRGB"
+      >
+        <feFlood floodOpacity="0" result="BackgroundImageFix" />
+        <feColorMatrix
+          in="SourceAlpha"
+          type="matrix"
+          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+          result="hardAlpha"
+        />
+        <feOffset />
+        <feGaussianBlur stdDeviation="10.4158" />
+        <feComposite in2="hardAlpha" operator="out" />
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
+        />
+        <feBlend
+          mode="normal"
+          in2="BackgroundImageFix"
+          result="effect1_dropShadow_134_37"
+        />
+        <feBlend
+          mode="normal"
+          in="SourceGraphic"
+          in2="effect1_dropShadow_134_37"
+          result="shape"
+        />
+      </filter>
+    </defs>
+  </svg>
+);
 export const InnovaftIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

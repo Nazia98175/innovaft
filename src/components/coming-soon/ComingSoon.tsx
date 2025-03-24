@@ -6,6 +6,8 @@ import {
   SquareIcon3,
   SquareIcon4,
   SquareIcon5,
+  SquareIcon6,
+  SquareIcon7,
 } from "@/components/common/Icons";
 import Logo from "@/components/common/Logo";
 import PrimaryButton from "@/components/common/PrimaryButton";
@@ -15,8 +17,16 @@ import gsap from "gsap";
 import { Dialog, DialogTrigger } from "../ui/dialog";
 import SocialLinks from "../common/SocialLinks";
 
-const ComminSoon = () => {
+const ComingSoon = () => {
   const logoRef = useRef<HTMLImageElement | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  // This will be called when the form submission is successful
+  const handleFormSuccess = () => {
+    // Only close the dialog - don't prevent it from reopening
+    setIsDialogOpen(false);
+  };
+
   useEffect(() => {
     const tl = gsap.timeline();
 
@@ -81,20 +91,26 @@ const ComminSoon = () => {
       <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden ">
         <SquareIcon3 />
       </div>
-      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full right-1/2  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
+      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full left-1/12  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon4 />
       </div>
       <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:py-16 py-24">
+      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 custom-bg-shadow left-0 bottom-1/4 !-z-10 pointer-events-none sm:block hidden">
+        <SquareIcon6 />
+      </div>
+      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 custom-bg-shadow right-0 bottom-1/2 !-z-10 pointer-events-none sm:block hidden">
+        <SquareIcon7 />
+      </div>
+      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:py-12 py-24">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
           <div ref={logoRef} className="opacity-0 z-50 relative font-">
             <Logo />
           </div>
           {/* Heading with animation */}
-          <h1 className="text_wrapper opacity-0  sm:mb-5 mb-2.5 sm:mt-[26px] mt-3 page-heading relative">
+          <h1 className="text_wrapper opacity-0  sm:my-5 mb-2.5 mt-3 page-heading relative">
             We are launching {""}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
@@ -105,22 +121,22 @@ const ComminSoon = () => {
           {/* Subheading with animation */}
           <h2 className="text_wrapper opacity-0 page-subheading">
             Innovaft is an innovative IT company transforming businesses with
-            cutting-edge solutions. As we launch in Hisar, we’re also training
+            cutting-edge solutions. As we launch in Hisar, we're also training
             future tech professionals in Full Stack Development and UI/UX
             Design.
           </h2>
-          <h3 className="text_wrapper opacity-0 page-subheading mt-4">
+          <h3 className="text_wrapper opacity-0 page-subheading mt-2">
             Excited to kickstart your tech journey? <br /> Register your
             interest by filling out the form below!
           </h3>
           <div className="text_wrapper opacity-0">
-            <Dialog>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <PrimaryButton className="md:mt-10 mt-5 w-fit" type="button">
+                <PrimaryButton className="mt-5 w-fit" type="button">
                   Get Early Access
                 </PrimaryButton>
               </DialogTrigger>
-              <GetEarlyAccessPopup />
+              <GetEarlyAccessPopup onSuccess={handleFormSuccess} />
             </Dialog>
           </div>
           <div className="text_wrapper">
@@ -132,4 +148,4 @@ const ComminSoon = () => {
   );
 };
 
-export default ComminSoon;
+export default ComingSoon;

@@ -20,13 +20,13 @@
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
 .page-heading {
-  @apply text-black xl:text-[100px] lg:text-[80px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
+  @apply text-black lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
 .page-subheading {
-  @apply text-black xl:text-2xl sm:text-xl text-lg leading-[135%] font-normal font-alata;
+  @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
 }
 .logo {
-  @apply text-black xl:text-[65px] lg:text-[55px] md:text-[45px] text-[32px] leading-none text-start lowercase font-alata;
+  @apply text-black lg:text-[55px] md:text-[45px] text-[32px] leading-none text-start lowercase font-alata;
 }
 .common-input {
   @apply lg:h-[58px] h-12 px-4 text-molten md:text-base text-sm leading-[150%] outline-0 rounded-lg font-alata w-full border border-inputBorder focus:border-primary;
@@ -40,80 +40,98 @@
   scrollbar-width: none;
 }
 /* pull-to-refresh.css */
-.loader {
-  width: 0;
-  height: 100%;
-  display: inline-block;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  background: #fff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-  box-sizing: border-box;
-  animation: animFw 8s linear infinite;
+.custom-bg-shadow {
+  stroke-width: 34.616px;
+  stroke: #fff;
+  filter: drop-shadow(0px 0px 20.832px rgba(0, 0, 0, 0.2));
 }
-
-.loader::after,
-.loader::before {
-  content: "";
-  width: 10px;
-  height: 1px;
-  background: #fff;
-  position: absolute;
-  top: 9px;
-  right: -2px;
-  opacity: 0;
-  transform: rotate(-45deg) translateX(0px);
-  box-sizing: border-box;
-  animation: coli1 0.3s linear infinite;
-}
-
-.loader::before {
-  top: -4px;
-  transform: rotate(45deg);
-  animation: coli2 0.3s linear infinite;
-}
-
-@keyframes animFw {
+/* Fill animation */
+@keyframes fillFromLeft {
   0% {
-    width: 0;
+    width: 0%;
   }
   100% {
     width: 100%;
   }
 }
 
-@keyframes coli1 {
+.fill-animation {
+  animation: fillFromLeft 2s ease-out forwards;
+  z-index: 0;
+}
+
+/* Checkmark animations */
+@keyframes fadeIn {
   0% {
-    transform: rotate(-45deg) translateX(0px);
-    opacity: 0.7;
-  }
-  100% {
-    transform: rotate(-45deg) translateX(-45px);
     opacity: 0;
   }
-}
-
-@keyframes coli2 {
-  0% {
-    transform: rotate(45deg) translateX(0px);
+  100% {
     opacity: 1;
   }
+}
+
+@keyframes drawCheck {
+  0% {
+    stroke-dashoffset: 24;
+  }
   100% {
-    transform: rotate(45deg) translateX(-45px);
-    opacity: 0.7;
+    stroke-dashoffset: 0;
   }
 }
 
-/* Special animation for the final loader that will actually complete */
-.loader-completing {
-  animation: animFwComplete 1s linear forwards !important;
+.check-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
 }
 
-@keyframes animFwComplete {
+.check-animation {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: drawCheck 0.5s ease-out 0.3s forwards;
+}
+.water-flow-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.water-flow-button .button-text {
+  position: relative;
+  z-index: 2;
+  transition: color 2s ease-out;
+}
+
+/* When submitting, change text color */
+.water-flow-button.submitting .button-text {
+  color: #1e40af;
+  animation: textColorChange 2s ease-out forwards;
+}
+
+/* Fill animation with pseudo-element */
+.water-flow-button.submitting::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background-color: white;
+  z-index: 1;
+  animation: fillFromLeft 2s ease-out forwards;
+}
+
+/* Text color animation */
+@keyframes textColorChange {
   0% {
-    width: 0;
+    color: white;
+  }
+  100% {
+    color: #1e40af;
+  }
+}
+
+/* Fill animation */
+@keyframes fillFromLeft {
+  0% {
+    width: 0%;
   }
   100% {
     width: 100%;
