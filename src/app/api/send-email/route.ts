@@ -5,9 +5,11 @@ import { Resend } from "resend";
 
 // Initialize Resend with your API key
 // Initialize Resend with error handling for missing API key
-const resendApiKey = process.env.RESEND_API_KEY;
+const resendApiKey = process.env.NEXT_PUBLIC_RESEND_API_KEY;
 if (!resendApiKey) {
-  console.error("RESEND_API_KEY is not defined in environment variables");
+  console.error(
+    "NEXT_PUBLIC_RESEND_API_KEY is not defined in environment variables"
+  );
 }
 const resend = new Resend(resendApiKey);
 // Phone validation function

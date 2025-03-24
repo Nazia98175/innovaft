@@ -6,14 +6,14 @@ import {
   SquareIcon3,
   SquareIcon4,
   SquareIcon5,
-} from "@/components/Common/Icons";
-import Logo from "@/components/Common/Logo";
-import PrimaryButton from "@/components/Common/PrimaryButton";
+} from "@/components/common/Icons";
+import Logo from "@/components/common/Logo";
+import PrimaryButton from "@/components/common/PrimaryButton";
 import React, { useEffect, useRef, useState } from "react";
 import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
 import gsap from "gsap";
 import { Dialog, DialogTrigger } from "../ui/dialog";
-import SocialLinks from "../Common/SocialLinks";
+import SocialLinks from "../common/SocialLinks";
 
 const ComminSoon = () => {
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
@@ -102,7 +102,7 @@ const ComminSoon = () => {
       <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 py-10">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
-          <div ref={logoRef} className="opacity-0 z-50 relative">
+          <div ref={logoRef} className="opacity-0 z-50 relative font-">
             <Logo />
           </div>
           {/* Heading with animation */}
@@ -122,8 +122,8 @@ const ComminSoon = () => {
             Design.
           </h2>
           <h3 className="text_wrapper opacity-0 page-subheading mt-4">
-            Excited to kickstart your tech journey? Register your interest by
-            filling out the form below!
+            Excited to kickstart your tech journey? <br /> Register your
+            interest by filling out the form below!
           </h3>
           <div className="text_wrapper opacity-0">
             <Dialog open={isFormModalOpen} onOpenChange={setIsFormModalOpen}>

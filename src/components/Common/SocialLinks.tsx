@@ -123,11 +123,13 @@ const SocialLinks = () => {
 
   return (
     <div className="max-w-[271px] w-full mx-auto mt-8">
-      <h4 className="text-[26px] text-black text-center mb-3">Follow Us</h4>
+      <h4 className="text-[26px] text-black text-center mb-3 text_wrapper opacity-0 font-inter">
+        Follow Us
+      </h4>
       <TooltipProvider>
         <div
           ref={socialContainerRef}
-          className="text_wrapper flex items-center justify-center gap-2.5 pb-2"
+          className=" flex items-center justify-center gap-2.5 pb-2 opacity-0"
         >
           {socialMediaLinks.map((social) => {
             const Icon = social.icon;
