@@ -91,7 +91,7 @@ const ComingSoon = () => {
       <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden ">
         <SquareIcon3 />
       </div>
-      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full left-1/12  opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
+      <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full sm:left-1/12 opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon4 />
       </div>
       <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
