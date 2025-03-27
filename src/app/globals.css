@@ -45,7 +45,7 @@
   stroke: #fff;
   filter: drop-shadow(0px 0px 20.832px rgba(0, 0, 0, 0.2));
 }
-/* Fill animation */
+/* Fill animation keyframes */
 @keyframes fillFromLeft {
   0% {
     width: 0%;
@@ -55,54 +55,21 @@
   }
 }
 
-.fill-animation {
-  animation: fillFromLeft 2s ease-out forwards;
-  z-index: 0;
-}
-
-/* Checkmark animations */
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes drawCheck {
-  0% {
-    stroke-dashoffset: 24;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.check-fade-in {
-  animation: fadeIn 0.3s ease-out forwards;
-}
-
-.check-animation {
-  stroke-dasharray: 24;
-  stroke-dashoffset: 24;
-  animation: drawCheck 0.5s ease-out 0.3s forwards;
-}
+/* Base button styles */
 .water-flow-button {
   position: relative;
   overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  padding: 0 3rem;
+  border: 2px solid;
+  border-color: var(--primary-color, #3a5aff);
 }
 
+/* Button text styles to keep text above animation */
 .water-flow-button .button-text {
   position: relative;
-  z-index: 2;
-  transition: color 5s ease-out;
-}
-
-/* When submitting, change text color */
-.water-flow-button.submitting .button-text {
-  color: #1e40af;
-  animation: textColorChange 2s ease-out forwards;
+  z-index: 10;
+  transition: color 0.3s ease-in-out;
 }
 
 /* Fill animation with pseudo-element */
@@ -118,22 +85,19 @@
   animation: fillFromLeft 2s ease-out forwards;
 }
 
-/* Text color animation */
-@keyframes textColorChange {
-  0% {
-    color: white;
-  }
-  100% {
-    color: #1e40af;
-  }
+/* When submitting - changing text color */
+.water-flow-button.submitting .button-text {
+  color: #3a5aff !important;
+  z-index: 20;
 }
 
-/* Fill animation */
-@keyframes fillFromLeft {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
+/* Disabled state styles */
+.water-flow-button:disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+/* Submitting state cursor style */
+.water-flow-button.submitting {
+  cursor: not-allowed;
 }

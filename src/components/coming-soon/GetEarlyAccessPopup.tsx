@@ -74,7 +74,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     <>
       {activeModal === "form" && (
         <ModalLayout
-          headerClassName="max-w-[624px] w-full mx-auto pt-14"
+          headerClassName="max-w-[624px] w-full mx-auto "
           titleClassName="text-start"
           title="Get Early Access"
           dialogPanelClassName="max-w-[634px] w-full "
@@ -147,7 +147,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
 
             <WaterFlowButton
               type="submit"
-              className="primary-button col-span-2 mt-2"
+              className=" col-span-2 mt-2"
               isSubmitting={isSubmitting}
             >
               Submit
