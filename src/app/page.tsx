@@ -1,6 +1,5 @@
 import ComingSoon from '@/components/coming-soon/ComingSoon'
 
-// Enhanced metadata for better SEO
 export const metadata = {
   title:
     'InnovaFT - Modern IT Company Launching Soon in Hisar | Full Stack & UI/UX Training',
@@ -54,7 +53,7 @@ export const metadata = {
   authors: [{ name: 'InnovaFT Team' }],
   category: 'Information Technology',
   other: {
-    'geo.region': 'IN-HR', // India - Haryana
+    'geo.region': 'IN-HR',
     'geo.placename': 'Hisar',
   },
 }
@@ -64,7 +63,6 @@ const ComingSoonPage = () => {
     <>
       <ComingSoon />
 
-      {/* Adding structured data for rich results */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
