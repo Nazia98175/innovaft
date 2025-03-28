@@ -2,7 +2,7 @@ import ComingSoon from '@/components/coming-soon/ComingSoon'
 
 export const metadata = {
   title:
-    'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+    'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
   description:
     'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
