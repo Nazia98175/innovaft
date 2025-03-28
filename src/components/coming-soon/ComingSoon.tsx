@@ -1,5 +1,6 @@
 "use client";
 import {
+  FacebookIcon,
   InnovaftIcon,
   SquareIcon,
   SquareIcon2,
@@ -16,8 +17,31 @@ import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
 import gsap from "gsap";
 import { Dialog, DialogTrigger } from "../ui/dialog";
 import SocialLinks from "../common/SocialLinks";
+import Dock from "../hover-ui/Dock";
 
 const ComingSoon = () => {
+  const items = [
+    {
+      icon: <FacebookIcon />,
+      label: "Home",
+      onClick: () => alert("Home!"),
+    },
+    {
+      icon: <FacebookIcon />,
+      label: "Archive",
+      onClick: () => alert("Archive!"),
+    },
+    {
+      icon: <FacebookIcon />,
+      label: "Profile",
+      onClick: () => alert("Profile!"),
+    },
+    {
+      icon: <FacebookIcon />,
+      label: "Settings",
+      onClick: () => alert("Settings!"),
+    },
+  ];
   const logoRef = useRef<HTMLImageElement | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -126,7 +150,6 @@ const ComingSoon = () => {
             journey? <br />
             Click below to register your interest!
           </h2>
-
           <div className="text_wrapper opacity-0">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
@@ -137,9 +160,7 @@ const ComingSoon = () => {
               <GetEarlyAccessPopup onSuccess={handleFormSuccess} />
             </Dialog>
           </div>
-          <div className="text_wrapper">
-            <SocialLinks />
-          </div>
+          <SocialLinks />
         </div>
       </div>
     </section>
