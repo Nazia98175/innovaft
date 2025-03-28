@@ -1,6 +1,9 @@
 import ComingSoon from '@/components/coming-soon/ComingSoon'
 
 const ComingSoonPage = () => {
+  const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
+  const logoUrl = `${domain}/images/logo.png`
+
   return (
     <>
       <ComingSoon />
@@ -13,7 +16,7 @@ const ComingSoonPage = () => {
             '@type': 'Organization',
             name: 'Innovaft',
             url: 'https://innovaft.com',
-            logo: 'https://innovaft.com/images/logo.png',
+            logo: logoUrl,
             description:
               'nnovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
             address: {

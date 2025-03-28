@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     // Get your website's domain for absolute logo URL
     const domain =
       process.env.NEXT_PUBLIC_WEBSITE_URL || "https://innovaft.com";
-    const logoUrl = `${domain}/logo.png`;
+    const logoUrl = `${domain}/images/logo.png`;
 
     // For testing: Send email only to your own address
     const { data, error } = await resend.emails.send({
