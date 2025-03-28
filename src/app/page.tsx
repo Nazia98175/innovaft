@@ -2,24 +2,24 @@ import ComingSoon from '@/components/coming-soon/ComingSoon'
 
 export const metadata = {
   title:
-    'InnovaFT - Modern IT Company Launching Soon in Hisar | Full Stack & UI/UX Training',
+    'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
   description:
-    'InnovaFT is a modern IT company launching soon in Hisar! We offer smart tech solutions and train future professionals in Full Stack Development and UI/UX Design. Want to join the digital future? Register your interest today!',
+    'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
-    'IT company, Hisar, tech solutions, Full Stack Development, UI/UX Design, tech training, professional development, digital future, IT services, web development, InnovaFT launch',
+    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch',
   openGraph: {
     title:
-      'InnovaFT - Modern IT Company Launching Soon in Hisar | Full Stack & UI/UX Training',
+      'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
     description:
-      'InnovaFT is a modern IT company launching soon in Hisar! Join us for smart tech solutions and professional training in Full Stack Development and UI/UX Design.',
+      'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
     url: 'https://innovaft.com',
-    siteName: 'InnovaFT',
+    siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-og-image.jpg',
+        url: '/innovaft-twitter-image.png',
         width: 1200,
         height: 630,
-        alt: 'InnovaFT Coming Soon',
+        alt: 'Innovaft Coming Soon',
       },
     ],
     locale: 'en_US',
@@ -27,10 +27,10 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'InnovaFT - IT Solutions & Training in Hisar',
+    title: 'Innovaft - Best IT Company in Hisar | Learn Full Stack & UI/UX',
     description:
-      'Modern IT company offering tech solutions and professional training in Full Stack Development and UI/UX Design',
-    images: ['/images/innovaft-twitter-image.jpg'],
+      'Innovaft provides web development, tech solutions, and training in Full Stack and UI/UX Design in Hisar. Join our upcoming launch!',
+    images: ['/innovaft-twitter-image.png'],
   },
   robots: {
     index: true,
@@ -47,10 +47,7 @@ export const metadata = {
   alternates: {
     canonical: 'https://innovaft.com',
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
-  authors: [{ name: 'InnovaFT Team' }],
+  authors: [{ name: 'Innovaft Team' }],
   category: 'Information Technology',
   other: {
     'geo.region': 'IN-HR',
@@ -69,11 +66,11 @@ const ComingSoonPage = () => {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Organization',
-            name: 'InnovaFT',
+            name: 'Innovaft',
             url: 'https://innovaft.com',
             logo: 'https://innovaft.com/images/logo.png',
             description:
-              'InnovaFT is a modern IT company launching soon in Hisar! We offer smart tech solutions and train future professionals in Full Stack Development and UI/UX Design.',
+              'Innovaft is a modern IT company launching soon in Hisar! We offer smart tech solutions and train future professionals in Full Stack Development and UI/UX Design.',
             address: {
               '@type': 'PostalAddress',
               addressLocality: 'Hisar',
@@ -81,8 +78,8 @@ const ComingSoonPage = () => {
               addressCountry: 'India',
             },
             sameAs: [
-              'https://twitter.com/innovaft',
-              'https://www.facebook.com/innovaft',
+              'https://x.com/InnovaftCo',
+              'https://www.facebook.com/profile.php?id=61572956934556',
               'https://www.linkedin.com/company/innovaft',
             ],
           }),
