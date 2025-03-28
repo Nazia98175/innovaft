@@ -27,7 +27,7 @@ interface UseEarlyAccessReturn {
   handleKeyPress: (e: React.KeyboardEvent) => void;
   handleSubmit: (e: React.FormEvent) => Promise<void>;
   validateForm: () => boolean;
-  resetSubmitStatus: () => void; // New function to reset the submit status
+  resetSubmitStatus: () => void;
 }
 
 const useEarlyAccess = ({
@@ -220,7 +220,8 @@ const useEarlyAccess = ({
         },
         body: JSON.stringify(dataToSend),
       });
-      await new Promise((resolve) => setTimeout(resolve, 5000));
+
+      // Removed the artificial 5-second delay for better UX
 
       const responseText = await response.text();
 
@@ -262,7 +263,7 @@ const useEarlyAccess = ({
     handleKeyPress,
     handleSubmit,
     validateForm,
-    resetSubmitStatus, // Export the new reset function
+    resetSubmitStatus,
   };
 };
 

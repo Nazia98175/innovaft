@@ -61,118 +61,56 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get your website's domain for absolute logo URL
+    // The logo URL - using your current URL structure but making sure it's absolute
+    // Make sure this image is publicly accessible
     const domain =
       process.env.NEXT_PUBLIC_WEBSITE_URL || "https://innovaft.com";
     const logoUrl = `${domain}/images/logo.png`;
 
     // For testing: Send email only to your own address
     const { data, error } = await resend.emails.send({
-      from: senderEmail, // This is now guaranteed to be a string
-      to: [receiverEmail], // Your verified email
+      from: senderEmail,
+      to: [receiverEmail],
       subject: "New Early Access Request",
       html: `
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500;600;700&display=swap');
-          
-          .email-container {
-            font-family: 'Inter', sans-serif;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 30px;
-            background-color: #ffffff;
-            border-radius: 10px;
-          }
-          
-          .logo-container {
-            text-align: center;
-            margin-bottom: 30px;
-          }
-          
-          .logo {
-            max-width: 180px;
-            filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.15));
-          }
-          
-          .email-heading {
-            color: #3a5aff;
-            font-family: 'Alata', sans-serif;
-            font-size: 24px;
-            text-align: center;
-            margin-bottom: 15px;
-          }
-          
-          .email-subtitle {
-            font-size: 16px;
-            color: #666;
-            text-align: center;
-            margin-bottom: 30px;
-          }
-          
-          .email-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 30px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            overflow: hidden;
-          }
-          
-          .email-cell {
-            font-size: 15px;
-            padding: 12px 15px;
-            border-bottom: 1px solid #eaeaea;
-          }
-          
-          .label-cell {
-            font-weight: 600;
-            color: #333;
-            width: 120px;
-            background-color: #f5f5f5;
-          }
-          
-          .footer {
-            text-align: center;
-            font-size: 14px;
-            color: #888;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eaeaea;
-          }
-          
-          .team-signature {
-            font-weight: 600;
-            color: #3a5aff;
-          }
-        </style>
+        <!-- No @import in emails - it often gets stripped -->
         
-        <div class="email-container">
-          <div class="logo-container">
-            <img src="${logoUrl}" alt="Innovaft Logo" class="logo">
+        <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #ffffff; border-radius: 10px;">
+          <!-- Logo container with inline styles -->
+          <div style="text-align: center; margin-bottom: 30px;">
+            <!-- Logo with inline styles -->
+            <img src="${logoUrl}" alt="Innovaft Logo" width="180" height="auto" style="max-width: 180px; display: block; margin: 0 auto; filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.15));">
           </div>
           
-          <h2 class="email-heading">New Early Access Request</h2>
-          <p class="email-subtitle">A new user has requested early access to our platform.</p>
+          <!-- Heading with inline styles -->
+          <h2 style="color: #3a5aff; font-family: 'Alata', Arial, sans-serif; font-size: 24px; text-align: center; margin-bottom: 15px;">New Early Access Request</h2>
           
-          <table class="email-table">
+          <!-- Subtitle with inline styles -->
+          <p style="font-size: 16px; color: #666; text-align: center; margin-bottom: 30px;">A new user has requested early access to our platform.</p>
+          
+          <!-- Table with inline styles -->
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; background-color: #f9f9f9; border-radius: 8px; overflow: hidden;">
             <tr>
-              <td class="email-cell label-cell">Full Name:</td>
-              <td class="email-cell">${fullName}</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea; font-weight: 600; color: #333; width: 120px; background-color: #f5f5f5;">Full Name:</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea;">${fullName}</td>
             </tr>
             <tr>
-              <td class="email-cell label-cell">Phone:</td>
-              <td class="email-cell">${phoneNumber}</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea; font-weight: 600; color: #333; width: 120px; background-color: #f5f5f5;">Phone:</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea;">${phoneNumber}</td>
             </tr>
             <tr>
-              <td class="email-cell label-cell">Message:</td>
-              <td class="email-cell">${message || "No message provided"}</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea; font-weight: 600; color: #333; width: 120px; background-color: #f5f5f5;">Message:</td>
+              <td style="font-size: 15px; padding: 12px 15px; border-bottom: 1px solid #eaeaea;">${
+                message || "No message provided"
+              }</td>
             </tr>
           </table>
           
-          <div class="footer">
-            <p>This request was submitted through the early access form on our website.</p>
-            <p>Please respond to this inquiry within 24 hours.</p>
-            <p class="team-signature">— Team Innovaft</p>
+          <!-- Footer with inline styles -->
+          <div style="text-align: center; font-size: 14px; color: #888; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eaeaea;">
+            <p style="margin: 10px 0;">This request was submitted through the early access form on our website.</p>
+            <p style="margin: 10px 0;">Please respond to this inquiry within 24 hours.</p>
+            <p style="margin: 10px 0; font-weight: 600; color: #3a5aff;">— Team Innovaft</p>
           </div>
         </div>
       `,
