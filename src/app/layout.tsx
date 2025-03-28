@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+      'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
     description:
       'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
     url: 'https://innovaft.com',
