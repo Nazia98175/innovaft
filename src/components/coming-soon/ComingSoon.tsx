@@ -142,12 +142,11 @@ const ComingSoon = () => {
             <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>
           {/* Subheading with animation */}
-          <h2 className="text_wrapper opacity-0 page-subheading">
-            Innovaft is a growing IT company launching soon in Hisar! <br />
-            We build powerful tech solutions and help students learn Full Stack
-            Development and UI/UX Design. <br /> Want to start your tech
-            journey? <br />
-            Click below to register your interest!
+          <h2 className="text_wrapper opacity-0 page-subheading max-w-[850px]">
+            Innovaft is a growing IT company launching soon in Hisar! We build
+            powerful tech solutions and help students learn Full Stack
+            Development and UI/UX Design. Want to start your tech journey? Click
+            below to register your interest!
           </h2>
           <div className="text_wrapper opacity-0">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
