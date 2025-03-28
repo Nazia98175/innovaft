@@ -85,7 +85,7 @@ const ComingSoon = () => {
       <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !!-z-10 pointer-events-none">
         <SquareIcon />
       </div>
-      <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 !!-z-10 pointer-events-none">
+      <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 !!-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon2 />
       </div>
       <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden ">
@@ -97,13 +97,13 @@ const ComingSoon = () => {
       <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 left-0 bottom-1/4 !-z-10 pointer-events-none sm:block hidden">
+      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 left-0 bottom-1/4 !-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon6 />
       </div>
-      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-1/2 !-z-10 pointer-events-none sm:block hidden">
+      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-1/2 !-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon7 />
       </div>
-      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:pt-12 sm:pb-6 py-24">
+      <div className="grid h-full w-full max-w-[1100px] mx-auto place-content-center px-4 relative z-50 sm:py-6 py-24">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
           <div ref={logoRef} className="opacity-0 z-50 relative font-">

@@ -11,6 +11,15 @@
   --color-successfull: #3a5aff1a;
   --font-alata: "Alata", "sans-serif";
   --font-inter: "Inter", sans-serif;
+  --breakpoint-sm: 690px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-xxl: 1440px;
+  --breakpoint-3xl: 1536px;
+  --breakpoint-4xl: 1736px;
+  --breakpoint-5xl: 1920px;
 }
 
 .primary-button {
@@ -20,7 +29,7 @@
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
 .page-heading {
-  @apply text-black xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
+  @apply text-black xxl:text-[120px] xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
 .page-subheading {
   @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
