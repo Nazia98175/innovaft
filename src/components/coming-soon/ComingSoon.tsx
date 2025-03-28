@@ -1,4 +1,4 @@
-"use client";
+'use client'
 import {
   FacebookIcon,
   InnovaftIcon,
@@ -9,50 +9,49 @@ import {
   SquareIcon5,
   SquareIcon6,
   SquareIcon7,
-} from "@/components/common/Icons";
-import Logo from "@/components/common/Logo";
-import PrimaryButton from "@/components/common/PrimaryButton";
-import React, { useEffect, useRef, useState } from "react";
-import GetEarlyAccessPopup from "./GetEarlyAccessPopup";
-import gsap from "gsap";
-import { Dialog, DialogTrigger } from "../ui/dialog";
-import SocialLinks from "../common/SocialLinks";
-import Dock from "../hover-ui/Dock";
+} from '@/components/common/Icons'
+import Logo from '@/components/common/Logo'
+import PrimaryButton from '@/components/common/PrimaryButton'
+import React, { useEffect, useRef, useState } from 'react'
+import GetEarlyAccessPopup from './GetEarlyAccessPopup'
+import gsap from 'gsap'
+import { Dialog, DialogTrigger } from '../ui/dialog'
+import SocialLinks from '../common/SocialLinks'
 
 const ComingSoon = () => {
   const items = [
     {
       icon: <FacebookIcon />,
-      label: "Home",
-      onClick: () => alert("Home!"),
+      label: 'Home',
+      onClick: () => alert('Home!'),
     },
     {
       icon: <FacebookIcon />,
-      label: "Archive",
-      onClick: () => alert("Archive!"),
+      label: 'Archive',
+      onClick: () => alert('Archive!'),
     },
     {
       icon: <FacebookIcon />,
-      label: "Profile",
-      onClick: () => alert("Profile!"),
+      label: 'Profile',
+      onClick: () => alert('Profile!'),
     },
     {
       icon: <FacebookIcon />,
-      label: "Settings",
-      onClick: () => alert("Settings!"),
+      label: 'Settings',
+      onClick: () => alert('Settings!'),
     },
-  ];
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  ]
+  const logoRef = useRef<HTMLImageElement | null>(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
 
   // This will be called when the form submission is successful
   const handleFormSuccess = () => {
     // Only close the dialog - don't prevent it from reopening
-    setIsDialogOpen(false);
-  };
+    setIsDialogOpen(false)
+  }
 
   useEffect(() => {
-    const tl = gsap.timeline();
+    const tl = gsap.timeline()
 
     tl.fromTo(
       logoRef.current,
@@ -66,11 +65,11 @@ const ComingSoon = () => {
         scale: 1,
         opacity: 1,
         duration: 1,
-        ease: "expo.inOut",
-      }
+        ease: 'expo.inOut',
+      },
     )
       .fromTo(
-        ".text_wrapper",
+        '.text_wrapper',
         {
           y: 100,
           opacity: 0,
@@ -81,27 +80,27 @@ const ComingSoon = () => {
           stagger: 0.1,
           delay: -1,
           duration: 1.5,
-          ease: "expo.inOut",
+          ease: 'expo.inOut',
         },
-        "same"
+        'same',
       )
       .to(
-        ".shapes",
+        '.shapes',
         {
           scale: 1,
           delay: -0.5,
           duration: 2.5,
-          ease: "elastic.out(1,0.4)",
+          ease: 'elastic.out(1,0.4)',
         },
-        "same"
+        'same',
       )
-      .to(".center_line", {
+      .to('.center_line', {
         scaleX: 1,
         duration: 2.5,
         delay: -2,
-        ease: "elastic.out(1,0.2)",
-      });
-  }, []);
+        ease: 'elastic.out(1,0.2)',
+      })
+  }, [])
 
   return (
     <section className="sm:h-dvh text-center w-full overflow-hidden relative">
@@ -135,7 +134,7 @@ const ComingSoon = () => {
           </div>
           {/* Heading with animation */}
           <h1 className="text_wrapper opacity-0  sm:my-5 mb-2.5 mt-3 page-heading relative">
-            We are launching {""}
+            We are launching {''}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
               <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5"></span>
@@ -164,7 +163,7 @@ const ComingSoon = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default ComingSoon;
+export default ComingSoon

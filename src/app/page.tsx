@@ -7,6 +7,9 @@ export const metadata = {
     'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
     'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch',
+  icons: {
+    icon: '/images/favicon.ico',
+  },
   openGraph: {
     title:
       'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',

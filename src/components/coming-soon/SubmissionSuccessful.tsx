@@ -1,10 +1,10 @@
-import React from "react";
-import PrimaryButton from "../common/PrimaryButton";
-import Image from "next/image";
+import React from 'react'
+import PrimaryButton from '../common/PrimaryButton'
+import Image from 'next/image'
 
 interface SubmissionSuccessfulProps {
-  onClose: () => void;
-  onBackToHomepage?: () => void;
+  onClose: () => void
+  onBackToHomepage?: () => void
 }
 
 const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
@@ -13,11 +13,11 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
 }) => {
   const handleBackToHomepage = () => {
     if (onBackToHomepage) {
-      onBackToHomepage();
+      onBackToHomepage()
     } else {
-      onClose();
+      onClose()
     }
-  };
+  }
 
   return (
     <div className="bg-white max-w-[690px] w-full relative flex flex-col items-center">
@@ -25,7 +25,7 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
         <div className="bg-successfull px-6 py-5 rounded-4xl mb-[23px]">
           <Image
             className="object-cover sm:max-w-[93px] max-w-[70px] w-full"
-            src={"/images/png/submission.png"}
+            src={'/images/png/submission.png'}
             width={93}
             height={100}
             alt="submission"
@@ -45,7 +45,7 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
         </PrimaryButton>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default SubmissionSuccessful;
+export default SubmissionSuccessful

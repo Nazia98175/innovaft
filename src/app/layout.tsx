@@ -1,16 +1,14 @@
-import "./globals.css";
-import Script from "next/script";
+import './globals.css'
+import Script from 'next/script'
+import { Metadata } from 'next'
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" type="ico" href="/images/favicon.ico" />
-      </head>
       <body className="bg-white">
         {children}
 
@@ -29,5 +27,5 @@ export default function RootLayout({
         </Script>
       </body>
     </html>
-  );
+  )
 }
