@@ -2,16 +2,16 @@ import ComingSoon from '@/components/coming-soon/ComingSoon'
 
 export const metadata = {
   title:
-    'Innovaft - Modern IT Company Launching Soon in Hisar | Full Stack & UI/UX Training',
+    'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
   description:
-    'Innovaft is a modern IT company launching soon in Hisar! We offer smart tech solutions and train future professionals in Full Stack Development and UI/UX Design. Want to join the digital future? Register your interest today!',
+    'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
-    'IT company, Hisar, tech solutions, Full Stack Development, UI/UX Design, tech training, professional development, digital future, IT services, web development, InnovaFT launch',
+    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch',
   openGraph: {
     title:
-      'Innovaft - Modern IT Company Launching Soon in Hisar | Full Stack & UI/UX Training',
+      'Innovaft - Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
     description:
-      'Innovaft is a modern IT company launching soon in Hisar! Join us for smart tech solutions and professional training in Full Stack Development and UI/UX Design.',
+      'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
     url: 'https://innovaft.com',
     siteName: 'Innovaft',
     images: [
@@ -27,9 +27,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Innovaft - IT Solutions & Training in Hisar',
+    title: 'Innovaft - Best IT Company in Hisar | Learn Full Stack & UI/UX',
     description:
-      'Modern IT company offering tech solutions and professional training in Full Stack Development and UI/UX Design',
+      'Innovaft provides web development, tech solutions, and training in Full Stack and UI/UX Design in Hisar. Join our upcoming launch!',
     images: ['/innovaft-twitter-image.png'],
   },
   robots: {
