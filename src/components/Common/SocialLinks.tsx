@@ -15,6 +15,7 @@ const SocialLinks = () => {
   // Create refs for animation
   const headingRef = useRef(null);
   const dockRef = useRef<HTMLDivElement>(null);
+  const mobileContainerRef = useRef<HTMLDivElement>(null);
 
   // Create an array of social media data
   const socialData = [
@@ -71,20 +72,26 @@ const SocialLinks = () => {
     };
   });
 
-  // GSAP animation using style from first SocialLinks component
+  // GSAP animation synchronized with ComingSoon component
   useEffect(() => {
-    // Set initial states - similar to the first SocialLinks component
+    // Set initial states
     gsap.set(headingRef.current, { opacity: 0, y: 30 });
     gsap.set(dockRef.current, { opacity: 0, y: 60 });
+    gsap.set(mobileContainerRef.current, { opacity: 0, y: 60 });
 
     // Get all dock icons (if we want to animate them individually)
-    if (!dockRef.current) return;
+    if (!dockRef.current || !mobileContainerRef.current) return;
     const dockIcons = dockRef.current.querySelectorAll(".w-9");
+    const mobileIcons =
+      mobileContainerRef.current.querySelectorAll(".social-icon");
+
     gsap.set(dockIcons, { scale: 0, opacity: 0 });
+    gsap.set(mobileIcons, { scale: 0, opacity: 0 });
 
     // Create timeline for sequential animation
+    // Using a direct timeline with reduced delay
     const tl = gsap.timeline({
-      delay: 1.5, // Using the same delay as the first component
+      delay: 0.5, // Significantly reduced delay for quicker appearance
     });
 
     // Animate heading first
@@ -107,6 +114,18 @@ const SocialLinks = () => {
       "-=0.3"
     );
 
+    // Animate mobile container
+    tl.to(
+      mobileContainerRef.current,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "expo.inOut",
+      },
+      "-=1"
+    );
+
     // Then animate each icon with stagger (from the first component)
     tl.to(
       dockIcons,
@@ -114,39 +133,74 @@ const SocialLinks = () => {
         scale: 1,
         opacity: 1,
         stagger: 0.1,
-        duration: 1.2,
+        duration: 1,
         ease: "elastic.out(1,0.4)",
       },
       "-=0.5"
     );
 
-    // Clean up
+    // Animate mobile icons
+    tl.to(
+      mobileIcons,
+      {
+        scale: 1,
+        opacity: 1,
+        stagger: 0.1,
+        duration: 1.2,
+        ease: "elastic.out(1,0.4)",
+      },
+      "-=1.2"
+    );
+
     return () => {
       tl.kill();
     };
   }, []);
 
   return (
-    <div className="max-w-[400px] w-full mx-auto mt-3">
+    <div className="max-w-[400px] w-full mx-auto mt-8">
       <h4
         ref={headingRef}
         className="text-[26px] text-black text-center mb-3 font-alata opacity-0"
       >
         Follow Us
       </h4>
+
+      {/* Desktop version with Dock */}
       <div
         ref={dockRef}
-        className="h-[68px] flex items-center justify-center relative opacity-0"
+        className="h-[68px] flex items-center justify-center relative opacity-0 hidden sm:flex"
       >
         <Dock
           items={dockItems}
           panelHeight={68}
-          baseItemSize={38}
-          magnification={50}
-          distance={100}
+          baseItemSize={36}
+          magnification={55}
+          distance={70}
           dockHeight={68}
           className="w-9"
         />
+      </div>
+
+      {/* Mobile version with simple grid */}
+      <div
+        ref={mobileContainerRef}
+        className="flex flex-wrap justify-center gap-4 opacity-0 sm:hidden"
+      >
+        {socialData.map((social, index) => {
+          const Icon = social.icon;
+          return (
+            <div
+              key={index}
+              className="social-icon"
+              onClick={() => window.open(social.url, "_blank")}
+            >
+              <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center">
+                <Icon />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

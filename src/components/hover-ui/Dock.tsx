@@ -87,7 +87,7 @@ function DockItem({
       onFocus={() => isHovered.set(1)}
       onBlur={() => isHovered.set(0)}
       onClick={onClick}
-      className={`relative flex items-center justify-center rounded-full border-primary border-2  ${className}`}
+      className={`relative flex items-center justify-center rounded-full bg-primary border-primary border  ${className}`}
       tabIndex={0}
       role="button"
       aria-haspopup="true"
@@ -191,7 +191,7 @@ export default function Dock({
           isHovered.set(0);
           mouseX.set(Infinity);
         }}
-        className={`${className} flex items-center justify-center w-fit gap-3 rounded-2xl border-primary border-2 px-4 `}
+        className={`${className} flex items-center justify-center w-fit gap-3   `}
         style={{ height: panelHeight }}
         role="toolbar"
         aria-label="Application dock"

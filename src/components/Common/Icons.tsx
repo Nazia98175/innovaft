@@ -282,6 +282,7 @@ export const FacebookIcon = () => (
     height="36"
     viewBox="0 0 36 36"
     fill="none"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <path
@@ -297,6 +298,7 @@ export const InstagramIcon = () => (
     height="36"
     viewBox="0 0 36 36"
     fill="none"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <path
@@ -314,6 +316,7 @@ export const LinkdhinIcon = () => (
     height="36"
     viewBox="0 0 36 36"
     fill="none"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <path
@@ -329,6 +332,7 @@ export const TwitterIcon = () => (
     viewBox="0 0 36 36"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <g clipPath="url(#clip0_79_498)">
@@ -369,6 +373,7 @@ export const YoutubeIcon = () => (
     height="36"
     viewBox="0 0 36 36"
     fill="none"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <path
@@ -384,6 +389,7 @@ export const WhatappIcon = () => (
     height="36"
     viewBox="0 0 36 36"
     fill="none"
+    className="bg-primary rounded-full"
   >
     <rect width="36" height="36" rx="16" fill="#3A5AFF" />
     <path
