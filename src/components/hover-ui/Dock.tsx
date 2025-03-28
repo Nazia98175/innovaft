@@ -93,7 +93,9 @@ function DockItem({
       aria-haspopup="true"
     >
       {Children.map(children, (child) =>
-        cloneElement(child as React.ReactElement, { isHovered })
+        cloneElement(child as React.ReactElement<HoverableComponent>, {
+          isHovered,
+        })
       )}
     </motion.div>
   );
@@ -102,6 +104,7 @@ function DockItem({
 type DockLabelProps = {
   className?: string;
   children: React.ReactNode;
+  isHovered?: MotionValue<number>;
 };
 
 function DockLabel({ children, className = "", ...rest }: DockLabelProps) {
@@ -133,13 +136,20 @@ function DockLabel({ children, className = "", ...rest }: DockLabelProps) {
     </AnimatePresence>
   );
 }
+interface HoverableComponent {
+  isHovered?: MotionValue<number>;
+}
 
 type DockIconProps = {
   className?: string;
   children: React.ReactNode;
+  isHovered?: MotionValue<number>;
 };
 
-function DockIcon({ children, className = "" }: DockIconProps) {
+function DockIcon({
+  children,
+  className = "",
+}: DockIconProps & HoverableComponent) {
   return (
     <div className={`flex items-center justify-center ${className}`}>
       {children}
