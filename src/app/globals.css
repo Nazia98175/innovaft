@@ -29,7 +29,7 @@
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
 .page-heading {
-  @apply text-black xxl:text-[120px] xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
+  @apply text-black 3xl:text-[100px] xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
 .page-subheading {
   @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
