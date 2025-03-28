@@ -97,13 +97,13 @@ const ComingSoon = () => {
       <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 custom-bg-shadow left-0 bottom-1/4 !-z-10 pointer-events-none sm:block hidden">
+      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 left-0 bottom-1/4 !-z-10 pointer-events-none sm:block hidden">
         <SquareIcon6 />
       </div>
-      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 custom-bg-shadow right-0 bottom-1/2 !-z-10 pointer-events-none sm:block hidden">
+      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-1/2 !-z-10 pointer-events-none sm:block hidden">
         <SquareIcon7 />
       </div>
-      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:py-12 py-24">
+      <div className="grid h-full w-full max-w-[1000px] mx-auto place-content-center px-4 relative z-50 sm:pt-12 sm:pb-6 py-24">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
           {/* Logo with animation */}
           <div ref={logoRef} className="opacity-0 z-50 relative font-">
@@ -120,15 +120,13 @@ const ComingSoon = () => {
           </h1>
           {/* Subheading with animation */}
           <h2 className="text_wrapper opacity-0 page-subheading">
-            Innovaft is an innovative IT company transforming businesses with
-            cutting-edge solutions. As we launch in Hisar, we're also training
-            future tech professionals in Full Stack Development and UI/UX
-            Design.
+            Innovaft is a growing IT company launching soon in Hisar! <br />
+            We build powerful tech solutions and help students learn Full Stack
+            Development and UI/UX Design. <br /> Want to start your tech
+            journey? <br />
+            Click below to register your interest!
           </h2>
-          <h3 className="text_wrapper opacity-0 page-subheading mt-2">
-            Excited to kickstart your tech journey? <br /> Register your
-            interest by filling out the form below!
-          </h3>
+
           <div className="text_wrapper opacity-0">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>

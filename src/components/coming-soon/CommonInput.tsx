@@ -21,7 +21,7 @@ const CommonInput: React.FC<CommonInputProps> = ({
   return (
     <>
       <label
-        className="md:text-base text-sm text-glaze leading-[150%] absolute font-alata -top-3 bg-white px-[6px] left-4"
+        className="md:text-base text-sm text-glaze leading-[150%] absolute font-alata -top-3 z-50 bg-white rounded-full px-[6px] left-4"
         htmlFor={id} // Fixed to use the id prop instead of hardcoded "phoneNumber"
       >
         {label}

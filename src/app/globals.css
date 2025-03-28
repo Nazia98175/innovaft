@@ -20,7 +20,7 @@
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
 .page-heading {
-  @apply text-black lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
+  @apply text-black xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
 .page-subheading {
   @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
@@ -39,12 +39,7 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-/* pull-to-refresh.css */
-.custom-bg-shadow {
-  stroke-width: 34.616px;
-  stroke: #fff;
-  filter: drop-shadow(0px 0px 20.832px rgba(0, 0, 0, 0.2));
-}
+
 /* Fill animation keyframes */
 @keyframes fillFromLeft {
   0% {
@@ -60,16 +55,12 @@
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease-in-out;
-  padding: 0 3rem;
-  border: 2px solid;
-  border-color: var(--primary-color, #3a5aff);
 }
 
 /* Button text styles to keep text above animation */
 .water-flow-button .button-text {
   position: relative;
   z-index: 10;
-  transition: color 0.3s ease-in-out;
 }
 
 /* Fill animation with pseudo-element */
@@ -80,24 +71,7 @@
   top: 0;
   height: 100%;
   width: 0%;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.358);
   z-index: 1;
-  animation: fillFromLeft 2s ease-out forwards;
-}
-
-/* When submitting - changing text color */
-.water-flow-button.submitting .button-text {
-  color: #3a5aff !important;
-  z-index: 20;
-}
-
-/* Disabled state styles */
-.water-flow-button:disabled {
-  opacity: 0.9;
-  cursor: not-allowed;
-}
-
-/* Submitting state cursor style */
-.water-flow-button.submitting {
-  cursor: not-allowed;
+  animation: fillFromLeft 10s ease-out forwards;
 }

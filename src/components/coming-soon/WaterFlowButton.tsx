@@ -18,14 +18,16 @@ const WaterFlowButton: React.FC<WaterFlowButtonProps> = ({
   return (
     <button
       type={type}
-      className={`water-flow-button group bg-primary hover:bg-transparent rounded-[8px] ${
-        isSubmitting ? "submitting" : ""
+      className={`water-flow-button group border-2 bg-primary hover:bg-transparent rounded-[8px] relative overflow-hidden duration-300 transition-all ease-in-out  ${
+        isSubmitting
+          ? "submitting border-transparent pointer-events-none left-0 top-0    "
+          : "border-primary cursor-pointer"
       } ${className}`}
       disabled={disabled || isSubmitting}
     >
       {/* Button text */}
-      <span className="button-text text-white group-hover:text-primary font-inter font-bold lg:py-3 py-2 text-lg flex justify-center items-center duration-300 ease-in-out transition-all">
-        {isSubmitting ? "Submitting..." : children}
+      <span className="button-text text-white group-hover:text-primary font-inter font-bold h-[56px] lg:h-12  text-lg flex justify-center items-center duration-300 ease-in-out transition-all z-20 relative">
+        {children}
       </span>
     </button>
   );
