@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-twitter-image.png',
+        url: '/images/innovaft-twitter-image.webp',
         width: 1200,
         height: 630,
         alt: 'Innovaft Coming Soon',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Innovaft - Best IT Company in Hisar | Learn Full Stack & UI/UX',
     description:
       'Innovaft provides web development, tech solutions, and training in Full Stack and UI/UX Design in Hisar. Join our upcoming launch!',
-    images: ['/images/innovaft-twitter-image.png'],
+    images: ['/images/innovaft-twitter-image.webp'],
   },
   robots: {
     index: true,
