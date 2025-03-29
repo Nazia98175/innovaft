@@ -36,12 +36,18 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
           Submission Successful!
         </div>
         <p className="lg:text-xl md:text-lg text-base text-black lg:mb-11 mb-7 font-alata">
-          Thank you! Your submission has been received. We will review it and
-          get back to you shortly.
+          🎉 Thank you for showing interest in Innovaft! We're excited to launch
+          soon in Hisar. Our team will contact you with updates and exclusive
+          launch details. <br />
+          <br />
+          🎁 Be one of the first 1000 to follow us on social media and unlock
+          early-bird admission offers. <br />
+          <br />
+          💡 Stay connected — your tech journey starts here!
         </p>
 
         <PrimaryButton onClick={handleBackToHomepage} className="w-full">
-          Back to Homepage
+          Follow Us & Stay Updated
         </PrimaryButton>
       </div>
     </div>
