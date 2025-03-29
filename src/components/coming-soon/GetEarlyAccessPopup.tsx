@@ -157,7 +157,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
       )}
 
       {/* Success Modal */}
-      {'success' === 'success' && (
+      {activeModal === 'success' && (
         <ModalLayout
           title=""
           dialogPanelClassName="max-w-[690px] w-full"
