@@ -1,12 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
-import ModalLayout from "../common/ModalLayout";
-import SubmissionSuccessful from "./SubmissionSuccessful";
-import CommonInput from "./CommonInput";
-import useEarlyAccess from "@/hooks/useEarlyAccess";
-import WaterFlowButton from "./WaterFlowButton";
+import React, { useEffect, useState } from 'react'
+import ModalLayout from '../common/ModalLayout'
+import SubmissionSuccessful from './SubmissionSuccessful'
+import CommonInput from './CommonInput'
+import useEarlyAccess from '@/hooks/useEarlyAccess'
+import PrimaryButton from '../common/PrimaryButton'
+import Loader from '../common/Loader'
 
 interface GetEarlyAccessPopupProps {
-  onSuccess?: () => void;
+  onSuccess?: () => void
 }
 
 const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
@@ -23,36 +24,38 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     handleKeyPress,
     handleSubmit,
     resetSubmitStatus,
-  } = useEarlyAccess({});
+  } = useEarlyAccess()
 
   // Use a single state to control which modal is visible
-  const [activeModal, setActiveModal] = useState<"form" | "success">("form");
+  const [activeModal, setActiveModal] = useState<'form' | 'success'>('form')
 
   // Effect to handle when submission is successful
   useEffect(() => {
-    if (submitStatus === "success") {
+    if (submitStatus === 'success') {
       // Switch from form modal to success modal
-      setActiveModal("success");
+      setActiveModal('success')
     }
-  }, [submitStatus]);
+  }, [submitStatus])
 
   // Handler for the "Back to Homepage" button in the success modal
   const handleGoBackToHome = () => {
     // Call onSuccess to close the dialog
     if (onSuccess) {
-      onSuccess();
+      onSuccess()
     }
 
     // Reset back to form state for next opening
     setTimeout(() => {
-      setActiveModal("form");
-      resetSubmitStatus();
-    }, 300);
-  };
+      setActiveModal('form')
+      resetSubmitStatus()
+    }, 300)
+  }
+
+  console.log(isSubmitting, 'isSubmitting')
 
   return (
     <>
-      {activeModal === "form" && (
+      {activeModal === 'form' && (
         <ModalLayout
           headerClassName="max-w-[624px] w-full mx-auto "
           titleClassName="text-start"
@@ -84,11 +87,11 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
                 id="phoneNumber"
                 placeholder="Enter your 10 digit number"
                 className={`${
-                  phoneStatus === "invalid"
-                    ? "border-red-500"
-                    : phoneStatus === "valid"
-                    ? "border-green-500"
-                    : ""
+                  phoneStatus === 'invalid'
+                    ? 'border-red-500'
+                    : phoneStatus === 'valid'
+                    ? 'border-green-500'
+                    : ''
                 }`}
                 value={formData.phoneNumber}
                 onChange={handleChange}
@@ -119,25 +122,31 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
                 onKeyPress={handleKeyPress}
               ></textarea>
             </div>
-            {submitStatus === "error" && (
+            {submitStatus === 'error' && (
               <div className="col-span-2 text-red-500">
                 Something went wrong. Please try again.
               </div>
             )}
 
-            <WaterFlowButton
+            <PrimaryButton
               type="submit"
-              className=" col-span-2 mt-2"
-              isSubmitting={isSubmitting}
+              className="col-span-2 mt-2 flex items-center justify-center"
+              disabled={isSubmitting}
             >
-              Submit
-            </WaterFlowButton>
+              {isSubmitting ? (
+                <>
+                  <Loader />
+                </>
+              ) : (
+                'Submit'
+              )}
+            </PrimaryButton>
           </form>
         </ModalLayout>
       )}
 
       {/* Success Modal */}
-      {activeModal === "success" && (
+      {activeModal === 'success' && (
         <ModalLayout
           title=""
           dialogPanelClassName="max-w-[690px] w-full"
@@ -149,7 +158,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
         </ModalLayout>
       )}
     </>
-  );
-};
+  )
+}
 
-export default GetEarlyAccessPopup;
+export default GetEarlyAccessPopup
