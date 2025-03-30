@@ -43,7 +43,7 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
         <div
           className={`gap-2 flex items-center justify-between w-full ${headerClassName}`}
         >
-          <DialogHeader className="p-0 w-full">
+          <DialogHeader className="p-0 w-full ">
             {title ? (
               <DialogTitle
                 className={`text-black xl:text-[40px] lg:text-3xl text-2xl font-bold w-full leading-normal ${titleClassName}`}
