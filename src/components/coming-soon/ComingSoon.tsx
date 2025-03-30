@@ -1,6 +1,5 @@
 'use client'
 import {
-  FacebookIcon,
   InnovaftIcon,
   SquareIcon,
   SquareIcon2,
@@ -12,35 +11,13 @@ import {
 } from '@/components/common/Icons'
 import Logo from '@/components/common/Logo'
 import PrimaryButton from '@/components/common/PrimaryButton'
-import React, { useEffect, useRef, useState } from 'react'
-import GetEarlyAccessPopup from './GetEarlyAccessPopup'
 import gsap from 'gsap'
-import { Dialog, DialogTrigger } from '../ui/dialog'
+import { useEffect, useRef, useState } from 'react'
 import SocialLinks from '../common/SocialLinks'
+import { Dialog, DialogTrigger } from '../ui/dialog'
+import GetEarlyAccessPopup from './GetEarlyAccessPopup'
 
 const ComingSoon = () => {
-  const items = [
-    {
-      icon: <FacebookIcon />,
-      label: 'Home',
-      onClick: () => alert('Home!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Archive',
-      onClick: () => alert('Archive!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Profile',
-      onClick: () => alert('Profile!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Settings',
-      onClick: () => alert('Settings!'),
-    },
-  ]
   const logoRef = useRef<HTMLImageElement | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
