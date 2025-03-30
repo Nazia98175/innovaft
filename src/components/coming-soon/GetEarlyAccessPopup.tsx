@@ -1,18 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
-import ModalLayout from '../common/ModalLayout'
-import SubmissionSuccessful from './SubmissionSuccessful'
-import CommonInput from './CommonInput'
-import useEarlyAccess from '@/hooks/useEarlyAccess'
-import WaterFlowButton from './WaterFlowButton'
+import React, { useEffect, useRef, useState } from "react";
+import ModalLayout from "../common/ModalLayout";
+import SubmissionSuccessful from "./SubmissionSuccessful";
+import CommonInput from "./CommonInput";
+import useEarlyAccess from "@/hooks/useEarlyAccess";
+import WaterFlowButton from "./WaterFlowButton";
 
 interface GetEarlyAccessPopupProps {
-  onSuccess?: () => void
-  autoHideDelay?: number // Time in ms to auto-hide success modal
+  onSuccess?: () => void;
 }
 
 const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
   onSuccess,
-  autoHideDelay = 5000, // Default to 5 seconds
 }) => {
   // Custom hook for form handling
   const {
@@ -25,54 +23,36 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     handleKeyPress,
     handleSubmit,
     resetSubmitStatus,
-  } = useEarlyAccess({})
+  } = useEarlyAccess({});
 
   // Use a single state to control which modal is visible
-  const [activeModal, setActiveModal] = useState<'form' | 'success'>('form')
+  const [activeModal, setActiveModal] = useState<"form" | "success">("form");
 
   // Effect to handle when submission is successful
   useEffect(() => {
-    if (submitStatus === 'success') {
+    if (submitStatus === "success") {
       // Switch from form modal to success modal
-      setActiveModal('success')
-
-      // Set timer to auto-close after specified delay
-      const timer = setTimeout(() => {
-        // Call onSuccess to close the dialog entirely
-        if (onSuccess) {
-          onSuccess()
-        }
-
-        // After a brief delay, reset the active modal back to form
-        // This ensures next time dialog opens, it shows the form
-        setTimeout(() => {
-          setActiveModal('form')
-          resetSubmitStatus() // Reset the submit status to prevent re-triggers
-        }, 300)
-      }, autoHideDelay)
-
-      // Clean up timer if component unmounts
-      return () => clearTimeout(timer)
+      setActiveModal("success");
     }
-  }, [submitStatus, autoHideDelay, onSuccess, resetSubmitStatus])
+  }, [submitStatus]);
 
   // Handler for the "Back to Homepage" button in the success modal
   const handleGoBackToHome = () => {
     // Call onSuccess to close the dialog
     if (onSuccess) {
-      onSuccess()
+      onSuccess();
     }
 
     // Reset back to form state for next opening
     setTimeout(() => {
-      setActiveModal('form')
-      resetSubmitStatus()
-    }, 300)
-  }
+      setActiveModal("form");
+      resetSubmitStatus();
+    }, 300);
+  };
 
   return (
     <>
-      {activeModal === 'form' && (
+      {activeModal === "form" && (
         <ModalLayout
           headerClassName="max-w-[624px] w-full mx-auto "
           titleClassName="text-start"
@@ -104,11 +84,11 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
                 id="phoneNumber"
                 placeholder="Enter your 10 digit number"
                 className={`${
-                  phoneStatus === 'invalid'
-                    ? 'border-red-500'
-                    : phoneStatus === 'valid'
-                    ? 'border-green-500'
-                    : ''
+                  phoneStatus === "invalid"
+                    ? "border-red-500"
+                    : phoneStatus === "valid"
+                    ? "border-green-500"
+                    : ""
                 }`}
                 value={formData.phoneNumber}
                 onChange={handleChange}
@@ -139,7 +119,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
                 onKeyPress={handleKeyPress}
               ></textarea>
             </div>
-            {submitStatus === 'error' && (
+            {submitStatus === "error" && (
               <div className="col-span-2 text-red-500">
                 Something went wrong. Please try again.
               </div>
@@ -157,7 +137,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
       )}
 
       {/* Success Modal */}
-      {activeModal === 'success' && (
+      {activeModal === "success" && (
         <ModalLayout
           title=""
           dialogPanelClassName="max-w-[690px] w-full"
@@ -169,7 +149,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
         </ModalLayout>
       )}
     </>
-  )
-}
+  );
+};
 
-export default GetEarlyAccessPopup
+export default GetEarlyAccessPopup;

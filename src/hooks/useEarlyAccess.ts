@@ -27,7 +27,7 @@ interface UseEarlyAccessReturn {
   handleKeyPress: (e: React.KeyboardEvent) => void;
   handleSubmit: (e: React.FormEvent) => Promise<void>;
   validateForm: () => boolean;
-  resetSubmitStatus: () => void;
+  resetSubmitStatus: () => void; // New function to reset the submit status
 }
 
 const useEarlyAccess = ({
@@ -213,6 +213,7 @@ const useEarlyAccess = ({
     setSubmitStatus(null);
 
     try {
+      // Send form data to the server endpoint
       const response = await fetch("/api/send-email", {
         method: "POST",
         headers: {
@@ -220,35 +221,36 @@ const useEarlyAccess = ({
         },
         body: JSON.stringify(dataToSend),
       });
+      //  delay of 5 seconds
+      await new Promise((resolve) => setTimeout(resolve, 5000));
 
-      // Removed the artificial 5-second delay for better UX
-
+      // response text from the server
       const responseText = await response.text();
 
+      // Check the response was successful
       if (!response.ok) {
         throw new Error(
           `Network response was not ok (${response.status}): ${responseText}`
         );
       }
-
-      // Try to parse response as JSON
+      //  data is valid or not
       try {
         JSON.parse(responseText);
       } catch (e) {
+        // Log but don't fail if response isn't valid JSON
         console.log("Response is not JSON:", responseText);
       }
-
       setSubmitStatus("success");
-      resetForm(); // Reset form after successful submission
-
-      // Call onSuccess callback if provided
+      resetForm();
       if (onSuccess) {
         onSuccess();
       }
     } catch (error) {
+      // Handle any errors that occurred during submission
       console.error("Submission error:", error);
       setSubmitStatus("error");
     } finally {
+      // Always set isSubmitting to false when done, regardless of success/failure
       setIsSubmitting(false);
     }
   };
@@ -263,7 +265,7 @@ const useEarlyAccess = ({
     handleKeyPress,
     handleSubmit,
     validateForm,
-    resetSubmitStatus,
+    resetSubmitStatus, // Export the new reset function
   };
 };
 
