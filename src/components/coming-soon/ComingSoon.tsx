@@ -114,7 +114,7 @@ const ComingSoon = () => {
             We are launching {''}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
-              <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5"></span>
+              <span className="absolute scale-x-0 center_line bottom-[-1px] sm:bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5 "></span>
             </div>
             <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>
