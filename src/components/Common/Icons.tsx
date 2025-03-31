@@ -24,7 +24,7 @@ export const LogoIcon = () => (
       fill="black"
     />
   </svg>
-)
+);
 export const SquareIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -39,7 +39,7 @@ export const SquareIcon = ({ className }: { className?: string }) => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 
 export const SquareIcon2 = () => (
   <svg
@@ -54,7 +54,7 @@ export const SquareIcon2 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon3 = () => (
   <svg
     width="100%"
@@ -68,7 +68,7 @@ export const SquareIcon3 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon4 = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +82,7 @@ export const SquareIcon4 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon5 = () => (
   <svg
     width="100%"
@@ -96,7 +96,7 @@ export const SquareIcon5 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon6 = () => (
   <svg
     width="100%"
@@ -153,7 +153,7 @@ export const SquareIcon6 = () => (
       </filter>
     </defs>
   </svg>
-)
+);
 export const SquareIcon7 = () => (
   <svg
     width="100%"
@@ -210,7 +210,7 @@ export const SquareIcon7 = () => (
       </filter>
     </defs>
   </svg>
-)
+);
 export const InnovaftIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -255,7 +255,7 @@ export const InnovaftIcon = ({ className }: { className?: string }) => (
       />
     </g>
   </svg>
-)
+);
 export const CrossIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -280,7 +280,7 @@ export const CrossIcon = ({ className }: { className?: string }) => (
       strokeLinejoin="round"
     />
   </svg>
-)
+);
 export const FacebookIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -296,7 +296,7 @@ export const FacebookIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const InstagramIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -314,7 +314,7 @@ export const InstagramIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const LinkdhinIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -330,7 +330,7 @@ export const LinkdhinIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 
 export const TwitterIcon = () => (
   <svg
@@ -341,25 +341,12 @@ export const TwitterIcon = () => (
     xmlns="http://www.w3.org/2000/svg"
     className="bg-primary rounded-full"
   >
-    <rect width="36" height="36" rx="16" fill="#3A5AFF" />
+    <rect width="36" height="36" rx="18" fill="#3A5AFF" />
     <g clipPath="url(#clip0_79_498)">
-      <mask
-        id="mask0_79_498"
-        style={{ maskType: 'luminance' }}
-        maskUnits="userSpaceOnUse"
-        x="11"
-        y="11"
-        width="14"
-        height="14"
-      >
-        <path d="M11 11H25V25H11V11Z" fill="white" />
-      </mask>
-      <g mask="url(#mask0_79_498)">
-        <path
-          d="M22.025 11.656H24.172L19.482 17.03L25 24.344H20.68L17.294 19.909L13.424 24.344H11.275L16.291 18.594L11 11.657H15.43L18.486 15.71L22.025 11.656ZM21.27 23.056H22.46L14.78 12.877H13.504L21.27 23.056Z"
-          fill="white"
-        />
-      </g>
+      <path
+        d="M22.025 11.656H24.172L19.482 17.03L25 24.344H20.68L17.294 19.909L13.424 24.344H11.275L16.291 18.594L11 11.657H15.43L18.486 15.71L22.025 11.656ZM21.27 23.056H22.46L14.78 12.877H13.504L21.27 23.056Z"
+        fill="white"
+      />
     </g>
     <defs>
       <clipPath id="clip0_79_498">
@@ -372,7 +359,7 @@ export const TwitterIcon = () => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 
 export const YoutubeIcon = () => (
   <svg
@@ -389,7 +376,7 @@ export const YoutubeIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const WhatappIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -405,4 +392,4 @@ export const WhatappIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
