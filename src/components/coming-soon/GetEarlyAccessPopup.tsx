@@ -127,7 +127,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
 
             <WaterFlowButton
               type="submit"
-              className=" col-span-2 mt-2"
+              className="col-span-2 mt-2"
               isSubmitting={isSubmitting}
             >
               Submit
