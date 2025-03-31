@@ -221,8 +221,6 @@ const useEarlyAccess = ({
         },
         body: JSON.stringify(dataToSend),
       });
-      //  delay of 5 seconds
-      await new Promise((resolve) => setTimeout(resolve, 5000));
 
       // response text from the server
       const responseText = await response.text();

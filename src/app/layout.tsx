@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/opengraph-image.png',
+        url: '/images/innovaft-twitter-image.webp',
         width: 1200,
         height: 630,
         alt: 'Innovaft Coming Soon',

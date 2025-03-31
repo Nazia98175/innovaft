@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import ModalLayout from "../common/ModalLayout";
 import SubmissionSuccessful from "./SubmissionSuccessful";
 import CommonInput from "./CommonInput";
 import useEarlyAccess from "@/hooks/useEarlyAccess";
-import WaterFlowButton from "./WaterFlowButton";
+import PrimaryButton from "../common/PrimaryButton";
+import Loader from "../common/Loader";
 
 interface GetEarlyAccessPopupProps {
   onSuccess?: () => void;
@@ -23,7 +24,7 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
     handleKeyPress,
     handleSubmit,
     resetSubmitStatus,
-  } = useEarlyAccess({});
+  } = useEarlyAccess();
 
   // Use a single state to control which modal is visible
   const [activeModal, setActiveModal] = useState<"form" | "success">("form");
@@ -49,6 +50,8 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
       resetSubmitStatus();
     }, 300);
   };
+
+  console.log(isSubmitting, "isSubmitting");
 
   return (
     <>
@@ -125,13 +128,19 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
               </div>
             )}
 
-            <WaterFlowButton
+            <PrimaryButton
               type="submit"
-              className="col-span-2 mt-2"
-              isSubmitting={isSubmitting}
+              className="col-span-2 mt-2 flex items-center justify-center"
+              disabled={isSubmitting}
             >
-              Submit
-            </WaterFlowButton>
+              {isSubmitting ? (
+                <>
+                  <Loader />
+                </>
+              ) : (
+                "Submit"
+              )}
+            </PrimaryButton>
           </form>
         </ModalLayout>
       )}

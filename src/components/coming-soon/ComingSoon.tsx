@@ -1,6 +1,5 @@
 'use client'
 import {
-  FacebookIcon,
   InnovaftIcon,
   SquareIcon,
   SquareIcon2,
@@ -12,35 +11,13 @@ import {
 } from '@/components/common/Icons'
 import Logo from '@/components/common/Logo'
 import PrimaryButton from '@/components/common/PrimaryButton'
-import React, { useEffect, useRef, useState } from 'react'
-import GetEarlyAccessPopup from './GetEarlyAccessPopup'
 import gsap from 'gsap'
-import { Dialog, DialogTrigger } from '../ui/dialog'
+import { useEffect, useRef, useState } from 'react'
 import SocialLinks from '../common/SocialLinks'
+import { Dialog, DialogTrigger } from '../ui/dialog'
+import GetEarlyAccessPopup from './GetEarlyAccessPopup'
 
 const ComingSoon = () => {
-  const items = [
-    {
-      icon: <FacebookIcon />,
-      label: 'Home',
-      onClick: () => alert('Home!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Archive',
-      onClick: () => alert('Archive!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Profile',
-      onClick: () => alert('Profile!'),
-    },
-    {
-      icon: <FacebookIcon />,
-      label: 'Settings',
-      onClick: () => alert('Settings!'),
-    },
-  ]
   const logoRef = useRef<HTMLImageElement | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
@@ -137,7 +114,7 @@ const ComingSoon = () => {
             We are launching {''}
             <div className="w-fit mx-auto relative">
               soon in Hisar!
-              <span className="absolute scale-x-0 center_line bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5"></span>
+              <span className="absolute scale-x-0 center_line bottom-[-1px] sm:bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5 "></span>
             </div>
             <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>

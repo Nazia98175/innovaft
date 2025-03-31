@@ -4,21 +4,11 @@ import Image from 'next/image'
 
 interface SubmissionSuccessfulProps {
   onClose: () => void
-  onBackToHomepage?: () => void
 }
 
 const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
   onClose,
-  onBackToHomepage,
 }) => {
-  const handleBackToHomepage = () => {
-    if (onBackToHomepage) {
-      onBackToHomepage()
-    } else {
-      onClose()
-    }
-  }
-
   return (
     <div className="bg-white max-w-[690px] w-full relative flex flex-col items-center">
       <div className="max-w-[516px] w-full flex flex-col items-center">
@@ -46,7 +36,7 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
           💡 Stay connected — your tech journey starts here!
         </p>
 
-        <PrimaryButton onClick={handleBackToHomepage} className="w-full">
+        <PrimaryButton onClick={onClose} className="w-full">
           Follow Us & Stay Updated
         </PrimaryButton>
       </div>
