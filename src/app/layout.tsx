@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
-    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch',
+    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design',
   icons: {
     icon: '/images/favicon.ico',
   },
@@ -82,6 +82,31 @@ export default function RootLayout({
             gtag('config', 'G-PW1KN7V3JE');
           `}
         </Script>
+
+        {/* Meta Pixel Code */}
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '24336566882609940');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=24336566882609940&ev=PageView&noscript=1"
+            alt="Meta Pixel"
+          />
+        </noscript>
       </body>
     </html>
   )
