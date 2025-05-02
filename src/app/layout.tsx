@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
-    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design',
+    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design, best it company in hisar, top it company in hisar, innovaft courses, innovaft training institute,  best coding institute in hisar, innovaft software development, innovaft it solutions, innovaft tech solutions, innovaft web design, innovaft digital marketing, innovaft seo services',
   icons: {
     icon: '/images/favicon.ico',
   },
