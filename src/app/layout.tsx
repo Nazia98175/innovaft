@@ -1,6 +1,8 @@
 import './globals.css'
 import Script from 'next/script'
 import { Metadata } from 'next'
+import { Poppins } from "next/font/google";
+
 
 export const metadata: Metadata = {
   title:
@@ -59,6 +61,11 @@ export const metadata: Metadata = {
   },
 }
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "900"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,7 +73,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-white">
+      <body className={`bg-white ${poppins.className}`}>
         {children}
 
         {/* Google Analytics */}
