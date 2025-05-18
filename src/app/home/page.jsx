@@ -1,15 +1,15 @@
 import React from "react";
-import NavbarPage from "@/components/Common/Navbar";
+import NavbarPage from "@/components/common/Navbar";
 import TechSection from "@/components/ui/TechSection";
-import TechCard from "@/components/Common/TechCard";
+import TechCard from "@/components/common/TechCard";
 import WhatWeOffer from "@/components/ui/WhatWeOffer";
-import Footer from "@/components/Common/Footer";
+import Footer from "@/components/common/Footer";
 import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
 
-const page = () => {
+const HomePage = () => {
   return (
-    <div>
+    <>
       <NavbarPage />
       <TechSection />
       <TechCard />
@@ -17,8 +17,8 @@ const page = () => {
       <InterestedLearning />
       <GetStarted />
       <Footer />
-    </div>
+    </>
   );
 };
 
-export default page;
+export default HomePage;
