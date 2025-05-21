@@ -28,7 +28,7 @@ const Navbar = () => {
             <div className="flex items-center justify-between py-4 px-6 relative z-50 bg-white">
                 {/* Logo */}
                 <div className="cursor-pointer">
-                    <Image className="h-auto w-[150px]  md:w-[209px]" src={logo} alt="Company logo" />
+                    <Image className="h-auto w-[150px] md:w-[209px]" src={logo} alt="Company logo" />
                 </div>
 
                 {/* Desktop Nav */}

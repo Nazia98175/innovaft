@@ -1,0 +1,133 @@
+"use client";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+const testimonials = [
+  {
+    name: "Sarah L, E-commerce Entrepreneur",
+    avatar: "/images/svg/testimonial-avatar.svg",
+    quote:
+      "ORGANIC GROWTH transformed our social media presence! Engagement is up, and we’re seeing real results—no bots.",
+    rating: 5,
+  },
+  {
+    name: "James K, SaaS Founder",
+    avatar: "/images/svg/testimonial-avatar.svg",
+    quote:
+      "Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!",
+    rating: 5,
+  },
+  {
+    name: "Amira D, Fitness Influencer",
+    avatar: "/images/svg/testimonial-avatar.svg",
+    quote:
+      "I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!",
+    rating: 5,
+  },
+  {
+    name: "Carlos T, Real Estate Consultant",
+    avatar: "/images/svg/testimonial-avatar.svg",
+    quote:
+      "Professional and timely. The results speak for themselves. My listings are getting traction like never before.",
+    rating: 5,
+  },
+];
+
+const Feedback = () => {
+  const [projects, setProjects] = useState(100);
+  const [clients, setClients] = useState(500);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval1 = setInterval(() => {
+      setProjects((prev) => prev + 1);
+      setClients((prev) => prev + 2);
+    }, 3000);
+
+    const testimonialInterval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+    }, 3000);
+
+    return () => {
+      clearInterval(interval1);
+      clearInterval(testimonialInterval);
+    };
+  }, []);
+
+  const current = testimonials[currentIndex];
+
+  return (
+    <div className="relative">
+      <Image
+        src="/images/testimonial-vector.png"
+        alt="vector"
+        width={307}
+        height={356}
+        className="absolute z-0 -top-20"
+      />
+      <section className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto">
+        <div className=" flex justify-between flex-col lg:flex-row">
+          {/* Testimonial Card */}
+          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
+            <div className="flex items-center space-x-3">
+              <Image
+                src={current.avatar}
+                alt={current.name}
+                width={48}
+                height={48}
+                className="rounded-full object-cover"
+              />
+              <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
+                <div className="flex items-center space-x-3 ">
+                  <span>{current.name}</span>
+                  <Image
+                    src="/images/svg/verify-icon.svg"
+                    alt="verify-icon"
+                    width={16}
+                    height={16}
+                  />
+                </div>
+              </div>
+            </div>
+            <p className="text-sm text-shadeGrey font-normal leading-[150%]">
+              ORGANIC GROWTH {current.quote}
+            </p>
+            <div className="flex text-yellow-500 space-x-1">
+              {Array.from({ length: current.rating }).map((_, i) => (
+                <Image
+                  key={i}
+                  src="/images/svg/star-icon.svg"
+                  alt="star"
+                  width={16}
+                  height={16}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Stats: Projects Delivered */}
+          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+            <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+              {projects}+
+            </h3>
+            <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
+              Projects Delivered
+            </p>
+          </div>
+
+          {/* Stats: Trusted Client */}
+          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+            <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+              {clients}+
+            </h3>
+            <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
+              Trusted Clients
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Feedback;

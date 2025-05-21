@@ -11,7 +11,7 @@ const WhatWeOffer = () => {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
-      className="h-screen w-full"
+      className="min-h-screen w-full"
     >
       <div className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
@@ -51,10 +51,11 @@ const WhatWeOffer = () => {
               </div>
             ))}
           </div>
-
-          <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
-            Join Now →
-          </button>
+          <div className="w-full flex justify-center">
+            <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
+              Join Now →
+            </button>
+          </div>
         </div>
       </div>
     </section>

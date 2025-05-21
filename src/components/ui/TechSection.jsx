@@ -6,7 +6,7 @@ import rightellipse from "../../../public/images/right vector.png";
 
 const TechSection = () => {
   return (
-    <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 mt-20">
+    <section className="relative overflow-visible px-4 sm:px-6 lg:px-8 mt-20">
       {/* Background Ellipses */}
       <Image
         className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40"
