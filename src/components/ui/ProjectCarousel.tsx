@@ -118,7 +118,7 @@ const ProjectCarousel = () => {
         {/* Header */}
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <div>
-            <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-bold text-mattBlack leading-[120%]">
+            <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
               See What{" "}
               <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
                 We’ve Built
@@ -128,7 +128,12 @@ const ProjectCarousel = () => {
               A quick look at our impactful and beautifully designed solutions.
             </p>
           </div>
-          <button className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition hover:scale-105 duration-200">
+          <button
+            className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition duration-200 ease-in-out hover:scale-105 transform-gpu will-change-transform"
+            style={{
+              boxShadow: `0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A`,
+            }}
+          >
             Explore More <ExploreArrow />
           </button>
         </div>
@@ -159,7 +164,7 @@ const ProjectCarousel = () => {
             {displayedProjects.map((project) => (
               <div
                 key={project.id}
-                className="bg-white rounded-2xl max-w-full xl:max-w-[559px] w-full h-auto md:h-[511px] shadow-xl box-shadow-[0px 2px 75.9px 0px #0000001A] px-2 py-3 md:px-4 md:py-4 transition cursor-pointer transform hover:scale-105"
+                className="bg-white rounded-2xl max-w-full xl:max-w-[559px] w-full h-auto md:h-[511px] shadow-[0px_2px_75.9px_0px_#0000001A] px-2 py-3 md:px-4 md:py-4 transition cursor-pointer transform hover:scale-105"
               >
                 <Image
                   src={project.image}

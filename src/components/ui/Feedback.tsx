@@ -68,7 +68,7 @@ const Feedback = () => {
       <section className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto">
         <div className=" flex justify-between gap-4 xl:gap-0 flex-col lg:flex-row">
           {/* Testimonial Card */}
-          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
+          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
             <div className="flex items-center space-x-3">
               <Image
                 src={current.avatar}
@@ -106,7 +106,7 @@ const Feedback = () => {
           </div>
 
           {/* Stats: Projects Delivered */}
-          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
               {projects}+
             </h3>
@@ -116,7 +116,7 @@ const Feedback = () => {
           </div>
 
           {/* Stats: Trusted Client */}
-          <div className="bg-white box-shadow-[0px 2px 24px 0px #00000014] shadow-xl rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
               {clients}+
             </h3>

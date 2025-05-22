@@ -904,3 +904,55 @@ export const HTMLIcon = () => (
     />
   </svg>
 );
+
+export const MinusIcon = () => (
+  <svg
+    width="18"
+    height="3"
+    viewBox="0 0 18 3"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      opacity="0.8"
+      width="22"
+      height="3"
+      rx="1.5"
+      fill="url(#paint0_radial_7699_8783)"
+    />
+    <defs>
+      <radialGradient
+        id="paint0_radial_7699_8783"
+        cx="0"
+        cy="0"
+        r="1"
+        gradientUnits="userSpaceOnUse"
+        gradientTransform="translate(11 1.5) rotate(90) scale(1.5 11)"
+      >
+        <stop stop-color="#0923AD" />
+        <stop offset="1" stop-color="#3A5AFF" />
+      </radialGradient>
+    </defs>
+  </svg>
+);
+
+export const PlusIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 18 18"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect opacity="0.8" y="7.5" width="18" height="3" rx="1.5" fill="#151515" />
+    <rect
+      opacity="0.8"
+      x="10.5"
+      width="18"
+      height="3"
+      rx="1.5"
+      transform="rotate(90 10.5 0)"
+      fill="#151515"
+    />
+  </svg>
+);
