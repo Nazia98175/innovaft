@@ -1,6 +1,8 @@
 import Image from "next/image";
 import React from "react";
 
+import desktop from "../../../public/images/display mockup.png"
+
 const InterestedLearning = () => {
   return (
     <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 pt-[263px] pb-10 max-w-[1184px] mx-auto px-4">
@@ -44,7 +46,7 @@ const InterestedLearning = () => {
         <div className="relative w-full h-80 md:h-96 lg:h-[450px]">
           {/* Replace with your actual image path */}
           <Image
-            src="/images/webp/intersted-learning.webp"
+            src={desktop}
             alt="Website mockup on computer screen"
             layout="fill"
             objectFit="contain"
