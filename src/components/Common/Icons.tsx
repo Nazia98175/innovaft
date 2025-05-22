@@ -420,8 +420,8 @@ export const UIIcon = () => {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(16.5 11.4748) rotate(-90) scale(7.86113 14.4375)"
         >
-          <stop stop-color="#0923AD" />
-          <stop offset="1" stop-color="#3A5AFF" />
+          <stop stopColor="#0923AD" />
+          <stop offset="1" stopColor="#3A5AFF" />
         </radialGradient>
         <radialGradient
           id="paint1_radial_2_1858"
@@ -431,8 +431,8 @@ export const UIIcon = () => {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(16.5 24.8467) rotate(-90) scale(4.54395 14.4375)"
         >
-          <stop stop-color="#0923AD" />
-          <stop offset="1" stop-color="#3A5AFF" />
+          <stop stopColor="#0923AD" />
+          <stop offset="1" stopColor="#3A5AFF" />
         </radialGradient>
       </defs>
     </svg>
@@ -463,10 +463,10 @@ export const FooterDividerIcon = () => (
         y2="10.412"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#FEFEFE" stop-opacity="0" />
-        <stop offset="0.233155" stop-color="white" />
-        <stop offset="0.75" stop-color="white" />
-        <stop offset="1" stop-color="#FEFEFE" stop-opacity="0" />
+        <stop stopColor="#FEFEFE" stopOpacity="0" />
+        <stop offset="0.233155" stopColor="white" />
+        <stop offset="0.75" stopColor="white" />
+        <stop offset="1" stopColor="#FEFEFE" stopOpacity="0" />
       </linearGradient>
     </defs>
   </svg>
@@ -494,9 +494,9 @@ export const FooterLogoIcon = () => (
         width="1110.66"
         height="225.77"
         filterUnits="userSpaceOnUse"
-        color-interpolation-filters="sRGB"
+        colorInterpolationFilters="sRGB"
       >
-        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <feFlood floodOpacity="0" result="BackgroundImageFix" />
         <feColorMatrix
           in="SourceAlpha"
           type="matrix"
@@ -641,9 +641,9 @@ export const ThoughtIcon = () => (
         width="307.013"
         height="307.013"
         filterUnits="userSpaceOnUse"
-        color-interpolation-filters="sRGB"
+        colorInterpolationFilters="sRGB"
       >
-        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <feFlood floodOpacity="0" result="BackgroundImageFix" />
         <feColorMatrix
           in="SourceAlpha"
           type="matrix"
@@ -681,9 +681,9 @@ export const WhatsappBtnIcon = () => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g clip-path="url(#clip0_697_10547)">
+    <g clipPath="url(#clip0_697_10547)">
       <rect width="29" height="29" rx="14.5" fill="white" />
-      <g clip-path="url(#clip1_697_10547)">
+      <g clipPath="url(#clip1_697_10547)">
         <path
           d="M2.8281 14.3566C2.82754 16.3702 3.35367 18.3363 4.35411 20.0693L2.73242 25.9903L8.79186 24.4015C10.4678 25.3139 12.3456 25.7919 14.2538 25.7921H14.2588C20.5582 25.7921 25.6861 20.6661 25.6888 14.3656C25.69 11.3126 24.5021 8.44168 22.3439 6.28179C20.186 4.12208 17.3162 2.93206 14.2584 2.93066C7.95826 2.93066 2.83079 8.05637 2.82819 14.3566"
           fill="url(#paint0_linear_697_10547)"
@@ -707,8 +707,8 @@ export const WhatsappBtnIcon = () => (
         y2="2.93066"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#1FAF38" />
-        <stop offset="1" stop-color="#60D669" />
+        <stop stopColor="#1FAF38" />
+        <stop offset="1" stopColor="#60D669" />
       </linearGradient>
       <linearGradient
         id="paint1_linear_697_10547"
@@ -718,8 +718,8 @@ export const WhatsappBtnIcon = () => (
         y2="2.51758"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#F9F9F9" />
-        <stop offset="1" stop-color="white" />
+        <stop stopColor="#F9F9F9" />
+        <stop offset="1" stopColor="white" />
       </linearGradient>
       <clipPath id="clip0_697_10547">
         <rect width="29" height="29" rx="14.5" fill="white" />
@@ -733,5 +733,174 @@ export const WhatsappBtnIcon = () => (
         />
       </clipPath>
     </defs>
+  </svg>
+);
+
+export const PrevChevron = ({ isWhite = false }: { isWhite?: boolean }) => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <path
+      d="M8 2L4 6L8 10"
+      stroke={isWhite ? "white" : "url(#paint0_radial)"}
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {!isWhite && (
+      <defs>
+        <radialGradient
+          id="paint0_radial"
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(6 6) scale(6)"
+        >
+          <stop stopColor="#0923AD" />
+          <stop offset="1" stopColor="#3A5AFF" />
+        </radialGradient>
+      </defs>
+    )}
+  </svg>
+);
+
+export const NextChevron = ({ isWhite = false }: { isWhite?: boolean }) => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <path
+      d="M4 2L8 6L4 10"
+      stroke={isWhite ? "white" : "black"}
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const ExploreArrow = () => (
+  <svg
+    width="14"
+    height="12"
+    viewBox="0 0 14 12"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M7.55328 5.22221L3.71822 1.6L4.88285 0.5L10.7061 6.00003L4.88285 11.5L3.71822 10.4L7.5532 6.77785L1.64929e-05 6.77793L0 5.22229L7.55328 5.22221ZM12.353 11.4447V0.555233H14V11.4447H12.353Z"
+      fill="white"
+    />
+  </svg>
+);
+
+export const FigmaIcon = () => (
+  <svg
+    width="17"
+    height="25"
+    viewBox="0 0 17 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g clipPath="url(#clip0_7699_8620)">
+      <path
+        d="M4.66826 24.3719C6.84641 24.3752 8.61689 22.6098 8.62021 20.4312L8.62623 16.4845L4.6803 16.4784C2.50215 16.4751 0.731678 18.2405 0.728355 20.4191C0.725032 22.5977 2.49011 24.3685 4.66826 24.3719Z"
+        fill="#0ACF83"
+      />
+      <path
+        d="M0.728355 12.5253C0.731678 10.3467 2.50215 8.58131 4.6803 8.58463L8.62623 8.59065L8.61419 16.4841L4.66826 16.4781C2.49011 16.4748 0.725032 14.7039 0.728355 12.5253Z"
+        fill="#A259FF"
+      />
+      <path
+        d="M0.751792 4.63373C0.755115 2.45514 2.52559 0.689708 4.70374 0.693031L8.64967 0.69905L8.63763 8.59249L4.6917 8.58648C2.51355 8.58315 0.748469 6.81233 0.751792 4.63373Z"
+        fill="#F24E1E"
+      />
+      <path
+        d="M8.64844 0.699707L12.5944 0.705726C14.7725 0.709049 16.5376 2.47988 16.5343 4.65847C16.531 6.83706 14.7605 8.60249 12.5823 8.59917L8.6364 8.59315L8.64844 0.699707Z"
+        fill="#FF7262"
+      />
+      <path
+        d="M16.5187 12.5501C16.5153 14.7287 14.7449 16.4941 12.5667 16.4908C10.3885 16.4875 8.62347 14.7166 8.62679 12.538C8.63012 10.3594 10.4006 8.59401 12.5787 8.59733C14.7569 8.60065 16.522 10.3715 16.5187 12.5501Z"
+        fill="#1ABCFE"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip0_7699_8620">
+        <rect
+          width="15.7869"
+          height="23.6803"
+          fill="white"
+          transform="translate(0.75 0.687012) rotate(0.0873976)"
+        />
+      </clipPath>
+    </defs>
+  </svg>
+);
+export const CSSIcon = () => (
+  <svg
+    width="30"
+    height="30"
+    viewBox="0 0 30 30"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5.25147 5.02753L6.31037 22.3942C6.35428 23.1159 6.83891 23.7362 7.52845 23.9531L13.6747 25.8876C14.1933 26.0511 14.7468 26.0658 15.2735 25.9301L21.5158 24.3249C22.2161 24.1449 22.7337 23.5518 22.8166 22.833L24.8156 5.54754C24.8946 4.86821 24.3745 4.26847 23.6912 4.25031L6.44519 3.79192C5.76191 3.77376 5.21 4.345 5.25147 5.02753Z"
+      fill="url(#paint0_linear_7699_8632)"
+    />
+    <path
+      d="M15.0312 5.76636L14.5276 24.3321L20.32 22.8425C20.7875 22.7221 21.1326 22.3259 21.1875 21.8469L22.9323 6.60945C22.9712 6.26977 22.7114 5.97049 22.3698 5.96141L15.0312 5.76636Z"
+      fill="#35C1F1"
+    />
+    <path
+      d="M20.2416 8.8146L14.9453 8.67383L14.8822 11.0018L17.734 11.0776L17.4962 13.401L14.819 13.3298L14.7558 15.6578L17.3167 15.7259L17.071 18.3402L14.6627 19.0916L14.5964 21.536L19.2353 20.145L19.8243 13.4628L20.2416 8.8146Z"
+      fill="white"
+    />
+    <path
+      d="M14.9404 8.67967L14.8772 11.0077L9.69738 10.87L9.58594 8.53735L14.9404 8.67967ZM12.1369 13.2645L12.1901 15.5956L14.7509 15.6636L14.8141 13.3357L12.1369 13.2645ZM12.2749 16.7627L9.9469 16.7008L10.0347 19.9064L14.5915 21.5418L14.6578 19.0974L12.2937 18.2192L12.2749 16.7627Z"
+      fill="#D6E0E9"
+    />
+    <path
+      opacity="0.05"
+      d="M20.2389 8.81877L19.8216 13.467L19.2326 20.1492L14.5937 21.5401L10.0369 19.9047L9.94914 16.6991L12.2772 16.761L12.2959 18.2175L14.66 19.0958L17.0683 18.3444L17.314 15.73L14.7532 15.662L12.1923 15.5939L12.1391 13.2628L14.8163 13.334L17.4936 13.4051L17.7313 11.0818L14.8795 11.006L9.69962 10.8683L9.58818 8.53569L14.9426 8.678L20.2389 8.81877ZM20.8739 8.25324L20.2547 8.23678L14.9584 8.09601L9.60397 7.95369L8.97656 7.93701L9.00673 8.56391L9.11818 10.8965L9.14373 11.436L9.68383 11.4503L14.8637 11.588L17.0881 11.6471L16.9692 12.8088L14.8321 12.752L12.1549 12.6808L11.5432 12.6646L11.5569 13.2765L11.6101 15.6076L11.6231 16.1612L9.96493 16.1171L9.35033 16.1008L9.36744 16.7151L9.45521 19.9207L9.46597 20.3182L9.84031 20.4528L14.3971 22.0882L14.5771 22.153L14.7609 22.0979L19.3998 20.7069L19.7779 20.5935L19.8125 20.2001L20.4015 13.518L20.8187 8.87088L20.8739 8.25324ZM12.8523 16.1939L14.7374 16.244L16.676 16.2955L16.5247 17.9042L14.6767 18.4806L12.873 17.8106L12.8592 16.7532L12.8523 16.1939Z"
+      fill="black"
+    />
+    <path
+      opacity="0.07"
+      d="M20.2456 8.81827L19.8283 13.4665L19.2393 20.1487L14.6004 21.5396L10.0436 19.9042L9.95583 16.6986L12.2839 16.7605L12.3026 18.217L14.6667 19.0953L17.075 18.3439L17.3207 15.7295L14.7599 15.6615L12.199 15.5934L12.1458 13.2623L14.823 13.3335L17.5002 13.4046L17.738 11.0813L14.8862 11.0055L9.70632 10.8678L9.59487 8.53518L14.9493 8.67749L20.2456 8.81827ZM20.5631 8.5355L20.2535 8.52727L14.9572 8.3865L9.60276 8.24418L9.28906 8.23584L9.30386 8.54899L9.41531 10.8816L9.42837 11.1516L9.69842 11.1588L14.8783 11.2965L17.4164 11.3639L17.2381 13.1065L14.8309 13.0425L12.1537 12.9713L11.8475 12.9632L11.8544 13.2691L11.9076 15.6002L11.9141 15.877L12.1911 15.8844L14.752 15.9525L17.002 16.0123L16.8038 18.1235L14.675 18.788L12.5912 18.0139L12.5752 16.7566L12.5711 16.4769L12.2917 16.4695L9.96373 16.4076L9.65643 16.3994L9.66498 16.7066L9.75275 19.9122L9.75842 20.111L9.9453 20.1783L14.5021 21.8137L14.5921 21.8458L14.6837 21.8185L19.3226 20.4275L19.5117 20.3708L19.5292 20.1738L20.1182 13.4917L20.5355 8.84403L20.5631 8.5355Z"
+      fill="black"
+    />
+    <defs>
+      <linearGradient
+        id="paint0_linear_7699_8632"
+        x1="10.7265"
+        y1="-0.606849"
+        x2="19.3355"
+        y2="25.1611"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#2AA4F4" />
+        <stop offset="1" stopColor="#007AD9" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+export const HTMLIcon = () => (
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 26 26"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M4.9513 22.7453L3.24219 2.5293L22.6565 2.4417L21.1299 22.6723L13.0516 25.1356L4.9513 22.7453Z"
+      fill="#E44D26"
+    />
+    <path
+      d="M21.0502 4.06702L12.9609 4.10352L13.0504 23.9223L19.5127 21.8708L21.0502 4.06702Z"
+      fill="#F16529"
+    />
+    <path
+      d="M7.74985 14.2388L6.90625 6.55762L19.4447 6.50104L19.0512 8.92966L9.34399 8.97346L9.76123 11.8029L18.6595 11.7627L17.8852 19.4512L13.0389 21.091L8.17804 19.495L7.75533 15.4522L10.1821 15.4413L10.5957 17.4618L13.0262 18.2597L15.4493 17.4399L15.8392 14.2023L7.74985 14.2388Z"
+      fill="white"
+    />
   </svg>
 );

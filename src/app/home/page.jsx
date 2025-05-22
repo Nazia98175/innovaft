@@ -13,8 +13,8 @@ const HomePage = () => {
   return (
     <>
       <NavbarPage />
-      <TechSection />
-      <TechCard />
+      {/* <TechSection /> */}
+      {/* <TechCard /> */}
       <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />

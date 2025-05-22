@@ -1,155 +1,186 @@
-// components/ProjectCarousel.tsx
-
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import {
+  ExploreArrow,
+  NextChevron,
+  PrevChevron,
+  FigmaIcon,
+  CSSIcon,
+  HTMLIcon,
+} from "../common/Icons";
 
 const projects = [
   {
     id: 1,
     title: "Zeel AI A Business Growth",
     image: "/images/project-carousel-1.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
     delivery: "Three Days Delivered Time",
   },
   {
     id: 2,
-    title: "Zeel AI A Business Growth",
+    title: "NextUp CRM Dashboard",
     image: "/images/project-carousel-2.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
-    delivery: "Three Days Delivered Time",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Five Days Delivered Time",
   },
   {
     id: 3,
-    title: "Zeel AI A Business Growth",
-    image: "/images/project-carousel-1.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
-    delivery: "Three Days Delivered Time",
+    title: "Creative Campaign",
+    image: "/images/project-carousel-2.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Two Days Delivered Time",
   },
   {
     id: 4,
-    title: "Zeel AI A Business Growth",
-    image: "/images/project-carousel-2.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
-    delivery: "Three Days Delivered Time",
+    title: "Prepare Future",
+    image: "/images/project-carousel-1.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Four Days Delivered Time",
   },
   {
     id: 5,
-    title: "Zeel AI A Business Growth",
+    title: "Effortless System",
     image: "/images/project-carousel-1.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
-    delivery: "Three Days Delivered Time",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Two Days Delivered Time",
   },
   {
     id: 6,
-    title: "Zeel AI A Business Growth",
+    title: "Scalable Infra",
     image: "/images/project-carousel-2.png",
-    tech: [
-      "/images/svg/figma-icon.svg",
-      "/images/svg/css-icon.svg",
-      "/images/svg/html-icon.svg",
-    ],
-    delivery: "Three Days Delivered Time",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "One Day Delivered Time",
   },
-  // Add more if needed
 ];
 
 const ProjectCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(2);
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth < 768) setVisibleCount(1);
+      else if (window.innerWidth < 1024) setVisibleCount(1);
+      else setVisibleCount(2);
+    };
+
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
+    return () => window.removeEventListener("resize", updateVisibleCount);
+  }, []);
+
+  const totalSlides = Math.ceil(projects.length / visibleCount);
 
   const prev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? projects.length - 1 : prev - 1));
+    if (currentIndex > 0) {
+      setCurrentIndex((prev) => prev - 1);
+    }
   };
 
   const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
+    if (currentIndex < totalSlides - 1) {
+      setCurrentIndex((prev) => prev + 1);
+    }
   };
 
+  const displayedProjects = projects.slice(
+    currentIndex * visibleCount,
+    currentIndex * visibleCount + visibleCount
+  );
+
+  const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
+    <div
+      className="w-[32px] md:w-[48px] h-[32px] md:h-[48px] rounded-full flex items-center justify-center shadow-[0_6px_12px_rgba(0,0,0,0.06)] relative"
+      style={{
+        background:
+          "linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)",
+      }}
+    >
+      <div className="absolute inset-0 rounded-full border-[6px] border-white z-0" />
+      <div className="relative z-10 flex items-center justify-center">
+        <Icon />
+      </div>
+    </div>
+  );
+
   return (
-    <section className="py-16 px-4 bg-gradient-to-r from-white via-blue-50 to-white relative max-w-[1184px] mx-auto">
-      <div>
-        {/* Title and CTA */}
+    <div className="relative">
+      <Image
+        src="/images/carousel-vector.png"
+        alt="vector"
+        width={307}
+        height={356}
+        className="absolute z-0 -top-20 right-0"
+      />
+      <section className="py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
+        {/* Header */}
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-              See What <span className="text-blue-600">We’ve Built</span>
+            <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-bold text-mattBlack leading-[120%]">
+              See What{" "}
+              <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+                We’ve Built
+              </span>
             </h2>
-            <p className="text-gray-600 mt-2">
+            <p className="text-shadeGrey mt-2 text-sm md:text-base">
               A quick look at our impactful and beautifully designed solutions.
             </p>
           </div>
-          <button className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-5 py-2 rounded-full shadow hover:scale-105 transition">
-            Explore More →
+          <button className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition hover:scale-105 duration-200">
+            Explore More <ExploreArrow />
           </button>
         </div>
 
-        {/* Cards */}
-        <div className="flex items-center gap-4 relative">
+        {/* Carousel */}
+        <div className="relative flex items-center">
           {/* Left Arrow */}
           <button
             onClick={prev}
-            className="p-2 rounded-full absolute -left-14 bg-white border shadow hover:scale-105 transition"
+            disabled={currentIndex === 0}
+            className={`absolute -left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
+    ${
+      currentIndex === 0
+        ? "bg-white border-blue-600 text-blue-600"
+        : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+    }
+  `}
           >
-            ←
+            <PrevChevron isWhite={currentIndex !== 0} />
           </button>
 
-          {/* Project Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 ">
-            {projects.slice(currentIndex, currentIndex + 2).map((project) => (
+          {/* Cards */}
+          <div
+            className={`grid gap-6 w-full ${
+              visibleCount === 1 ? "grid-cols-1" : "lg:grid-cols-2"
+            }`}
+          >
+            {displayedProjects.map((project) => (
               <div
                 key={project.id}
-                className="bg-white rounded-2xl max-w-[559px] w-full h-[511px] shadow-lg p-4 transition hover:cursor-pointer transform hover:scale-105"
+                className="bg-white rounded-2xl max-w-full xl:max-w-[559px] w-full h-auto md:h-[511px] shadow-xl box-shadow-[0px 2px 75.9px 0px #0000001A] px-2 py-3 md:px-4 md:py-4 transition cursor-pointer transform hover:scale-105"
               >
                 <Image
                   src={project.image}
                   alt={project.title}
                   width={800}
                   height={600}
-                  className="rounded-xl object-cover w-full h-[361px]"
+                  className="rounded-[8px] object-cover w-full h-[361px]"
                 />
-                <div className="flex justify-between">
-                  {" "}
-                  <h3 className="mt-4 font-semibold text-lg text-gray-800">
+                <div className="flex justify-between mt-4 items-center">
+                  <h3 className="font-semibold text-base md:text-lg lg:text-[22px] leading-[120%] text-mattBlack">
                     {project.title}
                   </h3>
-                  {/* Tech stack */}
-                  <div className="flex justify-between mt-4 gap-4">
-                    {project.tech.map((icon, i) => (
-                      <Image
-                        key={i}
-                        src={icon}
-                        alt="tech"
-                        width={24}
-                        height={24}
-                        className="w-[40px] h-[40px  rounded-full p-1"
-                      />
+                  <div className="flex gap-2 md:gap-4">
+                    {project.tech.map((IconComponent, i) => (
+                      <TechIcon key={i} Icon={IconComponent} />
                     ))}
                   </div>
                 </div>
 
-                {/* Delivery badge */}
-                <div className="mt-0 inline-flex items-center justify-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700">
-                  <span className="bg-gray-300 rounded-full w-6 h-6 text-center text-xs font-bold">
+                <div className="mt-3 inline-flex items-center gap-2  bg-[#F4F4F4] pl-1 pr-3 py-1 rounded-full text-xs md:text-sm lg:text-base  text-shadeGrey">
+                  <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
                     3
                   </span>
                   {project.delivery}
@@ -161,13 +192,20 @@ const ProjectCarousel = () => {
           {/* Right Arrow */}
           <button
             onClick={next}
-            className="p-2 rounded-full absolute -right-11 bg-white border shadow hover:scale-105 transition"
+            disabled={currentIndex === totalSlides - 1}
+            className={`absolute -right-3 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
+    ${
+      currentIndex === totalSlides - 1
+        ? "bg-white border-blue-600 text-blue-600"
+        : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+    }
+  `}
           >
-            →
+            <NextChevron isWhite={currentIndex !== totalSlides - 1} />
           </button>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 
