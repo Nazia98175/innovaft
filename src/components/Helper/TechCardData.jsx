@@ -3,7 +3,7 @@ import creative from "../../../public/images/creative.png"
 import tech from "../../../public/images/tech.png"
 import monday from "../../../public/images/monday blues.png"
 import future from "../../../public/images/prepare future.png"
-import { UIIcon } from "../common/Icons"
+import { DevelopmentIcon, HostingIcon, LaunchIcon, UIIcon } from "../common/Icons"
 
 export const projects = [
     {
@@ -72,18 +72,18 @@ export const WeOffer = [
         title: "Development",
         description: "Robust, scalable code built for performance.",
         tools: ["HTML", "CSS", "JS", "React.js", "Node.js"],
-        icon: UIIcon,
+        icon: DevelopmentIcon,
     },
     {
         title: "Launch & Deployment",
         description: "Smooth, secure launches with end-to-end support.",
         tools: ["GitHub", "Vercel", "Docker"],
-        icon: UIIcon,
+        icon: LaunchIcon,
     },
     {
         title: "Hosting",
         description: "Fast, reliable hosting with ongoing maintenance.",
         tools: ["Vercel", "AWS", "Cloudflare"],
-        icon: UIIcon,
+        icon: HostingIcon,
     },
 ];
