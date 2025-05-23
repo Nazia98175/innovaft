@@ -74,7 +74,7 @@ const ProjectCarousel = () => {
         className="absolute z-0 -top-20 right-0 pointer-events-none"
       />
 
-      <section className="py-16 px-4  max-w-[1184px] mx-auto relative z-10 font-poppins relative overflow-visible">
+      <section className="py-16 px-4  max-w-[1184px] mx-auto  z-10 font-poppins relative overflow-visible">
         {/* Header */}
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <div>

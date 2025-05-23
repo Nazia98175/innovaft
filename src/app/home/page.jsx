@@ -6,9 +6,9 @@ import TechCard from "@/components/marketing/TechCard";
 import WhatWeOffer from "@/components/marketing/WhatWeOffer";
 import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
-import Feedback from "@/components/ui/Feedback";
+import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/ui/ProjectCarousel";
-import FAQSection from "@/components/ui/FAQSection";
+import FAQSection from "@/components/marketing/FAQSection";
 import Footer from "@/components/Common/Footer";
 
 const HomePage = () => {

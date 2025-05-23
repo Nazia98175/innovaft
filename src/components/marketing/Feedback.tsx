@@ -1,6 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const testimonials = [
   {
@@ -33,26 +39,82 @@ const testimonials = [
   },
 ];
 
+const FADE_OUT_DURATION = 1; // seconds
+const FADE_IN_DURATION = 1; // seconds
+const INTERVAL = 1000; // ms
+
 const Feedback = () => {
   const [projects, setProjects] = useState(100);
   const [clients, setClients] = useState(500);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const testimonialRef = useRef<HTMLDivElement | null>(null);
+
+  // Animate stats cards on scroll
   useEffect(() => {
-    const interval1 = setInterval(() => {
+    cardsRef.current.forEach((card, i) => {
+      if (card) {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 80%",
+            toggleActions: "play none none none",
+          },
+          opacity: 0,
+          y: 30,
+          duration: 0.6,
+          delay: i * 0.2,
+          ease: "power3.out",
+        });
+      }
+    });
+  }, []);
+
+  // Animate testimonial card in on mount and when index changes
+  useEffect(() => {
+    if (!testimonialRef.current) return;
+    gsap.fromTo(
+      testimonialRef.current,
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: FADE_IN_DURATION, ease: "power3.out" }
+    );
+  }, [currentIndex]);
+
+  // Auto-rotate testimonials and stats
+  useEffect(() => {
+    const statsInterval = setInterval(() => {
       setProjects((prev) => prev + 1);
       setClients((prev) => prev + 2);
-    }, 3000);
+    }, INTERVAL);
 
-    const testimonialInterval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-    }, 3000);
+    const testimonialInterval = setInterval(
+      () => {
+        if (testimonialRef.current && !isAnimating) {
+          setIsAnimating(true);
+          gsap.to(testimonialRef.current, {
+            opacity: 0,
+            y: -30,
+            duration: FADE_OUT_DURATION,
+            ease: "power3.in",
+            onComplete: () => {
+              setCurrentIndex(
+                (prevIndex) => (prevIndex + 1) % testimonials.length
+              );
+              setIsAnimating(false);
+            },
+          });
+        }
+      },
+      INTERVAL + FADE_OUT_DURATION * 2000
+    ); // Wait for fade out before next
 
     return () => {
-      clearInterval(interval1);
+      clearInterval(statsInterval);
       clearInterval(testimonialInterval);
     };
-  }, []);
+  }, [isAnimating]);
 
   const current = testimonials[currentIndex];
 
@@ -66,9 +128,12 @@ const Feedback = () => {
         className="absolute z-0 -top-20"
       />
       <section className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto">
-        <div className=" flex justify-between gap-4 xl:gap-0 flex-col lg:flex-row">
-          {/* Testimonial Card */}
-          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
+        <div className="flex justify-between gap-4 xl:gap-0 flex-col lg:flex-row">
+          {/* Testimonial Card with animation */}
+          <div
+            ref={testimonialRef}
+            className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3"
+          >
             <div className="flex items-center space-x-3">
               <Image
                 src={current.avatar}
@@ -78,7 +143,7 @@ const Feedback = () => {
                 className="rounded-full object-cover"
               />
               <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
-                <div className="flex items-center space-x-3 ">
+                <div className="flex items-center space-x-3">
                   <span>{current.name}</span>
                   <Image
                     src="/images/svg/verify-icon.svg"
@@ -90,7 +155,7 @@ const Feedback = () => {
               </div>
             </div>
             <p className="text-sm text-shadeGrey font-normal leading-[150%]">
-              ORGANIC GROWTH {current.quote}
+              {current.quote}
             </p>
             <div className="flex text-yellow-500 space-x-1">
               {Array.from({ length: current.rating }).map((_, i) => (
@@ -106,7 +171,12 @@ const Feedback = () => {
           </div>
 
           {/* Stats: Projects Delivered */}
-          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+          <div
+            ref={(el) => {
+              cardsRef.current[1] = el;
+            }}
+            className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center"
+          >
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
               {projects}+
             </h3>
@@ -116,7 +186,12 @@ const Feedback = () => {
           </div>
 
           {/* Stats: Trusted Client */}
-          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
+          <div
+            ref={(el) => {
+              cardsRef.current[2] = el;
+            }}
+            className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center"
+          >
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
               {clients}+
             </h3>
