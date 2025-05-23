@@ -2,11 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const testimonials = [
   {
@@ -39,82 +34,92 @@ const testimonials = [
   },
 ];
 
-const FADE_OUT_DURATION = 1; // seconds
-const FADE_IN_DURATION = 1; // seconds
-const INTERVAL = 1000; // ms
+const INTERVAL = 4000; // 4 seconds
+const FADE_DURATION = 1.2; // seconds
 
 const Feedback = () => {
   const [projects, setProjects] = useState(100);
   const [clients, setClients] = useState(500);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [containerAnimated, setContainerAnimated] = useState(false);
+  const [isContentAnimating, setIsContentAnimating] = useState(false);
+  const [shouldFadeIn, setShouldFadeIn] = useState(false);
 
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const testimonialRef = useRef<HTMLDivElement | null>(null);
+  const testimonialCardRef = useRef<HTMLDivElement | null>(null);
+  const projectsRef = useRef<HTMLDivElement | null>(null);
+  const clientsRef = useRef<HTMLDivElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
-  // Animate stats cards on scroll
+  // 1. Animate all containers on mount
   useEffect(() => {
-    cardsRef.current.forEach((card, i) => {
-      if (card) {
-        gsap.from(card, {
-          scrollTrigger: {
-            trigger: card,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-          opacity: 0,
-          y: 30,
-          duration: 0.6,
-          delay: i * 0.2,
-          ease: "power3.out",
-        });
-      }
+    const tl = gsap.timeline({
+      onComplete: () => setContainerAnimated(true),
     });
+    tl.fromTo(
+      [testimonialCardRef.current, projectsRef.current, clientsRef.current],
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        stagger: 0.15,
+        ease: "power3.out",
+      }
+    );
   }, []);
 
-  // Animate testimonial card in on mount and when index changes
+  // 2. Fade in testimonial content only after shouldFadeIn is set (after fade out and content swap)
   useEffect(() => {
-    if (!testimonialRef.current) return;
+    if (!contentRef.current || !shouldFadeIn) return;
     gsap.fromTo(
-      testimonialRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: FADE_IN_DURATION, ease: "power3.out" }
+      contentRef.current,
+      { opacity: 0, y: 80 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: FADE_DURATION,
+        ease: "power3.out",
+        onComplete: () => setShouldFadeIn(false),
+      }
     );
-  }, [currentIndex]);
+  }, [shouldFadeIn, currentIndex]);
 
-  // Auto-rotate testimonials and stats
+  // 3. Auto-rotate testimonial content after container animation
   useEffect(() => {
+    if (!containerAnimated) return;
+
     const statsInterval = setInterval(() => {
       setProjects((prev) => prev + 1);
       setClients((prev) => prev + 2);
     }, INTERVAL);
 
-    const testimonialInterval = setInterval(
-      () => {
-        if (testimonialRef.current && !isAnimating) {
-          setIsAnimating(true);
-          gsap.to(testimonialRef.current, {
-            opacity: 0,
-            y: -30,
-            duration: FADE_OUT_DURATION,
-            ease: "power3.in",
-            onComplete: () => {
-              setCurrentIndex(
-                (prevIndex) => (prevIndex + 1) % testimonials.length
-              );
-              setIsAnimating(false);
-            },
-          });
-        }
-      },
-      INTERVAL + FADE_OUT_DURATION * 2000
-    ); // Wait for fade out before next
+    const testimonialInterval = setInterval(() => {
+      if (contentRef.current && !isContentAnimating) {
+        setIsContentAnimating(true);
+
+        // Fade out and move up
+        gsap.to(contentRef.current, {
+          opacity: 0,
+          y: -80,
+          duration: FADE_DURATION,
+          ease: "power3.in",
+          onComplete: () => {
+            setCurrentIndex((prevIndex) => {
+              // After content is swapped, trigger fade in via state
+              setShouldFadeIn(true);
+              setIsContentAnimating(false);
+              return (prevIndex + 1) % testimonials.length;
+            });
+          },
+        });
+      }
+    }, INTERVAL);
 
     return () => {
       clearInterval(statsInterval);
       clearInterval(testimonialInterval);
     };
-  }, [isAnimating]);
+  }, [isContentAnimating, containerAnimated]);
 
   const current = testimonials[currentIndex];
 
@@ -129,52 +134,52 @@ const Feedback = () => {
       />
       <section className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto">
         <div className="flex justify-between gap-4 xl:gap-0 flex-col lg:flex-row">
-          {/* Testimonial Card with animation */}
+          {/* Testimonial Card with content animation */}
           <div
-            ref={testimonialRef}
+            ref={testimonialCardRef}
             className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3"
           >
-            <div className="flex items-center space-x-3">
-              <Image
-                src={current.avatar}
-                alt={current.name}
-                width={48}
-                height={48}
-                className="rounded-full object-cover"
-              />
-              <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
-                <div className="flex items-center space-x-3">
-                  <span>{current.name}</span>
+            <div ref={contentRef}>
+              <div className="flex items-center space-x-3">
+                <Image
+                  src={current.avatar}
+                  alt={current.name}
+                  width={48}
+                  height={48}
+                  className="rounded-full object-cover"
+                />
+                <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
+                  <div className="flex items-center space-x-3">
+                    <span>{current.name}</span>
+                    <Image
+                      src="/images/svg/verify-icon.svg"
+                      alt="verify-icon"
+                      width={16}
+                      height={16}
+                    />
+                  </div>
+                </div>
+              </div>
+              <p className="text-sm text-shadeGrey font-normal leading-[150%]">
+                {current.quote}
+              </p>
+              <div className="flex text-yellow-500 space-x-1">
+                {Array.from({ length: current.rating }).map((_, i) => (
                   <Image
-                    src="/images/svg/verify-icon.svg"
-                    alt="verify-icon"
+                    key={i}
+                    src="/images/svg/star-icon.svg"
+                    alt="star"
                     width={16}
                     height={16}
                   />
-                </div>
+                ))}
               </div>
-            </div>
-            <p className="text-sm text-shadeGrey font-normal leading-[150%]">
-              {current.quote}
-            </p>
-            <div className="flex text-yellow-500 space-x-1">
-              {Array.from({ length: current.rating }).map((_, i) => (
-                <Image
-                  key={i}
-                  src="/images/svg/star-icon.svg"
-                  alt="star"
-                  width={16}
-                  height={16}
-                />
-              ))}
             </div>
           </div>
 
           {/* Stats: Projects Delivered */}
           <div
-            ref={(el) => {
-              cardsRef.current[1] = el;
-            }}
+            ref={projectsRef}
             className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center"
           >
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
@@ -187,9 +192,7 @@ const Feedback = () => {
 
           {/* Stats: Trusted Client */}
           <div
-            ref={(el) => {
-              cardsRef.current[2] = el;
-            }}
+            ref={clientsRef}
             className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center"
           >
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
