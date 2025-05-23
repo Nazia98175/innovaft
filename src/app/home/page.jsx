@@ -16,8 +16,8 @@ const HomePage = () => {
     <>
       <NavbarPage />
       <TechSection />
-      {/* <TechCard /> */}
-      {/* <WhatWeOffer /> */}
+      <TechCard />
+      <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />
