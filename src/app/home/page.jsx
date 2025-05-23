@@ -1,13 +1,13 @@
 "use client";
-import Footer from "@/components/Common/Footer";
+import Footer from "@/components/common/Footer";
 import NavbarPage from "@/components/common/Navbar";
 import FindUsSection from "@/components/marketing/FindUs";
 import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
 import TechSection from "@/components/marketing/TechSection";
 import WhatWeOffer from "@/components/marketing/WhatWeOffer";
-import FAQSection from "@/components/ui/FAQSection";
-import Feedback from "@/components/ui/Feedback";
+import FAQSection from "@/components/marketing/FAQSection";
+import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/ui/ProjectCarousel";
 
 const HomePage = () => {
