@@ -142,3 +142,27 @@
     transform: scale(0) rotate(360deg);
   }
 }
+
+.animated-border {
+  position: absolute;
+  border-radius: 8px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: borderMove 2s linear infinite;
+  z-index: 5;
+  mask-image: linear-gradient(black 0 0);
+}
+
+@keyframes borderMove {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
