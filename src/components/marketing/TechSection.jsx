@@ -33,7 +33,7 @@ const TechSection = () => {
           go online and grow fast.
         </p>
 
-        <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white px-6 py-3 rounded-full font-semibold transition flex items-center mx-auto hover:scale-105 duration-200">
+        <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white px-6 py-3 rounded-full font-semibold text-[14px] md:text-base lg:text-[22px] transition flex items-center mx-auto hover:scale-105 duration-200">
           Get Started with Innovaft
           <span className="ms-2.5">
             <Image src={arrowVector} alt="arrow" width={14} height={11} />
