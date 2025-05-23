@@ -11,6 +11,7 @@ import Feedback from "@/components/ui/Feedback";
 import ProjectCarousel from "@/components/ui/ProjectCarousel";
 import FAQSection from "@/components/ui/FAQSection";
 import WhyChooseUs from "@/components/marketing/WhyWEChooseUs"
+import FindUsSection from "@/components/marketing/FindUs"
 
 const HomePage = () => {
   return (
@@ -24,6 +25,7 @@ const HomePage = () => {
       <InterestedLearning />
       <FAQSection />
       <WhyChooseUs />
+      <FindUsSection />
       <GetStarted />
       <Footer />
     </>
