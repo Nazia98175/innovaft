@@ -15,13 +15,13 @@ const HomePage = () => {
     <>
       <NavbarPage />
       <TechSection />
-      {/* <TechCard /> */}
+      <TechCard />
       <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />
       <FAQSection />
-      {/* <WhyChooseUs /> */}
+      <WhyChooseUs />
       <FindUsSection />
       <GetStarted />
       <Footer />
