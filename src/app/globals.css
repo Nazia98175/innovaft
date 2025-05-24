@@ -29,6 +29,7 @@
     rgba(0, 191, 255, 0.07) -19.75%,
     rgba(58, 90, 255, 0.07) 41.17%
   );
+  --background-image-hero: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
 
 .primary-button {

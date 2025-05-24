@@ -49,7 +49,7 @@ export default function WhyChooseUs() {
     >
       <div className="max-w-7xl w-full flex flex-col lg:flex-row justify-between gap-16 md:gap-[80px] items-start relative">
         {/* Left Column */}
-        <div className="space-y-6 lg:sticky top-24 max-w-full lg:max-w-[450px]">
+        <div className="space-y-6 lg:sticky top-24 max-w-full lg:max-w-[450px] ">
           <GlowingButton />
           <h2 className="text-3xl sm:text-4xl md:text-[40px] lg:text-[48px] font-semibold leading-[120%]">
             Our success{" "}
