@@ -45,7 +45,7 @@ export default function WhyChooseUs() {
                 {/* Center Vertical Line + Icon */}
                 <div className="hidden lg:flex justify-center relative w-20">
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[92px] z-0">
-                        <Image className="h-full w-[92px]" src={pipe} alt="pipe" />
+                        <Image className="h-[1200px] w-[92px]" src={pipe} alt="pipe" />
                     </div>
                     <motion.div
                         style={{ y }}
