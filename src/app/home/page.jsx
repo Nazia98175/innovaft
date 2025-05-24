@@ -6,6 +6,8 @@ import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
 import TechSection from "@/components/marketing/TechSection";
 import WhatWeOffer from "@/components/marketing/WhatWeOffer";
+import TechCard from "@/components/marketing/TechCard";
+import WhyChooseUs from "@/components/marketing/WhyChooseUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/ui/ProjectCarousel";
