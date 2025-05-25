@@ -1,5 +1,4 @@
 "use client";
-import Footer from "@/components/common/Footer";
 import NavbarPage from "@/components/common/Navbar";
 import FindUsSection from "@/components/marketing/FindUs";
 import GetStarted from "@/components/marketing/GetStarted";
@@ -11,6 +10,7 @@ import WhyChooseUs from "@/components/marketing/WhyChooseUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/ui/ProjectCarousel";
+import Footer from "@/components/Common/Footer";
 
 const HomePage = () => {
   return (
