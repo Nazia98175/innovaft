@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import ModalLayout from "../common/ModalLayout";
 import SubmissionSuccessful from "./SubmissionSuccessful";
 import CommonInput from "./CommonInput";
 import useEarlyAccess from "@/hooks/useEarlyAccess";
 import PrimaryButton from "../common/PrimaryButton";
 import Loader from "../Common/Loader";
+import ModalLayout from "../Common/ModalLayout";
 
 interface GetEarlyAccessPopupProps {
   onSuccess?: () => void;
@@ -90,8 +90,8 @@ const GetEarlyAccessPopup: React.FC<GetEarlyAccessPopupProps> = ({
                   phoneStatus === "invalid"
                     ? "border-red-500"
                     : phoneStatus === "valid"
-                    ? "border-green-500"
-                    : ""
+                      ? "border-green-500"
+                      : ""
                 }`}
                 value={formData.phoneNumber}
                 onChange={handleChange}
