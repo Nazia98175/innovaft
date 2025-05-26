@@ -1,7 +1,13 @@
 import React from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
-import { ContactIcon, EnvelopIcon, NameIcon } from "../Common/App";
+import {
+  AddressIcon,
+  ContactIcon,
+  EnvelopIcon,
+  LocationIcon,
+  NameIcon,
+} from "../Common/App";
 
 const EnrollForm = () => (
   <form className="bg-white max-w-full xl:max-w-[634px] w-full rounded-[12px] shadow-[0px_5.33px_26.67px_0px_#0000001A] p-4 md:p-8 xl:p-4 flex flex-col gap-8">
@@ -28,8 +34,17 @@ const EnrollForm = () => (
         />
       </div>
       {/* Phone */}
-      <div className="flex items-center bg-white max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] col-span-1 sm:col-span-2 h-[85px]">
+      <div className="flex items-center bg-white max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] h-[85px]">
         <ContactIcon />
+        <input
+          className="bg-transparent outline-none flex-1 text-mattBlack placeholder-[#B2B2B2]"
+          placeholder="Enter your Phone No."
+          required
+          type="tel"
+        />
+      </div>
+      <div className="flex items-center bg-white max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] h-[85px]">
+        <AddressIcon />
         <input
           className="bg-transparent outline-none flex-1 text-mattBlack placeholder-[#B2B2B2]"
           placeholder="Enter your Phone No."
