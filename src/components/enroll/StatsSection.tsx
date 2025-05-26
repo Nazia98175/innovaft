@@ -3,7 +3,6 @@ import React from "react";
 import firstframe from "../../../public/images/first-frame.png";
 import secondframe from "../../../public/images/second-frame.png";
 import thirdframe from "../../../public/images/third-frame.png";
-import fourthframe from "../../../public/images/third-frame-2.png";
 
 const StatsSection = () => {
   return (

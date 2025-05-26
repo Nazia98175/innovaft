@@ -1,16 +1,10 @@
 import React from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
-import {
-  AddressIcon,
-  ContactIcon,
-  EnvelopIcon,
-  LocationIcon,
-  NameIcon,
-} from "../Common/App";
+import { ContactIcon, EnvelopIcon, NameIcon } from "../Common/App";
 
 const EnrollForm = () => (
-  <form className="bg-white max-w-full xl:max-w-[634px] w-full rounded-[12px] shadow-[0px_5.33px_26.67px_0px_#0000001A] p-4 md:p-8 xl:p-4 flex flex-col gap-8">
+  <form className="bg-white relative z-10 max-w-full xl:max-w-[634px] w-full rounded-[12px] shadow-[0px_5.33px_26.67px_0px_#0000001A] p-4 md:p-8 xl:p-4 flex flex-col gap-10">
     <RatingStats />
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* Name */}

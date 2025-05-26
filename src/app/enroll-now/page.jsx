@@ -2,7 +2,9 @@
 import EnrollForm from "@/components/enroll/EnrollForm";
 import Header from "@/components/enroll/Header";
 import InfoCard from "@/components/enroll/InfoCard";
+import Image from "next/image";
 import React from "react";
+import enrollbg from "../../../public/images/svg/enroll-now-bg.svg";
 
 const EnrollNow = () => (
   <>
@@ -10,7 +12,13 @@ const EnrollNow = () => (
     <div className="min-h-screen bg-white flex flex-col items-center py-10 mb-40 pr-0 md:pr-4">
       <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-[20px] xl:gap-[100px]">
         <InfoCard />
-        <div className="p-2 md:p-0">
+
+        <div className="p-2 md:p-0 relative">
+          <Image
+            src={enrollbg}
+            alt=""
+            className="z-0 absolute right-0 xl:right-0 2xl:right-10 -bottom-9"
+          />
           <EnrollForm />
         </div>
       </div>
