@@ -9,7 +9,7 @@ import enrollbg from "../../../public/images/svg/enroll-now-bg.svg";
 const EnrollNow = () => (
   <>
     <Header />
-    <div className="min-h-screen bg-white flex flex-col items-center py-10 mb-40 pr-0 md:pr-4">
+    <div className="min-h-screen bg-white flex flex-col items-center py-10 mb-40 pr-0 md:pr-4 font-poppins">
       <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-[20px] xl:gap-[100px]">
         <InfoCard />
 

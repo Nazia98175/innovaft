@@ -34,7 +34,7 @@ const CourseSelect = () => {
               key={course}
               type="button"
               onClick={() => setSelected(course)}
-              className={`flex items-center gap-2 border rounded-[12px] cursor-pointer px-6 py-4 transition max-w-full xl:max-w-[294px] h-[60px] w-full
+              className={`flex items-center gap-2 border rounded-[12px] cursor-pointer px-4 md:px-6 py-4 transition max-w-full xl:max-w-[294px] h-[60px] w-full
                 ${
                   isSelected
                     ? "bg-[#EDF0FF] border-[#EAEAEA] text-primary"
