@@ -40,7 +40,7 @@ const StatsSection = () => {
             <span className="text-[32px] font-semibold">19+</span>
             <p className="text-lg font-medium">Students trained by us</p>
           </div>
-          <div className="max-w-full lg:max-w-[267px] w-full h-[196px] lg:h-[225px] text-center bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-2xl p-0 md:p-[21px] flex flex-col items-center justify-center">
+          <div className="max-w-full lg:max-w-[267px] w-full h-[196px] lg:h-[225px] text-center bg-gradient-to-t from-[#0923AD] to-primary text-white rounded-2xl p-0 md:p-[21px] flex flex-col items-center justify-center">
             <span className="text-[32px] font-semibold">100%</span>
             <p className="text-lg font-medium">satisfied Students</p>
           </div>

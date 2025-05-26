@@ -15,10 +15,10 @@ const Header: React.FC = () => (
     </Link>
 
     {/* Title */}
-    <h1 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-center">
-      Enroll <span className="text-[#3A5AFF]">Now</span>
+    <h1 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-center text-mattBlack">
+      Enroll <span className="text-primary">Now</span>
     </h1>
-    <p className="mt-2 text-gray-500 text-center text-base max-w-xl">
+    <p className="mt-2 text-[#4F4F4F] text-center text-sm md:text-base max-w-xl">
       Learn UI/UX Design, Coding, and Soft Skills from Industry Experts.
     </p>
   </header>

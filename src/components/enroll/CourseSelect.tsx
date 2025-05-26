@@ -37,8 +37,8 @@ const CourseSelect = () => {
               className={`flex items-center gap-2 border rounded-[12px] cursor-pointer px-6 py-4 transition max-w-full xl:max-w-[294px] h-[60px] w-full
                 ${
                   isSelected
-                    ? "bg-[#EDF0FF] border-[#EAEAEA] text-[#3A5AFF]"
-                    : "bg-white border-[#EAEAEA] text-[#151515]"
+                    ? "bg-[#EDF0FF] border-[#EAEAEA] text-primary"
+                    : "bg-white border-[#EAEAEA] text-mattBlack"
                 }
               `}
             >
@@ -56,7 +56,7 @@ const CourseSelect = () => {
         {!showAll && (
           <button
             type="button"
-            className="flex items-center justify-center max-w-full xl:max-w-[294px] cursor-pointer border border-[#E0E7FF] bg-white text-[#3A5AFF] font-semibold rounded-xl py-3 px-4 transition h-[60px]"
+            className="flex items-center justify-center max-w-full xl:max-w-[294px] cursor-pointer border border-[#E0E7FF] bg-white text-primary font-semibold rounded-xl py-3 px-4 transition h-[60px]"
             onClick={() => setShowAll(true)}
           >
             <span className="text-base font-bold">See All</span>

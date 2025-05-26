@@ -29,17 +29,17 @@ const Hero = () => {
 
         {/* Animated Highlight Lines */}
         <div className="inline-block relative">
-          <h1 className="text-[36px] sm:text-[56px] md:text-[70px] lg:text-[84px] font-semibold leading-[100%] text-[#151515] relative">
+          <h1 className="text-[36px] sm:text-[56px] md:text-[70px] lg:text-[84px] font-semibold leading-[100%] text-mattBlack relative">
             Build{" "}
-            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
               Your
             </span>
             <br />
-            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
               Future
             </span>{" "}
             <span className="text-[#151515]">in Tech</span>
-            <span className="absolute left-[22px] sm:left-10 md:left-12 lg:left-16 -top-[24px] sm:-top-[20px] md:-top-[22px] lg:-top-[20px]  text-[#3A5AFF] text-2xl">
+            <span className="absolute left-[22px] sm:left-10 md:left-12 lg:left-16 -top-[24px] sm:-top-[20px] md:-top-[22px] lg:-top-[20px]  text-primary text-2xl">
               <HeadingIcon />
             </span>
           </h1>
@@ -47,7 +47,7 @@ const Hero = () => {
 
         {/* CTA Button */}
         <Link href="/enroll-now">
-          <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] cursor-pointer text-white px-8 py-3 rounded-full font-semibold text-sm sm:text-base md:text-lg transition flex items-center mx-auto hover:scale-105 duration-200">
+          <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-primary cursor-pointer text-white px-8 py-3 rounded-full font-semibold text-sm sm:text-base md:text-lg transition flex items-center mx-auto hover:scale-105 duration-200">
             Book Free Demo
           </button>
         </Link>

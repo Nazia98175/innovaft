@@ -34,17 +34,8 @@ const EnrollForm = () => (
         />
       </div>
       {/* Phone */}
-      <div className="flex items-center bg-white max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] h-[85px]">
+      <div className="flex items-center bg-white max-w-full w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] col-span-1 md:col-span-2 h-[85px]">
         <ContactIcon />
-        <input
-          className="bg-transparent outline-none flex-1 text-mattBlack placeholder-[#B2B2B2]"
-          placeholder="Enter your Phone No."
-          required
-          type="tel"
-        />
-      </div>
-      <div className="flex items-center bg-white max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] h-[85px]">
-        <AddressIcon />
         <input
           className="bg-transparent outline-none flex-1 text-mattBlack placeholder-[#B2B2B2]"
           placeholder="Enter your Phone No."
@@ -60,7 +51,7 @@ const EnrollForm = () => (
     </label> */}
     <button
       type="submit"
-      className="w-full mt-2 h-[56px] cursor-pointer bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white py-3 rounded-full font-semibold text-lg hover:scale-105 transition"
+      className="w-full mt-2 h-[56px] cursor-pointer bg-gradient-to-t from-[#0923AD] to-primary text-white py-3 rounded-full font-semibold text-lg hover:scale-105 transition"
     >
       Submit
     </button>
