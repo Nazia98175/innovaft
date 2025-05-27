@@ -9,7 +9,7 @@ import TechCard from "@/components/marketing/TechCard";
 import WhyChooseUs from "@/components/marketing/WhyChooseUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import Feedback from "@/components/marketing/Feedback";
-import ProjectCarousel from "@/components/ui/ProjectCarousel";
+import ProjectCarousel from "@/components/marketing/ProjectCarousel";
 import Footer from "@/components/Common/Footer";
 
 const HomePage = () => {
