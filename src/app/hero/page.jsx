@@ -9,6 +9,7 @@ import WhyInnovaft from "@/components/enroll/WhyInnovaft";
 import GetStarted from "@/components/marketing/GetStarted";
 import FindUsSection from "@/components/marketing/FindUs";
 import FAQSection from "@/components/marketing/FAQSection";
+import SkillsSection from "@/components/enroll/SkillsSection";
 
 const HeroPage = () => {
   return (
@@ -21,6 +22,7 @@ const HeroPage = () => {
       <EnrollWhatWeOffer />
       <WhyInnovaft />
       <TestimonialsSection />
+      <SkillsSection />
       <FAQSection />
       <FindUsSection />
       <GetStarted />
