@@ -1,7 +1,7 @@
-import React from "react";
-import RatingStats from "./RatingStats";
-import CourseSelect from "./CourseSelect";
-import { ContactIcon, EnvelopIcon, NameIcon } from "../Common/App";
+import React from 'react'
+import RatingStats from './RatingStats'
+import CourseSelect from './CourseSelect'
+import { ContactIcon, EnvelopIcon, NameIcon } from '../common/AppIcons'
 
 const EnrollForm = () => (
   <form className="bg-white relative z-10 max-w-full xl:max-w-[634px] w-full rounded-[12px] shadow-[0px_5.33px_26.67px_0px_#0000001A] p-4 md:p-8 xl:p-4 flex flex-col gap-10">
@@ -50,6 +50,6 @@ const EnrollForm = () => (
       Submit
     </button>
   </form>
-);
+)
 
-export default EnrollForm;
+export default EnrollForm

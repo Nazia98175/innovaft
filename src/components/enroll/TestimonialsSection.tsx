@@ -1,71 +1,71 @@
-"use client";
+'use client'
 
-import React, { useRef, useState } from "react";
-import { gsap } from "gsap";
-import Image from "next/image";
-import { NextChevron, PrevChevron } from "../common/Icons";
-import { QuoteIcon, StarIcon } from "../Common/App";
-import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
+import React, { useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import Image from 'next/image'
+import { NextChevron, PrevChevron } from '../common/Icons'
+import { QuoteIcon, StarIcon } from '../common/AppIcons'
+import testimonialbg from '../../../public/images/svg/testimonial-bg.svg'
 
 const testimonials = [
   {
-    name: "Morish Dhawan",
-    role: "Business Owner",
+    name: 'Morish Dhawan',
+    role: 'Business Owner',
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      'Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.',
+    image: '/images/svg/testimonial-innovaft.svg',
   },
   {
-    name: "Sara Ahmed",
-    role: "Marketing Lead",
+    name: 'Sara Ahmed',
+    role: 'Marketing Lead',
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      'Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.',
+    image: '/images/svg/testimonial-innovaft.svg',
   },
   {
-    name: "John Smith",
-    role: "Developer",
+    name: 'John Smith',
+    role: 'Developer',
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      'Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.',
+    image: '/images/svg/testimonial-innovaft.svg',
   },
-];
+]
 
 // ✅ Add this array for the video thumbnails
 const videoThumbnails = [
-  "/images/testimonial-video-1.png",
-  "/images/testimonial-video-2.png",
-  "/images/testimonial-video-3.png",
-  "/images/testimonial-video-4.png",
-];
+  '/images/testimonial-video-1.png',
+  '/images/testimonial-video-2.png',
+  '/images/testimonial-video-3.png',
+  '/images/testimonial-video-4.png',
+]
 
 const TestimonialsSection: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const quoteRef = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const quoteRef = useRef<HTMLDivElement>(null)
 
   const handleNext = () => {
-    const nextIndex = (currentIndex + 1) % testimonials.length;
-    animateChange(nextIndex);
-  };
+    const nextIndex = (currentIndex + 1) % testimonials.length
+    animateChange(nextIndex)
+  }
 
   const handlePrev = () => {
     const prevIndex =
-      (currentIndex - 1 + testimonials.length) % testimonials.length;
-    animateChange(prevIndex);
-  };
+      (currentIndex - 1 + testimonials.length) % testimonials.length
+    animateChange(prevIndex)
+  }
 
   const animateChange = (newIndex: number) => {
     if (quoteRef.current) {
       gsap.fromTo(
         quoteRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5 }
-      );
+        { opacity: 1, y: 0, duration: 0.5 },
+      )
     }
-    setCurrentIndex(newIndex);
-  };
+    setCurrentIndex(newIndex)
+  }
 
-  const current = testimonials[currentIndex];
+  const current = testimonials[currentIndex]
 
   return (
     <section className="w-full flex justify-center py-16 bg-white">
@@ -173,8 +173,8 @@ const TestimonialsSection: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     currentIndex === 0
-                      ? "bg-white border-primary text-primary"
-                      : "bg-[#3A5AFF] text-white border-transparent"
+                      ? 'bg-white border-primary text-primary'
+                      : 'bg-[#3A5AFF] text-white border-transparent'
                   }
                 `}
               >
@@ -186,8 +186,8 @@ const TestimonialsSection: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     currentIndex === testimonials.length - 1
-                      ? "bg-white border-primary text-primary"
-                      : "bg-[#3A5AFF] text-white border-transparent"
+                      ? 'bg-white border-primary text-primary'
+                      : 'bg-[#3A5AFF] text-white border-transparent'
                   }
                 `}
               >
@@ -200,7 +200,7 @@ const TestimonialsSection: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default TestimonialsSection;
+export default TestimonialsSection

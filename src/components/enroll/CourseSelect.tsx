@@ -1,25 +1,25 @@
-import React, { useState } from "react";
-import { CourseIcon } from "../Common/App";
+import React, { useState } from 'react'
+import { CourseIcon } from '../common/AppIcons'
 
 const mainCourses = [
-  "FRONTEND DEVELOPMENT",
-  "BACKEND DEVELOPMENT",
-  "UI/UX DESIGN",
-  "DATA SCIENCE",
-];
+  'FRONTEND DEVELOPMENT',
+  'BACKEND DEVELOPMENT',
+  'UI/UX DESIGN',
+  'DATA SCIENCE',
+]
 
 const moreCourses = [
-  "MOBILE DEVELOPMENT",
-  "DEVOPS",
-  "CLOUD COMPUTING",
-  "CYBERSECURITY",
-];
+  'MOBILE DEVELOPMENT',
+  'DEVOPS',
+  'CLOUD COMPUTING',
+  'CYBERSECURITY',
+]
 
 const CourseSelect = () => {
-  const [showAll, setShowAll] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false)
+  const [selected, setSelected] = useState<string | null>(null)
 
-  const allCourses = [...mainCourses, ...(showAll ? moreCourses : [])];
+  const allCourses = [...mainCourses, ...(showAll ? moreCourses : [])]
 
   return (
     <div>
@@ -28,7 +28,7 @@ const CourseSelect = () => {
       </label>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {allCourses.map((course) => {
-          const isSelected = selected === course;
+          const isSelected = selected === course
           return (
             <button
               key={course}
@@ -37,21 +37,21 @@ const CourseSelect = () => {
               className={`flex items-center gap-2 border rounded-[12px] cursor-pointer px-4 md:px-6 py-4 transition max-w-full xl:max-w-[294px] h-[60px] w-full
                 ${
                   isSelected
-                    ? "bg-[#EDF0FF] border-[#EAEAEA] text-primary"
-                    : "bg-white border-[#EAEAEA] text-mattBlack"
+                    ? 'bg-[#EDF0FF] border-[#EAEAEA] text-primary'
+                    : 'bg-white border-[#EAEAEA] text-mattBlack'
                 }
               `}
             >
               <span
                 className={`w-10 h-10 flex items-center justify-center rounded-full transition
-                ${isSelected ? "bg-white " : "bg-[#EDF0FF] "}
+                ${isSelected ? 'bg-white ' : 'bg-[#EDF0FF] '}
               `}
               >
                 <CourseIcon />
               </span>
               <span className="text-sm md:text-base font-normal">{course}</span>
             </button>
-          );
+          )
         })}
         {!showAll && (
           <button
@@ -64,7 +64,7 @@ const CourseSelect = () => {
         )}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default CourseSelect;
+export default CourseSelect

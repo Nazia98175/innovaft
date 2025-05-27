@@ -1,5 +1,5 @@
-import React from "react";
-import { EmailIcon, LocationIcon, PhoneIcon } from "../Common/App";
+import React from 'react'
+import { EmailIcon, LocationIcon, PhoneIcon } from '../common/AppIcons'
 
 const ContactDetails = () => (
   <div className="max-w-full bg-white px-2 md:px-4 pt-0 pb-4 md:pb-0 md:pt-8 rounded-br-[20px] flex justify-end items-center">
@@ -18,6 +18,6 @@ const ContactDetails = () => (
       </div>
     </div>
   </div>
-);
+)
 
-export default ContactDetails;
+export default ContactDetails

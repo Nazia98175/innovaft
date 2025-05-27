@@ -1,6 +1,6 @@
-import Link from "next/link";
-import React from "react";
-import { BackArrow } from "../Common/App";
+import Link from 'next/link'
+import React from 'react'
+import { BackArrow } from '../common/AppIcons'
 // import { FiArrowLeft } from "react-icons/fi";
 
 const Header: React.FC = () => (
@@ -22,6 +22,6 @@ const Header: React.FC = () => (
       Learn UI/UX Design, Coding, and Soft Skills from Industry Experts.
     </p>
   </header>
-);
+)
 
-export default Header;
+export default Header

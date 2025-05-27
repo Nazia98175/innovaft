@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react'
 import {
   FacebookIcon,
   InstaIcon,
@@ -7,7 +7,7 @@ import {
   TwitterIcon,
   WhatsappIcon,
   YoutubeIcon,
-} from "../Common/App";
+} from '../common/AppIcons'
 
 const RatingStats = () => (
   <div className="flex flex-col md:flex-row items-start justify-between py-2 gap-4 md:gap-0">
@@ -46,6 +46,6 @@ const RatingStats = () => (
       <TwitterIcon />
     </div>
   </div>
-);
+)
 
-export default RatingStats;
+export default RatingStats

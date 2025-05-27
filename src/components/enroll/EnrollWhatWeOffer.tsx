@@ -1,70 +1,70 @@
-"use client";
-import React, { useEffect, useRef } from "react";
-import { EnrollWeOffer } from "@/components/Helper/TechCardData";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../Common/App";
+'use client'
+import React, { useEffect, useRef } from 'react'
+import { EnrollWeOffer } from '@/components/Helper/TechCardData'
+import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
+import { CssIcon, HtmlIcon, NextIcon, TsIcon } from '../common/AppIcons'
 
 // Register ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger)
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {
   HTML: <HtmlIcon />,
   CSS: <CssIcon />,
-  "Next.js": <NextIcon />,
+  'Next.js': <NextIcon />,
   TypeScript: <TsIcon />,
-};
+}
 
 const EnrollWhatWeOffer: React.FC = () => {
-  const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
+  const cardsRef = useRef<Array<HTMLDivElement | null>>([])
 
   useEffect(() => {
     cardsRef.current.forEach((card, i) => {
-      if (!card) return;
+      if (!card) return
       gsap.from(card, {
         scrollTrigger: {
           trigger: card,
-          start: "top 80%",
-          toggleActions: "play none none none",
+          start: 'top 80%',
+          toggleActions: 'play none none none',
         },
         opacity: 0,
         y: 30,
         duration: 0.6,
         delay: i * 0.2,
-        ease: "power3.out",
-      });
-    });
-  }, []);
+        ease: 'power3.out',
+      })
+    })
+  }, [])
 
   const handleMouseEnter = (index: number) => {
-    const card = cardsRef.current[index];
-    if (!card) return;
+    const card = cardsRef.current[index]
+    if (!card) return
     gsap.to(card, {
       scale: 1.01,
-      boxShadow: "0px 4px 20px rgba(255,255,255,0.15)", // Match WhatWeOffer
+      boxShadow: '0px 4px 20px rgba(255,255,255,0.15)', // Match WhatWeOffer
       duration: 0.3,
-    });
-  };
+    })
+  }
 
   const handleMouseLeave = (index: number) => {
-    const card = cardsRef.current[index];
-    if (!card) return;
+    const card = cardsRef.current[index]
+    if (!card) return
     gsap.to(card, {
       scale: 1,
       boxShadow:
-        "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)", // Reset to original
+        '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)', // Reset to original
       duration: 0.3,
-    });
-  };
+    })
+  }
 
   return (
     <section
       style={{
         backgroundImage: `url("/images/section bg.png")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
       }}
       className="min-h-screen w-full font-poppins"
     >
@@ -81,21 +81,21 @@ const EnrollWhatWeOffer: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {EnrollWeOffer.map((offer, idx) => {
-                const Icon = offer.icon as React.ElementType;
+                const Icon = offer.icon as React.ElementType
                 return (
                   <div
                     key={idx}
                     ref={(el) => {
-                      cardsRef.current[idx] = el;
+                      cardsRef.current[idx] = el
                     }}
                     onMouseEnter={() => handleMouseEnter(idx)}
                     onMouseLeave={() => handleMouseLeave(idx)}
                     className="p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-75"
                     style={{
                       background:
-                        "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                        'radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
                       boxShadow:
-                        "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
+                        '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)',
                     }}
                   >
                     <div className="flex items-start justify-between mb-4">
@@ -105,9 +105,9 @@ const EnrollWhatWeOffer: React.FC = () => {
                       <div
                         style={{
                           background:
-                            "radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                            'radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
                           boxShadow:
-                            "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
+                            '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)',
                         }}
                         className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px] cursor-pointer"
                       >
@@ -146,7 +146,7 @@ const EnrollWhatWeOffer: React.FC = () => {
                       </button>
                     </div>
                   </div>
-                );
+                )
               })}
             </div>
             <div className="flex justify-center">
@@ -158,7 +158,7 @@ const EnrollWhatWeOffer: React.FC = () => {
         </div>
       </section>
     </section>
-  );
-};
+  )
+}
 
-export default EnrollWhatWeOffer;
+export default EnrollWhatWeOffer
