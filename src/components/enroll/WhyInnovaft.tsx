@@ -94,7 +94,7 @@ const WhyInnovaft: React.FC = () => {
         <div className="flex justify-start relative">
           <div
             ref={(el) => addToRefs(el)}
-            className="absolute z-10 max-w-full md:max-w-[427px] w-full h-[283px] transform md:-translate-x-1/2 -bottom-0 md:-bottom-10"
+            className="absolute z-10 max-w-full md:max-w-[427px] w-full h-[283px] transform transform-x-0 md:-translate-x-1/2 -bottom-0 md:-bottom-10"
           >
             <Image
               src={readyflex}
