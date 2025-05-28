@@ -125,7 +125,7 @@ const WhatWeOffer = () => {
           </div>
 
           <div className="flex justify-center ">
-            <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition flex gap-3 items-center cursor-pointer">
+            <button className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer">
               Join Now
               <span><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M7.55328 4.72221L3.71822 1.1L4.88285 0L10.7061 5.50003L4.88285 11L3.71822 9.90001L7.5532 6.27785L1.64929e-05 6.27793L0 4.72229L7.55328 4.72221ZM12.3529 10.9447V0.0552331H14V10.9447H12.3529Z" fill="white" />

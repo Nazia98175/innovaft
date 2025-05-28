@@ -32,6 +32,10 @@
   --background-image-hero: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
 
+.button {
+  @apply bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-full  transition flex items-center hover:scale-105 duration-200 cursor-pointer justify-center;
+}
+
 .primary-button {
   @apply text-white border-primary font-inter hover:bg-transparent hover:text-primary border-2 sm:px-12 px-6 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-primary cursor-pointer duration-300 ease-in-out transition-all h-[50px] lg:h-14 disabled:cursor-not-allowed;
 }
@@ -62,6 +66,10 @@
 .small-title {
   @apply text-base font-poppins leading-[150%];
 }
+
+.input {
+  @apply w-full rounded-lg border border-gray-200 px-4 py-3 text-base outline-none focus:border-blue-500 bg-gray-50;
+}
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -91,6 +99,16 @@
   position: relative;
   z-index: 2;
   transition: color 0.3s ease-in-out;
+}
+
+/* Hide scrollbar - WebKit browsers */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar - Firefox */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none; /* IE 10+ */
 }
 
 /* Fill animation element */
@@ -167,4 +185,3 @@
     background-position: -200% 0;
   }
 }
-  

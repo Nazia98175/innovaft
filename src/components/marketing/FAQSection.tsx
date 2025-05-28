@@ -68,7 +68,7 @@ export default function FAQSection() {
         <div className="relative inline-flex bg-[#EAEAEA] border border-[#EAEAEA]/10 backdrop-blur-[116.3px] rounded-full p-1 max-w-[385px] w-full h-[56px]">
           {/* Sliding background indicator */}
           <div
-            className={`absolute top-1 left-1 h-[44px] w-[calc(50%-8px)] rounded-full transition-all duration-500 ease-in-out bg-[radial-gradient(50%_50%_at_50%_50%,_#0923AD_0%,_#3A5AFF_100%)] z-0
+            className={`absolute top-1 left-1 h-[44px] w-[calc(50%-8px)] button z-0
         ${activeTab === 'Design' ? 'translate-x-full' : 'translate-x-0'}`}
           />
 
@@ -175,7 +175,7 @@ export default function FAQSection() {
       {/* CTA Button */}
       <div className="flex justify-center mt-10">
         <button
-          className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[269px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition duration-200 ease-in-out hover:scale-105 transform-gpu will-change-transform"
+          className=" gap-2 max-w-[269px] w-full h-[55px]  px-6 py-3 font-bold button"
           style={{
             boxShadow: `0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A`,
           }}
