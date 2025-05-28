@@ -1,5 +1,5 @@
 "use client";
-import Footer from "@/components/common/Footer";
+import Footer from "@/components/Common/Footer";
 import NavbarPage from "@/components/common/Navbar";
 import FindUsSection from "@/components/marketing/FindUs";
 import GetStarted from "@/components/marketing/GetStarted";

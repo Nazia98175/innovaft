@@ -64,7 +64,7 @@ export default function FAQSection() {
         </h2>
       </div>
       {/* Tabs */}
-      <div className="flex justify-center mt-8 bg-hero">
+      <div className="flex justify-center mt-8">
         <div className="relative inline-flex bg-[#EAEAEA] border border-[#EAEAEA]/10 backdrop-blur-[116.3px] rounded-full p-1 max-w-[385px] w-full h-[56px]">
           {/* Sliding background indicator */}
           <div
@@ -112,18 +112,16 @@ export default function FAQSection() {
                       {isOpen ? <MinusIcon /> : <PlusIcon />}
                     </span>
                     <h3
-                      className={`font-semibold text-base md:text-lg ${
-                        isOpen ? 'text-gray-900' : 'text-gray-800'
-                      }`}
+                      className={`font-semibold text-base md:text-lg ${isOpen ? 'text-gray-900' : 'text-gray-800'
+                        }`}
                     >
                       {q.question}
                     </h3>
                   </div>
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? 'max-h-40 mt-3' : 'max-h-0'
-                  }`}
+                  className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${isOpen ? 'max-h-40 mt-3' : 'max-h-0'
+                    }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
                     {q.answer}
@@ -153,18 +151,16 @@ export default function FAQSection() {
                       {isOpen ? <MinusIcon /> : <PlusIcon />}
                     </span>
                     <h3
-                      className={`font-semibold text-base md:text-lg ${
-                        isOpen ? 'text-gray-900' : 'text-gray-800'
-                      }`}
+                      className={`font-semibold text-base md:text-lg ${isOpen ? 'text-gray-900' : 'text-gray-800'
+                        }`}
                     >
                       {q.question}
                     </h3>
                   </div>
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? 'max-h-40 mt-3' : 'max-h-0'
-                  }`}
+                  className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${isOpen ? 'max-h-40 mt-3' : 'max-h-0'
+                    }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
                     {q.answer}
