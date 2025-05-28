@@ -99,6 +99,16 @@
   transition: color 0.3s ease-in-out;
 }
 
+/* Hide scrollbar - WebKit browsers */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar - Firefox */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
 /* Fill animation element */
 .water-flow-button .fill-animation {
   position: absolute;

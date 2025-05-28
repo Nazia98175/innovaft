@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import Image from 'next/image'
+import { motion } from "framer-motion";
+import Image from "next/image";
 
 // Import icon components
 // import {
@@ -16,7 +16,7 @@ import Image from 'next/image'
 //   TailwindIcon,
 //   NextjsIcon,
 // } from "@/components/icons";
-import { SkillHtml } from '../common/AppIcons'
+import { SkillHtml } from "../common/AppIcons";
 
 const skills = [
   //   { Component: JsIcon, x: -200, y: -100 },
@@ -29,16 +29,16 @@ const skills = [
   //   { Component: PhotoshopIcon, x: 250, y: 0 },
   //   { Component: TailwindIcon, x: 0, y: -250 },
   //   { Component: NextjsIcon, x: 0, y: 250 },
-]
+];
 
 export default function SkillsSection() {
   return (
     <section
       style={{
         backgroundImage: `url("/images/section bg.png")`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
       className="min-h-screen w-full font-poppins flex justify-center items-center"
     >
@@ -61,18 +61,18 @@ export default function SkillsSection() {
 
           {/* Floating Icons */}
           {skills.map((skill, idx) => {
-            const IconComponent = skill.Component
+            const IconComponent = skill.Component;
             return (
               <motion.div
                 key={idx}
                 className="absolute w-16 h-16 md:w-20 md:h-20 rounded-full border"
                 style={{
-                  top: '50%',
-                  left: '50%',
-                  background: '#FFFFFF0A',
-                  border: '1px solid #EAEAEA1A',
-                  boxShadow: '0px 0px 18px 0px #FFFFFF12',
-                  backdropFilter: 'blur(41.9px)',
+                  top: "50%",
+                  left: "50%",
+                  background: "#FFFFFF0A",
+                  border: "1px solid #EAEAEA1A",
+                  boxShadow: "0px 0px 18px 0px #FFFFFF12",
+                  backdropFilter: "blur(41.9px)",
                 }}
                 initial={{ x: skill.x, y: skill.y }}
                 animate={{
@@ -81,7 +81,7 @@ export default function SkillsSection() {
                 transition={{
                   duration: 3,
                   repeat: Infinity,
-                  ease: 'easeInOut',
+                  ease: "easeInOut",
                   delay: idx * 0.2,
                 }}
               >
@@ -90,17 +90,17 @@ export default function SkillsSection() {
                   className="w-full h-full rounded-full flex justify-center items-center"
                   style={{
                     background:
-                      'linear-gradient(315deg, rgba(254, 254, 254, 0.04) 13.29%, rgba(251, 251, 251, 0.04) 45.11%, rgba(242, 242, 242, 0.04) 69.15%, rgba(231, 231, 231, 0.04) 84%)',
-                    backdropFilter: 'blur(66px)',
+                      "linear-gradient(315deg, rgba(254, 254, 254, 0.04) 13.29%, rgba(251, 251, 251, 0.04) 45.11%, rgba(242, 242, 242, 0.04) 69.15%, rgba(231, 231, 231, 0.04) 84%)",
+                    backdropFilter: "blur(66px)",
                   }}
                 >
                   <IconComponent />
                 </div>
               </motion.div>
-            )
+            );
           })}
         </div>
       </div>
     </section>
-  )
+  );
 }

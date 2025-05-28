@@ -1,13 +1,13 @@
-import Link from 'next/link'
-import React from 'react'
-import { BackArrow } from '../common/AppIcons'
+import Link from "next/link";
+import React from "react";
+import { BackArrow } from "../common/AppIcons";
 // import { FiArrowLeft } from "react-icons/fi";
 
 const Header: React.FC = () => (
   <header className="w-full py-8 flex flex-col items-center relative">
     {/* Back Arrow */}
     <Link
-      href="/hero"
+      href="/learn"
       className="absolute left-6 top-1 w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-100 transition"
       aria-label="Go back"
     >
@@ -22,6 +22,6 @@ const Header: React.FC = () => (
       Learn UI/UX Design, Coding, and Soft Skills from Industry Experts.
     </p>
   </header>
-)
+);
 
-export default Header
+export default Header;

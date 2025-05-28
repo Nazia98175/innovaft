@@ -11,7 +11,7 @@ import FindUsSection from "@/components/marketing/FindUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import SkillsSection from "@/components/enroll/SkillsSection";
 
-const HeroPage = () => {
+const LernPage = () => {
   return (
     <>
       <div className="bg-[#F2F4FF] min-h-screen">
@@ -31,4 +31,4 @@ const HeroPage = () => {
   );
 };
 
-export default HeroPage;
+export default LernPage;
