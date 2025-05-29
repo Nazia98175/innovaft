@@ -22,14 +22,18 @@ const WhyInnovaft: React.FC = () => {
 
   useEffect(() => {
     if (sectionRef.current) {
-      gsap.from(contentRefs.current, {
+      // Set initial state
+      gsap.set(contentRefs.current, { opacity: 0, y: 50 });
+
+      // Animate to visible on scroll
+      gsap.to(contentRefs.current, {
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%", // animation triggers when top of section hits 80% of viewport
+          start: "top 80%",
           toggleActions: "play none none none",
         },
-        y: 50,
-        opacity: 0,
+        y: 0,
+        opacity: 1,
         duration: 1,
         stagger: 0.2,
         ease: "power3.out",
@@ -84,7 +88,7 @@ const WhyInnovaft: React.FC = () => {
             </li>
           </ul>
           <div ref={(el) => addToRefs(el)} className="flex justify-start">
-            <button className="bg-gradient-to-t from-[#0923AD] to-primary cursor-pointer text-white px-8 py-3 rounded-full font-semibold text-sm sm:text-base md:text-lg transition hover:scale-105 duration-200">
+            <button className="bg-gradient-to-t from-[#0923AD] to-primary cursor-pointer text-white px-8 py-4 rounded-full font-semibold text-sm sm:text-base md:text-lg transition hover:scale-105 duration-200">
               Join Our Program
             </button>
           </div>
@@ -94,7 +98,7 @@ const WhyInnovaft: React.FC = () => {
         <div className="flex justify-start relative">
           <div
             ref={(el) => addToRefs(el)}
-            className="absolute z-10 max-w-full md:max-w-[427px] w-full h-[283px] transform transform-x-0 md:-translate-x-1/2 -bottom-0 md:-bottom-10"
+            className="absolute z-10 max-w-full md:max-w-[427px] w-full h-[283px] transform md:-translate-x-1/2 -bottom-0 md:-bottom-10 opacity-0 translate-y-12"
           >
             <Image
               src={readyflex}
@@ -104,7 +108,7 @@ const WhyInnovaft: React.FC = () => {
           </div>
           <div
             ref={(el) => addToRefs(el)}
-            className="max-w-full md:max-w-[437.1px] w-full h-[417.86px] relative z-0 mt-0 md:mt-25"
+            className="max-w-full md:max-w-[437.1px] w-full h-[417.86px] relative z-0 mt-0 md:mt-25 opacity-0 translate-y-12"
           >
             <Image
               src={studentimg}
