@@ -13,15 +13,15 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="relative pt-10">
+    <footer className="relative pt-10 md:pt-24 lg:pt-10">
       <img
         className="absolute top-0 left-0 w-full h-full z-[-1]"
         src="/images/webp/footer-bg.webp"
         alt="footer bg"
       />
-      <div className="max-w-[1140px] mx-auto px-4">
+      <div className="max-w-[1140px] w-full mx-auto px-4">
         {/* Social Icons Row */}
-        <div className="flex justify-center gap-6 md:justify-between items-center">
+        <div className="flex gap-6 justify-center md:justify-between flex-wrap items-center px-4 md:px-0">
           <div className="flex justify-between max-w-[316px] w-full">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
@@ -71,7 +71,7 @@ const Footer = () => {
         </div>
 
         {/* Navigation Links */}
-        <div className="flex justify-between flex-wrap max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-20 pb-10 mx-auto">
+        <div className="flex justify-center md:justify-between gap-8 md:gap-0 flex-wrap max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
           {[
             "Home",
             "Portfolio",
