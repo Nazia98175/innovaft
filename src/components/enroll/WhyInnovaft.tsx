@@ -15,7 +15,7 @@ const WhyInnovaft: React.FC = () => {
           <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Why Choose Us
           </p>
-          <h2 className="text-[36px] md:text-[40px] lg:text-[48px] leading-[120%] font-semibold mb-4 text-mattBlack">
+          <h2 className="heading-title mb-4 text-mattBlack">
             Why Choose <span className="text-primary">Innovaft?</span>
           </h2>
           <p className="text-[#4F4F4F] mb-6 max-w-[611px] w-full text-base font-normal">
