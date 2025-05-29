@@ -24,7 +24,7 @@ const Hero = () => {
 
       {/* Text Content */}
       <div className="max-w-[800px] mx-auto text-center z-10 relative">
-        <p className="text-[#4F4F4F] text-base sm:text-lg font-medium mb-2">
+        <p className="text-mattBlack text-base sm:text-lg font-medium mb-2">
           Learn. Design. Develop.
         </p>
 
