@@ -14,7 +14,7 @@ import SkillsSection from "@/components/enroll/SkillsSection";
 const LernPage = () => {
   return (
     <>
-      <div className="bg-[#F2F4FF] min-h-screen">
+      <div className="bg-[#F2F4FF]">
         <NavbarPage />
         <Hero />
         <StatsSection />
@@ -22,7 +22,7 @@ const LernPage = () => {
       <EnrollWhatWeOffer />
       <WhyInnovaft />
       <TestimonialsSection />
-      <SkillsSection />
+      {/* <SkillsSection /> */}
       <FAQSection />
       <FindUsSection />
       <GetStarted />

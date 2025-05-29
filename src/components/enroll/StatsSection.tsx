@@ -1,13 +1,42 @@
 import Image from "next/image";
-import React from "react";
-import firstframe from "../../../public/images/first-frame.png";
-import secondframe from "../../../public/images/second-frame.png";
-import thirdframe from "../../../public/images/third-frame.png";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+// import firstframe from "../../../public/images/first-frame.png";
+// import secondframe from "../../../public/images/second-frame.png";
+// import thirdframe from "../../../public/images/third-frame.png";
+import learnbg from "../../../public/images/svg/learn-hero-bg.svg";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const StatsSection = () => {
+  const bgRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(bgRef.current, {
+        y: 50,
+        opacity: 0,
+        duration: 2,
+        delay: 0.5, // 👈 add this line for a 0.5 second delay
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bgRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1138px] mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div className="bg-transparent pb-5 md:pb-10 px-4 font-poppins relative overflow-visible z-10 max-w-[1138px] mx-auto">
+      <div ref={bgRef}>
+        <Image src={learnbg} alt="" />
+      </div>
+      {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="flex flex-col sm:flex-row md:flex-col justify-between gap-5">
           <div className="max-w-full lg:max-w-[267px] w-full h-[303px] md:h-[196px] lg:h-[303px] bg-get-started rounded-2xl relative">
             <Image
@@ -58,7 +87,7 @@ const StatsSection = () => {
             <p className="text-lg font-medium">People Joined Us</p>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

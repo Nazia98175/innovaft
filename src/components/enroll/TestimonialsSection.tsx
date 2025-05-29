@@ -5,8 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
-import { QuoteIcon, StarIcon } from "../common/AppIcons";
 import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
+import { QuoteIcon, StarIcon } from "../Common/AppIcons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,33 +41,37 @@ const videoThumbnails = [
   "/images/testimonial-video-4.png",
 ];
 
+// Default visible thumbnails count
+const VISIBLE_THUMBNAILS = 1; // on small screens, show 1 full width
+
 const TestimonialsSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [videoStartIndex, setVideoStartIndex] = useState(0);
+  const [thumbnailWidth, setThumbnailWidth] = useState(300); // default width
+
   const quoteRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const handleNext = () => {
-    const nextIndex = (currentIndex + 1) % testimonials.length;
-    animateChange(nextIndex);
-  };
+  // Update thumbnail width based on window size
+  useEffect(() => {
+    const updateThumbnailWidth = () => {
+      let width;
+      if (window.innerWidth >= 1024) {
+        width = 267;
+      } else if (window.innerWidth >= 768) {
+        width = window.innerWidth - 48; // md screen, full width minus padding
+      } else {
+        width = window.innerWidth - 32; // mobile, full width minus padding
+      }
+      setThumbnailWidth(width);
+    };
 
-  const handlePrev = () => {
-    const prevIndex =
-      (currentIndex - 1 + testimonials.length) % testimonials.length;
-    animateChange(prevIndex);
-  };
+    updateThumbnailWidth();
+    window.addEventListener("resize", updateThumbnailWidth);
+    return () => window.removeEventListener("resize", updateThumbnailWidth);
+  }, []);
 
-  const animateChange = (newIndex: number) => {
-    if (quoteRef.current) {
-      gsap.fromTo(
-        quoteRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.5 }
-      );
-    }
-    setCurrentIndex(newIndex);
-  };
-
+  // GSAP animations
   useEffect(() => {
     if (!sectionRef.current) return;
 
@@ -93,6 +97,40 @@ const TestimonialsSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleNext = () => {
+    const nextIndex = (currentIndex + 1) % testimonials.length;
+    animateChange(nextIndex);
+  };
+
+  const handlePrev = () => {
+    const prevIndex =
+      (currentIndex - 1 + testimonials.length) % testimonials.length;
+    animateChange(prevIndex);
+  };
+
+  const animateChange = (newIndex: number) => {
+    if (quoteRef.current) {
+      gsap.fromTo(
+        quoteRef.current,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5 }
+      );
+    }
+    setCurrentIndex(newIndex);
+  };
+
+  const videoNext = () => {
+    if (videoStartIndex + VISIBLE_THUMBNAILS < videoThumbnails.length) {
+      setVideoStartIndex(videoStartIndex + 1);
+    }
+  };
+
+  const videoPrev = () => {
+    if (videoStartIndex > 0) {
+      setVideoStartIndex(videoStartIndex - 1);
+    }
+  };
+
   const current = testimonials[currentIndex];
 
   return (
@@ -102,7 +140,7 @@ const TestimonialsSection: React.FC = () => {
       style={{ position: "relative" }}
     >
       <div
-        className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden hide-scrollbar"
+        className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden"
         style={{ position: "relative", willChange: "transform" }}
       >
         {/* Top section */}
@@ -116,25 +154,64 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Video thumbnails */}
-        <div className="flex flex-col lg:flex-row justify-between gap-4 xl:gap-0 overflow-x-auto mb-8">
-          {videoThumbnails.map((src, idx) => (
-            <div
-              key={idx}
-              className="video-thumb relative max-w-full lg:max-w-[267px] w-full aspect-[9/16] h-[800px] lg:h-[475px] bg-transparent overflow-hidden rounded-[20px] group cursor-pointer"
-            >
-              <Image
-                src={src}
-                alt={`Video thumbnail ${idx + 1}`}
-                fill
-                className="object-cover group-hover:scale-105 transition cursor-pointer"
-                sizes="(max-width: 768px) 100vw, 267px"
-              />
-            </div>
-          ))}
+        <div className="relative w-full overflow-hidden mb-6">
+          <div
+            className="flex transition-transform duration-300"
+            style={{
+              transform: `translateX(-${videoStartIndex * (thumbnailWidth + 16)}px)`,
+              gap: "16px",
+            }}
+          >
+            {videoThumbnails.map((src, idx) => (
+              <div
+                key={idx}
+                className="video-thumb relative flex-shrink-0"
+                style={{
+                  width: `${thumbnailWidth}px`,
+                  aspectRatio: "9/16",
+                  borderRadius: "20px",
+                  overflow: "hidden",
+                  cursor: "pointer",
+                }}
+              >
+                <Image
+                  src={src}
+                  alt={`Video thumbnail ${idx + 1}`}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="100vw"
+                />
+              </div>
+            ))}
+          </div>
+
+          <button
+            onClick={videoPrev}
+            disabled={videoStartIndex === 0}
+            className={`absolute left-2 top-1/2 transform -translate-y-1/2 p-2 rounded-full bg-white shadow hover:bg-gray-100 transition ${
+              videoStartIndex === 0 ? "opacity-50 cursor-not-allowed" : ""
+            }`}
+          >
+            <PrevChevron isWhite={false} />
+          </button>
+
+          <button
+            onClick={videoNext}
+            disabled={
+              videoStartIndex + VISIBLE_THUMBNAILS >= videoThumbnails.length
+            }
+            className={`absolute right-2 top-1/2 transform -translate-y-1/2 p-2 rounded-full bg-white shadow hover:bg-gray-100 transition ${
+              videoStartIndex + VISIBLE_THUMBNAILS >= videoThumbnails.length
+                ? "opacity-50 cursor-not-allowed"
+                : ""
+            }`}
+          >
+            <NextChevron isWhite={false} />
+          </button>
         </div>
 
         {/* Bottom testimonial box */}
-        <div className="testimonial-box bg-white rounded-[40px] p-5 md:p-6 lg:p-10 h-auto lg:h-[380px] max-w-[1140px] w-full border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+        <div className="testimonial-box bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] max-w-[1140px] w-full border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
           <Image
             src={testimonialbg}
             alt=""

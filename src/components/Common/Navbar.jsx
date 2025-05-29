@@ -25,7 +25,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="flex items-center justify-between py-4 px-6 relative z-50 bg-transparent">
+      <div className="flex items-center justify-between py-4 px-4  md:px-6 relative z-50 bg-transparent">
         {/* Logo */}
         <div className="cursor-pointer">
           <Image
@@ -49,17 +49,11 @@ const Navbar = () => {
         </div>
 
         {/* Join Now Button */}
-        <div className="w-[186px] h-[55px] bg-[#3555F4] text-white sm:flex items-center rounded-[67px] justify-center relative z-10 hidden ">
-          <Image
-            className="absolute z-[-1] top-0 left-0 w-full h-full object-cover"
-            src={noise}
-            alt="noise"
-          />
-          <Link href={"/"}>Join Now</Link>
-          <span className="ms-2.5">
-            <Image src={arrowVector} alt="arrow" width={14} height={11} />
-          </span>
-        </div>
+        <Link href="/enroll-now">
+          <button className="bg-gradient-to-t px-8 py-4 from-[#0923AD] to-primary text-sm md:text-base font-bold text-white lg:flex items-center rounded-full justify-center cursor-pointer relative z-10 hidden transition hover:scale-105 duration-200">
+            Join Now
+          </button>
+        </Link>
 
         {/* Hamburger Button */}
         <div
@@ -94,17 +88,11 @@ const Navbar = () => {
             </Link>
           ))}
 
-          <div className="w-[186px] h-[55px] bg-[#3555F4] text-white flex items-center rounded-[67px] justify-center relative z-10 sm:hidden ">
-            <Image
-              className="absolute z-[-1] top-0 left-0 w-full h-full object-cover"
-              src={noise}
-              alt="noise"
-            />
-            <Link href={"/"}>Join Now</Link>
-            <span className="ms-2.5">
-              <Image src={arrowVector} alt="arrow" width={14} height={11} />
-            </span>
-          </div>
+          <Link href="/enroll-now">
+            <button className="bg-gradient-to-t px-8 py-4 from-[#0923AD] to-primary text-sm md:text-base font-bold text-white flex items-center rounded-full justify-center cursor-pointer relative z-10 lg:hidden transition hover:scale-105 duration-200">
+              Join Now
+            </button>
+          </Link>
         </div>
       )}
     </>
