@@ -1,6 +1,6 @@
 "use client";
-import NavbarPage from "@/components/common/Navbar";
-import FindUsSection from "@/components/marketing/FindUs";
+import Navbar from "@/components/common/Navbar";
+import FindUs from "@/components/marketing/FindUs";
 import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
 import TechSection from "@/components/marketing/TechSection";
@@ -15,16 +15,16 @@ import Footer from "@/components/common/Footer";
 const HomePage = () => {
   return (
     <>
-      <NavbarPage />
+      <Navbar />
       <TechSection />
-      <TechCard />
+      {/* <TechCard /> */}
       <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />
       <FAQSection />
       <WhyChooseUs />
-      <FindUsSection />
+      <FindUs />
       <GetStarted />
       <Footer />
     </>

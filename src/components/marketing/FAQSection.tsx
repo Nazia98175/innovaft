@@ -5,62 +5,62 @@ import CommonButton from "../common/CommonButton";
 
 const developmentQuestions = [
   {
-    question: "How long until we deliver your first blog post?",
+    question: 'How long until we deliver your first blog post?',
     answer:
-      "Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.",
+      'Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.',
   },
   {
-    question: "How do we ensure code quality?",
-    answer: "We use PR reviews, automated tests, and CI/CD pipelines.",
+    question: 'How do we ensure code quality?',
+    answer: 'We use PR reviews, automated tests, and CI/CD pipelines.',
   },
   {
-    question: "What technologies do we use?",
-    answer: "React, Next.js, Tailwind CSS, and more.",
+    question: 'What technologies do we use?',
+    answer: 'React, Next.js, Tailwind CSS, and more.',
   },
   {
-    question: "Can I suggest features?",
-    answer: "Absolutely! We encourage your feedback during development.",
+    question: 'Can I suggest features?',
+    answer: 'Absolutely! We encourage your feedback during development.',
   },
-];
+]
 
 const designQuestions = [
   {
-    question: "What is the process for design?",
+    question: 'What is the process for design?',
     answer:
-      "We start with wireframes, then move to high-fidelity UI designs based on your feedback.",
+      'We start with wireframes, then move to high-fidelity UI designs based on your feedback.',
   },
   {
-    question: "Can I request design revisions?",
-    answer: "Yes, you’re allowed multiple rounds of revision.",
+    question: 'Can I request design revisions?',
+    answer: 'Yes, you’re allowed multiple rounds of revision.',
   },
   {
-    question: "Do you follow design systems?",
-    answer: "We align with Material, Apple HIG, or custom systems.",
+    question: 'Do you follow design systems?',
+    answer: 'We align with Material, Apple HIG, or custom systems.',
   },
   {
-    question: "What design tools do you use?",
-    answer: "Figma, Adobe XD, Illustrator depending on the project.",
+    question: 'What design tools do you use?',
+    answer: 'Figma, Adobe XD, Illustrator depending on the project.',
   },
-];
+]
 
 export default function FAQSection() {
-  const [activeTab, setActiveTab] = useState<"Development" | "Design">(
-    "Development"
-  );
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [activeTab, setActiveTab] = useState<'Development' | 'Design'>(
+    'Development',
+  )
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   const questions =
-    activeTab === "Development" ? developmentQuestions : designQuestions;
+    activeTab === 'Development' ? developmentQuestions : designQuestions
 
   return (
     <div className="py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
       <div className="text-center max-w-[534px] w-full mx-auto">
         <p className="text-center text-[#3A5AFF] text-lg font-medium">FAQ's</p>
         <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
-          Frequently{" "}
+          Frequently{' '}
           <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
             Asked
-          </span>{" "}
+          </span>{' '}
           Questions
         </h2>
       </div>
@@ -70,24 +70,24 @@ export default function FAQSection() {
           {/* Sliding background indicator */}
           <div
             className={`absolute top-1 left-1 h-[44px] w-[calc(50%-8px)] rounded-full transition-all duration-500 ease-in-out bg-[radial-gradient(50%_50%_at_50%_50%,_#0923AD_0%,_#3A5AFF_100%)] z-0
-        ${activeTab === "Design" ? "translate-x-full" : "translate-x-0"}`}
+        ${activeTab === 'Design' ? 'translate-x-full' : 'translate-x-0'}`}
           />
 
-          {(["Development", "Design"] as const).map((tab) => {
-            const isActive = activeTab === tab;
+          {(['Development', 'Design'] as const).map((tab) => {
+            const isActive = activeTab === tab
             return (
               <button
                 key={tab}
                 onClick={() => {
-                  setActiveTab(tab);
-                  setOpenIndex(null);
+                  setActiveTab(tab)
+                  setOpenIndex(null)
                 }}
                 className={`relative z-10 px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 ease-in-out transform cursor-pointer max-w-[210px] w-full 
-            ${isActive ? "text-white" : "text-[#B2B2B2]"}`}
+            ${isActive ? 'text-white' : 'text-[#B2B2B2]'}`}
               >
                 {tab}
               </button>
-            );
+            )
           })}
         </div>
       </div>
@@ -98,7 +98,7 @@ export default function FAQSection() {
         {/* Left Column (2 Cards) */}
         <div className="flex flex-col gap-6 w-full md:w-1/2">
           {questions.slice(0, 2).map((q, index) => {
-            const isOpen = openIndex === index;
+            const isOpen = openIndex === index
             return (
               <div
                 key={index}
@@ -114,7 +114,7 @@ export default function FAQSection() {
                     </span>
                     <h3
                       className={`font-semibold text-base md:text-lg ${
-                        isOpen ? "text-gray-900" : "text-gray-800"
+                        isOpen ? 'text-gray-900' : 'text-gray-800'
                       }`}
                     >
                       {q.question}
@@ -123,7 +123,7 @@ export default function FAQSection() {
                 </button>
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? "max-h-40 mt-3" : "max-h-0"
+                    isOpen ? 'max-h-40 mt-3' : 'max-h-0'
                   }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
@@ -131,15 +131,15 @@ export default function FAQSection() {
                   </p>
                 </div>
               </div>
-            );
+            )
           })}
         </div>
 
         {/* Right Column (3 Cards) */}
         <div className="flex flex-col gap-6 w-full md:w-1/2">
           {questions.slice(1).map((q, index) => {
-            const realIndex = index + 2; // adjust index for openIndex
-            const isOpen = openIndex === realIndex;
+            const realIndex = index + 2 // adjust index for openIndex
+            const isOpen = openIndex === realIndex
             return (
               <div
                 key={realIndex}
@@ -155,7 +155,7 @@ export default function FAQSection() {
                     </span>
                     <h3
                       className={`font-semibold text-base md:text-lg ${
-                        isOpen ? "text-gray-900" : "text-gray-800"
+                        isOpen ? 'text-gray-900' : 'text-gray-800'
                       }`}
                     >
                       {q.question}
@@ -164,7 +164,7 @@ export default function FAQSection() {
                 </button>
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? "max-h-40 mt-3" : "max-h-0"
+                    isOpen ? 'max-h-40 mt-3' : 'max-h-0'
                   }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
@@ -172,7 +172,7 @@ export default function FAQSection() {
                   </p>
                 </div>
               </div>
-            );
+            )
           })}
         </div>
       </div>
@@ -182,5 +182,5 @@ export default function FAQSection() {
         <CommonButton text="Ask More Questions" />
       </div>
     </div>
-  );
+  )
 }

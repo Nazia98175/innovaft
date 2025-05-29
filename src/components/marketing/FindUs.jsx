@@ -2,10 +2,10 @@ import Image from "next/image";
 import { FBIcon, InstaIcon, UtubeIcon, XIcon } from "../common/Icons";
 import time from "../../../public/images/time.png"
 
-export default function FindUsSection() {
+export default function FindUs() {
     return (
         <section className="bg-white py-7 px-4 sm:px-8 md:px-16 lg:my-[80px] sm:my-[100px] md:my-[120px]">
-            <div className="max-w-7xl flex flex-col lg:flex-row gap-6">
+            <div className="max-w-7xl flex flex-col lg:flex-row gap-6 mx-auto">
                 {/* Left Content */}
                 <div className="w-full lg:w-1/2">
                     <div className="text-[#3A5AFF] font-medium text-base sm:text-[18px] leading-[100%]">Our Office</div>

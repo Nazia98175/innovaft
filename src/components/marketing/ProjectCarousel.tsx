@@ -89,7 +89,7 @@ const ProjectCarousel = () => {
             </p>
           </div>
           <button
-            className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition duration-200 ease-in-out hover:scale-105 transform-gpu will-change-transform"
+            className=" gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3  font-bold button"
             style={{
               boxShadow:
                 "0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A",

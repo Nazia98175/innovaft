@@ -36,7 +36,7 @@ const InterestedLearning = () => {
             <span>Get internship + certification</span>
           </li>
         </ul>
-        <button className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px] bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white px-6 py-3 rounded-full font-semibold transition flex items-center hover:scale-105 duration-200">
+        <button className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button">
           Join Our Course
         </button>
       </div>
