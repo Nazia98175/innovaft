@@ -9,10 +9,10 @@ import CommonButton from "../common/CommonButton";
 const WhyInnovaft: React.FC = () => {
   return (
     <section className="w-full flex justify-center py-24 bg-white overflow-hidden">
-      <div className="max-w-[1175px] w-full px-4 flex flex-col-reverse md:flex-row justify-between">
+      <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">
-          <p className="text-sm text-primary font-semibold mb-2">
+          <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Why Choose Us
           </p>
           <h2 className="text-[36px] md:text-[40px] lg:text-[48px] leading-[120%] font-semibold mb-4 text-mattBlack">
@@ -45,18 +45,18 @@ const WhyInnovaft: React.FC = () => {
 
         {/* Right content */}
         <div className="flex justify-start relative overflow-visible">
-          <div className="absolute z-10 max-w-full md:max-w-[427px] w-full h-[283px] translate-0 md:-translate-x-1/2 -bottom-0 md:-bottom-10 translate-y-12">
+          <div className="absolute z-10 max-w-full md:max-w-[427px] hidden md:block w-full h-[283px] translate-0 md:-translate-x-1/2 -bottom-0 md:-bottom-10 translate-y-4 md:translate-y-12">
             <Image
               src={readyflex}
               alt="Ready to Flex"
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="max-w-full md:max-w-[437.1px] w-full h-[417.86px] relative z-0 mt-0 md:mt-25">
+          <div className="max-w-full md:max-w-[437.1px] w-full h-auto md:h-[417.86px] relative z-0 mt-0 md:mt-25 ">
             <Image
               src={studentimg}
               alt="Student"
-              className="w-full h-full object-contain"
+              className="w-full h-fit md:h-full object-contain"
             />
           </div>
         </div>

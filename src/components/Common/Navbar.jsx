@@ -92,7 +92,7 @@ const Navbar = () => {
               key={text}
               href="#"
               onClick={() => setIsOpen(false)}
-              className="w-full py-4 text-lg font-medium text-[#333] hover:text-primary transition duration-200 border-b border-[#4F4F4F]/40"
+              className="w-full py-4 text-lg font-medium text-[#333] hover:text-primary transition duration-200 border-b border-[#B2B2B2]/40"
             >
               {text}
             </Link>

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
 import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
 import { QuoteIcon, StarIcon } from "../common/AppIcons";
+import VideoCarousel from "./VideoCarousel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,30 +73,30 @@ const TestimonialsSection: React.FC = () => {
   }, []);
 
   // GSAP animations
-  useEffect(() => {
-    if (!sectionRef.current) return;
+  // useEffect(() => {
+  //   if (!sectionRef.current) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".testimonial-animate, .video-thumb, .testimonial-box",
-        { opacity: 0, y: -40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.2,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-    }, sectionRef);
+  //   const ctx = gsap.context(() => {
+  //     gsap.fromTo(
+  //       ".testimonial-animate, .video-thumb, .testimonial-box",
+  //       { opacity: 0, y: -40 },
+  //       {
+  //         opacity: 1,
+  //         y: 0,
+  //         duration: 0.8,
+  //         ease: "power3.out",
+  //         stagger: 0.2,
+  //         scrollTrigger: {
+  //           trigger: sectionRef.current,
+  //           start: "top 85%",
+  //           toggleActions: "play none none none",
+  //         },
+  //       }
+  //     );
+  //   }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+  //   return () => ctx.revert();
+  // }, []);
 
   const handleNext = () => {
     const nextIndex = (currentIndex + 1) % testimonials.length;
@@ -145,69 +146,17 @@ const TestimonialsSection: React.FC = () => {
       >
         {/* Top section */}
         <div className="text-center mb-8 testimonial-animate">
-          <p className="text-sm text-blue-500 font-semibold mb-2">
+          <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Testimonials
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            What Our <span className="text-blue-600">Students Say</span>
+          <h2 className="text-[36px] md:text-[40px] lg:text-[48px] leading-[120%] font-semibold mb-4 text-mattBlack">
+            What Our <span className="text-primary">Students Say</span>
           </h2>
         </div>
 
-        {/* Video thumbnails */}
-        <div className="relative w-full overflow-hidden mb-6">
-          <div
-            className="flex transition-transform duration-300"
-            style={{
-              transform: `translateX(-${videoStartIndex * (thumbnailWidth + 16)}px)`,
-              gap: "16px",
-            }}
-          >
-            {videoThumbnails.map((src, idx) => (
-              <div
-                key={idx}
-                className="video-thumb relative flex-shrink-0"
-                style={{
-                  width: `${thumbnailWidth}px`,
-                  aspectRatio: "9/16",
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                  cursor: "pointer",
-                }}
-              >
-                <Image
-                  src={src}
-                  alt={`Video thumbnail ${idx + 1}`}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  sizes="100vw"
-                />
-              </div>
-            ))}
-          </div>
-
-          <button
-            onClick={videoPrev}
-            disabled={videoStartIndex === 0}
-            className={`absolute left-2 top-1/2 transform -translate-y-1/2 p-2 rounded-full bg-white shadow hover:bg-gray-100 transition ${
-              videoStartIndex === 0 ? "opacity-50 cursor-not-allowed" : ""
-            }`}
-          >
-            <PrevChevron isWhite={false} />
-          </button>
-
-          <button
-            onClick={videoNext}
-            disabled={
-              videoStartIndex + VISIBLE_THUMBNAILS >= videoThumbnails.length
-            }
-            className={`absolute right-2 top-1/2 transform -translate-y-1/2 p-2 rounded-full bg-white shadow hover:bg-gray-100 transition ${
-              videoStartIndex + VISIBLE_THUMBNAILS >= videoThumbnails.length
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-            }`}
-          >
-            <NextChevron isWhite={false} />
-          </button>
+        {/* Video Carousel */}
+        <div className="mb-6">
+          <VideoCarousel />
         </div>
 
         {/* Bottom testimonial box */}
