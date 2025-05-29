@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
 import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
-import { QuoteIcon, StarIcon } from "../Common/AppIcons";
+import { QuoteIcon, StarIcon } from "../common/AppIcons";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -4,6 +4,7 @@ import { EnrollWeOffer } from "@/components/Helper/TechCardData";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
+import CommonButton from "../common/CommonButton";
 
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
@@ -66,7 +67,7 @@ const EnrollWhatWeOffer: React.FC = () => {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
-      className="min-h-screen w-full font-poppins"
+      className="w-full font-poppins"
     >
       <section className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="w-full text-white px-0 md:px-4">
@@ -152,9 +153,11 @@ const EnrollWhatWeOffer: React.FC = () => {
               })}
             </div>
             <div className="flex justify-center">
-              <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-primary cursor-pointer text-white px-8 py-4 rounded-full font-semibold text-sm sm:text-base md:text-lg transition flex items-center mx-auto hover:scale-105 duration-200">
-                View More
-              </button>
+              <CommonButton
+                text="View More"
+                className="mt-6 sm:mt-8"
+                noShadow
+              />
             </div>
           </div>
         </div>

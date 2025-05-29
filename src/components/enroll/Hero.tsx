@@ -4,7 +4,8 @@ import arrowVector from "../../../public/images/arrow vector.png";
 import leftellipse from "../../../public/images/hero-left-ellipse.png";
 import rightellipse from "../../../public/images/hero-right-ellipse.png";
 import Link from "next/link";
-import { HeadingIcon } from "../Common/AppIcons";
+import { HeadingIcon } from "../common/AppIcons";
+import CommonButton from "../common/CommonButton";
 
 const Hero = () => {
   return (
@@ -47,9 +48,10 @@ const Hero = () => {
 
         {/* CTA Button */}
         <Link href="/enroll-now">
-          <button className="mt-6 sm:mt-8 bg-gradient-to-t from-[#0923AD] to-primary cursor-pointer text-white px-8 py-4 rounded-full font-bold text-sm md:text-base transition flex items-center mx-auto hover:scale-105 duration-300">
-            Book Free Demo
-          </button>
+          <CommonButton
+            text="Book Free Demo"
+            className="mx-auto mt-6 sm:mt-8"
+          />
         </Link>
       </div>
     </section>

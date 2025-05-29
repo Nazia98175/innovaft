@@ -3,21 +3,14 @@ import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import logo from "../../../public/images/logo.png";
-import arrowVector from "../../../public/images/arrow vector.png";
-import noise from "../../../public/images/noise.png";
+import CommonButton from "./CommonButton";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Toggle body overflow when menu is open
+  // Prevent body scroll when menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add("overflow-hidden");
-    } else {
-      document.body.classList.remove("overflow-hidden");
-    }
-
-    // Cleanup on unmount
+    document.body.classList.toggle("overflow-hidden", isOpen);
     return () => {
       document.body.classList.remove("overflow-hidden");
     };
@@ -25,7 +18,8 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="flex items-center justify-between py-4 px-4  md:px-6 relative z-50 bg-transparent">
+      {/* Top Navbar */}
+      <div className="flex items-center justify-between py-4 px-4 md:px-6 relative z-50 bg-transparent">
         {/* Logo */}
         <div className="cursor-pointer">
           <Image
@@ -35,66 +29,82 @@ const Navbar = () => {
           />
         </div>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <div className="gap-7 items-center hidden lg:flex">
           {["Home", "About", "Services", "Portfolio", "Blogs"].map((text) => (
             <Link
               key={text}
-              className="font-normal text-[16px] text-[#4F4F4F]"
-              href={"#"}
+              className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200"
+              href="#"
             >
               {text}
             </Link>
           ))}
         </div>
 
-        {/* Join Now Button */}
+        {/* Join Now Button (Desktop Only) */}
         <Link href="/enroll-now">
-          <button className="bg-gradient-to-t px-8 py-4 from-[#0923AD] to-primary text-sm md:text-base font-bold text-white lg:flex items-center rounded-full justify-center cursor-pointer relative z-10 hidden transition hover:scale-105 duration-200">
-            Join Now
-          </button>
+          <CommonButton
+            text="Join Now"
+            className="lg:flex hidden text-center"
+          />
         </Link>
 
         {/* Hamburger Button */}
         <div
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden z-50 cursor-pointer"
+          className="lg:hidden z-50 cursor-pointer flex items-center justify-center h-12 w-12"
+          role="button"
+          tabIndex={0}
         >
-          {isOpen ? (
-            // Close icon
-            <div className="text-2xl font-bold text-black">×</div>
-          ) : (
-            // Hamburger icon
-            <div className="flex flex-col gap-[4px]">
-              <span className="w-6 h-[2px] bg-black"></span>
-              <span className="w-6 h-[2px] bg-black"></span>
-              <span className="w-6 h-[2px] bg-black"></span>
-            </div>
-          )}
+          <div className="relative w-6 h-6">
+            {/* Top Line */}
+            <span
+              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
+                isOpen ? "rotate-45 top-1/2" : "top-[6px]"
+              }`}
+            />
+            {/* Middle Line */}
+            <span
+              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
+                isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
+              }`}
+            />
+            {/* Bottom Line */}
+            <span
+              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
+                isOpen ? "-rotate-45 top-1/2" : "top-[18px]"
+              }`}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <div className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-6 min-h-screen">
+      {/* Full-Screen Slide-in Menu */}
+      <div
+        className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex flex-col items-start justify-start pt-24 px-6 gap-0 text-left min-h-screen">
           {["Home", "About", "Services", "Portfolio", "Blogs"].map((text) => (
             <Link
               key={text}
-              className="text-xl font-semibold text-[#4F4F4F]"
-              href={"#"}
+              href="#"
               onClick={() => setIsOpen(false)}
+              className="w-full py-4 text-lg font-medium text-[#333] hover:text-primary transition duration-200 border-b border-[#4F4F4F]/40"
             >
               {text}
             </Link>
           ))}
 
-          <Link href="/enroll-now">
-            <button className="bg-gradient-to-t px-8 py-4 from-[#0923AD] to-primary text-sm md:text-base font-bold text-white flex items-center rounded-full justify-center cursor-pointer relative z-10 lg:hidden transition hover:scale-105 duration-200">
-              Join Now
-            </button>
-          </Link>
+          <div className="w-full flex justify-end mt-6">
+            <Link href="/enroll-now" onClick={() => setIsOpen(false)}>
+              <CommonButton text="Join Now" />
+            </Link>
+          </div>
         </div>
-      )}
+      </div>
     </>
   );
 };

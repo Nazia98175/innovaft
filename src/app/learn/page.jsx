@@ -1,5 +1,5 @@
 "use client";
-import Footer from "@/components/Common/Footer";
+import Footer from "@/components/common/Footer";
 import NavbarPage from "@/components/common/Navbar";
 import EnrollWhatWeOffer from "@/components/enroll/EnrollWhatWeOffer";
 import Hero from "@/components/enroll/Hero";
