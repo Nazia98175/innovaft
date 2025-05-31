@@ -1,27 +1,30 @@
 "use client";
-import React from "react";
-import NavbarPage from "@/components/common/Navbar";
-import TechSection from "@/components/marketing/TechSection";
-import TechCard from "@/components/marketing/TechCard";
-import WhatWeOffer from "@/components/marketing/WhatWeOffer";
+import Navbar from "@/components/common/Navbar";
+import FindUs from "@/components/marketing/FindUs";
 import GetStarted from "@/components/marketing/GetStarted";
 import InterestedLearning from "@/components/marketing/InterestedLearning";
-import Feedback from "@/components/ui/Feedback";
-import ProjectCarousel from "@/components/ui/ProjectCarousel";
-import FAQSection from "@/components/ui/FAQSection";
+import WhatWeOffer from "@/components/marketing/WhatWeOffer";
+import TechCard from "@/components/marketing/TechCard";
+import WhyChooseUs from "@/components/marketing/WhyChooseUs";
+import FAQSection from "@/components/marketing/FAQSection";
+import Feedback from "@/components/marketing/Feedback";
+import ProjectCarousel from "@/components/marketing/ProjectCarousel";
 import Footer from "@/components/Common/Footer";
+import TechSection from "@/components/marketing/TechSection";
 
 const HomePage = () => {
   return (
     <>
-      <NavbarPage />
+      <Navbar />
       <TechSection />
-      <TechCard />
+      {/* <TechCard /> */}
       <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />
       <FAQSection />
+      <WhyChooseUs />
+      <FindUs />
       <GetStarted />
       <Footer />
     </>

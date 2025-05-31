@@ -1,43 +1,42 @@
-import './globals.css'
-import Script from 'next/script'
-import { Metadata } from 'next'
+import "./globals.css";
+import Script from "next/script";
+import { Metadata } from "next";
 import { Poppins } from "next/font/google";
-
 
 export const metadata: Metadata = {
   title:
-    'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+    "Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training",
   description:
-    'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
+    "Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!",
   keywords:
-    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design',
+    "IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design",
   icons: {
-    icon: '/images/favicon.ico',
+    icon: "/images/favicon.ico",
   },
   openGraph: {
     title:
-      'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+      "Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training",
     description:
-      'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
-    url: 'https://innovaft.com',
-    siteName: 'Innovaft',
+      "Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.",
+    url: "https://innovaft.com",
+    siteName: "Innovaft",
     images: [
       {
-        url: '/images/innovaft-twitter-image.webp',
+        url: "/images/innovaft-twitter-image.webp",
         width: 1200,
         height: 630,
-        alt: 'Innovaft Coming Soon',
+        alt: "Innovaft Coming Soon",
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Innovaft - Best IT Company in Hisar | Learn Full Stack & UI/UX',
+    card: "summary_large_image",
+    title: "Innovaft - Best IT Company in Hisar | Learn Full Stack & UI/UX",
     description:
-      'Innovaft provides web development, tech solutions, and training in Full Stack and UI/UX Design in Hisar. Join our upcoming launch!',
-    images: ['/images/innovaft-twitter-image.webp'],
+      "Innovaft provides web development, tech solutions, and training in Full Stack and UI/UX Design in Hisar. Join our upcoming launch!",
+    images: ["/images/innovaft-twitter-image.webp"],
   },
   robots: {
     index: true,
@@ -45,21 +44,21 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   alternates: {
-    canonical: 'https://innovaft.com',
+    canonical: "https://innovaft.com",
   },
-  authors: [{ name: 'Innovaft Team' }],
-  category: 'Information Technology',
+  authors: [{ name: "Innovaft Team" }],
+  category: "Information Technology",
   other: {
-    'geo.region': 'IN-HR',
-    'geo.placename': 'Hisar',
+    "geo.region": "IN-HR",
+    "geo.placename": "Hisar",
   },
-}
+};
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -69,11 +68,11 @@ const poppins = Poppins({
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
-      <body className={`bg-white ${poppins.className}`}>
+      <body className={`bg-white  ${poppins.className}`}>
         {children}
 
         {/* Google Analytics */}
@@ -109,12 +108,12 @@ export default function RootLayout({
           <img
             height="1"
             width="1"
-            style={{ display: 'none' }}
+            style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=24336566882609940&ev=PageView&noscript=1"
             alt="Meta Pixel"
           />
         </noscript>
       </body>
     </html>
-  )
+  );
 }
