@@ -868,8 +868,12 @@ export const SkillCss = () => (
   </svg>
 );
 
-export const SkillJs = () => <Image src={skilljs} alt="" />;
-export const SkillReact = () => <Image src={skillreact} alt="" />;
+export const SkillJs = () => (
+  <Image src={skilljs} alt="" className="w-[24px] h-[24px]" />
+);
+export const SkillReact = () => (
+  <Image src={skillreact} alt="" className="w-[24px] h-[24px]" />
+);
 
 export const SkillTypeScript = () => (
   <svg
