@@ -22,7 +22,7 @@ const LernPage = () => {
       <EnrollWhatWeOffer />
       <WhyInnovaft />
       <TestimonialsSection />
-      {/* <SkillsSection /> */}
+      <SkillsSection />
       <FAQSection />
       <FindUsSection />
       <GetStarted />
