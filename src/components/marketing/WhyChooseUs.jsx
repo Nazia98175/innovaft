@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import GlowingButton from "@/components/Common/GlowindButton";
+import GlowingButton from "@/components/common/GlowindButton";
 import Image from "next/image";
 import pipe from "../../../public/images/pipe.png";
 import innovaft from "../../../public/images/innovaft icon.png";

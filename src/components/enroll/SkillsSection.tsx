@@ -1,37 +1,74 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 // Import icon components
-// import {
-//   HtmlIcon,
-//   CssIcon,
-//   JsIcon,
-//   TsIcon,
-//   ReactIcon,
-//   NodeIcon,
-//   AdobeXdIcon,
-//   PhotoshopIcon,
-//   TailwindIcon,
-//   NextjsIcon,
-// } from "@/components/icons";
-import { SkillHtml } from "../common/AppIcons";
+import {
+  SkillCss,
+  SkillHtml,
+  SkillJs,
+  SkillNextjs,
+  SkillPhotoshop,
+  SkillReact,
+  SkillTailwind,
+  SkillWordpress,
+} from "../common/AppIcons";
 
+// Skills with raw x/y positions
 const skills = [
-  //   { Component: JsIcon, x: -200, y: -100 },
   { Component: SkillHtml, x: 150, y: -120 },
-  //   { Component: CssIcon, x: -180, y: 120 },
-  //   { Component: TsIcon, x: 180, y: 100 },
-  //   { Component: ReactIcon, x: -100, y: -180 },
-  //   { Component: NodeIcon, x: 100, y: -180 },
-  //   { Component: AdobeXdIcon, x: -250, y: 0 },
-  //   { Component: PhotoshopIcon, x: 250, y: 0 },
-  //   { Component: TailwindIcon, x: 0, y: -250 },
-  //   { Component: NextjsIcon, x: 0, y: 250 },
+  { Component: SkillCss, x: 500, y: 0 },
+  { Component: SkillJs, x: -250, y: -200 },
+  { Component: SkillReact, x: 230, y: 30 },
+  { Component: SkillTailwind, x: -250, y: 0 },
+  { Component: SkillPhotoshop, x: 100, y: 150 },
+  { Component: SkillWordpress, x: -150, y: 150 },
+  { Component: SkillNextjs, x: -450, y: -150 },
 ];
 
 export default function SkillsSection() {
+  const [containerSize, setContainerSize] = useState({
+    width: typeof window !== "undefined" ? window.innerWidth : 1140,
+    height: 500,
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth > 1140 ? 1140 : window.innerWidth;
+      setContainerSize({
+        width,
+        height: 500,
+      });
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const clamp = (value: number, min: number, max: number) =>
+    Math.max(min, Math.min(value, max));
+
+  const calculateScaleFactor = () => {
+    const iconSize = containerSize.width < 768 ? -40 : 80;
+    const padding = -40;
+
+    const maxX = Math.max(...skills.map((s) => Math.abs(s.x)));
+    const maxY = Math.max(...skills.map((s) => Math.abs(s.y)));
+
+    const availableX = containerSize.width / 2 - iconSize / 40 - padding;
+    const availableY = containerSize.height / 2 - iconSize / 40 - padding;
+
+    const scaleX = availableX / maxX;
+    const scaleY = availableY / maxY;
+
+    return Math.min(scaleX, scaleY, 1); // never upscale
+  };
+
+  const scaleFactor = calculateScaleFactor();
+  const iconSize = containerSize.width < 768 ? 30 : 80;
+
   return (
     <section
       style={{
@@ -40,63 +77,82 @@ export default function SkillsSection() {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
-      className="min-h-screen w-full font-poppins flex justify-center items-center"
+      className="w-full font-poppins flex justify-center items-center overflow-hidden"
     >
-      <div className="relative max-w-[1140px] w-full px-4 text-center">
-        <p className="text-white uppercase text-sm mb-2">Our Skills</p>
-        <h2 className="text-3xl md:text-5xl font-bold text-white mb-12">
+      <div className="relative max-w-[1140px] w-full px-4 text-center my-30">
+        <p className="text-white text-sm md:text-base lg:text-lg mb-2">
+          Our Skills
+        </p>
+        <h2 className="heading-title text-white mb-4 md:mb-12">
           Our Skills & Tools
         </h2>
 
-        <div className="relative w-full h-[500px] mx-auto">
+        <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] mx-auto overflow-hidden">
           {/* Center Fixed Logo */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center shadow-lg">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center z-10">
             <Image
               src="/images/svg/innovaft-skill-logo.svg"
               alt="Center Logo"
-              width={60}
-              height={60}
+              width={142}
+              height={142}
             />
           </div>
 
-          {/* Floating Icons */}
+          {/* Positioned Icons */}
           {skills.map((skill, idx) => {
             const IconComponent = skill.Component;
+            const offsetX = clamp(
+              skill.x * scaleFactor,
+              -containerSize.width / 2 + iconSize,
+              containerSize.width / 2 - iconSize
+            );
+            const offsetY = clamp(
+              skill.y * scaleFactor,
+              -containerSize.height / 2 + iconSize,
+              containerSize.height / 2 - iconSize
+            );
+
             return (
-              <motion.div
+              <div
                 key={idx}
-                className="absolute w-16 h-16 md:w-20 md:h-20 rounded-full border"
+                className="absolute"
                 style={{
-                  top: "50%",
-                  left: "50%",
-                  background: "#FFFFFF0A",
-                  border: "1px solid #EAEAEA1A",
-                  boxShadow: "0px 0px 18px 0px #FFFFFF12",
-                  backdropFilter: "blur(41.9px)",
-                }}
-                initial={{ x: skill.x, y: skill.y }}
-                animate={{
-                  y: [skill.y, skill.y - 15, skill.y],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: idx * 0.2,
+                  top: `calc(50% + ${offsetY}px)`,
+                  left: `calc(50% + ${offsetX}px)`,
+                  transform: "translate(-50%, -50%)",
+                  width: iconSize,
+                  height: iconSize,
                 }}
               >
-                {/* Inner Gradient Container */}
-                <div
-                  className="w-full h-full rounded-full flex justify-center items-center"
-                  style={{
-                    background:
-                      "linear-gradient(315deg, rgba(254, 254, 254, 0.04) 13.29%, rgba(251, 251, 251, 0.04) 45.11%, rgba(242, 242, 242, 0.04) 69.15%, rgba(231, 231, 231, 0.04) 84%)",
-                    backdropFilter: "blur(66px)",
-                  }}
-                >
-                  <IconComponent />
+                <div className="relative w-8 h-8 lg:w-[64.39px] lg:h-[64.39px] flex items-center justify-center rounded-full">
+                  {/* Outer ring */}
+                  <div className="absolute w-[50px] lg:w-[80px] h-[50px] lg:h-[80px] rounded-full border border-[#FFFFFF]/5"></div>
+
+                  {/* Inner ring */}
+                  <div className="absolute max-w-full w-full h-full rounded-full border-2 border-[#FFFFFF]/9"></div>
+
+                  {/* Icon background */}
+                  <div
+                    className="relative z-10 w-full h-full rounded-full flex justify-center items-center"
+                    style={{
+                      background: "rgba(255, 255, 255, 0.03)",
+                      boxShadow: "0 0 20px rgba(255, 255, 255, 0.1)",
+                    }}
+                  >
+                    <div
+                      className="rounded-full flex justify-center items-center"
+                      style={{
+                        width: "94%",
+                        height: "95%",
+                        background:
+                          "linear-gradient(315deg, rgba(255, 255, 255, 0.05))",
+                      }}
+                    >
+                      <IconComponent />
+                    </div>
+                  </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

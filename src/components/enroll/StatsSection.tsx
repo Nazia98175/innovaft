@@ -32,7 +32,7 @@ const StatsSection = () => {
   }, []);
 
   return (
-    <div className="bg-transparent pb-5 md:pb-10 px-4 font-poppins relative overflow-visible z-10 max-w-[1138px] mx-auto">
+    <div className="bg-transparent pb-5 md:pb-10 px-4 font-poppins relative overflow-visible z-10 max-w-[1138px] mx-auto mt-5 lg:mt-0">
       <div ref={bgRef}>
         <Image src={learnbg} alt="" />
       </div>

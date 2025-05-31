@@ -7,64 +7,110 @@ import {
   InstaFooterIcon,
   TwitterFooterIcon,
   YouTubeFooterIcon,
+  LinkedInFooterIcon, // ✅ You need to add this icon to your ./Icons file
+  WhatsAppFooterIcon, // ✅ You need to add this icon to your ./Icons file
 } from "./Icons";
 
 const Footer = () => {
   return (
-    <footer className="relative pt-10">
+    <footer className="relative pt-10 md:pt-24 lg:pt-10">
       <img
         className="absolute top-0 left-0 w-full h-full z-[-1]"
         src="/images/webp/footer-bg.webp"
         alt="footer bg"
       />
-      <div className="max-w-[1140px] mx-auto px-4">
-        <div className="flex justify-center gap-6 md:justify-between items-center">
-          <Link
-            className="hover:-translate-y-1 duration-300 ease-in-out"
-            href={"https://www.instagram.com/innovaft.co/"}
-            target="_blank"
-          >
-            <InstaFooterIcon />
-          </Link>
-          <Link
-            className="hover:-translate-y-1 duration-300 ease-in-out"
-            href={"https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"}
-            target="_blank"
-          >
-            <YouTubeFooterIcon />
-          </Link>
-          <div className="hidden md:block"></div>
-          <Link
-            className="hover:-translate-y-1 duration-300 ease-in-out"
-            href={"https://www.facebook.com/profile.php?id=61572956934556"}
-            target="_blank"
-          >
-            <FacebookFooterIcon />
-          </Link>
-          <Link
-            className="hover:-translate-y-1 duration-300 ease-in-out"
-            href={"https://x.com/InnovaftCo"}
-            target="_blank"
-          >
-            <TwitterFooterIcon />
-          </Link>
+      <div className="max-w-[1140px] w-full mx-auto px-4">
+        {/* Social Icons Row */}
+        <div className="flex gap-6 justify-center md:justify-between flex-wrap items-center px-4 md:px-0">
+          <div className="flex justify-between max-w-[316px] w-full">
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="#"
+              target="_blank"
+            >
+              <LinkedInFooterIcon />
+            </Link>
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="#"
+              target="_blank"
+            >
+              <WhatsAppFooterIcon />
+            </Link>
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
+              target="_blank"
+            >
+              <YouTubeFooterIcon />
+            </Link>
+          </div>
+          <div className="flex justify-between max-w-[316px] w-full">
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="https://www.facebook.com/profile.php?id=61572956934556"
+              target="_blank"
+            >
+              <FacebookFooterIcon />
+            </Link>
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="https://www.instagram.com/innovaft.co/"
+              target="_blank"
+            >
+              <InstaFooterIcon />
+            </Link>
+            <Link
+              className="hover:-translate-y-1 duration-300 ease-in-out"
+              href="https://x.com/InnovaftCo"
+              target="_blank"
+            >
+              <TwitterFooterIcon />
+            </Link>
+          </div>
         </div>
-        <div className="flex justify-center items-center pb-5 pt-10 px-4">
+
+        {/* Navigation Links */}
+        <div className="flex justify-center md:justify-between gap-8 md:gap-0 flex-wrap max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
+          {[
+            "Home",
+            "Portfolio",
+            "Services",
+            "Gallery",
+            "Testimonials",
+            "FAQs",
+          ].map((item, index) => (
+            <Link
+              key={index}
+              href={`#${item.toLowerCase()}`}
+              className="hover:text-gray-300 transition"
+            >
+              {item}
+            </Link>
+          ))}
+        </div>
+
+        {/* Logo */}
+        <div className="flex justify-center items-center pb-5 px-4">
           <FooterLogoIcon />
         </div>
       </div>
+
+      {/* Divider */}
       <span className="md:hidden flex bg-white h-[1px] w-full"></span>
       <span className="w-full h-full hidden md:block">
         <FooterDividerIcon />
       </span>
+
+      {/* Bottom Info */}
       <div className="flex flex-col sm:flex-row text-center justify-between items-center gap-2 max-w-[1140px] mx-auto px-4 py-4">
-        <Link href={"#"} className="text-base text-white font-poppins">
+        <Link href="#" className="text-sm md:text-base text-white font-poppins">
           Terms and Condition
         </Link>
-        <h3 className="text-sm text-white font-poppins">
+        <h3 className="text-xs md:text-sm text-white font-poppins">
           @Innovaft. All Rights Reserved.
         </h3>
-        <Link href={"#"} className="text-base text-white font-poppins">
+        <Link href="#" className="text-sm md:text-base text-white font-poppins">
           Privacy Policy
         </Link>
       </div>
