@@ -29,11 +29,15 @@ const skills = [
 
 export default function SkillsSection() {
   const [containerSize, setContainerSize] = useState({
-    width: typeof window !== "undefined" ? window.innerWidth : 1140,
+    width: 1140,
     height: 500,
   });
 
+  const [isClient, setIsClient] = useState(false);
+
   useEffect(() => {
+    setIsClient(true);
+
     const handleResize = () => {
       const width = window.innerWidth > 1140 ? 1140 : window.innerWidth;
       setContainerSize({
@@ -87,75 +91,79 @@ export default function SkillsSection() {
           Our Skills & Tools
         </h2>
 
-        <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] mx-auto overflow-hidden">
-          {/* Center Fixed Logo */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center z-10">
-            <Image
-              src="/images/svg/innovaft-skill-logo.svg"
-              alt="Center Logo"
-              width={142}
-              height={142}
-            />
-          </div>
+        {/* Render visual part only on client to avoid hydration mismatch */}
+        {isClient && (
+          <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] mx-auto overflow-hidden">
+            {/* Center Fixed Logo */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center z-10">
+              <Image
+                src="/images/svg/innovaft-skill-logo.svg"
+                alt="Center Logo"
+                width={142}
+                height={142}
+              />
+            </div>
 
-          {/* Positioned Icons */}
-          {skills.map((skill, idx) => {
-            const IconComponent = skill.Component;
-            const offsetX = clamp(
-              skill.x * scaleFactor,
-              -containerSize.width / 2 + iconSize,
-              containerSize.width / 2 - iconSize
-            );
-            const offsetY = clamp(
-              skill.y * scaleFactor,
-              -containerSize.height / 2 + iconSize,
-              containerSize.height / 2 - iconSize
-            );
+            {/* Positioned Skill Icons */}
+            {skills.map((skill, idx) => {
+              const IconComponent = skill.Component;
 
-            return (
-              <div
-                key={idx}
-                className="absolute"
-                style={{
-                  top: `calc(50% + ${offsetY}px)`,
-                  left: `calc(50% + ${offsetX}px)`,
-                  transform: "translate(-50%, -50%)",
-                  width: iconSize,
-                  height: iconSize,
-                }}
-              >
-                <div className="relative w-8 h-8 lg:w-[64.39px] lg:h-[64.39px] flex items-center justify-center rounded-full">
-                  {/* Outer ring */}
-                  <div className="absolute w-[50px] lg:w-[80px] h-[50px] lg:h-[80px] rounded-full border border-[#FFFFFF]/5"></div>
+              const offsetX = clamp(
+                skill.x * scaleFactor,
+                -containerSize.width / 2 + iconSize,
+                containerSize.width / 2 - iconSize
+              );
+              const offsetY = clamp(
+                skill.y * scaleFactor,
+                -containerSize.height / 2 + iconSize,
+                containerSize.height / 2 - iconSize
+              );
 
-                  {/* Inner ring */}
-                  <div className="absolute max-w-full w-full h-full rounded-full border-2 border-[#FFFFFF]/9"></div>
+              return (
+                <div
+                  key={idx}
+                  className="absolute"
+                  style={{
+                    top: `calc(50% + ${offsetY}px)`,
+                    left: `calc(50% + ${offsetX}px)`,
+                    transform: "translate(-50%, -50%)",
+                    width: `${iconSize}px`,
+                    height: `${iconSize}px`,
+                  }}
+                >
+                  <div className="relative w-8 h-8 lg:w-[64.39px] lg:h-[64.39px] flex items-center justify-center rounded-full">
+                    {/* Outer ring */}
+                    <div className="absolute w-[50px] lg:w-[80px] h-[50px] lg:h-[80px] rounded-full border border-[#FFFFFF]/5"></div>
 
-                  {/* Icon background */}
-                  <div
-                    className="relative z-10 w-full h-full rounded-full flex justify-center items-center"
-                    style={{
-                      background: "rgba(255, 255, 255, 0.03)",
-                      boxShadow: "0 0 20px rgba(255, 255, 255, 0.1)",
-                    }}
-                  >
+                    {/* Inner ring */}
+                    <div className="absolute max-w-full w-full h-full rounded-full border-2 border-[#FFFFFF]/9"></div>
+
+                    {/* Icon background */}
                     <div
-                      className="rounded-full flex justify-center items-center"
+                      className="relative z-10 w-full h-full rounded-full flex justify-center items-center"
                       style={{
-                        width: "94%",
-                        height: "95%",
-                        background:
-                          "linear-gradient(315deg, rgba(255, 255, 255, 0.05))",
+                        background: "rgba(255, 255, 255, 0.03)",
+                        boxShadow: "0 0 20px rgba(255, 255, 255, 0.1)",
                       }}
                     >
-                      <IconComponent />
+                      <div
+                        className="rounded-full flex justify-center items-center"
+                        style={{
+                          width: "94%",
+                          height: "95%",
+                          background:
+                            "linear-gradient(315deg, rgba(255, 255, 255, 0.05))",
+                        }}
+                      >
+                        <IconComponent />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
