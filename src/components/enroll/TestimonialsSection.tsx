@@ -15,21 +15,21 @@ const testimonials = [
     name: "Morish Dhawan",
     role: "Business Owner",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "Sara Ahmed",
     role: "Marketing Lead",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "John Smith",
     role: "Developer",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
 ];
@@ -69,7 +69,7 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Bottom testimonial box */}
-        <div className="bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+        <div className="bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between gap-4 lg:gap-0 relative overflow-hidden">
           <Image
             src={testimonialbg}
             alt=""
@@ -77,7 +77,7 @@ const TestimonialsSection: React.FC = () => {
           />
 
           {/* Left Column */}
-          <div className="flex-1 max-w-[450px] w-full">
+          <div className="flex flex-col max-w-[450px] w-full">
             <h3 className="text-xl md:text-2xl lg:text-[36px] font-medium mb-2 leading-[100%] text-mattBlack">
               What our students say about us?
             </h3>
@@ -85,7 +85,7 @@ const TestimonialsSection: React.FC = () => {
               Lorem ipsum dolor sit amet consectetur. Pharetra sed non senectus
               sed. Nisi ultrices ac mattis lacus. Imperdiet sit.
             </p>
-            <div className="flex flex-col md:flex-row items-start py-2 gap-4 md:gap-10">
+            <div className="flex flex-col md:flex-row items-start py-2 gap-4 lg:gap-10">
               {/* Rating */}
               <div className="flex flex-col items-start max-w-[90px] w-full">
                 <span className="text-lg md:text-xl lg:text-[26px] font-medium leading-tight text-mattBlack">
@@ -114,7 +114,7 @@ const TestimonialsSection: React.FC = () => {
           </div>
 
           {/* Swiper Right Column */}
-          <div className="flex-1 max-w-[448px] w-full">
+          <div className="max-w-[338px] lg:max-w-[448px] w-full">
             <Swiper
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
