@@ -5,52 +5,52 @@ import CommonButton from "../common/CommonButton";
 
 const developmentQuestions = [
   {
-    question: 'How long until we deliver your first blog post?',
+    question: "How long until we deliver your first blog post?",
     answer:
-      'Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.',
+      "Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.",
   },
   {
-    question: 'How do we ensure code quality?',
-    answer: 'We use PR reviews, automated tests, and CI/CD pipelines.',
+    question: "How do we ensure code quality?",
+    answer: "We use PR reviews, automated tests, and CI/CD pipelines.",
   },
   {
-    question: 'What technologies do we use?',
-    answer: 'React, Next.js, Tailwind CSS, and more.',
+    question: "What technologies do we use?",
+    answer: "React, Next.js, Tailwind CSS, and more.",
   },
   {
-    question: 'Can I suggest features?',
-    answer: 'Absolutely! We encourage your feedback during development.',
+    question: "Can I suggest features?",
+    answer: "Absolutely! We encourage your feedback during development.",
   },
-]
+];
 
 const designQuestions = [
   {
-    question: 'What is the process for design?',
+    question: "What is the process for design?",
     answer:
-      'We start with wireframes, then move to high-fidelity UI designs based on your feedback.',
+      "We start with wireframes, then move to high-fidelity UI designs based on your feedback.",
   },
   {
-    question: 'Can I request design revisions?',
-    answer: 'Yes, you’re allowed multiple rounds of revision.',
+    question: "Can I request design revisions?",
+    answer: "Yes, you’re allowed multiple rounds of revision.",
   },
   {
-    question: 'Do you follow design systems?',
-    answer: 'We align with Material, Apple HIG, or custom systems.',
+    question: "Do you follow design systems?",
+    answer: "We align with Material, Apple HIG, or custom systems.",
   },
   {
-    question: 'What design tools do you use?',
-    answer: 'Figma, Adobe XD, Illustrator depending on the project.',
+    question: "What design tools do you use?",
+    answer: "Figma, Adobe XD, Illustrator depending on the project.",
   },
-]
+];
 
 export default function FAQSection() {
-  const [activeTab, setActiveTab] = useState<'Development' | 'Design'>(
-    'Development',
-  )
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const [activeTab, setActiveTab] = useState<"Development" | "Design">(
+    "Development"
+  );
+  const [openIndex, setOpenIndex] = useState<number | null>();
 
   const questions =
-    activeTab === 'Development' ? developmentQuestions : designQuestions
+    activeTab === "Development" ? developmentQuestions : designQuestions;
 
   return (
     <div className="py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
