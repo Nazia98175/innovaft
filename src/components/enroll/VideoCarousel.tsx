@@ -210,7 +210,7 @@ const VideoCarousel: React.FC = () => {
               <VideoCard
                 key={realIndex}
                 video={video}
-                isPlaying={playingIndex === realIndex}
+                isPlaying={playingIndex === realIndex}  
                 onPlay={() => setPlayingIndex(realIndex)}
               />
             );
