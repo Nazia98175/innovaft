@@ -70,9 +70,9 @@ export default function FindUs() {
         </div>
 
         {/* Right Content - Map */}
-        <div className="w-full lg:w-1/2 border border-[#EAEAEA] h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C]">
+        <div className="w-full lg:w-1/2 border-14 md:border-1 border-white md:border-[#EAEAEA] h-auto md:h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C]">
           <iframe
-            className="w-[510px] h-[621px] mx-auto mt-6 rounded-[12px]"
+            className="max-w-full md:max-w-[680px] lg:max-w-[510px] w-full h-[621px] mx-auto mt-0 md:mt-6 rounded-[12px] "
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.641018830516!2d76.175622!3d29.149187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d5460d7be3f6d%3A0x24e18a1cc93fd231!2sHisar%2C%20Haryana!5e0!3m2!1sen!2sin!4v1668348379999!5m2!1sen!2sin"
             allowFullScreen=""
             loading="lazy"

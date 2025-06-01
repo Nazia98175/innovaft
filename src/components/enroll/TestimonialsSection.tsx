@@ -1,151 +1,60 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
 import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
 import { QuoteIcon, StarIcon } from "../common/AppIcons";
 import VideoCarousel from "./VideoCarousel";
-
-gsap.registerPlugin(ScrollTrigger);
+import { Swiper, SwiperSlide } from "swiper/react";
+import SwiperCore from "swiper";
+import "swiper/css";
 
 const testimonials = [
   {
     name: "Morish Dhawan",
     role: "Business Owner",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "Sara Ahmed",
     role: "Marketing Lead",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "John Smith",
     role: "Developer",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
 ];
 
-const videoThumbnails = [
-  "/images/testimonial-video-1.png",
-  "/images/testimonial-video-2.png",
-  "/images/testimonial-video-3.png",
-  "/images/testimonial-video-4.png",
-];
-
-// Default visible thumbnails count
-const VISIBLE_THUMBNAILS = 1; // on small screens, show 1 full width
-
 const TestimonialsSection: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [videoStartIndex, setVideoStartIndex] = useState(0);
-  const [thumbnailWidth, setThumbnailWidth] = useState(300); // default width
+  const swiperRef = useRef<SwiperCore | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const quoteRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  // Update thumbnail width based on window size
-  useEffect(() => {
-    const updateThumbnailWidth = () => {
-      let width;
-      if (window.innerWidth >= 1024) {
-        width = 267;
-      } else if (window.innerWidth >= 768) {
-        width = window.innerWidth - 48; // md screen, full width minus padding
-      } else {
-        width = window.innerWidth - 32; // mobile, full width minus padding
-      }
-      setThumbnailWidth(width);
-    };
-
-    updateThumbnailWidth();
-    window.addEventListener("resize", updateThumbnailWidth);
-    return () => window.removeEventListener("resize", updateThumbnailWidth);
-  }, []);
-
-  // GSAP animations
-  // useEffect(() => {
-  //   if (!sectionRef.current) return;
-
-  //   const ctx = gsap.context(() => {
-  //     gsap.fromTo(
-  //       ".testimonial-animate, .video-thumb, .testimonial-box",
-  //       { opacity: 0, y: -40 },
-  //       {
-  //         opacity: 1,
-  //         y: 0,
-  //         duration: 0.8,
-  //         ease: "power3.out",
-  //         stagger: 0.2,
-  //         scrollTrigger: {
-  //           trigger: sectionRef.current,
-  //           start: "top 85%",
-  //           toggleActions: "play none none none",
-  //         },
-  //       }
-  //     );
-  //   }, sectionRef);
-
-  //   return () => ctx.revert();
-  // }, []);
-
-  const handleNext = () => {
-    const nextIndex = (currentIndex + 1) % testimonials.length;
-    animateChange(nextIndex);
+  const goPrev = () => {
+    if (swiperRef.current) swiperRef.current.slidePrev();
   };
 
-  const handlePrev = () => {
-    const prevIndex =
-      (currentIndex - 1 + testimonials.length) % testimonials.length;
-    animateChange(prevIndex);
+  const goNext = () => {
+    if (swiperRef.current) swiperRef.current.slideNext();
   };
 
-  const animateChange = (newIndex: number) => {
-    if (quoteRef.current) {
-      gsap.fromTo(
-        quoteRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.5 }
-      );
-    }
-    setCurrentIndex(newIndex);
+  const onSlideChange = (swiper: SwiperCore) => {
+    setActiveIndex(swiper.activeIndex);
   };
-
-  const videoNext = () => {
-    if (videoStartIndex + VISIBLE_THUMBNAILS < videoThumbnails.length) {
-      setVideoStartIndex(videoStartIndex + 1);
-    }
-  };
-
-  const videoPrev = () => {
-    if (videoStartIndex > 0) {
-      setVideoStartIndex(videoStartIndex - 1);
-    }
-  };
-
-  const current = testimonials[currentIndex];
 
   return (
-    <section
-      className="w-full flex justify-center py-16 bg-white overflow-hidden"
-      ref={sectionRef}
-      style={{ position: "relative" }}
-    >
-      <div
-        className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden"
-        style={{ position: "relative", willChange: "transform" }}
-      >
-        {/* Top section */}
-        <div className="text-center mb-8 testimonial-animate">
+    <section className="w-full flex justify-center py-16 bg-white overflow-hidden">
+      <div className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden">
+        {/* Header */}
+        <div className="text-center mb-8">
           <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Testimonials
           </p>
@@ -160,12 +69,14 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Bottom testimonial box */}
-        <div className="testimonial-box bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] max-w-[1140px] w-full border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+        <div className="bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
           <Image
             src={testimonialbg}
             alt=""
             className="absolute right-0 bottom-0"
           />
+
+          {/* Left Column */}
           <div className="flex-1 max-w-[450px] w-full">
             <h3 className="text-xl md:text-2xl lg:text-[36px] font-medium mb-2 leading-[100%] text-mattBlack">
               What our students say about us?
@@ -202,58 +113,77 @@ const TestimonialsSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex-1 max-w-[448px] w-full" ref={quoteRef}>
-            <div className="flex justify-between items-center mb-2">
-              <div className="flex items-center">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden mr-3">
-                  <Image
-                    src={current.image}
-                    alt={current.name}
-                    fill
-                    className="object-cover rounded-full"
-                  />
-                </div>
-                <div>
-                  <p className="font-medium text-primary text-base md:text-lg lg:text-[22px]">
-                    {current.name}
-                  </p>
-                  <p className="text-xs md:text-sm text-[#4F4F4F]">
-                    {current.role}
-                  </p>
-                </div>
-              </div>
-              <div className="-mt-6">
-                <QuoteIcon />
-              </div>
-            </div>
-            <p className="text-[#4F4F4F] text-xs md:text-sm">{current.quote}</p>
+          {/* Swiper Right Column */}
+          <div className="flex-1 max-w-[448px] w-full">
+            <Swiper
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={onSlideChange}
+              spaceBetween={24}
+              slidesPerView={1}
+              className="w-full"
+            >
+              {testimonials.map((item, index) => (
+                <SwiperSlide key={index}>
+                  <div className="transition-opacity duration-500 ease-in-out opacity-100">
+                    <div className="flex justify-between items-center mb-2">
+                      <div className="flex items-center">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden mr-3">
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            className="object-cover rounded-full"
+                          />
+                        </div>
+                        <div>
+                          <p className="font-medium text-primary text-base md:text-lg lg:text-[22px]">
+                            {item.name}
+                          </p>
+                          <p className="text-xs md:text-sm text-[#4F4F4F]">
+                            {item.role}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="-mt-6">
+                        <QuoteIcon />
+                      </div>
+                    </div>
+                    <p className="text-[#4F4F4F] text-xs md:text-sm">
+                      {item.quote}
+                    </p>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
 
-            <div className="relative flex gap-[25px] w-full max-w-[1148px] mt-8">
+            {/* Custom Navigation Buttons */}
+            <div className="relative flex gap-[25px] w-full mt-8">
               <button
-                onClick={handlePrev}
+                onClick={goPrev}
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
-                    currentIndex === 0
+                    activeIndex === 0
                       ? "bg-white border-primary text-primary"
                       : "bg-[#3A5AFF] text-white border-transparent"
                   }
                 `}
               >
-                <PrevChevron isWhite={currentIndex !== 0} />
+                <PrevChevron isWhite={activeIndex !== 0} />
               </button>
-
               <button
-                onClick={handleNext}
+                onClick={goNext}
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
-                    currentIndex === testimonials.length - 1
+                    activeIndex === testimonials.length - 1
                       ? "bg-white border-primary text-primary"
                       : "bg-[#3A5AFF] text-white border-transparent"
                   }
                 `}
               >
                 <NextChevron
-                  isWhite={currentIndex !== testimonials.length - 1}
+                  isWhite={activeIndex !== testimonials.length - 1}
                 />
               </button>
             </div>

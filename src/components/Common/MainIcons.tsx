@@ -51,7 +51,7 @@ export const CssIcon = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <rect width="52" height="52" rx="26" fill="black" />
-    <g clip-path="url(#clip0_0_981)">
+    <g clipPath="url(#clip0_0_981)">
       <path
         d="M16.9051 36.0907L14.881 13.3874H37.1231L35.097 36.0873L25.9886 38.6124L16.9051 36.0907Z"
         fill="#1572B6"
