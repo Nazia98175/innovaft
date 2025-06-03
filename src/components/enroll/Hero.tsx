@@ -6,22 +6,50 @@ import rightellipse from "../../../public/images/hero-right-ellipse.png";
 import Link from "next/link";
 import { HeadingIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
+import herocss from "../../../public/images/svg/hero-css.svg";
+import herofigma from "../../../public/images/svg/hero-figma.svg";
+import herojs from "../../../public/images/svg/hero-js.svg";
 
 const Hero = () => {
   return (
     <section className="relative overflow-visible px-4 sm:px-6 lg:px-8 mt-20">
       {/* Background Ellipses */}
-      <Image
-        className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40"
-        src={leftellipse}
-        alt="left ellipse"
-      />
-      <Image
-        className="absolute right-0 top-1/2 w-24 sm:w-32 md:w-40"
-        src={rightellipse}
-        alt="right ellipse"
-      />
+      <div className="max-w-[1138px] w-full mx-auto relative">
+        <Image
+          className="absolute left-[0%] top-26 md:left-[4%] md:top-20 sm:left-[5%] sm:top-16 w-[67px] md:w-[85.35px] h-[67px] md:h-[85.35px]"
+          src={herocss}
+          alt="CSS Icon"
+          width={85.35}
+          height={85.35}
+        />
 
+        <Image
+          className="absolute z-11 right-[0%] top-[0%] md:right-[5%] md:top-[25%] sm:right-[5%] sm:top-[20%] w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          src={herofigma}
+          alt="Figma Icon"
+          width={78}
+          height={78}
+        />
+
+        <Image
+          className="absolute right-[28%] -top-20 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          src={herojs}
+          alt="JS Icon"
+          width={78}
+          height={78}
+        />
+      </div>
+
+      <Image
+        className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40 blur-md"
+        src={leftellipse}
+        alt="Left Ellipse"
+      />
+      <Image
+        className="absolute right-0 top-1/2 w-24 sm:w-32 md:w-40 blur-md"
+        src={rightellipse}
+        alt="Right Ellipse"
+      />
       {/* Text Content */}
       <div className="max-w-[800px] mx-auto text-center z-10 relative">
         <p className="text-mattBlack text-sm md:text-lg font-medium mb-2">
@@ -40,7 +68,7 @@ const Hero = () => {
               Future
             </span>{" "}
             <span className="text-[#151515]">in Tech</span>
-            <span className="absolute left-[22px] sm:left-10 md:left-12 lg:left-16 -top-[24px] sm:-top-[20px] md:-top-[22px] lg:-top-[20px]  text-primary text-2xl">
+            <span className="absolute left-[22px] sm:left-10 md:left-12 lg:left-16 -top-[24px] sm:-top-[20px] md:-top-[22px] lg:-top-[20px] text-primary text-2xl">
               <HeadingIcon />
             </span>
           </h1>

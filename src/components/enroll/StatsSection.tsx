@@ -35,7 +35,7 @@ const StatsSection = () => {
   return (
     <div
       ref={bgRef}
-      className="px-4 pb-20 font-poppins max-w-[1138px] mx-auto mt-10 z-10"
+      className="px-4 pb-20 font-poppins max-w-[1138px] w-full mx-auto mt-10 z-10"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 relative">
         {/* Column 1: Image + Text */}

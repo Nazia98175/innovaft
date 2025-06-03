@@ -26,21 +26,38 @@ export default function FindUs() {
                 Company Info
               </span>
               <div className="flex space-x-3 text-blue-600 text-xl mt-4 me-4 max-sm:mx-auto">
-                <span className="hover:animate-spin cursor-pointer">
-                  {" "}
+                <a
+                  href="https://www.instagram.com/innovaft.co/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:animate-spin cursor-pointer"
+                >
                   <InstaIcon />
-                </span>
-                <span className="hover:animate-spin cursor-pointer">
-                  {" "}
+                </a>
+                <a
+                  href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:animate-spin cursor-pointer"
+                >
                   <UtubeIcon />
-                </span>
-                <span className="hover:animate-spin cursor-pointer">
-                  {" "}
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61572956934556"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:animate-spin cursor-pointer"
+                >
                   <FBIcon />
-                </span>
-                <span className="hover:animate-spin cursor-pointer">
+                </a>
+                <a
+                  href="https://x.com/InnovaftCo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:animate-spin cursor-pointer"
+                >
                   <XIcon />
-                </span>
+                </a>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row justify-between items-center mx-4 mb-4 mt-10 space-y-4 sm:space-y-0">

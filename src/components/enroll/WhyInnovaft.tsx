@@ -23,21 +23,44 @@ const WhyInnovaft: React.FC = () => {
             the real world. Our practical, industry-driven approach ensures you
             don’t just learn, you build, grow, and thrive.
           </p>
-          <ul className="space-y-4 mb-6 text-mattBlack ml-8 text-base md:text-[22px]">
-            <li className="flex items-start">
-              <span className="mr-2 font-medium">1.</span> Explore Your
-              Potential
+
+          <ul className="space-y-4 mb-6 text-mattBlack ml-4 md:ml-8 text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
+            <li className="flex flex-col items-start">
+              <div className="flex items-start">
+                <span className="mr-2 font-medium">1.</span> Explore Your
+                Potential
+              </div>
+              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
+                Discover your strengths with personalized mentorship.
+              </p>
             </li>
-            <li className="flex items-start">
-              <span className="mr-2 font-medium">2.</span> Build to Impress
+            <li className="flex flex-col items-start">
+              <div className="flex items-start">
+                <span className="mr-2 font-medium">2.</span> Build to Impress
+              </div>
+              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
+                Work on real-world projects that make your portfolio shine.
+              </p>
             </li>
-            <li className="flex items-start">
-              <span className="mr-2 font-medium">3.</span> Get Pro Feedback
+            <li className="flex flex-col items-start">
+              <div className="flex items-start">
+                <span className="mr-2 font-medium">3.</span> Get Pro Feedback
+              </div>
+              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
+                Learn directly from industry experts with actionable feedback.
+              </p>
             </li>
-            <li className="flex items-start">
-              <span className="mr-2 font-medium">4.</span> Launch Your Career
+            <li className="flex flex-col items-start">
+              <div className="flex items-start">
+                <span className="mr-2 font-medium">4.</span> Launch Your Career
+              </div>
+              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
+                Become job-ready with interview prep, profile building, and
+                career guidance.
+              </p>
             </li>
           </ul>
+
           <div className="flex justify-start">
             <CommonButton text="Join Our Program" />
           </div>
@@ -45,7 +68,7 @@ const WhyInnovaft: React.FC = () => {
 
         {/* Right content */}
         <div className="flex justify-start relative overflow-visible">
-          <div className="absolute z-10 max-w-full md:max-w-[427px] hidden md:block w-full h-[283px] translate-0 md:-translate-x-1/2 -bottom-0 md:-bottom-10 translate-y-4 md:translate-y-12">
+          <div className="absolute z-10 max-w-full md:max-w-[427px] hidden md:block w-full h-[283px] translate-0 md:-translate-x-1/5 lg:-translate-x-1/2 -bottom-0 md:bottom-30 translate-y-4 md:translate-y-12">
             <Image
               src={readyflex}
               alt="Ready to Flex"

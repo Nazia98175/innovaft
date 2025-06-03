@@ -1,56 +1,43 @@
 "use client";
 import React, { useState } from "react";
-import { ExploreArrow, MinusIcon, PlusIcon } from "../common/Icons";
+import { MinusIcon, PlusIcon } from "../common/Icons";
 import CommonButton from "../common/CommonButton";
 
-const developmentQuestions = [
+const questions = [
   {
-    question: "How long until we deliver your first blog post?",
+    question: "How can I enroll in a program?",
     answer:
-      "Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.",
+      "To enroll, first submit a request through our Demo Form. You’ll be invited to visit our office, meet our team and founder, and attend a live demo session. After the demo and environment walkthrough, we’ll discuss the course and guide you through the next steps for enrollment.",
   },
   {
-    question: "How do we ensure code quality?",
-    answer: "We use PR reviews, automated tests, and CI/CD pipelines.",
-  },
-  {
-    question: "What technologies do we use?",
-    answer: "React, Next.js, Tailwind CSS, and more.",
-  },
-  {
-    question: "Can I suggest features?",
-    answer: "Absolutely! We encourage your feedback during development.",
-  },
-];
-
-const designQuestions = [
-  {
-    question: "What is the process for design?",
+    question: "What payment methods are accepted?",
     answer:
-      "We start with wireframes, then move to high-fidelity UI designs based on your feedback.",
+      "We accept UPI, debit/credit cards, net banking, and EMI options. For cash payments, please visit our office and submit the payment directly to our administration team.",
   },
   {
-    question: "Can I request design revisions?",
-    answer: "Yes, you’re allowed multiple rounds of revision.",
+    question: "Are the courses beginner-friendly?",
+    answer:
+      "Absolutely! Our programs are designed for beginners and those looking to upskill. We start from the fundamentals and gradually build up to advanced, real-world projects.",
   },
   {
-    question: "Do you follow design systems?",
-    answer: "We align with Material, Apple HIG, or custom systems.",
+    question: "Do I get a certificate after completing a course?",
+    answer:
+      "Yes, you’ll receive an industry-recognized completion certificate, which can be added to your resume and LinkedIn profile.",
   },
   {
-    question: "What design tools do you use?",
-    answer: "Figma, Adobe XD, Illustrator depending on the project.",
+    question: "Are classes online or offline?",
+    answer:
+      "All our programs are conducted offline at our center, providing in-person interaction, hands-on learning, and real-time guidance. Online support is available if needed.",
+  },
+  {
+    question: "Do you provide job assistance?",
+    answer:
+      "Yes, we offer 100% job assistance, including resume building, LinkedIn optimization, mock interviews, portfolio development, and career mentorship to help you become job-ready.",
   },
 ];
 
 export default function FAQSection() {
-  const [activeTab, setActiveTab] = useState<"Development" | "Design">(
-    "Development"
-  );
-  const [openIndex, setOpenIndex] = useState<number | null>();
-
-  const questions =
-    activeTab === "Development" ? developmentQuestions : designQuestions;
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
@@ -64,40 +51,12 @@ export default function FAQSection() {
           Questions
         </h2>
       </div>
-      {/* Tabs */}
-      <div className="flex justify-center mt-8">
-        <div className="relative inline-flex bg-[#EAEAEA] border border-[#EAEAEA]/10 backdrop-blur-[116.3px] rounded-full p-1 max-w-[385px] w-full h-[56px]">
-          {/* Sliding background indicator */}
-          <div
-            className={`absolute top-1 left-1 h-[44px] w-[calc(50%-8px)] rounded-full transition-all duration-500 ease-in-out bg-[radial-gradient(50%_50%_at_50%_50%,_#0923AD_0%,_#3A5AFF_100%)] z-0
-        ${activeTab === "Design" ? "translate-x-full" : "translate-x-0"}`}
-          />
 
-          {(["Development", "Design"] as const).map((tab) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                onClick={() => {
-                  setActiveTab(tab);
-                  setOpenIndex(null);
-                }}
-                className={`relative z-10 px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 ease-in-out transform cursor-pointer max-w-[210px] w-full 
-            ${isActive ? "text-white" : "text-[#B2B2B2]"}`}
-              >
-                {tab}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* FAQ Grid */}
-      {/* FAQ Grid Custom Layout (2 cards left, 3 cards right) */}
+      {/* FAQ Grid Custom Layout (3 cards left, 3 cards right) */}
       <div className="mt-10 flex flex-col md:flex-row gap-6">
-        {/* Left Column (2 Cards) */}
+        {/* Left Column (First 3 Questions) */}
         <div className="flex flex-col gap-6 w-full md:w-1/2">
-          {questions.slice(0, 2).map((q, index) => {
+          {questions.slice(0, 3).map((q, index) => {
             const isOpen = openIndex === index;
             return (
               <div
@@ -108,7 +67,7 @@ export default function FAQSection() {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="flex items-start justify-between w-full text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-3 ">
+                  <div className="flex items-center gap-3">
                     <span className="text-[#0923AD] text-xl font-bold">
                       {isOpen ? <MinusIcon /> : <PlusIcon />}
                     </span>
@@ -123,7 +82,7 @@ export default function FAQSection() {
                 </button>
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? "max-h-40 mt-3" : "max-h-0"
+                    isOpen ? "max-h-60 mt-3" : "max-h-0"
                   }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
@@ -135,10 +94,10 @@ export default function FAQSection() {
           })}
         </div>
 
-        {/* Right Column (3 Cards) */}
+        {/* Right Column (Last 3 Questions) */}
         <div className="flex flex-col gap-6 w-full md:w-1/2">
-          {questions.slice(1).map((q, index) => {
-            const realIndex = index + 2; // adjust index for openIndex
+          {questions.slice(3).map((q, index) => {
+            const realIndex = index + 3;
             const isOpen = openIndex === realIndex;
             return (
               <div
@@ -149,7 +108,7 @@ export default function FAQSection() {
                   onClick={() => setOpenIndex(isOpen ? null : realIndex)}
                   className="flex items-start justify-between w-full text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-3 ">
+                  <div className="flex items-center gap-3">
                     <span className="text-[#0923AD] text-xl font-bold">
                       {isOpen ? <MinusIcon /> : <PlusIcon />}
                     </span>
@@ -164,7 +123,7 @@ export default function FAQSection() {
                 </button>
                 <div
                   className={`overflow-hidden transition-all duration-300 ease-in-out cursor-pointer ${
-                    isOpen ? "max-h-40 mt-3" : "max-h-0"
+                    isOpen ? "max-h-60 mt-3" : "max-h-0"
                   }`}
                 >
                   <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">
