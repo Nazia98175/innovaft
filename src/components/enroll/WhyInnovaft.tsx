@@ -19,9 +19,9 @@ const WhyInnovaft: React.FC = () => {
             Why Choose <span className="text-primary">Innovaft?</span>
           </h2>
           <p className="text-[#4F4F4F] mb-6 max-w-[611px] w-full text-base font-normal">
-            Lorem ipsum dolor sit amet consectetur. Tortor ultricies consectetur
-            nisl dictumst id sodales sed sem. Ipsum massa diam ipsum cras vitae
-            integer. Blandit at habitasse ullamcorper.
+            Empowering students to become confident tech professionals—ready for
+            the real world. Our practical, industry-driven approach ensures you
+            don’t just learn, you build, grow, and thrive.
           </p>
           <ul className="space-y-4 mb-6 text-mattBlack ml-8 text-base md:text-[22px]">
             <li className="flex items-start">

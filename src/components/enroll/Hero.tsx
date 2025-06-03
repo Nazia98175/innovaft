@@ -50,7 +50,7 @@ const Hero = () => {
         <Link href="/enroll-now">
           <CommonButton
             text="Book Free Demo"
-            className="mx-auto mt-6 sm:mt-8"
+            className="mx-auto mt-4 md:mt-6"
           />
         </Link>
       </div>

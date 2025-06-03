@@ -50,10 +50,10 @@ export default function FindUs() {
                 </h4>
                 <div className="mt-[18px] text-sm sm:text-base">
                   <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
-                    Monday – Friday: 10:00 AM to 7:00 PM
+                    Monday – Friday: 9:00 AM to 6:00 PM
                   </p>
                   <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
-                    Saturday: 10:00 AM to 2:00 PM
+                    Saturday: 9:00 AM to 6:00 PM
                   </p>
                   <p className="font-medium text-[#4F4F4F] leading-[100%]">
                     Sunday: Closed

@@ -60,8 +60,8 @@ const EnrollWhatWeOffer: React.FC = () => {
               </div>
               <h2 className="heading-title">What we offer</h2>
               <p className="text-[#B2B2B2] font-normal text-sm md:text-base">
-                Expert IT solutions to elevate your business and digital
-                presence.
+                Industry-ready IT training programs to boost your career and
+                skills.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">

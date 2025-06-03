@@ -8,7 +8,7 @@ const Header: React.FC = () => (
     {/* Back Arrow */}
     <Link
       href="/learn"
-      className="absolute left-6 top-1 w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-100 transition"
+      className="absolute left-2 md:left-1/12 top-10 w-5 md:w-10 h-5 md:h-10 rounded-full border flex items-center justify-center hover:bg-gray-100 transition"
       aria-label="Go back"
     >
       <BackArrow />

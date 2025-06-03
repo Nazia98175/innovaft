@@ -1,12 +1,12 @@
-import React from 'react'
-import RatingStats from './RatingStats'
-import CourseSelect from './CourseSelect'
-import { ContactIcon, EnvelopIcon, NameIcon } from '../common/AppIcons'
+import React from "react";
+import RatingStats from "./RatingStats";
+import CourseSelect from "./CourseSelect";
+import { ContactIcon, EnvelopIcon, NameIcon } from "../common/AppIcons";
 
 const EnrollForm = () => (
   <form className="bg-white relative z-10 max-w-full xl:max-w-[634px] w-full rounded-[12px] shadow-[0px_5.33px_26.67px_0px_#0000001A] p-4 md:p-8 xl:p-4 flex flex-col gap-10">
     <RatingStats />
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className=" grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* Name */}
       <div className="flex items-center max-w-full xl:max-w-[294px] w-full gap-1 md:gap-2 bg-white rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] h-[85px]">
         <NameIcon />
@@ -28,7 +28,7 @@ const EnrollForm = () => (
         />
       </div>
       {/* Phone */}
-      <div className="flex items-center bg-white max-w-full w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] col-span-1 md:col-span-2 h-[85px]">
+      <div className="flex items-center bg-white max-w-full w-full gap-1 md:gap-2 rounded-[12px] px-2 md:px-4 py-3 shadow-[0px_5.33px_26.67px_0px_#0000001A] col-span-1 sm:col-span-2 h-[85px]">
         <ContactIcon />
         <input
           className="bg-transparent outline-none flex-1 text-mattBlack placeholder-[#B2B2B2]"
@@ -50,6 +50,6 @@ const EnrollForm = () => (
       Submit
     </button>
   </form>
-)
+);
 
-export default EnrollForm
+export default EnrollForm;

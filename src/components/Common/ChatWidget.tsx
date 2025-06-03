@@ -29,7 +29,7 @@ export default function ChatWidget() {
         hour: "2-digit",
         minute: "2-digit",
       }),
-      avatar: "/images/svg/innovaft-skill-logo.svg", // ✅ Add avatar to fix TS error
+      avatar: "/images/svg/innovaft-skill-logo.svg",
     };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -37,11 +37,26 @@ export default function ChatWidget() {
     setIsLoading(true);
 
     try {
+      // Convert UI messages to API expected format { role, content }
+      const apiMessages = [
+        ...messages.map((msg) => ({
+          role: msg.sender === "user" ? "user" : "assistant",
+          content: msg.text,
+        })),
+        { role: "user", content: input },
+      ];
+
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ messages: apiMessages }),
       });
+
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error("API error response text:", errorText);
+        throw new Error("API response not OK");
+      }
 
       const data = await res.json();
 
@@ -58,7 +73,20 @@ export default function ChatWidget() {
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Fetch failed:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: "bot",
+          name: "Bot",
+          text: "Sorry, something went wrong.",
+          time: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          avatar: "/images/svg/innovaft-skill-logo.svg",
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }

@@ -13,23 +13,23 @@ import "swiper/css";
 const testimonials = [
   {
     name: "Morish Dhawan",
-    role: "Business Owner",
+    role: "Student",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "Sara Ahmed",
-    role: "Marketing Lead",
+    role: "Student",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
   {
     name: "John Smith",
-    role: "Developer",
+    role: "Student",
     quote:
-      "Lorem ipsum dolor sit amet consectetur. Id ullamcorper amet eu tellus eu non. Eleifend congue ut varius quis donec id semper nisl vitae. Duis duis elit venenatis amet parturient in egestas sagittis augue. Augue quam amet facilisi penatibus in sit arcu.",
+      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
     image: "/images/svg/testimonial-innovaft.svg",
   },
 ];
@@ -79,11 +79,11 @@ const TestimonialsSection: React.FC = () => {
           {/* Left Column */}
           <div className="flex flex-col max-w-[450px] w-full">
             <h3 className="text-xl md:text-2xl lg:text-[36px] font-medium mb-2 leading-[100%] text-mattBlack">
-              What our students say about us?
+              What Our Students Say
             </h3>
             <p className="text-[#4F4F4F] mb-4 text-xs md:text-sm">
-              Lorem ipsum dolor sit amet consectetur. Pharetra sed non senectus
-              sed. Nisi ultrices ac mattis lacus. Imperdiet sit.
+              Real stories. Real results. Hear from students who transformed
+              their careers with Innovaft.
             </p>
             <div className="flex flex-col md:flex-row items-start py-2 gap-4 lg:gap-10">
               {/* Rating */}
