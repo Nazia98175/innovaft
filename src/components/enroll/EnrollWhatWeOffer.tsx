@@ -144,7 +144,7 @@ const EnrollWhatWeOffer: React.FC = () => {
               >
                 <CommonButton
                   text="Download Brochure"
-                  className="!px-6 !py-2 !text-white !border-white hover:bg-white/10"
+                  className="text-white border-white hover:bg-white/10"
                   noShadow
                 />
               </a>
