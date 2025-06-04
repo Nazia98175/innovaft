@@ -262,7 +262,7 @@ const Feedback = () => {
           {/* Stats: Projects Delivered */}
           <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
-              1112+
+              500+
             </h3>
             <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
               Projects Delivered
@@ -272,7 +272,7 @@ const Feedback = () => {
           {/* Stats: Trusted Client */}
           <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
             <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
-              <div className="flex items-center">712+</div>
+              <div className="flex items-center">250+</div>
             </h3>
             <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
               Trusted Clients

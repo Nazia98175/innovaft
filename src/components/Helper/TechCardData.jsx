@@ -64,26 +64,37 @@ export const projects = [
 export const WeOffer = [
   {
     title: "UI/UX Design",
-    description: "Intuitive, engaging designs that elevate user experience.",
+    description:
+      "Design modern, intuitive interfaces that elevate user engagement. Focused on usability, brand alignment, and seamless experience.",
     tools: ["Figma", "Adobe XD", "Photoshop"],
     icon: UIIcon,
   },
   {
-    title: "Development",
-    description: "Robust, scalable code built for performance.",
-    tools: ["HTML", "CSS", "JS", "React.js", "Node.js"],
+    title: "Frontend Development",
+    description:
+      "Build fast, responsive UIs optimized for all devices and browsers. We follow clean coding practices and scalable design systems.",
+    tools: ["React.js", "Next.Js", "Tailwind CSS", "HTML", "CSS", "JavaScript"],
+    icon: DevelopmentIcon,
+  },
+  {
+    title: "Backend Development",
+    description:
+      "Create secure APIs and scalable databases for robust functionality. Optimized for performance, flexibility, and data integrity.",
+    tools: ["Node.js", "Express.Js", "MongoDB", "Firebase", "Strapi"],
     icon: DevelopmentIcon,
   },
   {
     title: "Launch & Deployment",
-    description: "Smooth, secure launches with end-to-end support.",
-    tools: ["GitHub", "Vercel", "Docker"],
+    description:
+      "Deploy seamlessly with reliable CI/CD and version control systems. We handle end-to-end delivery with zero-downtime launches.",
+    tools: ["GitHub", "Vercel", "Docker", "Railway"],
     icon: LaunchIcon,
   },
   {
-    title: "Hosting",
-    description: "Fast, reliable hosting with ongoing maintenance.",
-    tools: ["Vercel", "AWS", "Cloudflare"],
+    title: "Hosting & Maintenance",
+    description:
+      "eliver fast, secure, and scalable hosting with active monitoring. Includes regular updates, security patches, and uptime checks.",
+    tools: ["AWS", "Vercel", "Cloudflare", "Netlify"],
     icon: HostingIcon,
   },
 ];

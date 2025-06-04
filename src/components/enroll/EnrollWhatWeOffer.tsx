@@ -41,6 +41,7 @@ const EnrollWhatWeOffer: React.FC = () => {
 
   return (
     <section
+      id="#services"
       style={{
         backgroundImage: `url("/images/section bg.png")`,
         backgroundSize: "cover",

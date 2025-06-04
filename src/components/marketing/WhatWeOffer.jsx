@@ -1,11 +1,10 @@
-'use client'
+"use client";
 import React, { useEffect, useRef } from "react";
 import { WeOffer } from "@/components/Helper/TechCardData";
 import { HandIcon, SaveIcon, UIIcon } from "../common/Icons";
 import gsap from "gsap";
 
 const WhatWeOffer = () => {
-
   const cardsRef = useRef([]);
 
   useEffect(() => {
@@ -62,7 +61,6 @@ const WhatWeOffer = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
             {WeOffer.map((offer, idx) => {
-
               const Icon = offer.icon;
               return (
                 <div
@@ -72,8 +70,10 @@ const WhatWeOffer = () => {
                   onMouseLeave={() => handleMouseLeave(idx)}
                   className="p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10"
                   style={{
-                    background: 'radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
-                    boxShadow: '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)'
+                    background:
+                      "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                    boxShadow:
+                      "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                   }}
                 >
                   <div className="flex items-start justify-between mb-4">
@@ -82,8 +82,10 @@ const WhatWeOffer = () => {
                     </div>
                     <div
                       style={{
-                        background: 'radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
-                        boxShadow: '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)'
+                        background:
+                          "radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                        boxShadow:
+                          "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                       }}
                       className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px] cursor-pointer"
                     >
@@ -97,7 +99,9 @@ const WhatWeOffer = () => {
                   </div>
 
                   <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
-                  <p className="text-[#B2B2B2] text-sm font-normal">{offer.description}</p>
+                  <p className="text-[#B2B2B2] text-sm font-normal">
+                    {offer.description}
+                  </p>
                   <div className="flex gap-2 items-center mt-4">
                     <span>
                       <HandIcon />
@@ -113,23 +117,41 @@ const WhatWeOffer = () => {
                   >
                     Know More
                     <span>
-                      <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7.056 3.16005V4.84005H4.368V7.52805H2.688V4.84005H0V3.16005H2.688V0.472046H4.368V3.16005H7.056Z" fill="white" />
+                      <svg
+                        width="8"
+                        height="8"
+                        viewBox="0 0 8 8"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M7.056 3.16005V4.84005H4.368V7.52805H2.688V4.84005H0V3.16005H2.688V0.472046H4.368V3.16005H7.056Z"
+                          fill="white"
+                        />
                       </svg>
                     </span>
                   </a>
                 </div>
               );
             })}
-
           </div>
 
           <div className="flex justify-center ">
             <button className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer">
               Join Now
-              <span><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7.55328 4.72221L3.71822 1.1L4.88285 0L10.7061 5.50003L4.88285 11L3.71822 9.90001L7.5532 6.27785L1.64929e-05 6.27793L0 4.72229L7.55328 4.72221ZM12.3529 10.9447V0.0552331H14V10.9447H12.3529Z" fill="white" />
-              </svg>
+              <span>
+                <svg
+                  width="14"
+                  height="11"
+                  viewBox="0 0 14 11"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7.55328 4.72221L3.71822 1.1L4.88285 0L10.7061 5.50003L4.88285 11L3.71822 9.90001L7.5532 6.27785L1.64929e-05 6.27793L0 4.72229L7.55328 4.72221ZM12.3529 10.9447V0.0552331H14V10.9447H12.3529Z"
+                    fill="white"
+                  />
+                </svg>
               </span>
             </button>
           </div>

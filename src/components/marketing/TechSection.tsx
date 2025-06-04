@@ -66,7 +66,7 @@ const TechSection = () => {
       className="relative min-h-screen overflow-visible px-4 sm:px-6 lg:px-8"
     >
       <div className="absolute z-10 bg-white-fade left-0 top-[-100px] h-[170px] w-full"></div>
-      <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto   hidden lg:flex justify-center">
+      <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto hidden lg:flex justify-center">
         <svg
           ref={svgRef}
           className="md:w-[700px] lg:w-full"
@@ -144,8 +144,9 @@ const TechSection = () => {
         </h1>
 
         <p className="text-[#4F4F4F] text-base sm:text-lg md:text-[18px] mt-4 sm:mt-5 max-w-[599px] mx-auto leading-[1.3]">
-          From websites to mobile apps, UI/UX to full-stack — we help businesses
-          go online and grow fast.
+          From creating standout websites to empowering future tech talent —
+          Innovaft blends expertise, innovation, and mentorship to deliver real
+          results.
         </p>
 
         <button className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px]  button mx-auto">
