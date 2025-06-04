@@ -10,7 +10,6 @@ import GetStarted from "@/components/marketing/GetStarted";
 import FindUsSection from "@/components/marketing/FindUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import SkillsSection from "@/components/enroll/SkillsSection";
-import ChatWidget from "@/components/common/ChatWidget";
 
 const LearnPage = () => {
   return (
@@ -28,7 +27,6 @@ const LearnPage = () => {
       <FindUsSection />
       <GetStarted />
       <Footer />
-      <ChatWidget />
     </>
   );
 };

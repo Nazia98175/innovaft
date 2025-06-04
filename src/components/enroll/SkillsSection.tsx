@@ -105,6 +105,7 @@ export default function SkillsSection() {
                 alt="Center Logo"
                 width={142}
                 height={142}
+                className="w-[80px] md:w-[142px] h-[80px] md:h-[142px]"
               />
             </div>
 

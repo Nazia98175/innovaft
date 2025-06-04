@@ -103,7 +103,7 @@ const Footer = () => {
       </span>
 
       {/* Bottom Info */}
-      <div className="flex flex-col sm:flex-row text-center justify-between items-center gap-2 max-w-[1140px] mx-auto px-4 py-4">
+      <div className="hidden md:flex flex-col sm:flex-row text-center justify-between items-center gap-2 max-w-[1140px] mx-auto px-4 py-4">
         <Link href="#" className="text-sm md:text-base text-white font-poppins">
           Terms and Condition
         </Link>
@@ -113,6 +113,25 @@ const Footer = () => {
         <Link href="#" className="text-sm md:text-base text-white font-poppins">
           Privacy Policy
         </Link>
+      </div>
+      <div className="flex md:hidden flex-col sm:flex-row text-center justify-between items-center gap-5 max-w-[1140px] mx-auto px-4 py-4">
+        <div className="flex justify-between gap-11">
+          <Link
+            href="#"
+            className="text-sm md:text-base text-white font-poppins"
+          >
+            Terms and Condition
+          </Link>
+          <Link
+            href="#"
+            className="text-sm md:text-base text-white font-poppins"
+          >
+            Privacy Policy
+          </Link>
+        </div>
+        <h3 className="text-xs md:text-sm text-white font-poppins">
+          @Innovaft. All Rights Reserved.
+        </h3>
       </div>
     </footer>
   );
