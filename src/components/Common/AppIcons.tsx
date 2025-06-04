@@ -906,3 +906,219 @@ export const SkillTypeScript = () => (
     </defs>
   </svg>
 );
+
+export const HeroFigma = () => (
+  <svg
+    width="91"
+    height="91"
+    viewBox="0 0 91 91"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+  >
+    <g clip-path="url(#clip0_8020_11305)">
+      <rect
+        y="14.101"
+        width="78"
+        height="78"
+        rx="20"
+        transform="rotate(-10.4153 0 14.101)"
+        fill="white"
+        fill-opacity="0.06"
+      />
+      <path
+        d="M31.1226 20.1423L39.9561 18.5186L43.2034 36.1856L34.3699 37.8093C32.0271 38.2399 29.6092 37.7222 27.6481 36.3701C25.687 35.018 24.3434 32.9422 23.9127 30.5995C23.4821 28.2567 23.9998 25.8388 25.3519 23.8777C26.704 21.9166 28.7798 20.5729 31.1226 20.1423Z"
+        fill="#F4511E"
+      />
+      <path
+        d="M52.0418 34.5619L43.2083 36.1856L39.9609 18.5186L48.7944 16.8949C51.1372 16.4643 53.5551 16.9819 55.5162 18.3341C57.4773 19.6862 58.821 21.7619 59.2516 24.1047C59.6822 26.4475 59.1646 28.8654 57.8125 30.8265C56.4604 32.7876 54.3846 34.1313 52.0418 34.5619Z"
+        fill="#FF8A65"
+      />
+      <path
+        d="M44.8265 45.0191C45.7232 49.8977 50.4051 53.1256 55.2837 52.2289C60.1623 51.3321 63.3902 46.6503 62.4935 41.7717C61.5968 36.8931 56.9149 33.6652 52.0363 34.5619C47.1577 35.4586 43.9298 40.1405 44.8265 45.0191Z"
+        fill="#29B6F6"
+      />
+      <path
+        d="M34.3726 37.8093L43.2061 36.1856L46.4534 53.8526L37.6199 55.4763C35.2771 55.9069 32.8592 55.3892 30.8981 54.0371C28.937 52.685 27.5934 50.6092 27.1627 48.2664C26.7321 45.9237 27.2498 43.5058 28.6019 41.5447C29.954 39.5836 32.0298 38.2399 34.3726 37.8093Z"
+        fill="#7C4DFF"
+      />
+      <path
+        d="M37.6226 55.4763L46.4561 53.8526L48.0797 62.6861C48.5104 65.0289 47.9927 67.4468 46.6406 69.4079C45.2885 71.369 43.2127 72.7126 40.8699 73.1433C38.5271 73.5739 36.1092 73.0562 34.1481 71.7041C32.187 70.352 30.8434 68.2762 30.4127 65.9334C29.9821 63.5907 30.4998 61.1728 31.8519 59.2117C33.204 57.2505 35.2798 55.9069 37.6226 55.4763Z"
+        fill="#00E676"
+      />
+    </g>
+    <rect
+      x="0.582152"
+      y="14.5023"
+      width="77"
+      height="77"
+      rx="19.5"
+      transform="rotate(-10.4153 0.582152 14.5023)"
+      stroke="url(#paint0_linear_8020_11305)"
+    />
+    <defs>
+      <linearGradient
+        id="paint0_linear_8020_11305"
+        x1="78"
+        y1="14.1009"
+        x2="-4.79912"
+        y2="76.6108"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="white" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#615F5F" />
+      </linearGradient>
+      <clipPath id="clip0_8020_11305">
+        <rect
+          y="14.101"
+          width="78"
+          height="78"
+          rx="20"
+          transform="rotate(-10.4153 0 14.101)"
+          fill="white"
+        />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+export const HeroCss = () => (
+  <svg
+    width="98"
+    height="98"
+    viewBox="0 0 98 98"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-[67px] md:w-[85.35px] h-[67px] md:h-[85.35px]"
+  >
+    <rect
+      x="0.683896"
+      y="13.2167"
+      width="84.1511"
+      height="84.1511"
+      rx="21.0378"
+      transform="rotate(-8.56507 0.683896 13.2167)"
+      fill="white"
+      fill-opacity="0.06"
+    />
+    <rect
+      x="0.683896"
+      y="13.2167"
+      width="84.1511"
+      height="84.1511"
+      rx="21.0378"
+      transform="rotate(-8.56507 0.683896 13.2167)"
+      stroke="url(#paint0_linear_8020_11312)"
+      stroke-width="1.20216"
+    />
+    <g clip-path="url(#clip0_8020_11312)">
+      <g clip-path="url(#clip1_8020_11312)">
+        <path
+          d="M31.4326 72.6317L19.9922 24.3839L68.7458 17.1415L71.7749 66.5557L52.7538 75.185L31.4326 72.6317Z"
+          fill="#1B73BA"
+        />
+        <path
+          d="M52.0388 70.4645L45.2422 25.3381L65.323 22.3806L67.8248 63.2944L52.0388 70.4645Z"
+          fill="#1C88C7"
+        />
+        <path
+          d="M61.1959 28.8354L30.3203 33.4857L32.0451 39.2582L46.6966 37.0515L33.1925 45.2859L34.8874 50.8621L56.1292 47.6628L56.559 55.742L49.5742 58.2018L42.8047 57.5457L41.6216 53.0987L35.6338 54.0005L37.853 63.2854L51.2266 64.8572L62.9596 59.1689L61.7628 40.5469L48.7495 42.5068L62.0642 34.6031L61.1959 28.8354Z"
+          fill="white"
+        />
+      </g>
+    </g>
+    <defs>
+      <linearGradient
+        id="paint0_linear_8020_11312"
+        x1="85.3532"
+        y1="12.7118"
+        x2="-5.25154"
+        y2="81.1147"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="white" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#615F5F" />
+      </linearGradient>
+      <clipPath id="clip0_8020_11312">
+        <rect
+          width="54.2244"
+          height="54.2244"
+          fill="white"
+          transform="translate(17.1406 25.3627) rotate(-8.56507)"
+        />
+      </clipPath>
+      <clipPath id="clip1_8020_11312">
+        <rect
+          width="49.2885"
+          height="55.2993"
+          fill="white"
+          transform="translate(19.9766 24.2916) rotate(-8.56507)"
+        />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+export const HeroJs = () => (
+  <svg
+    width="94"
+    height="94"
+    viewBox="0 0 94 94"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      x="1.24232"
+      y="17.4203"
+      width="77"
+      height="77"
+      rx="19.5"
+      transform="rotate(-12.1264 1.24232 17.4203)"
+      fill="white"
+      fill-opacity="0.06"
+    />
+    <rect
+      x="1.24232"
+      y="17.4203"
+      width="77"
+      height="77"
+      rx="19.5"
+      transform="rotate(-12.1264 1.24232 17.4203)"
+      stroke="url(#paint0_linear_8020_11318)"
+    />
+    <rect
+      x="19.1719"
+      y="29.0055"
+      width="46"
+      height="46"
+      rx="6.01931"
+      transform="rotate(-12.1264 19.1719 29.0055)"
+      fill="url(#pattern0_8020_11318)"
+    />
+    <defs>
+      <pattern
+        id="pattern0_8020_11318"
+        patternContentUnits="objectBoundingBox"
+        width="1"
+        height="1"
+      ></pattern>
+      <linearGradient
+        id="paint0_linear_8020_11318"
+        x1="78.6484"
+        y1="17.0365"
+        x2="-4.15068"
+        y2="79.5463"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="white" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#615F5F" />
+      </linearGradient>
+      <image
+        id="image0_8020_11318"
+        width="1052"
+        height="1052"
+        preserveAspectRatio="none"
+      />
+    </defs>
+  </svg>
+);

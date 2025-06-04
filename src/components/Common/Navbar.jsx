@@ -2,7 +2,7 @@
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import logo from "../../../public/images/logo.png";
+import logo from "../../../public/images/svg/logo.svg";
 import CommonButton from "./CommonButton";
 
 const Navbar = () => {
