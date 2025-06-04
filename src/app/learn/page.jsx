@@ -12,7 +12,7 @@ import FAQSection from "@/components/marketing/FAQSection";
 import SkillsSection from "@/components/enroll/SkillsSection";
 import ChatWidget from "@/components/common/ChatWidget";
 
-const LernPage = () => {
+const LearnPage = () => {
   return (
     <>
       <div className="bg-[#F2F4FF]">
@@ -33,4 +33,4 @@ const LernPage = () => {
   );
 };
 
-export default LernPage;
+export default LearnPage;

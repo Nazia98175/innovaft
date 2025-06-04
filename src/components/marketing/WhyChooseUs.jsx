@@ -48,12 +48,12 @@ export default function WhyChooseUs() {
             <h2 className="lg:max-w-[50%] text-center lg:text-start leading-[1] font-[200] text-[16px] font-poppins">
               Why Choose Us
             </h2>
-            <h2 className="max-w-[350px] text-center lg:text-start w-full leading-[1.2] font-semibold text-[35px] font-poppins">
+            <h2 className="max-w-[350px] text-center lg:text-start w-full leading-[1.2] font-semibold text-[30px] sm:text-[35px] font-poppins">
               Our success begins with yours
             </h2>
           </div>
 
-          <p className="max-w-[550px] mt-3 lg:max-w-[450px] text-center lg:text-start leading-[1.5] font-[200] text-[20px] font-poppins">
+          <p className="max-w-[550px] mt-3 lg:max-w-[450px] text-center lg:text-start leading-[1.5] font-[200] text-[16px] sm:text-[20px] font-poppins">
             We measure our success by your growth, delivering innovative
             solutions that support your goals, vision, and long-term digital
             impact.
