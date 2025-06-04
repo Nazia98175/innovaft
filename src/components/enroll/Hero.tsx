@@ -16,7 +16,7 @@ const Hero = () => {
       {/* Background Ellipses */}
       <div className="max-w-[1138px] w-full mx-auto relative">
         <Image
-          className="absolute -left-[0%] -top-18 md:left-[0%] md:top-20 sm:left-[5%] sm:top-16 w-[67px] md:w-[85.35px] h-[67px] md:h-[85.35px]"
+          className="absolute left-[0%] top-26 md:left-[4%] md:top-20 sm:left-[5%] sm:top-16 w-[67px] md:w-[85.35px] h-[67px] md:h-[85.35px]"
           src={herocss}
           alt="CSS Icon"
           width={85.35}
@@ -24,7 +24,7 @@ const Hero = () => {
         />
 
         <Image
-          className="absolute z-11 -right-[0%] -top-18 md:right-[5%] md:top-40 sm:right-[5%] sm:top-[20%] w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          className="absolute z-11 right-[0%] top-[0%] md:right-[5%] md:top-[25%] sm:right-[5%] sm:top-[20%] w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
           src={herofigma}
           alt="Figma Icon"
           width={78}
@@ -32,7 +32,7 @@ const Hero = () => {
         />
 
         <Image
-          className="hidden md:block absolute right-[28%] -top-20 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          className="absolute right-[28%] -top-20 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
           src={herojs}
           alt="JS Icon"
           width={78}

@@ -51,7 +51,7 @@ const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden">
+    <section className="w-full flex justify-center py-16 bg-white overflow-hidden">
       <div className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden">
         {/* Header */}
         <div className="text-center mb-8">
@@ -69,7 +69,7 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Bottom testimonial box */}
-        <div className="bg-white rounded-[20px] md:rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between gap-4 lg:gap-0 relative overflow-hidden">
+        <div className="bg-white rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between gap-4 lg:gap-0 relative overflow-hidden">
           <Image
             src={testimonialbg}
             alt=""
@@ -104,10 +104,10 @@ const TestimonialsSection: React.FC = () => {
               {/* Happy People */}
               <div className="flex flex-col items-start max-w-[90px] w-full ml-0 md:ml-6">
                 <span className="text-lg md:text-xl lg:text-[24px] font-medium leading-tight text-mattBlack">
-                  10+
+                  10K+
                 </span>
                 <span className="text-xs md:text-sm whitespace-nowrap text-[#4F4F4F]">
-                  Happy Students
+                  Happy People
                 </span>
               </div>
             </div>

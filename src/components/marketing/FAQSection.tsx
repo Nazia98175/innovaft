@@ -40,7 +40,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
+    <div className="py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
       <div className="text-center max-w-[534px] w-full mx-auto">
         <p className="text-center text-[#3A5AFF] text-lg font-medium">FAQ's</p>
         <h2 className="heading-title text-mattBlack">

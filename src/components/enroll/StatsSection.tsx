@@ -2,15 +2,14 @@ import Image from "next/image";
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 import manWithLaptop from "../../../public/images/learn-hero-1.png";
 import boyWithLaptop from "../../../public/images/learn-hero-2.png";
 import girlWithCertificate from "../../../public/images/learn-hero-3.png";
 import wavebg from "../../../public/images/learn-hero-4.png";
 import verifyicon from "../../../public/images/svg/verify-icon.svg";
+import { fillOffset } from "framer-motion";
 
 gsap.registerPlugin(ScrollTrigger);
-
 const StatsSection = () => {
   const bgRef = useRef(null);
 
@@ -36,70 +35,72 @@ const StatsSection = () => {
   return (
     <div
       ref={bgRef}
-      className="px-4 pb-8 md:pb-20 font-poppins max-w-[1138px] w-full mx-auto mt-10 z-10"
+      className="px-4 pb-20 font-poppins max-w-[1138px] w-full mx-auto mt-10 z-10"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        {/* Column 1 */}
-        <div className="flex flex-col items-center gap-5 w-full relative">
-          <div className=" w-full h-[303px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden shadow-md">
-            <Image
-              src={verifyicon}
-              alt="Verified"
-              className="absolute -right-1 md:right-10 lg:-right-2 -top-3 md:-top-4 w-6 h-6 md:w-8 md:h-8 z-10"
-            />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 relative">
+        {/* Column 1: Image + Text */}
+        <div className="flex flex-col justify-between gap-5 relative max-w-[267px] w-full">
+          <Image src={verifyicon} alt="" className="absolute -right-2 -top-4" />
+          <div className="max-w-[267px] w-full h-[303px] bg-[linear-gradient(180deg,_rgba(58,90,255,0.08)_0%,_rgba(35,54,153,0.08)_100%)] rounded-2xl overflow-hidden shadow-[0px_4px_18.3px_0px_#00000014]">
             <Image
               src={manWithLaptop}
-              alt="Expert Mentors"
+              alt="Team"
               fill
-              className="absolute object-scale-down md:object-contain h-[40%] md:h-full -translate-y-[79px] lg:translate-y-[-30px] translate-x-[-20px] xl:translate-y-[-45px] lg:translate-x-[-20px]"
+              className="absolute -translate-y-[41px] -translate-x-5 object-contain "
             />
           </div>
-          <div className="bg-white w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-md">
+          <div className="bg-white max-w-[267px] w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-[0px_4px_18.3px_0px_#00000014]">
             <p className="text-[32px] font-semibold text-black">15+</p>
             <p className="text-lg font-medium text-gray-500">Expert Mentors</p>
           </div>
         </div>
 
-        {/* Column 2 */}
-        <div className="flex flex-col justify-end w-full">
-          <div className="w-full h-[357px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden relative shadow-md">
+        {/* Column 2: Text + Image */}
+        <div className="flex flex-col justify-end gap-5 relative">
+          <div className="max-w-[267px] w-full h-[357px] bg-[linear-gradient(180deg,_rgba(58,90,255,0.08)_0%,_rgba(35,54,153,0.08)_100%)] rounded-2xl overflow-hidden relative group shadow-[0px_4px_18.3px_0px_#00000014]">
             <Image
               src={boyWithLaptop}
               alt="Courses"
               fill
-              className="object-cover object-bottom"
+              className="object-cover object-bottom group"
             />
           </div>
         </div>
 
-        {/* Column 3 */}
-        <div className="flex flex-col items-center gap-5 w-full">
-          <div className="bg-white w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-md">
+        {/* Column 3: Text (bg image) + Text */}
+        <div className="flex flex-col justify-between gap-5 relative">
+          <div className="bg-white max-w-[267px] w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-[0px_4px_18.3px_0px_#00000014]">
             <p className="text-[32px] font-semibold text-black">6+</p>
             <p className="text-lg font-medium text-gray-500">Courses Offered</p>
           </div>
-          <div className="relative w-full h-[294px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden shadow-md">
-            <Image src={wavebg} alt="Students" fill className="object-cover" />
-            <div className="absolute inset-0 flex flex-col justify-center items-center z-10 px-4 text-center">
+          <div className="relative max-w-[267px] w-full h-[294px] bg-[linear-gradient(180deg,_rgba(58,90,255,0.08)_0%,_rgba(35,54,153,0.08)_100%)] rounded-2xl overflow-hidden group shadow-[0px_4px_18.3px_0px_#00000014]">
+            <Image
+              src={wavebg}
+              alt="Students"
+              fill
+              className="object-cover group"
+            />
+
+            <div className="absolute inset-0 flex flex-col justify-center items-center z-10 ">
               <p className="text-[32px] font-semibold text-black">19+</p>
-              <p className="text-lg font-medium text-gray-500">
+              <p className="text-lg font-medium text-gray-500 text-center">
                 Students Trained with Projects
               </p>
             </div>
           </div>
         </div>
 
-        {/* Column 4 */}
-        <div className="flex flex-col items-center gap-5 w-full">
-          <div className="w-full h-[303px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden relative shadow-md">
+        {/* Column 4: Image + Text */}
+        <div className="flex flex-col justify-between gap-5 relative">
+          <div className="max-w-[267px] w-full h-[303px] bg-[linear-gradient(180deg,_rgba(58,90,255,0.08)_0%,_rgba(35,54,153,0.08)_100%)] rounded-2xl overflow-hidden shadow-[0px_4px_18.3px_0px_#00000014]">
             <Image
               src={girlWithCertificate}
-              alt="Student Satisfaction"
+              alt="Joined"
               fill
-              className="object-contain w-[80%] h-[80%] translate-x-[16px] lg:w-auto lg:h-auto lg:translate-x-2 lg:translate-y-[21px] xl:translate-y-[5px]"
+              className="object-contain lg:translate-y-[-30px] xl:translate-y-[-46px] translate-x-4 xl:translate-x-8 w-[80%] lg:w-auto h-[80%] lg:h-auto"
             />
           </div>
-          <div className="bg-white w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-md">
+          <div className="bg-white max-w-[267px] w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-[0px_4px_18.3px_0px_#00000014]">
             <p className="text-[32px] font-semibold text-black">100%</p>
             <p className="text-lg font-medium text-gray-500">
               Student Satisfaction

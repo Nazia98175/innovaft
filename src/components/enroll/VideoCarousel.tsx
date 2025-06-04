@@ -12,7 +12,7 @@ type Video = {
 
 const videoData: Video[] = [
   {
-    thumbnail: "/images/testimonial-video-5.png",
+    thumbnail: "/images/testimonial-video-1.png",
     videoUrl: "https://www.example.com/videos/video1.mp4",
   },
   {
@@ -33,18 +33,11 @@ type VideoCardProps = {
   video: Video;
   isPlaying: boolean;
   onPlay: () => void;
-  cardWidth: number; // added prop for dynamic width
 };
 
-const VideoCard: React.FC<VideoCardProps> = ({
-  video,
-  isPlaying,
-  onPlay,
-  cardWidth,
-}) => (
+const VideoCard: React.FC<VideoCardProps> = ({ video, isPlaying, onPlay }) => (
   <div
-    className="relative flex-shrink-0 mx-auto cursor-pointer rounded-[20px] overflow-hidden"
-    style={{ width: `${cardWidth}px`, height: 475 }}
+    className="relative w-[267px] h-[475px] rounded-[20px] overflow-hidden mx-auto cursor-pointer"
     onClick={onPlay}
   >
     {isPlaying ? (
@@ -66,7 +59,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
         />
         <div className="absolute inset-0 flex items-center justify-center bg-black/20">
           <div
-            className="w-18 h-18 rounded-full flex items-center justify-center shadow-xl shadow-white/40"
+            className="w-16 h-16 rounded-full flex items-center justify-center"
             style={{
               background: "#1515151A",
               backdropFilter: "blur(22.1px)",
@@ -86,12 +79,14 @@ const VideoCard: React.FC<VideoCardProps> = ({
   </div>
 );
 
+// Chevron props type
 interface ChevronProps {
   onClick: () => void;
   disabled: boolean;
   isWhite: boolean;
 }
 
+// NextChevron component
 const NextChevron: React.FC<ChevronProps> = ({
   onClick,
   disabled,
@@ -128,6 +123,7 @@ const NextChevron: React.FC<ChevronProps> = ({
   </button>
 );
 
+// PrevChevron component
 const PrevChevron: React.FC<ChevronProps> = ({
   onClick,
   disabled,
@@ -169,73 +165,56 @@ const VideoCarousel: React.FC = () => {
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const [tabletIndex, setTabletIndex] = useState(0);
 
-  const isLargeDesktop = useMediaQuery({ minWidth: 1100 });
-  const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1099 });
+  const isDesktop = useMediaQuery({ minWidth: 1024 });
   const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1023 });
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Decide card width based on screen
-  const cardWidth = isLargeDesktop ? 267 : isDesktop ? 220 : 267;
-
-  const visibleCount = isTablet ? 2 : 1;
-
+  // Controls for tablet index bounds
   const canPrev = tabletIndex > 0;
-  const canNext = tabletIndex < videoData.length - visibleCount;
+  const canNext = tabletIndex < videoData.length - (isTablet ? 2 : 1);
 
+  // When tabletIndex changes, reset playing video
   useEffect(() => {
     setPlayingIndex(null);
   }, [tabletIndex]);
 
   if (!mounted) return null;
 
-  // Desktop view (large and small)
-  if (isLargeDesktop || isDesktop) {
+  if (isDesktop) {
     return (
-      <div
-        className="flex justify-center gap-6 py-4 max-w-[1440px] mx-auto px-4"
-        style={{ overflowX: "hidden" }}
-      >
+      <div className="flex justify-center gap-6 py-4">
         {videoData.map((video, idx) => (
           <VideoCard
             key={idx}
             video={video}
             isPlaying={playingIndex === idx}
             onPlay={() => setPlayingIndex(idx)}
-            cardWidth={cardWidth}
           />
         ))}
       </div>
     );
   }
 
-  // Tablet or mobile: scroll with transition & manual next/prev buttons
+  // Tablet or mobile view with manual next/prev buttons
   return (
-    <div className="w-full px-2 md:px-4 py-4 relative flex justify-center">
-      <div
-        className="overflow-hidden"
-        style={{
-          width: isTablet ? `${2 * 267 + 20}px` : `267px`, // 2 videos on tablet, 1 on mobile
-        }}
-      >
-        <div
-          className="flex gap-5 transition-transform duration-300 ease-in-out"
-          style={{
-            transform: `translateX(-${tabletIndex * (267 + 20)}px)`,
-          }}
-        >
-          {videoData.map((video, idx) => (
-            <VideoCard
-              key={idx}
-              video={video}
-              isPlaying={playingIndex === idx}
-              onPlay={() => setPlayingIndex(idx)}
-              cardWidth={267}
-            />
-          ))}
-        </div>
+    <div className="w-full px-4 py-4 relative">
+      <div className="flex gap-5 overflow-hidden">
+        {videoData
+          .slice(tabletIndex, tabletIndex + (isTablet ? 2 : 1))
+          .map((video, idx) => {
+            const realIndex = tabletIndex + idx;
+            return (
+              <VideoCard
+                key={realIndex}
+                video={video}
+                isPlaying={playingIndex === realIndex}  
+                onPlay={() => setPlayingIndex(realIndex)}
+              />
+            );
+          })}
       </div>
 
       <PrevChevron

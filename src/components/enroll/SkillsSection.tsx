@@ -83,7 +83,7 @@ export default function SkillsSection() {
       }}
       className="w-full font-poppins flex justify-center items-center overflow-hidden"
     >
-      <div className="relative max-w-[1140px] w-full px-4 text-center my-16 md:my-30">
+      <div className="relative max-w-[1140px] w-full px-4 text-center my-30">
         <div className="mb-4 md:mb-12 max-w-[450px] w-full mx-auto">
           <p className="text-white text-sm md:text-base lg:text-lg mb-2">
             Our Skills

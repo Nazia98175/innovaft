@@ -4,7 +4,7 @@ import time from "../../../public/images/time.png";
 
 export default function FindUs() {
   return (
-    <section className="bg-white max-w-[1184px] mx-auto py-8 px-4 lg:my-[80px] sm:my-[100px] md:my-[120px]">
+    <section className="bg-white max-w-[1184px] mx-auto py-7 px-4 lg:my-[80px] sm:my-[100px] md:my-[120px]">
       <div className=" flex flex-col lg:flex-row gap-6 mx-auto">
         {/* Left Content */}
         <div className="w-full lg:w-1/2">
