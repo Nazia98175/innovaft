@@ -20,10 +20,16 @@ const GetStarted = () => {
             services.
           </p>
           <div className="flex justify-center md:justify-start items-center">
-            <button className="whatsapp-btn-style">
-              <WhatsappBtnIcon />
-              Connect On WhatsApp
-            </button>
+            <a
+              href="https://wa.me/919512844000"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="whatsapp-btn-style">
+                <WhatsappBtnIcon />
+                Connect On WhatsApp
+              </button>
+            </a>
           </div>
         </div>
         <div className="max-w-[329px] w-full">
