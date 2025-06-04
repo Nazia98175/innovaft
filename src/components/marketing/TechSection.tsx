@@ -66,10 +66,10 @@ const TechSection = () => {
       className="relative min-h-screen overflow-visible px-4 sm:px-6 lg:px-8"
     >
       <div className="absolute z-10 bg-white-fade left-0 top-[-100px] h-[170px] w-full"></div>
-      <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto flex justify-center">
+      <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto   hidden lg:flex justify-center">
         <svg
           ref={svgRef}
-          className="w-full"
+          className="md:w-[700px] lg:w-full"
           viewBox="0 0 863 204"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -102,22 +102,22 @@ const TechSection = () => {
           />
         </svg>
 
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[-20px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 lg:bottom-[-30px] bottom-[-40px] md:left-[38px] lg:left-[-20px]">
           <FigmaIcon />
         </div>
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[230px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-40px] lg:bottom-[-30px] md:left-[240px] lg:left-[230px]">
           <CssIcon />
         </div>
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[370px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 md:bottom-[-40px] lg:bottom-[-30px] md:left-[370px]">
           <HtmlIcon />
         </div>
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[490px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 md:bottom-[-40px] lg:bottom-[-30px] md:left-[490px]">
           <NextJsIcon />
         </div>
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[660px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 md:bottom-[-40px] lg:bottom-[-30px] left-[600px] lg:left-[660px]">
           <HtmlIcon />
         </div>
-        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] left-[830px]">
+        <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 md:bottom-[-40px] lg:bottom-[-30px] left-[740px] lg:left-[830px]">
           <CssIcon />
         </div>
       </div>
@@ -135,7 +135,7 @@ const TechSection = () => {
       />
 
       {/* Text Content */}
-      <div className="max-w-[751px] mx-auto text-center z-10 relative">
+      <div className="max-w-[751px] pt-[210px] lg:pt-0 mx-auto text-center z-10 relative">
         <h1 className="text-[36px] tracking-tight leading-[1] sm:text-[48px] md:text-[60px] font-semibold text-[#151515]">
           Learn. Build. Launch <br />
           <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">

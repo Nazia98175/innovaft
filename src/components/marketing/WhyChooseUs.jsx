@@ -7,42 +7,12 @@ import pipe from "../../../public/images/pipe.png";
 import innovaft from "../../../public/images/innovaft icon.png";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-
-
+import { SpecializedIcon } from "../common/MainIcons";
+import ChooseBox from "./ChooseBox";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function WhyChooseUs() {
-  // const sectionRef = useRef(null);
-  // const { scrollYProgress } = useScroll({
-  //   target: sectionRef,
-  //   offset: ["start start", "end end"],
-  // });
-
-  // const y = useTransform(scrollYProgress, [0, 1], ["0%", "90%"]);
-
-  const iconRef = useRef(null);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    if (!iconRef.current || !sectionRef.current) return;
-
-    gsap.fromTo(
-      iconRef.current,
-      { y: 0 },
-      {
-        y: 900 + 80,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top start",
-          end: "bottom bottom",
-          scrub: true,
-        },
-      }
-    );
-  }, []);
-
   const items = [
     {
       title: "Specialized Expertise",
@@ -71,74 +41,36 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section
+    <section className="min-h-screen bg-black text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-16">
+      <div className="max-w-[1150px] flex flex-col mx-auto relative">
+        <div className="relative mb-12 lg:mb-0 flex justify-center items-center lg:absolute lg:block flex-col gap-3 w-full lg:top-10 lg:left-0 z-[11]">
+          <div className="flex flex-col gap-3">
+            <h2 className="lg:max-w-[50%] text-center lg:text-start leading-[1] font-[200] text-[16px] font-poppins">
+              Why Choose Us
+            </h2>
+            <h2 className="max-w-[350px] text-center lg:text-start w-full leading-[1.2] font-semibold text-[35px] font-poppins">
+              Our success begins with yours
+            </h2>
+          </div>
 
-      className="min-h-screen bg-black text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-16"
-    >
-      <div className="max-w-7xl w-full flex flex-col lg:flex-row justify-between gap-16 md:gap-[80px] items-start relative h-full">
-        {/* Left Column */}
-        <div className="space-y-6 lg:sticky top-24 max-w-full lg:max-w-[450px] ">
-          <GlowingButton />
-          <h2 className="text-3xl sm:text-4xl md:text-[40px] lg:text-[48px] font-semibold leading-[120%]">
-            Our success{" "}
-            <span className="whitespace-nowrap">begins with yours</span>
-          </h2>
-          <p className="text-[#B2B2B2] text-sm sm:text-base font-normal leading-[150%]">
+          <p className="max-w-[550px] mt-3 lg:max-w-[450px] text-center lg:text-start leading-[1.5] font-[200] text-[20px] font-poppins">
             We measure our success by your growth, delivering innovative
-            solutions that support your goals, vision and long-term digital
+            solutions that support your goals, vision, and long-term digital
             impact.
           </p>
         </div>
-
-        {/* Center Vertical Line + Icon */}
-        <div ref={sectionRef} className="hidden lg:flex justify-center relative w-20 min-h-screen">
-          <div className="relative w-[92px] h-full z-0">
-            <Image src={pipe} alt="pipe" className="w-full h-full object-cover" />
-          </div>
-          <div
-            ref={iconRef}
-            className="absolute top-10 left-1/2 -translate-x-1/2 w-[80px] h-[80px] z-10"
-          >
-            <Image className="h-full w-full" src={innovaft} alt="icon"  />
-          </div>
-        </div>
-
-
-        {/* Right Column */}
-        <div className="space-y-16 max-w-full md:max-w-[502px]">
-          {items.map((item, i) => {
-            const controls = useAnimation();
-            const [ref, inView] = useInView({
-              triggerOnce: false,
-              threshold: 0.2,
-            });
-
-            useEffect(() => {
-              if (inView) {
-                controls.start({ opacity: 1, y: 0 });
-              } else {
-                controls.start({ opacity: 0, y: 30 });
-              }
-            }, [inView, controls]);
-
-            return (
-              <motion.div
-                key={i}
-                ref={ref}
-                animate={controls}
-                initial={{ opacity: 0, y: 30 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="space-y-2"
-              >
-                <h3 className="text-2xl sm:text-3xl lg:text-[25px] xl:text-[35px] font-medium text-white max-lg:whitespace-nowrap">
-                  {item.title}
-                </h3>
-                <p className="text-[#B2B2B2] text-base sm:text-lg lg:text-[20px] xl:text-[22px] leading-[140%] font-medium">
-                  {item.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+        <div className="grid relative gap-3 w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+          <div className="bg-[#3552E7] pointer-events-none absolute top-0 left-0 w-[400px] aspect-square blur-[280px]"></div>
+          <div className="bg-[#3552E7] pointer-events-none absolute bottom-0 right-0 w-[100px] aspect-square blur-[100px]"></div>
+          <div className="hidden lg:block p-10"></div>
+          <div className="hidden lg:block p-10"></div>
+          <ChooseBox />
+          <div className="hidden lg:block p-10"></div>
+          <ChooseBox />
+          <ChooseBox />
+          <ChooseBox />
+          <ChooseBox />
+          <ChooseBox />
         </div>
       </div>
     </section>
