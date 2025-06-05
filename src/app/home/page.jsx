@@ -11,12 +11,14 @@ import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/marketing/ProjectCarousel";
 import Footer from "@/components/common/Footer";
 import TechSection from "@/components/marketing/TechSection";
+import ProjectsCarousel from "@/components/Common/ProjectsCarousel";
 
 const HomePage = () => {
   return (
     <>
       <Navbar />
       <TechSection />
+      <ProjectsCarousel />
       {/* <TechCard /> */}
       <WhatWeOffer />
       <Feedback />
