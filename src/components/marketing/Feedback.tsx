@@ -211,6 +211,7 @@ const Feedback = () => {
                       >
                         {testimonials.map((obj, idx) => (
                           <p
+                            key={idx}
                             id={`title-text-${idx}`}
                             className={`flex items-center gap-2`}
                           >
