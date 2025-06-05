@@ -17,7 +17,6 @@ const toolIconMap: Record<string, React.ReactNode> = {
 const EnrollWhatWeOffer: React.FC = () => {
   const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
 
-  // Keep GSAP hover effect if you want (or use Tailwind for better performance)
   const handleMouseEnter = (index: number) => {
     const card = cardsRef.current[index];
     if (!card) return;
@@ -41,7 +40,6 @@ const EnrollWhatWeOffer: React.FC = () => {
 
   return (
     <section
-      id="#services"
       style={{
         backgroundImage: `url("/images/section bg.png")`,
         backgroundSize: "cover",
@@ -50,7 +48,7 @@ const EnrollWhatWeOffer: React.FC = () => {
       }}
       className="w-full font-poppins"
     >
-      <section className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
+      <section className="w-full text-white px-4 py-8 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="w-full text-white px-0 md:px-4">
           <div className="max-w-6xl mx-auto">
             <div className="mx-auto text-center max-w-[342px] mb-10">
@@ -65,6 +63,7 @@ const EnrollWhatWeOffer: React.FC = () => {
                 skills.
               </p>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               {EnrollWeOffer.map((offer, idx) => {
                 const Icon = offer.icon as React.ElementType;
@@ -85,7 +84,7 @@ const EnrollWhatWeOffer: React.FC = () => {
                     }}
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <div className="text-white bg-[white] p-2 rounded-full">
+                      <div className="bg-white p-2 rounded-full">
                         <Icon />
                       </div>
                       <div
@@ -95,22 +94,21 @@ const EnrollWhatWeOffer: React.FC = () => {
                           boxShadow:
                             "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                         }}
-                        className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px] cursor-pointer"
+                        className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px]"
                       >
-                        <button className="text-[#B2B2B2] text-xs md:text-sm font-normal leading-[150%]">
-                          In 24 Weeks
-                        </button>
+                        <span className="text-[#B2B2B2] text-xs md:text-sm font-normal">
+                          Duration: {offer.duration}
+                        </span>
                       </div>
                     </div>
-                    <div className="pt-0">
+                    <div>
                       <h3 className="text-white text-base md:text-xl font-semibold mb-1">
                         {offer.title}
                       </h3>
                       <p className="text-[#B2B2B2] text-sm md:text-base mb-4">
                         {offer.description}
                       </p>
-                      {/* Tech icons */}
-                      <div className="flex flex-row flex-wrap gap-3 mb-6">
+                      <div className="flex flex-wrap gap-3 mb-6">
                         {offer.tools.map((tool) => (
                           <span
                             key={tool}
@@ -128,7 +126,7 @@ const EnrollWhatWeOffer: React.FC = () => {
                         ))}
                       </div>
                       <Link href="/enroll-now">
-                        <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
+                        <button className="w-fit px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
                           Book Now
                         </button>
                       </Link>
@@ -137,6 +135,7 @@ const EnrollWhatWeOffer: React.FC = () => {
                 );
               })}
             </div>
+
             <div className="flex justify-center">
               <a
                 href="/images/pdf/brochure.pdf"
@@ -145,7 +144,7 @@ const EnrollWhatWeOffer: React.FC = () => {
               >
                 <CommonButton
                   text="Download Brochure"
-                  className="!px-6 !py-2 !text-white !border-white hover:bg-white/10"
+                  className="text-white border-white hover:bg-white/10"
                   noShadow
                 />
               </a>
