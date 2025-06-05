@@ -78,14 +78,15 @@ const ProjectCarousel = () => {
         {/* Header */}
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <div>
-            <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
-              See What{" "}
+            <h2 className="text-[36px] flex flex-col md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
+              Recent Work
               <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
-                We’ve Built
+                We’re Proud Of
               </span>
             </h2>
-            <p className="text-shadeGrey mt-2 text-sm md:text-base">
-              A quick look at our impactful and beautifully designed solutions.
+            <p className="text-shadeGrey max-w-[550px] mt-2 text-sm md:text-base">
+              Real products. Real clients. Real impact. We build custom
+              websites, dashboards, e-commerce stores, SaaS platforms, and more.
             </p>
           </div>
           <button

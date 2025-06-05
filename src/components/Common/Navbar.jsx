@@ -16,6 +16,28 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
+  const navData = [
+    {
+      title: "Home",
+      link: "/",
+    },
+    {
+      title: "About",
+      link: "#about",
+    },
+    {
+      title: "Services",
+      link: "#services",
+    },
+    {
+      title: "Portfolio",
+      link: "#portfolio",
+    },
+    {
+      title: "Blog",
+      link: "/",
+    },
+  ];
   return (
     <>
       {/* Top Navbar */}
@@ -31,13 +53,13 @@ const Navbar = () => {
 
         {/* Desktop Navigation */}
         <div className="gap-7 items-center hidden lg:flex">
-          {["Home", "About", "Services", "Portfolio", "Blogs"].map((text) => (
+          {navData.map((obj, idx) => (
             <Link
-              key={text}
+              key={idx}
               className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200"
-              href="#"
+              href={obj.link}
             >
-              {text}
+              {obj.title}
             </Link>
           ))}
         </div>
