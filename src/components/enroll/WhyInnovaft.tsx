@@ -9,7 +9,7 @@ import Link from "next/link";
 
 const WhyInnovaft: React.FC = () => {
   return (
-    <section className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden">
+    <section className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins">
       <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">
@@ -25,7 +25,7 @@ const WhyInnovaft: React.FC = () => {
             don’t just learn, you build, grow, and thrive.
           </p>
 
-          <ul className="space-y-4 mb-6 text-mattBlack ml-4 md:ml-8 text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
+          <ul className="space-y-4 mb-6 text-mattBlack ml-4 md:ml-8 font-medium text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
             <li className="flex flex-col items-start">
               <div className="flex items-start">
                 <span className="mr-2 font-medium">1.</span> Explore Your
@@ -63,7 +63,7 @@ const WhyInnovaft: React.FC = () => {
           </ul>
 
           <div className="flex justify-start">
-            <Link href="/enroll-now">
+            <Link href="/book-free-demo-now">
               <CommonButton text="Join Our Program" />
             </Link>
           </div>

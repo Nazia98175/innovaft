@@ -1,7 +1,5 @@
 import Image from "next/image";
-import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
 
 import manWithLaptop from "../../../public/images/learn-hero-1.png";
 import boyWithLaptop from "../../../public/images/learn-hero-2.png";
@@ -9,43 +7,17 @@ import girlWithCertificate from "../../../public/images/learn-hero-3.png";
 import wavebg from "../../../public/images/learn-hero-4.png";
 import verifyicon from "../../../public/images/svg/verify-icon.svg";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const StatsSection = () => {
-  const bgRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(bgRef.current, {
-        y: 50,
-        opacity: 0,
-        duration: 2,
-        delay: 0.5,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: bgRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div
-      ref={bgRef}
-      className="px-4 pb-8 md:pb-20 font-poppins max-w-[1138px] w-full mx-auto mt-10 z-10"
-    >
+    <div className="px-4 pb-8 md:pb-20 font-poppins max-w-[1138px] w-full mx-auto mt-10 z-10">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Column 1 */}
         <div className="flex flex-col items-center gap-5 w-full relative">
-          <div className=" w-full h-[303px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden shadow-md">
+          <div className="hidden md:block w-full h-[303px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden shadow-md">
             <Image
               src={verifyicon}
               alt="Verified"
-              className="absolute -right-1 md:right-10 lg:-right-2 -top-3 md:-top-4 w-6 h-6 md:w-8 md:h-8 z-10"
+              className="absolute -right-2 -top-3 md:-top-4 w-6 h-6 md:w-8 md:h-8 z-10"
             />
             <Image
               src={manWithLaptop}
@@ -61,7 +33,7 @@ const StatsSection = () => {
         </div>
 
         {/* Column 2 */}
-        <div className="flex flex-col justify-end w-full">
+        <div className="hidden md:flex flex-col justify-end w-full">
           <div className="w-full h-[357px] bg-gradient-to-b from-[#3A5AFF14] to-[#23369914] rounded-2xl overflow-hidden relative shadow-md">
             <Image
               src={boyWithLaptop}
@@ -74,7 +46,7 @@ const StatsSection = () => {
 
         {/* Column 3 */}
         <div className="flex flex-col items-center gap-5 w-full">
-          <div className="bg-white w-full h-[90px] text-center flex flex-col justify-center items-center rounded-2xl shadow-md">
+          <div className="bg-white w-full h-[90px] text-center hidden md:flex flex-col justify-center items-center rounded-2xl shadow-md">
             <p className="text-[32px] font-semibold text-black">6+</p>
             <p className="text-lg font-medium text-gray-500">Courses Offered</p>
           </div>

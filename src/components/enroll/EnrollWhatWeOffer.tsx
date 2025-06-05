@@ -125,8 +125,8 @@ const EnrollWhatWeOffer: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                      <Link href="/enroll-now">
-                        <button className="w-fit px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
+                      <Link href="/book-free-demo-now">
+                        <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
                           Book Now
                         </button>
                       </Link>

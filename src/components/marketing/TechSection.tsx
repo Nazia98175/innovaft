@@ -63,7 +63,7 @@ const TechSection = () => {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen overflow-visible px-4 sm:px-6 lg:px-8"
+      className="relative overflow-visible px-4 sm:px-6 lg:px-8"
     >
       <div className="absolute z-10 bg-white-fade left-0 top-[-100px] h-[170px] w-full"></div>
       <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto hidden lg:flex justify-center">
@@ -135,7 +135,7 @@ const TechSection = () => {
       />
 
       {/* Text Content */}
-      <div className="max-w-[751px] pt-[210px] lg:pt-0 mx-auto text-center z-10 relative">
+      <div className="max-w-[751px] pb-[100px] pt-[210px] lg:pt-0 mx-auto text-center z-10 relative">
         <h1 className="text-[36px] tracking-tight leading-[1] sm:text-[48px] md:text-[60px] font-semibold text-[#151515]">
           Learn. Build. Launch <br />
           <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">

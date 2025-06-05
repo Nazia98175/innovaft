@@ -75,7 +75,7 @@ const Hero = () => {
         </div>
 
         {/* CTA Button */}
-        <Link href="/enroll-now">
+        <Link href="/book-free-demo-now">
           <CommonButton
             text="Book Free Demo"
             className="mx-auto mt-4 md:mt-6"

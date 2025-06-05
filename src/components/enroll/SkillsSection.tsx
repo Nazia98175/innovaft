@@ -83,13 +83,13 @@ export default function SkillsSection() {
       }}
       className="w-full font-poppins flex justify-center items-center overflow-hidden"
     >
-      <div className="relative max-w-[1140px] w-full px-4 text-center my-30">
+      <div className="relative max-w-[1140px] w-full px-4 text-center my-8 md:my-16 lg:my-30">
         <div className="mb-4 md:mb-12 max-w-[450px] w-full mx-auto">
           <p className="text-white text-sm md:text-base lg:text-lg mb-2">
             Our Skills
           </p>
           <h2 className="heading-title text-white mb-2">Our Skills & Tools</h2>
-          <p className="text-white mb-4 text-xs md:text-sm max-w-[400px] w-full mx-auto">
+          <p className="text-white mb-4 text-xs md:text-sm max-w-[320px] md:max-w-[400px] w-full mx-auto">
             We empower our students with the most in-demand design and
             development tools used by top tech companies worldwide.
           </p>
@@ -115,8 +115,8 @@ export default function SkillsSection() {
 
               const offsetX = clamp(
                 skill.x * scaleFactor,
-                -containerSize.width / 2 + iconSize,
-                containerSize.width / 2 - iconSize
+                -containerSize.width / 1 + iconSize,
+                containerSize.width / 1 - iconSize
               );
               const offsetY = clamp(
                 skill.y * scaleFactor,

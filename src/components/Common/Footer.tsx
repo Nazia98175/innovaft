@@ -21,8 +21,8 @@ const Footer = () => {
       />
       <div className="max-w-[1140px] w-full mx-auto px-4">
         {/* Social Icons Row */}
-        <div className="flex gap-6 justify-center md:justify-between flex-wrap items-center px-4 md:px-0">
-          <div className="flex justify-between max-w-[316px] w-full">
+        <div className="flex gap-2 sm:gap-6 justify-between items-center">
+          <div className="flex justify-between max-w-[316px] w-full gap-2 md:gap-0">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="#"
@@ -45,7 +45,7 @@ const Footer = () => {
               <YouTubeFooterIcon />
             </Link>
           </div>
-          <div className="flex justify-between max-w-[316px] w-full">
+          <div className="flex justify-between max-w-[316px] w-full gap-2 md:gap-0">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="https://www.facebook.com/profile.php?id=61572956934556"
@@ -71,7 +71,7 @@ const Footer = () => {
         </div>
 
         {/* Navigation Links */}
-        <div className="flex justify-center md:justify-between gap-8 md:gap-0 flex-wrap max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
+        <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
           {[
             "Home",
             "Portfolio",
