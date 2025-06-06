@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { FBIcon, InstaIcon, UtubeIcon, XIcon } from "../common/Icons";
 import time from "../../../public/images/time.png";
+import {
+  CompanyInfoIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+} from "../common/AppIcons";
 
 export default function FindUs() {
   return (
@@ -25,7 +30,7 @@ export default function FindUs() {
               <span className="font-medium text-base sm:text-[18px] flex items-center justify-center bg-white rounded-br-[20px] rounded-tl-[20px] py-2.5 px-[18px] shadow-[0px_4px_24.2px_0px_#0000001F]">
                 Company Info
               </span>
-              <div className="flex space-x-3 text-blue-600 text-xl mt-4 me-4 max-sm:mx-auto">
+              <div className="flex space-x-3 space-y-2 text-blue-600 text-xl mt-4 me-4 max-sm:mx-auto flex-wrap justify-center">
                 <a
                   href="https://www.instagram.com/innovaft.co/"
                   target="_blank"
@@ -58,30 +63,48 @@ export default function FindUs() {
                 >
                   <XIcon />
                 </a>
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+                >
+                  <LinkedinIcon />
+                </a>
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+                >
+                  <WhatsappIcon />
+                </a>
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row justify-between items-center mx-4 mb-4 mt-10 space-y-4 sm:space-y-0">
-              <div className="space-y-2 text-center sm:text-left">
+            <div className="flex flex-row justify-between items-center mx-4 mb-4 mt-10 space-y-4 sm:space-y-0">
+              <div className="space-y-2 text-left ">
                 <h4 className="text-[#151515] font-medium text-lg sm:text-[22px] leading-[120%]">
                   Business Hours
                 </h4>
                 <div className="mt-[18px] text-sm sm:text-base">
-                  <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
-                    Monday – Friday: 9:00 AM to 6:00 PM
+                  <p className="font-medium text-[#4F4F4F] leading-[120%] mb-2">
+                    Monday – Saturday: 9:00 AM to 6:00 PM
                   </p>
-                  <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
-                    Saturday: 9:00 AM to 6:00 PM
-                  </p>
+                  {/* <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
+                    Saturday – 9:00 AM to 6:00 PM
+                  </p> */}
                   <p className="font-medium text-[#4F4F4F] leading-[100%]">
-                    Sunday: Closed
+                    Sunday – Closed
                   </p>
                 </div>
               </div>
-              <Image
+              {/* <Image
                 src={time}
                 alt="robot"
                 className="w-[120px] sm:w-[152px] h-[120px] sm:h-[152px]"
-              />
+              /> */}
+
+              <CompanyInfoIcon />
             </div>
           </div>
         </div>
