@@ -1,5 +1,5 @@
-import React from "react";
-import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
+import React from 'react'
+import { ThoughtIcon, WhatsappBtnIcon } from '../common/Icons'
 
 const GetStarted = () => {
   return (
@@ -21,7 +21,7 @@ const GetStarted = () => {
           </p>
           <div className="flex justify-center md:justify-start items-center">
             <a
-              href="https://wa.me/919512844000"
+              href="https://wa.me/919114244000"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -44,7 +44,7 @@ const GetStarted = () => {
         </span>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default GetStarted;
+export default GetStarted
