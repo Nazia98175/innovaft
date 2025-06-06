@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { SendIcon } from "../common/Icons";
 
 interface ChatMessage {
   type: "user" | "support";
@@ -58,7 +59,8 @@ const AnimatedChat: React.FC = () => {
   // Scroll to bottom when new messages appear
   useEffect(() => {
     if (messagesContainerRef.current) {
-      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+      messagesContainerRef.current.scrollTop =
+        messagesContainerRef.current.scrollHeight;
     }
   }, [currentStep, isTyping]);
 
@@ -102,28 +104,32 @@ const AnimatedChat: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[400px] flex items-center justify-center">
+    <div className="relative w-full flex items-center justify-center border border-white rounded-2xl">
       {/* Chat Window */}
       <div
-        className={`bg-white rounded-2xl shadow-2xl w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
+        className={`bg-primary rounded-2xl shadow-2xl sm:w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
           showChat
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-4"
         }`}
       >
         {/* Chat Header */}
-        <div className="bg-[#4B5EFF] text-white p-4 flex items-center gap-3 flex-shrink-0">
+        <div className="bg-primary text-white p-4 flex items-center gap-1 flex-shrink-0">
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-            <span className="text-[#4B5EFF] font-bold">G</span>
+            <span className="text-primary font-bold">G</span>
           </div>
           <div className="flex-1">
-            <h4 className="font-semibold text-sm">Guy Hawkins</h4>
+            <h4 className="font-medium text-xs">Guy Hawkins</h4>
           </div>
           <button className="text-white text-xl">✕</button>
         </div>
 
         {/* Chat Messages Area */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden pt-3 scrollbar_hidden" style={{ scrollBehavior: 'smooth' }} ref={messagesContainerRef}>
+        <div
+          className="flex-1 overflow-y-auto overflow-x-hidden pt-3 scrollbar_hidden rounded-t-2xl bg-white"
+          style={{ scrollBehavior: "smooth" }}
+          ref={messagesContainerRef}
+        >
           {/* Messages */}
           <div className="px-4 pb-4">
             {chatMessages.slice(0, currentStep).map((message, index) => (
@@ -136,7 +142,7 @@ const AnimatedChat: React.FC = () => {
                 <div
                   className={`inline-block max-w-[80%] ${
                     message.type === "user"
-                      ? "bg-[#4B5EFF] text-white rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                      ? "bg-primary text-white rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
                       : "bg-gray-100 text-gray-800 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
                   } px-4 py-2`}
                 >
@@ -163,7 +169,7 @@ const AnimatedChat: React.FC = () => {
                 <div
                   className={`inline-block ${
                     typingSide === "user"
-                      ? "bg-[#4B5EFF] rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                      ? "bg-primary rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
                       : "bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
                   } px-4 py-3`}
                 >
@@ -194,20 +200,22 @@ const AnimatedChat: React.FC = () => {
         </div>
 
         {/* Input Area - Fixed at bottom */}
-        <div className="border-t p-3 flex items-center gap-2 bg-white flex-shrink-0">
-          <input
+        <div className="p-3.5 flex items-center justify-between gap-2 bg-[#EDF0FF] rounded-b-2xl">
+          <input id="message"
             type="text"
             placeholder="Type your message..."
-            className="flex-1 px-3 py-2 bg-gray-100 rounded-full text-sm outline-none"
+            className="bg-transparent text-xs text-shadeGrey"
             readOnly
           />
-          <button className="text-[#4B5EFF] text-2xl">▶</button>
+          <button className="text-primary text-2xl">
+            <SendIcon />
+          </button>
         </div>
       </div>
 
       {/* Innovaft Logo/Icon */}
       {/* <div
-        className={`absolute bottom-4 right-4 w-16 h-16 bg-[#4B5EFF] rounded-full flex items-center justify-center transition-all duration-300 ${
+        className={`absolute bottom-4 right-4 w-16 h-16 bg-primary rounded-full flex items-center justify-center transition-all duration-300 ${
           showChat ? "scale-100" : "scale-110"
         } shadow-lg`}
       >

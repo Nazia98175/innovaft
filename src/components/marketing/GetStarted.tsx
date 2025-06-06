@@ -4,14 +4,14 @@ import AnimatedChat from "./AnimatedChat";
 
 const GetStarted = () => {
   return (
-    <section className="bg-get-started rounded-t-[40px] md:rounded-t-[80px] pt-[22px] sm:pt-[50px] md:pt-[60px] lg:pt-[72px] pb-8 relative">
-      <div className="max-w-[1140px] w-full px-4 flex flex-col-reverse md:flex-row  justify-between items-center md:items-start gap-6 mx-auto relative">
+    <section className="bg-get-started rounded-t-2xl lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 xl:pb-10 relative">
+      <div className="max-w-[1140px] w-full px-4 flex flex-col md:flex-row  justify-between items-center md:items-start gap-6 mx-auto relative">
         <img
           className="absolute right-[388px] max-w-[170px] top-26 w-full hidden lg:block"
           src="/images/svg/get-started-arrow.svg"
           alt="get started"
         />
-        <div className="max-w-[610px] w-full text-center md:text-start">
+        <div className="max-w-[610px] w-full">
           <h3 className="title-heading text-mattBlack whitespace-nowrap">
             {/* Ready to <span className="text-primary">Get Started?</span> */}
             🚀 Ready to <span className="text-primary"> Get Started?</span>
@@ -21,10 +21,10 @@ const GetStarted = () => {
             website development. Join our courses or explore our client services
             — we’re just a message away!{" "}
             <span className="block mt-2">✅ Instant replies</span>{" "}
-            <span className="block">✅ Personalized guidance</span> ✅ Free consultation [💬
-            Connect on WhatsApp]
+            <span className="block">✅ Personalized guidance</span> ✅ Free
+            consultation [💬 Connect on WhatsApp]
           </p>
-          <div className="flex justify-center md:justify-start items-center">
+          <div className="flex items-center">
             <a
               href="https://wa.me/919114244000"
               target="_blank"
@@ -37,7 +37,7 @@ const GetStarted = () => {
             </a>
           </div>
         </div>
-        <div className="max-w-[329px] w-full">
+        <div className="max-w-[400px] sm:max-w-[329px] w-full bg-[#FFFFFF4D] backdrop-blur-[33px] p-5 rounded-[20px]">
           {/* <img
             className="w-full h-full"
             src="/images/webp/get-started.webp"
