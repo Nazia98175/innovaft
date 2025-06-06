@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { MinusIcon, PlusIcon } from "../common/Icons";
 import CommonButton from "../common/CommonButton";
+import Link from "next/link";
 
 const questions = [
   {
@@ -61,7 +62,7 @@ export default function FAQSection() {
             return (
               <div
                 key={index}
-                className="bg-white rounded-xl p-6 shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] transition-all duration-300 cursor-pointer"
+                className="bg-white rounded-xl p-4 md:p-6 shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] transition-all duration-300 cursor-pointer"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
@@ -138,7 +139,9 @@ export default function FAQSection() {
 
       {/* CTA Button */}
       <div className="flex justify-center mt-10">
-        <CommonButton text="Ask More Questions" />
+        <Link href="/book-free-demo-now">
+          <CommonButton text="Ask More Questions" />
+        </Link>
       </div>
     </div>
   );

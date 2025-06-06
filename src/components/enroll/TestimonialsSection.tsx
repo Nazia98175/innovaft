@@ -12,25 +12,67 @@ import "swiper/css";
 
 const testimonials = [
   {
-    name: "Morish Dhawan",
+    name: "Nazia",
     role: "Student",
     quote:
-      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      "Innovaft transformed my career mindset. I entered with doubts, and now I feel confident handling complex tasks and explaining my work professionally.",
+    image: "/images/svg/profile-nazia.svg",
   },
   {
-    name: "Sara Ahmed",
+    name: "Anshul",
     role: "Student",
     quote:
-      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      "The hands-on projects and constant guidance at Innovaft helped me become job-ready. I built real applications and improved my problem-solving skills. Truly grateful!",
+    image: "/images/svg/profile-anshul.svg",
+  },
+  // {
+  //   name: "Aakansha",
+  //   role: "Student",
+  //   quote:
+  //     "Innovaft gave me clarity, structure, and direction. I got to work on real client projects, which boosted my portfolio and confidence. A must for any aspiring designer!",
+  //   image: "/images/svg/testimonial-innovaft.svg",
+  // },
+  {
+    name: "Rakesh Olla",
+    role: "Student",
+    quote:
+      "From React basics to advanced deployment, Innovaft covered it all. The mentorship is incredible, and they truly care about your growth. 10/10!",
+    image: "/images/svg/profile-rakesh.svg",
+  },
+  // {
+  //   name: "Gourav Bishnoi",
+  //   role: "Student",
+  //   quote:
+  //     "From Innovaft, I received expert mentorship, real-world project experience, and strong technical training that helped me grow into a confident and capable developer.",
+  //   image: "/images/svg/testimonial-innovaft.svg",
+  // },
+  {
+    name: "Preeti Yadav",
+    role: "Student",
+    quote:
+      "Great mentorship and environment! The team made sure I understood every concept. I never felt lost, even with zero background in tech.",
+    image: "/images/svg/profile-preeti.svg",
   },
   {
-    name: "John Smith",
+    name: "Sunil Choudhry",
     role: "Student",
     quote:
-      "Joining Innovaft was the best decision for my career. The mentorship, real-world projects, and feedback helped me grow faster than I imagined.",
-    image: "/images/svg/testimonial-innovaft.svg",
+      "I got more than I expected—supportive mentors, industry-standard tools, and a career roadmap that actually works. Thank you, Innovaft!",
+    image: "/images/svg/profile-sunil.svg",
+  },
+  {
+    name: "Tanu Choudhry",
+    role: "Student",
+    quote:
+      "Learning design at Innovaft was a game changer. The sessions were clear, engaging, and project-focused. I now freelance with confidence!",
+    image: "/images/svg/profile-tanu.svg",
+  },
+  {
+    name: "Rohit Choudhry",
+    role: "Student",
+    quote:
+      "Joining Innovaft was the turning point in my journey. The personalized feedback and real-world exposure helped me improve faster than I thought possible.",
+    image: "/images/svg/profile-rohit.svg",
   },
 ];
 
@@ -51,7 +93,7 @@ const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden">
+    <section className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden font-poppins">
       <div className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden">
         {/* Header */}
         <div className="text-center mb-8">
@@ -64,9 +106,9 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Video Carousel */}
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <VideoCarousel />
-        </div>
+        </div> */}
 
         {/* Bottom testimonial box */}
         <div className="bg-white rounded-[20px] md:rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between gap-4 lg:gap-0 relative overflow-hidden">
@@ -85,11 +127,11 @@ const TestimonialsSection: React.FC = () => {
               Real stories. Real results. Hear from students who transformed
               their careers with Innovaft.
             </p>
-            <div className="flex flex-col md:flex-row items-start py-2 gap-4 lg:gap-10">
+            <div className="flex flex-row items-start py-2 gap-14 md:gap-6 lg:gap-10">
               {/* Rating */}
               <div className="flex flex-col items-start max-w-[90px] w-full">
                 <span className="text-lg md:text-xl lg:text-[26px] font-medium leading-tight text-mattBlack">
-                  4.88
+                  4.99
                 </span>
                 <span className="text-xs md:text-sm whitespace-nowrap text-[#4F4F4F] mb-1">
                   Overall rating
@@ -103,12 +145,32 @@ const TestimonialsSection: React.FC = () => {
 
               {/* Happy People */}
               <div className="flex flex-col items-start max-w-[90px] w-full ml-0 md:ml-6">
-                <span className="text-lg md:text-xl lg:text-[24px] font-medium leading-tight text-mattBlack">
+                <span className="text-lg md:text-xl lg:text-[26px] font-medium leading-tight text-mattBlack">
                   10+
                 </span>
-                <span className="text-xs md:text-sm whitespace-nowrap text-[#4F4F4F]">
+                <span className="text-xs md:text-sm whitespace-nowrap text-[#4F4F4F] mb-1">
                   Happy Students
                 </span>
+                <div>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 64 64"
+                    width="22"
+                    height="22"
+                    fill="none"
+                  >
+                    <circle cx="32" cy="32" r="30" fill="#FDB022" />
+                    <circle cx="22" cy="24" r="4" fill="#000000" />
+                    <circle cx="42" cy="24" r="4" fill="#000000" />
+                    <path
+                      d="M26 40c2.5 4 9.5 4 12 0"
+                      stroke="#000000"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
