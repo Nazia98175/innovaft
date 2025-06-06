@@ -107,7 +107,7 @@ const AnimatedChat: React.FC = () => {
     <div className="relative w-full flex items-center justify-center border border-white rounded-2xl">
       {/* Chat Window */}
       <div
-        className={`bg-primary rounded-2xl shadow-2xl sm:w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
+        className={`bg-primary rounded-2xl shadow-2xl w-full sm:w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
           showChat
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-4"
