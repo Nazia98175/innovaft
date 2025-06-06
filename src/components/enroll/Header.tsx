@@ -16,7 +16,7 @@ const Header: React.FC = () => (
 
     {/* Title */}
     <h1 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-center text-mattBlack">
-      Enroll <span className="text-primary">Now</span>
+      Book a Free <span className="text-primary">Demo</span>
     </h1>
     <p className="mt-2 text-[#4F4F4F] text-center text-sm md:text-base max-w-xl">
       Learn UI/UX Design, Coding, and Soft Skills from Industry Experts.

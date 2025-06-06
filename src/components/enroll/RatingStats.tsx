@@ -60,12 +60,65 @@ const RatingStats = () => (
 
     {/* Social Icons */}
     <div className="flex flex-row items-center gap-[2px] md:gap-3 ml-0 md:ml-8">
-      <InstaIcon />
-      <YoutubeIcon />
-      <LinkedinIcon />
-      <WhatsappIcon />
-      <FacebookIcon />
-      <TwitterIcon />
+      <a
+        href="https://www.instagram.com/innovaft.co/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow us on Instagram"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <InstaIcon />
+      </a>
+
+      <a
+        href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Subscribe to our YouTube channel"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <YoutubeIcon />
+      </a>
+
+      <a
+        href="https://www.linkedin.com/company/innovaft"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Connect with us on LinkedIn"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <LinkedinIcon />
+      </a>
+
+      <a
+        href="https://wa.me/919114244000"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <WhatsappIcon />
+      </a>
+
+      <a
+        href="https://www.facebook.com/profile.php?id=61572956934556"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit us on Facebook"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <FacebookIcon />
+      </a>
+
+      <a
+        href="https://x.com/InnovaftCo"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow us on Twitter"
+        className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
+      >
+        <TwitterIcon />
+      </a>
     </div>
   </div>
 );
