@@ -137,11 +137,7 @@ const EnrollWhatWeOffer: React.FC = () => {
             </div>
 
             <div className="flex justify-center">
-              <a
-                href="/images/pdf/brochure.pdf"
-                download
-                className="mt-6 sm:mt-8"
-              >
+              <a href="/pdf/brochure.pdf" download className="mt-6 sm:mt-8">
                 <CommonButton
                   text="Download Brochure"
                   className="text-white border-white hover:bg-white/10"

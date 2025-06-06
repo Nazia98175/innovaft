@@ -1,11 +1,9 @@
-import Image from "next/image";
-import { FBIcon, InstaIcon, UtubeIcon, XIcon } from "../common/Icons";
-import time from "../../../public/images/time.png";
 import {
   CompanyInfoIcon,
   LinkedinIcon,
   WhatsappIcon,
 } from "../common/AppIcons";
+import { FBIcon, InstaIcon, UtubeIcon, XIcon } from "../common/Icons";
 
 export default function FindUs() {
   return (
@@ -113,7 +111,7 @@ export default function FindUs() {
         <div className="w-full lg:w-1/2 border-14 md:border-1 border-white md:border-[#EAEAEA] h-auto md:h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C]">
           <iframe
             className="max-w-full md:max-w-[680px] lg:max-w-[510px] w-full h-[368px] md:h-[621px] mx-auto mt-0 md:mt-6 rounded-[12px]"
-            src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d437.8055642396256!2d75.72067311566263!3d29.15591507063816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1s2nd%20Floor%2C%20SCF-2%2C%20Red%20Square%20Market%2C%20Railway%20Rd%2C%20Hisar%2C%20Haryana%20125001!5e1!3m2!1sen!2sin!4v1749049648596!5m2!1sen!2sin"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3484.3001764904852!2d75.71838097570733!3d29.155825360125043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39123343647f51e3%3A0xc5ac22dd63813211!2sInnovaft%20Private%20Limited!5e0!3m2!1sen!2sin!4v1749196721797!5m2!1sen!2sin"
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
