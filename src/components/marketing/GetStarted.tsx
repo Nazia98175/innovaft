@@ -1,5 +1,6 @@
-import React from 'react'
-import { ThoughtIcon, WhatsappBtnIcon } from '../common/Icons'
+import React from "react";
+import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
+import { Space_Mono } from "next/font/google";
 
 const GetStarted = () => {
   return (
@@ -44,7 +45,7 @@ const GetStarted = () => {
         </span>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default GetStarted
+export default GetStarted;
