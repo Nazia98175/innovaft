@@ -1,5 +1,5 @@
-import Link from "next/link";
-import React from "react";
+import Link from 'next/link'
+import React from 'react'
 import {
   FacebookFooterIcon,
   FooterDividerIcon,
@@ -7,9 +7,9 @@ import {
   InstaFooterIcon,
   TwitterFooterIcon,
   YouTubeFooterIcon,
-  LinkedInFooterIcon, // ✅ You need to add this icon to your ./Icons file
-  WhatsAppFooterIcon, // ✅ You need to add this icon to your ./Icons file
-} from "./Icons";
+  LinkedInFooterIcon,
+  WhatsAppFooterIcon,
+} from './Icons'
 
 const Footer = () => {
   return (
@@ -21,8 +21,8 @@ const Footer = () => {
       />
       <div className="max-w-[1140px] w-full mx-auto px-4">
         {/* Social Icons Row */}
-        <div className="flex gap-2 sm:gap-6 justify-between items-center">
-          <div className="flex justify-between max-w-[316px] w-full gap-2 md:gap-0">
+        <div className="hidden sm:flex sm:gap-6 justify-between items-center">
+          <div className="flex justify-between max-w-[316px] w-full sm:gap-2 md:gap-0">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="#"
@@ -45,7 +45,7 @@ const Footer = () => {
               <YouTubeFooterIcon />
             </Link>
           </div>
-          <div className="flex justify-between max-w-[316px] w-full gap-2 md:gap-0">
+          <div className="flex justify-between max-w-[316px] w-full sm:gap-2 md:gap-0">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="https://www.facebook.com/profile.php?id=61572956934556"
@@ -70,15 +70,59 @@ const Footer = () => {
           </div>
         </div>
 
+        <div className="flex sm:hidden gap-2 max-w-[90%] mx-auto justify-between items-center">
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="#"
+            target="_blank"
+          >
+            <LinkedInFooterIcon />
+          </Link>
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="#"
+            target="_blank"
+          >
+            <WhatsAppFooterIcon />
+          </Link>
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
+            target="_blank"
+          >
+            <YouTubeFooterIcon />
+          </Link>
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="https://www.facebook.com/profile.php?id=61572956934556"
+            target="_blank"
+          >
+            <FacebookFooterIcon />
+          </Link>
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="https://www.instagram.com/innovaft.co/"
+            target="_blank"
+          >
+            <InstaFooterIcon />
+          </Link>
+          <Link
+            className="hover:-translate-y-1 duration-300 ease-in-out"
+            href="https://x.com/InnovaftCo"
+            target="_blank"
+          >
+            <TwitterFooterIcon />
+          </Link>
+        </div>
         {/* Navigation Links */}
-        <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
+        <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[250px] sm:max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
           {[
-            "Home",
-            "Portfolio",
-            "Services",
-            "Gallery",
-            "Testimonials",
-            "FAQs",
+            'Home',
+            'Portfolio',
+            'Services',
+            'Gallery',
+            'Testimonials',
+            'FAQs',
           ].map((item, index) => (
             <Link
               key={index}
@@ -134,7 +178,7 @@ const Footer = () => {
         </h3>
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer
