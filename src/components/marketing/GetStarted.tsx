@@ -1,6 +1,7 @@
 import React from "react";
 import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
 import AnimatedChat from "./AnimatedChat";
+import { Space_Mono } from "next/font/google";
 
 const GetStarted = () => {
   return (

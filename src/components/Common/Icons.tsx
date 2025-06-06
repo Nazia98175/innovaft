@@ -950,7 +950,6 @@ export const SendIcon = () => (
     />
   </svg>
 );
-
 export const MinusIcon = () => (
   <svg
     width="18"
