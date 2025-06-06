@@ -1,0 +1,230 @@
+import React, { useState, useEffect, useRef } from "react";
+
+interface ChatMessage {
+  type: "user" | "support";
+  text: string;
+  time: string;
+  delay: number;
+  typingDuration: number;
+  showCTA?: boolean;
+}
+
+const AnimatedChat: React.FC = () => {
+  const [currentStep, setCurrentStep] = useState<number>(0);
+  const [isTyping, setIsTyping] = useState<boolean>(false);
+  const [typingSide, setTypingSide] = useState<"user" | "support">("support");
+  const [showChat, setShowChat] = useState<boolean>(false);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+
+  const chatMessages: ChatMessage[] = [
+    {
+      type: "user",
+      text: "Hi! I'm interested in your frontend course. Can you tell me how it works?",
+      time: "10:01 AM",
+      delay: 1000,
+      typingDuration: 1500,
+    },
+    {
+      type: "support",
+      text: "Hi there! Absolutely. Our course includes HTML, CSS, JavaScript, React, live projects, and job prep.",
+      time: "10:02 AM",
+      delay: 2000,
+      typingDuration: 1000,
+    },
+    {
+      type: "support",
+      text: "You'll also get internship + certification!",
+      time: "10:02 AM",
+      delay: 500,
+      typingDuration: 800,
+    },
+    {
+      type: "user",
+      text: "Wow, sounds great! How can I enroll?",
+      time: "10:03 AM",
+      delay: 1500,
+      typingDuration: 1000,
+    },
+    {
+      type: "support",
+      text: "You can join directly by clicking the button below 👇",
+      time: "10:03 AM",
+      delay: 1000,
+      typingDuration: 800,
+      showCTA: true,
+    },
+  ];
+
+  // Scroll to bottom when new messages appear
+  useEffect(() => {
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
+  }, [currentStep, isTyping]);
+
+  // Start animation when component mounts
+  useEffect(() => {
+    // Initial chat window animation
+    setTimeout(() => setShowChat(true), 500);
+
+    // Start the message loop
+    const startMessageLoop = (): void => {
+      let totalDelay = 1000;
+
+      chatMessages.forEach((message, index) => {
+        // Show typing indicator with correct side
+        setTimeout(() => {
+          setTypingSide(message.type);
+          setIsTyping(true);
+        }, totalDelay);
+
+        // Show message after typing
+        setTimeout(() => {
+          setIsTyping(false);
+          setCurrentStep(index + 1);
+        }, totalDelay + message.typingDuration);
+
+        totalDelay += message.typingDuration + message.delay;
+      });
+
+      // Reset after all messages
+      setTimeout(() => {
+        setCurrentStep(0);
+        setShowChat(false);
+        setTimeout(() => {
+          setShowChat(true);
+          startMessageLoop();
+        }, 1000);
+      }, totalDelay + 3000);
+    };
+
+    startMessageLoop();
+  }, []);
+
+  return (
+    <div className="relative w-full h-[400px] flex items-center justify-center">
+      {/* Chat Window */}
+      <div
+        className={`bg-white rounded-2xl shadow-2xl w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
+          showChat
+            ? "scale-100 opacity-100 translate-y-0"
+            : "scale-95 opacity-0 translate-y-4"
+        }`}
+      >
+        {/* Chat Header */}
+        <div className="bg-[#4B5EFF] text-white p-4 flex items-center gap-3 flex-shrink-0">
+          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+            <span className="text-[#4B5EFF] font-bold">G</span>
+          </div>
+          <div className="flex-1">
+            <h4 className="font-semibold text-sm">Guy Hawkins</h4>
+          </div>
+          <button className="text-white text-xl">✕</button>
+        </div>
+
+        {/* Chat Messages Area */}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden pt-3 scrollbar_hidden" style={{ scrollBehavior: 'smooth' }} ref={messagesContainerRef}>
+          {/* Messages */}
+          <div className="px-4 pb-4">
+            {chatMessages.slice(0, currentStep).map((message, index) => (
+              <div
+                key={index}
+                className={`mb-3 animate-slideInUp ${
+                  message.type === "user" ? "text-right" : "text-left"
+                }`}
+              >
+                <div
+                  className={`inline-block max-w-[80%] ${
+                    message.type === "user"
+                      ? "bg-[#4B5EFF] text-white rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                      : "bg-gray-100 text-gray-800 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
+                  } px-4 py-2`}
+                >
+                  <p className="text-sm">{message.text}</p>
+                  <p className="text-xs opacity-70 mt-1">{message.time}</p>
+                </div>
+                {message.showCTA && (
+                  <div className="mt-2">
+                    <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
+                      Join Now
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {/* Typing Indicator */}
+            {isTyping && (
+              <div
+                className={`mb-3 ${
+                  typingSide === "user" ? "text-right" : "text-left"
+                }`}
+              >
+                <div
+                  className={`inline-block ${
+                    typingSide === "user"
+                      ? "bg-[#4B5EFF] rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                      : "bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
+                  } px-4 py-3`}
+                >
+                  <div className="flex gap-1">
+                    <span
+                      className={`w-2 h-2 ${
+                        typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                      } rounded-full animate-bounce`}
+                      style={{ animationDelay: "0ms" }}
+                    ></span>
+                    <span
+                      className={`w-2 h-2 ${
+                        typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                      } rounded-full animate-bounce`}
+                      style={{ animationDelay: "150ms" }}
+                    ></span>
+                    <span
+                      className={`w-2 h-2 ${
+                        typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                      } rounded-full animate-bounce`}
+                      style={{ animationDelay: "300ms" }}
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Input Area - Fixed at bottom */}
+        <div className="border-t p-3 flex items-center gap-2 bg-white flex-shrink-0">
+          <input
+            type="text"
+            placeholder="Type your message..."
+            className="flex-1 px-3 py-2 bg-gray-100 rounded-full text-sm outline-none"
+            readOnly
+          />
+          <button className="text-[#4B5EFF] text-2xl">▶</button>
+        </div>
+      </div>
+
+      {/* Innovaft Logo/Icon */}
+      {/* <div
+        className={`absolute bottom-4 right-4 w-16 h-16 bg-[#4B5EFF] rounded-full flex items-center justify-center transition-all duration-300 ${
+          showChat ? "scale-100" : "scale-110"
+        } shadow-lg`}
+      >
+        <svg
+          className="w-8 h-8 text-white"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            fillRule="evenodd"
+            d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
+            clipRule="evenodd"
+          />
+        </svg>
+      </div> */}
+    </div>
+  );
+};
+
+export default AnimatedChat;

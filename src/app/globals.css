@@ -24,31 +24,29 @@
   --breakpoint-3xl: 1536px;
   --breakpoint-4xl: 1736px;
   --breakpoint-5xl: 1920px;
-  --background-image-get-started: linear-gradient(
-    110deg,
-    rgba(0, 191, 255, 0.07) -19.75%,
-    rgba(58, 90, 255, 0.07) 41.17%
-  );
+  --background-image-get-started: linear-gradient(110deg,
+      rgba(0, 191, 255, 0.07) -19.75%,
+      rgba(58, 90, 255, 0.07) 41.17%);
   --background-image-hero: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
-  --background-image-white-fade: linear-gradient(
-    180deg,
-    #ffffff 35.59%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  --background-image-white-fade: linear-gradient(180deg,
+      #ffffff 35.59%,
+      rgba(255, 255, 255, 0) 100%);
 
   --shadow-c1: 0px 6.442px 15.333px 0px rgba(0, 0, 0, 0.2);
 }
 
 .button {
-  @apply bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-full  transition flex items-center hover:scale-105 duration-200 cursor-pointer justify-center;
+  @apply bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-full transition flex items-center hover:scale-105 duration-200 cursor-pointer justify-center;
 }
 
 .primary-button {
   @apply text-white border-primary font-inter hover:bg-transparent hover:text-primary border-2 sm:px-12 px-6 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-primary cursor-pointer duration-300 ease-in-out transition-all h-[50px] lg:h-14 disabled:cursor-not-allowed;
 }
+
 .secondary-button {
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
+
 .page-heading {
   @apply text-black 3xl:text-[100px] xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
@@ -64,6 +62,7 @@
 .common-input {
   @apply lg:h-[58px] h-12 px-4 text-molten md:text-base text-sm leading-[150%] outline-0 rounded-lg font-alata w-full border border-inputBorder focus:border-primary;
 }
+
 .title-heading {
   @apply text-2xl md:text-[35px] lg:text-[48px] font-semibold font-poppins leading-[120%];
 }
@@ -71,9 +70,11 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .whatsapp-btn-style {
   @apply max-w-[271px] cursor-pointer w-full h-[53px] px-6 py-2 justify-center flex items-center gap-2 bg-[#60D669] rounded-[32px] text-base font-semibold font-poppins text-white;
 }
+
 .small-title {
   @apply text-sm xl:text-base font-poppins leading-[150%];
 }
@@ -85,6 +86,7 @@
 .heading-title {
   @apply font-semibold text-[28px] md:text-[40px] lg:text-[48px] leading-[120%];
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -96,6 +98,7 @@
   0% {
     width: 0%;
   }
+
   100% {
     width: 100%;
   }
@@ -140,6 +143,7 @@
   box-sizing: border-box;
   animation: zeroRotation 1s linear infinite alternate;
 }
+
 .spinner-loader::after,
 .spinner-loader::before {
   content: "";
@@ -153,6 +157,7 @@
   transform: translate(-50%, 50%);
   border-radius: 50%;
 }
+
 .spinner-loader::before {
   left: auto;
   right: 0;
@@ -173,7 +178,8 @@
 
 .slide {
   position: relative;
-  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  padding-top: 56.25%;
+  /* 16:9 Aspect Ratio */
   cursor: pointer;
   overflow: hidden;
   border-radius: 12px;
@@ -204,6 +210,7 @@
   0% {
     transform: scale(0.6) rotate(0deg);
   }
+
   100% {
     transform: scale(0) rotate(360deg);
   }
@@ -212,12 +219,10 @@
 .animated-border {
   position: absolute;
   border-radius: 8px;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.6),
-    transparent
-  );
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent);
   background-size: 200% 100%;
   animation: borderMove 2s linear infinite;
   z-index: 5;
@@ -228,7 +233,27 @@
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.3s ease-out;
+}
+.scrollbar_hidden::-webkit-scrollbar{
+  display: none !important;
 }
