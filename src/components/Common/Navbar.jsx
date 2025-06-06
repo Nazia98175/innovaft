@@ -65,7 +65,7 @@ const Navbar = () => {
         </div>
 
         {/* Join Now Button (Desktop Only) */}
-        <Link href="/book-free-demo-now">
+        <Link href="/book-a-free-demo">
           <CommonButton
             text="Join Now"
             className="lg:flex hidden text-center"
@@ -121,7 +121,7 @@ const Navbar = () => {
           ))}
 
           {/* <div className="w-full flex justify-end mt-6">
-            <Link href="/book-free-demo-now" onClick={() => setIsOpen(false)}>
+            <Link href="/book-a-free-demo" onClick={() => setIsOpen(false)}>
               <CommonButton text="Join Now" />
             </Link>
           </div> */}
