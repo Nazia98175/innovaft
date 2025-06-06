@@ -11,7 +11,7 @@ import Feedback from "@/components/marketing/Feedback";
 import ProjectCarousel from "@/components/marketing/ProjectCarousel";
 import Footer from "@/components/common/Footer";
 import TechSection from "@/components/marketing/TechSection";
-import ProjectsCarousel from "@/components/Common/ProjectsCarousel";
+import ProjectsCarousel from "@/components/common/ProjectsCarousel";
 
 const HomePage = () => {
   return (
