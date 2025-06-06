@@ -75,7 +75,7 @@
   @apply max-w-[271px] cursor-pointer w-full h-[53px] px-6 py-2 justify-center flex items-center gap-2 bg-[#60D669] rounded-[32px] text-base font-semibold font-poppins text-white;
 }
 .small-title {
-  @apply text-base font-poppins leading-[150%];
+  @apply text-sm xl:text-base font-poppins leading-[150%];
 }
 
 .input {
