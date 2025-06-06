@@ -1,26 +1,26 @@
-"use client";
-import Navbar from "@/components/common/Navbar";
-import FindUs from "@/components/marketing/FindUs";
-import GetStarted from "@/components/marketing/GetStarted";
-import InterestedLearning from "@/components/marketing/InterestedLearning";
-import WhatWeOffer from "@/components/marketing/WhatWeOffer";
-// import TechCard from '@/components/marketing/TechCard'
-import WhyChooseUs from "@/components/marketing/WhyChooseUs";
-import FAQSection from "@/components/marketing/FAQSection";
-import Feedback from "@/components/marketing/Feedback";
-import ProjectCarousel from "@/components/marketing/ProjectCarousel";
-import Footer from "@/components/common/Footer";
-import TechSection from "@/components/marketing/TechSection";
+'use client'
+import Navbar from '@/components/common/Navbar'
+import FindUs from '@/components/marketing/FindUs'
+import GetStarted from '@/components/marketing/GetStarted'
+import InterestedLearning from '@/components/marketing/InterestedLearning'
+import WhatWeOffer from '@/components/marketing/WhatWeOffer'
+import TechCard from '@/components/marketing/TechCard'
+import WhyChooseUs from '@/components/marketing/WhyChooseUs'
+import FAQSection from '@/components/marketing/FAQSection'
+import Feedback from '@/components/marketing/Feedback'
+import ProjectCarousel from '@/components/marketing/ProjectCarousel'
+import Footer from '@/components/common/Footer'
+import TechSection from '@/components/marketing/TechSection'
 
-const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://innovaft.com";
-const logoUrl = `${domain}/images/logo.png`;
+const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
+const logoUrl = `${domain}/images/logo.png`
 
 const HomePage = () => {
   return (
     <>
       <Navbar />
       <TechSection />
-      {/* <TechCard /> */}
+      <TechCard />
       <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
@@ -35,29 +35,29 @@ const HomePage = () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Innovaft",
-            url: "https://innovaft.com",
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Innovaft',
+            url: 'https://innovaft.com',
             logo: logoUrl,
             description:
-              "nnovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!",
+              'nnovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
             address: {
-              "@type": "PostalAddress",
-              addressLocality: "Hisar",
-              addressRegion: "Haryana",
-              addressCountry: "India",
+              '@type': 'PostalAddress',
+              addressLocality: 'Hisar',
+              addressRegion: 'Haryana',
+              addressCountry: 'India',
             },
             sameAs: [
-              "https://x.com/InnovaftCo",
-              "https://www.facebook.com/profile.php?id=61572956934556",
-              "https://www.linkedin.com/company/innovaft",
+              'https://x.com/InnovaftCo',
+              'https://www.facebook.com/profile.php?id=61572956934556',
+              'https://www.linkedin.com/company/innovaft',
             ],
           }),
         }}
       />
     </>
-  );
-};
+  )
+}
 
-export default HomePage;
+export default HomePage
