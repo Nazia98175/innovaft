@@ -1,11 +1,11 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import React from 'react'
-import studentimg from '../../../public/images/why-innovaft-1.png'
-import readyflex from '../../../public/images/why-innovaft-2.png'
-import CommonButton from '../common/CommonButton'
-import Link from 'next/link'
+import Image from "next/image";
+import React from "react";
+import studentimg from "../../../public/images/why-innovaft-1.png";
+import readyflex from "../../../public/images/why-innovaft-2.png";
+import CommonButton from "../common/CommonButton";
+import Link from "next/link";
 
 const WhyInnovaft: React.FC = () => {
   return (
@@ -88,7 +88,7 @@ const WhyInnovaft: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default WhyInnovaft
+export default WhyInnovaft;
