@@ -19,8 +19,9 @@ export default function FindUs() {
             Find Us <span className="text-[#3A5AFF]">Easily</span>
           </h2>
           <p className="mt-4 font-normal text-sm sm:text-base text-[#4F4F4F] leading-[150%] max-w-[437px]">
-            We’re located in the heart of innovation. Whether you’re visiting us
-            for collaboration, con’sultation, or coffee — we’re easy to find!
+            We’re located in the heart of innovation. Whether you're visiting
+            for a collaboration, consultation, or coffee — we’re happy to
+            welcome you!
           </p>
 
           {/* Info Card */}
@@ -89,8 +90,11 @@ export default function FindUs() {
                   <p className="font-medium text-[#4F4F4F] leading-[120%] mb-2">
                     Monday – Saturday: 9:00 AM to 6:00 PM
                   </p>
-                  <p className="font-medium text-[#4F4F4F] leading-[100%]">
+                  <p className="font-medium text-[#4F4F4F] leading-[100%] mb-2">
                     Sunday – Closed
+                  </p>
+                  <p className="font-medium text-[#4F4F4F] leading-[120%]">
+                    Location: 2nd Floor, SCF-2, Red Square Market, Railway Rd, Hisar (125001)
                   </p>
                 </div>
               </div>
