@@ -5,17 +5,17 @@ import { Space_Mono } from "next/font/google";
 
 const GetStarted = () => {
   return (
-    <section className="bg-get-started rounded-t-2xl lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 xl:pb-10 relative">
-      <div className="max-w-[1140px] w-full px-4 flex flex-col md:flex-row  justify-between items-center md:items-start gap-6 mx-auto relative">
+    <section className="bg-get-started rounded-t-2xl px-4 lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 xl:pb-10 relative">
+      <div className="max-w-[1140px] w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-6 mx-auto relative">
         <img
-          className="absolute right-[388px] max-w-[170px] top-26 w-full hidden lg:block"
+          className="absolute right-[458px] max-w-[170px] top-32 w-full hidden lg:block"
           src="/images/svg/get-started-arrow.svg"
           alt="get started"
         />
         <div className="max-w-[610px] w-full">
           <h3 className="title-heading text-mattBlack whitespace-nowrap">
             {/* Ready to <span className="text-primary">Get Started?</span> */}
-            🚀 Ready to <span className="text-primary"> Get Started?</span>
+            Ready to <span className="text-primary"> Get Started?</span>
           </h3>
           <p className="small-title text-shadeGrey pt-2 pb-6 xl:max-w-[80%]">
             Innovaft is your gateway to industry-ready IT education and expert
@@ -38,7 +38,7 @@ const GetStarted = () => {
             </a>
           </div>
         </div>
-        <div className="max-w-[400px] sm:max-w-[329px] w-full bg-white/30 backdrop-blur-[27px] p-5 rounded-[28px]">
+        <div className="bg-white/30 max-w-[374px] w-full backdrop-blur-[27px] p-3 sm:p-5 rounded-[28px]">
           {/* <img
             className="w-full h-full"
             src="/images/webp/get-started.webp"

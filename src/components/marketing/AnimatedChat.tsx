@@ -6,6 +6,7 @@ interface ChatMessage {
   type: "user" | "support";
   text: string;
   time: string;
+  userName:string;
   delay: number;
   typingDuration: number;
   showCTA?: boolean;
@@ -21,6 +22,7 @@ const AnimatedChat: React.FC = () => {
   const chatMessages: ChatMessage[] = [
     {
       type: "user",
+      userName: "Guy Hawkins",
       text: "Hi! I'm interested in your frontend course. Can you tell me how it works?",
       time: "10:01 AM",
       delay: 1000,
@@ -28,6 +30,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
+      userName: "Robert Fox",
       text: "Hi there! Absolutely. Our course includes HTML, CSS, JavaScript, React, live projects, and job prep.",
       time: "10:02 AM",
       delay: 2000,
@@ -35,6 +38,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
+      userName: "Robert Fox",
       text: "You'll also get internship + certification!",
       time: "10:02 AM",
       delay: 500,
@@ -42,6 +46,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "user",
+      userName: "Guy Hawkins",
       text: "Wow, sounds great! How can I enroll?",
       time: "10:03 AM",
       delay: 1500,
@@ -49,6 +54,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
+      userName: "Robert Fox",
       text: "You can join directly by clicking the button below 👇",
       time: "10:03 AM",
       delay: 1000,
@@ -105,10 +111,10 @@ const AnimatedChat: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full flex items-center sm:w-[286px] justify-center border-[0.8px] border-white shadow-chat-box rounded-2xl">
+    <div className="relative w-full flex items-center overflow-hidden max-w-[350px] justify-center border-[0.8px] border-white shadow-chat-box rounded-2xl">
       {/* Chat Window */}
       <div
-        className={`bg-primary rounded-2xl w-full  h-[275px] flex flex-col overflow-hidden transition-all duration-500 transform ${
+        className={`bg-primary rounded-2xl w-full h-[300px] flex flex-col overflow-hidden transition-all duration-500 transform ${
           showChat
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-4"
@@ -141,7 +147,7 @@ const AnimatedChat: React.FC = () => {
                 }`}
               >
                 <div className="flex gap-1">
-                  {message.type === "user" ? (
+                  {message.type !== "user" && (
                     <Image
                       src="images/svg/robert-fox-icon.svg"
                       alt="user image"
@@ -151,26 +157,54 @@ const AnimatedChat: React.FC = () => {
                       sizes="100vw"
                       className="w-5 h-5 object-cover"
                     />
-                  ) : <LogoBlueBgIcon/>}
+                  )}
 
                   <div
                     className={`inline-block max-w-[80%] ${
                       message.type === "user"
-                        ? "bg-primary text-white rounded-tl-2xl rounded-b-2xl"
-                        : "bg-gray-100 text-gray-800 rounded-tr-2xl rounded-b-2xl"
-                    } px-4 py-2`}
+                        ? "bg-primary text-white rounded-tl-2xl rounded-b-2xl text-right ml-auto"
+                        : "bg-titanWhite text-gray-800 rounded-tr-2xl rounded-b-2xl"
+                    } px-2.5 pb-2 pt-1`}
                   >
-                    <p className="text-sm">{message.text}</p>
-                    <p className="text-xs opacity-70 mt-1">{message.time}</p>
+                    <p
+                      className={`text-sm font-medium tracking-normal ${
+                        message.type === "user"
+                          ? "text-white"
+                          : "text-mattBlack"
+                      } `}
+                    >
+                      {message.userName}
+                    </p>
+                    <p
+                      className={`text-xs font-normal ${
+                        message.type === "user"
+                          ? "text-white"
+                          : "text-shadeGrey"
+                      }`}
+                    >
+                      {message.text}
+                    </p>
+                    <p
+                      className={`text-xs font-normal mt-1 ${
+                        message.type === "user"
+                          ? "text-white text-left"
+                          : "text-mattBlack text-right"
+                      }`}
+                    >
+                      {message.time}
+                    </p>
                   </div>
-                  {message.showCTA && (
-                    <div className="mt-2">
-                      <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
-                        Join Now
-                      </button>
-                    </div>
+                  {message.type === "user" && (
+                    <LogoBlueBgIcon className="w-5 h-5" />
                   )}
                 </div>
+                {message.showCTA && (
+                  <div className="mt-2 flex justify-end">
+                    <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
+                      Join Now
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
 
@@ -215,7 +249,7 @@ const AnimatedChat: React.FC = () => {
         </div>
 
         {/* Input Area - Fixed at bottom */}
-        <div className="py-[12.5px] px-3.5 flex items-center justify-between gap-2 bg-[#EDF0FF] rounded-b-2xl">
+        <div className="py-[12.5px] px-3.5 flex items-center justify-between gap-2 bg-titanWhite rounded-b-2xl">
           <input
             id="message"
             type="text"
@@ -228,25 +262,6 @@ const AnimatedChat: React.FC = () => {
           </button>
         </div>
       </div>
-
-      {/* Innovaft Logo/Icon */}
-      {/* <div
-        className={`absolute bottom-4 right-4 w-16 h-16 bg-primary rounded-full flex items-center justify-center transition-all duration-300 ${
-          showChat ? "scale-100" : "scale-110"
-        } shadow-lg`}
-      >
-        <svg
-          className="w-8 h-8 text-white"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
-          <path
-            fillRule="evenodd"
-            d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
-            clipRule="evenodd"
-          />
-        </svg>
-      </div> */}
     </div>
   );
 };
