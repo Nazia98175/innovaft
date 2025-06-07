@@ -38,7 +38,7 @@ const GetStarted = () => {
             </a>
           </div>
         </div>
-        <div className="max-w-[400px] sm:max-w-[329px] w-full bg-[#FFFFFF4D] backdrop-blur-[33px] p-5 rounded-[20px]">
+        <div className="max-w-[400px] sm:max-w-[329px] w-full bg-white/30 backdrop-blur-[27px] p-5 rounded-[28px]">
           {/* <img
             className="w-full h-full"
             src="/images/webp/get-started.webp"

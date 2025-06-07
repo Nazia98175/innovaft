@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { SendIcon } from "../common/Icons";
+import { ChatBoxIcon, CrossWhiteIcon, LogoBlueBgIcon, SendIcon } from "../common/Icons";
+import Image from "next/image";
 
 interface ChatMessage {
   type: "user" | "support";
@@ -104,24 +105,24 @@ const AnimatedChat: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full flex items-center justify-center border border-white rounded-2xl">
+    <div className="relative w-full flex items-center sm:w-[286px] justify-center border-[0.8px] border-white shadow-chat-box rounded-2xl">
       {/* Chat Window */}
       <div
-        className={`bg-primary rounded-2xl shadow-2xl w-full sm:w-[320px] h-[380px] flex flex-col overflow-hidden transition-all duration-500 transform ${
+        className={`bg-primary rounded-2xl w-full  h-[275px] flex flex-col overflow-hidden transition-all duration-500 transform ${
           showChat
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-95 opacity-0 translate-y-4"
         }`}
       >
         {/* Chat Header */}
-        <div className="bg-primary text-white p-4 flex items-center gap-1 flex-shrink-0">
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-            <span className="text-primary font-bold">G</span>
-          </div>
+        <div className="bg-primary text-white p-[14px_10px_7px_9px] flex items-center gap-1 flex-shrink-0">
+          <ChatBoxIcon className="w-[38px] h-[38px]" />
           <div className="flex-1">
-            <h4 className="font-medium text-xs">Guy Hawkins</h4>
+            <h4 className="font-medium text-xs !leading-[150%] tracking-normal text-white">
+              Guy Hawkins
+            </h4>
           </div>
-          <button className="text-white text-xl">✕</button>
+          <CrossWhiteIcon className="w-[22px] h-[22px]" />
         </div>
 
         {/* Chat Messages Area */}
@@ -131,7 +132,7 @@ const AnimatedChat: React.FC = () => {
           ref={messagesContainerRef}
         >
           {/* Messages */}
-          <div className="px-4 pb-4">
+          <div className="px-3 pb-2">
             {chatMessages.slice(0, currentStep).map((message, index) => (
               <div
                 key={index}
@@ -139,23 +140,37 @@ const AnimatedChat: React.FC = () => {
                   message.type === "user" ? "text-right" : "text-left"
                 }`}
               >
-                <div
-                  className={`inline-block max-w-[80%] ${
-                    message.type === "user"
-                      ? "bg-primary text-white rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
-                      : "bg-gray-100 text-gray-800 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
-                  } px-4 py-2`}
-                >
-                  <p className="text-sm">{message.text}</p>
-                  <p className="text-xs opacity-70 mt-1">{message.time}</p>
-                </div>
-                {message.showCTA && (
-                  <div className="mt-2">
-                    <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
-                      Join Now
-                    </button>
+                <div className="flex gap-1">
+                  {message.type === "user" ? (
+                    <Image
+                      src="images/svg/robert-fox-icon.svg"
+                      alt="user image"
+                      width={20}
+                      height={20}
+                      unoptimized
+                      sizes="100vw"
+                      className="w-5 h-5 object-cover"
+                    />
+                  ) : <LogoBlueBgIcon/>}
+
+                  <div
+                    className={`inline-block max-w-[80%] ${
+                      message.type === "user"
+                        ? "bg-primary text-white rounded-tl-2xl rounded-b-2xl"
+                        : "bg-gray-100 text-gray-800 rounded-tr-2xl rounded-b-2xl"
+                    } px-4 py-2`}
+                  >
+                    <p className="text-sm">{message.text}</p>
+                    <p className="text-xs opacity-70 mt-1">{message.time}</p>
                   </div>
-                )}
+                  {message.showCTA && (
+                    <div className="mt-2">
+                      <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
+                        Join Now
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
 
@@ -200,15 +215,16 @@ const AnimatedChat: React.FC = () => {
         </div>
 
         {/* Input Area - Fixed at bottom */}
-        <div className="p-3.5 flex items-center justify-between gap-2 bg-[#EDF0FF] rounded-b-2xl">
-          <input id="message"
+        <div className="py-[12.5px] px-3.5 flex items-center justify-between gap-2 bg-[#EDF0FF] rounded-b-2xl">
+          <input
+            id="message"
             type="text"
             placeholder="Type your message..."
-            className="bg-transparent text-xs text-shadeGrey"
+            className="bg-transparent text-xs text-shadeGrey placeholder:text-shadeGrey !leading-[150%] tracking-normal outline-none border-none font-normal"
             readOnly
           />
           <button className="text-primary text-2xl">
-            <SendIcon />
+            <SendIcon className="w-5 h-5" />
           </button>
         </div>
       </div>
