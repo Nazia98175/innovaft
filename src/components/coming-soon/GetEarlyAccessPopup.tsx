@@ -4,7 +4,7 @@ import SubmissionSuccessful from "./SubmissionSuccessful";
 import CommonInput from "./CommonInput";
 import useEarlyAccess from "@/hooks/useEarlyAccess";
 import PrimaryButton from "../common/PrimaryButton";
-import Loader from "../common/Loader";
+import Loader from "../Common/Loader";
 
 interface GetEarlyAccessPopupProps {
   onSuccess?: () => void;
