@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ChatBoxIcon, CrossWhiteIcon, LogoBlueBgIcon, SendIcon } from "../common/Icons";
 import Image from "next/image";
+import Link from "next/link";
 
 interface ChatMessage {
   type: "user" | "support";
@@ -22,7 +23,7 @@ const AnimatedChat: React.FC = () => {
   const chatMessages: ChatMessage[] = [
     {
       type: "user",
-      userName: "Guy Hawkins",
+      userName: "Rakesh Olla",
       text: "Hi! I'm interested in your frontend course. Can you tell me how it works?",
       time: "10:01 AM",
       delay: 1000,
@@ -46,7 +47,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "user",
-      userName: "Guy Hawkins",
+      userName: "Rakesh Olla",
       text: "Wow, sounds great! How can I enroll?",
       time: "10:03 AM",
       delay: 1500,
@@ -125,7 +126,7 @@ const AnimatedChat: React.FC = () => {
           <ChatBoxIcon className="w-[38px] h-[38px]" />
           <div className="flex-1">
             <h4 className="font-medium text-xs !leading-[150%] tracking-normal text-white">
-              Guy Hawkins
+              Rakesh Olla
             </h4>
           </div>
           <CrossWhiteIcon className="w-[22px] h-[22px]" />
@@ -155,7 +156,7 @@ const AnimatedChat: React.FC = () => {
                       height={20}
                       unoptimized
                       sizes="100vw"
-                      className="w-5 h-5 object-cover"
+                      className="w-5 h-5 object-cover rounded-full"
                     />
                   )}
 
@@ -195,12 +196,20 @@ const AnimatedChat: React.FC = () => {
                     </p>
                   </div>
                   {message.type === "user" && (
-                    <LogoBlueBgIcon className="w-5 h-5" />
+                    <Image
+                      src="images/png/rakesh.png"
+                      alt="user image"
+                      width={20}
+                      height={20}
+                      unoptimized
+                      sizes="100vw"
+                      className="w-5 h-5 object-cover rounded-full"
+                    />
                   )}
                 </div>
                 {message.showCTA && (
                   <div className="mt-2 flex justify-end">
-                    <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse">
+                    <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse cursor-pointer">
                       Join Now
                     </button>
                   </div>
