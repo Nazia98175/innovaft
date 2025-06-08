@@ -12,9 +12,11 @@ const EnrollNow = () => (
         <InfoCard />
         <div className="pl-4 md:pl-4  p-0 md:p-2 xl:p-0 relative">
           <Image
+            width={110}
+            height={110}
             src="/images/svg/enroll-now-bg.svg"
             alt="Enroll Now Background"
-            className="z-0 absolute right-0 xl:right-0 2xl:right-10 -bottom-9"
+            className="z-0 absolute right-0 xl:right-6 2xl:right-8 -bottom-9"
           />
           <EnrollForm />
         </div>

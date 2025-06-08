@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { CalendarIcon, ClockIcon } from "../common/AppIcons";
+import { CalendarIcon, ClockIcon } from "../Common/AppIcons";
 
 const daysInMonth = (year: number, month: number) =>
   new Date(year, month + 1, 0).getDate();
@@ -30,7 +30,7 @@ const PreferredTimeSlot = () => {
       </label>
 
       {/* Radio Buttons */}
-      <div className="flex gap-6 text-sm md:text-base font-medium mb-4">
+      <div className="flex flex-col md:flex-row gap-3 md:gap-6 text-sm md:text-base font-medium mb-4">
         {["today", "tomorrow", "custom"].map((option) => (
           <label
             key={option}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { BackArrow } from "../common/AppIcons";
+import { BackArrow } from "../Common/AppIcons";
 // import { FiArrowLeft } from "react-icons/fi";
 
 const Header: React.FC = () => (
