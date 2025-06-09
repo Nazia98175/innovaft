@@ -3,7 +3,7 @@ import { SpecializedIcon } from "../common/MainIcons";
 
 const ChooseBox = () => {
   return (
-    <div className="relative max-w-[400px] mx-auto sm:mx-0 rounded-[15px] group py-4 overflow-hidden cursor-pointer">
+    <div className="relative max-sm:max-w-[400px] w-full lg:max-w-[400px] mx-auto sm:mx-0 rounded-[15px] group py-4 overflow-hidden cursor-pointer">
       <img
         src="/images/png/choose_box_bg.png"
         className="absolute top-0 left-0 w-full h-full z-10"

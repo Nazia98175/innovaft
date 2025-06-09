@@ -25,7 +25,7 @@ const HomePage = () => {
       <ProjectCarousel />
       <InterestedLearning />
       <FAQSection />
-      {/* <WhyChooseUs /> */}
+      <WhyChooseUs />
       <FindUs />
       <GetStarted />
       <Footer />
