@@ -227,9 +227,12 @@ const AnimatedChat: React.FC = () => {
                   </div>
                   {message.showCTA && (
                     <div className="mt-2 flex justify-start">
-                      <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse cursor-pointer">
+                      <Link
+                        href="/book-a-free-demo"
+                        className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse cursor-pointer"
+                      >
                         Join Now
-                      </button>
+                      </Link>
                     </div>
                   )}
                 </div>

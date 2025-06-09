@@ -117,12 +117,12 @@ const Footer = () => {
         {/* Navigation Links */}
         <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[250px] sm:max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
           {[
-            'Home',
-            'Portfolio',
-            'Services',
-            'Gallery',
-            'Testimonials',
-            'FAQs',
+            "Home",
+            "Portfolio",
+            "Services",
+            "Gallery",
+            "Testimonials",
+            "FAQs",
           ].map((item, index) => (
             <Link
               key={index}
@@ -148,26 +148,29 @@ const Footer = () => {
 
       {/* Bottom Info */}
       <div className="hidden md:flex flex-col sm:flex-row text-center justify-between items-center gap-2 max-w-[1140px] mx-auto px-4 py-4">
-        <Link href="#" className="text-sm md:text-base text-white font-poppins">
+        <Link
+          href="/terms-and-conditions"
+          className="text-sm md:text-base text-white font-poppins"
+        >
           Terms and Condition
         </Link>
         <h3 className="text-xs md:text-sm text-white font-poppins">
           @Innovaft. All Rights Reserved.
         </h3>
-        <Link href="#" className="text-sm md:text-base text-white font-poppins">
+        <Link href="privacy-policy" className="text-sm md:text-base text-white font-poppins">
           Privacy Policy
         </Link>
       </div>
       <div className="flex md:hidden flex-col sm:flex-row text-center justify-between items-center gap-5 max-w-[1140px] mx-auto px-4 py-4">
         <div className="flex justify-between gap-11">
           <Link
-            href="#"
+            href="/terms-and-conditions"
             className="text-sm md:text-base text-white font-poppins"
           >
             Terms and Condition
           </Link>
           <Link
-            href="#"
+            href="privacy-policy"
             className="text-sm md:text-base text-white font-poppins"
           >
             Privacy Policy
@@ -178,7 +181,7 @@ const Footer = () => {
         </h3>
       </div>
     </footer>
-  )
+  );
 }
 
 export default Footer
