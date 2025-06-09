@@ -76,7 +76,7 @@ const ProjectsCarousel: React.FC = () => {
                 src={project.image}
                 alt={project.title}
                 fill
-                className="object-cover"
+                className="object-cover pointer-events-none"
               />
             </div>
             <div className="pt-6 px-4 pb-4">
