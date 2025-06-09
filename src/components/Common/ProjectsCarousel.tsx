@@ -2,6 +2,7 @@
 import { projects } from "@/components/Helper/TechCardData";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 
 type SliderRef = HTMLDivElement | null;
@@ -97,9 +98,9 @@ const ProjectsCarousel: React.FC = () => {
                   </svg>
                   {project.status}
                 </span>
-                <span className="text-[10px] font-semibold text-shadeGrey bg-lightGrey px-2 py-1 rounded-[25px]">
+                <Link href="#" className="text-[10px] cursor-pointer font-semibold text-shadeGrey bg-lightGrey px-2 py-1 rounded-[25px]">
                   WEBSITE
-                </span>
+                </Link>
                 <span className="text-[10px] font-semibold text-shadeGrey bg-lightGrey px-2 py-1 rounded-[25px]">
                   {project.date}
                 </span>
