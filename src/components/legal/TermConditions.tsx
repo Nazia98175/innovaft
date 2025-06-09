@@ -31,7 +31,7 @@ const TermConditions = () => {
         </p>
       </div>
 
-      <div className="max-w-[800px] mx-auto mt-12 text-left space-y-10 text-[#333]">
+      <div className="max-w-[800px] mx-auto mt-8 xs:mt-10 sm:mt-12 text-left space-y-10 text-[#333]">
         {termsDataList.map((section, index) => (
           <div key={index}>
             <h2 className="text-xl xs:text-2xl font-semibold leading-normal text-mattBlack tracking-normal mb-3">

@@ -96,12 +96,6 @@ export const policyDataList = [
 ];
 export const termsDataList = [
   {
-    title: "📄 Terms & Conditions",
-    content: [
-      "These Terms & Conditions govern your access to and use of the Innovaft website and services. By accessing www.innovaft.com or purchasing our services, you agree to be legally bound by these terms.",
-    ],
-  },
-  {
     title: "1. Acceptance of Terms",
     content: [
       "By using our website or services, you confirm that you are at least 13 years old and that you agree to comply with these Terms & Conditions.",
