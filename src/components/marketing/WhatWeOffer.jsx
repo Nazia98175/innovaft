@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { WeOffer } from "@/components/Helper/TechCardData";
 import { HandIcon, SaveIcon, UIIcon } from "../common/Icons";
 import gsap from "gsap";
+import Link from "next/link";
 
 const WhatWeOffer = () => {
   const cardsRef = useRef([]);
@@ -62,13 +63,20 @@ const WhatWeOffer = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
             {WeOffer.map((offer, idx) => {
               const Icon = offer.icon;
+              const isLastOddItem =
+                WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
+
               return (
                 <div
                   key={idx}
                   ref={(el) => (cardsRef.current[idx] = el)}
                   onMouseEnter={() => handleMouseEnter(idx)}
                   onMouseLeave={() => handleMouseLeave(idx)}
-                  className="p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10"
+                  className={`p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
+                    isLastOddItem
+                      ? "md:col-span-2 lg:max-w-[564px] md:mx-auto"
+                      : ""
+                  }`}
                   style={{
                     background:
                       "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
@@ -137,7 +145,10 @@ const WhatWeOffer = () => {
           </div>
 
           <div className="flex justify-center ">
-            <button className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer">
+            <Link
+              href="/book-a-free-demo"
+              className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer"
+            >
               Join Now
               <span>
                 <svg
@@ -153,7 +164,7 @@ const WhatWeOffer = () => {
                   />
                 </svg>
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

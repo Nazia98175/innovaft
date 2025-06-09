@@ -1,8 +1,12 @@
-import efforless from "../../../public/images/efforless.png";
-import creative from "../../../public/images/creative.png";
-import tech from "../../../public/images/tech.png";
-import monday from "../../../public/images/monday blues.png";
-import future from "../../../public/images/prepare future.png";
+import pixel from"../../../public/images/webp/pixel.webp"
+import quick from "../../../public/images/webp/quick.webp";
+import snap from "../../../public/images/webp/snap.webp";
+import trend from"../../../public/images/webp/trend.webp"
+import bot from"../../../public/images/webp/bot.webp"
+import projectMember1 from "../../../public/images/webp/project-member-1.webp";
+import projectMember2 from "../../../public/images/webp/project-member-2.webp";
+import projectMember3 from "../../../public/images/webp/project-member-3.webp";
+import projectMember4 from "../../../public/images/webp/project-member-4.webp";
 import {
   DevelopmentIcon,
   HostingIcon,
@@ -13,51 +17,87 @@ import {
 export const projects = [
   {
     id: 1,
-    status: "FINAL",
-    title: "Quick Cart",
-    description: "Seamless shopping cart UX",
+    status: "COMPLETED",
+    title: "Pixel Harmony",
+    description: "A sleek and balanced visual design project.",
     date: "15 Jan 2023",
-    image: future,
+    image: pixel,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
   {
     id: 2,
-    status: "ON GOING",
-    title: "Snap Serve",
-    description: "Fast backend API development",
-    date: "15 Jan 2023",
-    image: creative,
-  },
-  {
-    id: 3,
-    status: "FINAL",
-    title: "Trend Sync",
-    description: "Real-time data syncing tool",
-    date: "15 Jan 2023",
-    image: efforless,
-  },
-  {
-    id: 4,
-    status: "ON GOING",
-    title: "Snap Serve",
-    description: "Fast backend API development",
-    date: "15 Jan 2023",
-    image: tech,
-  },
-  {
-    id: 5,
-    status: "FINAL",
-    title: "Trend Sync",
-    description: "Real-time data syncing tool",
-    date: "15 Jan 2023",
-    image: monday,
-  },
-  {
-    id: 6,
     status: "FINAL",
     title: "Quick Cart",
     description: "Seamless shopping cart UX",
     date: "15 Jan 2023",
-    image: future,
+    image: quick,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
+  },
+  {
+    id: 3,
+    status: "ON GOING",
+    title: "Snap Serve",
+    description: "Fast backend API development",
+    date: "15 Jan 2023",
+    image: snap,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
+  },
+  {
+    id: 4,
+    status: "FINAL",
+    title: "Trend Sync",
+    description: "Real-time data syncing tool",
+    date: "15 Jan 2023",
+    image: trend,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
+  },
+  {
+    id: 5,
+    status: "DRAFT",
+    title: "Bot Forge",
+    description: "Custom chatbot with AI",
+    date: "15 Jan 2023",
+    image: bot,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
+  },
+  {
+    id: 6,
+    status: "COMPLETED",
+    title: "Pixel Harmony",
+    description: "A sleek and balanced visual design project.",
+    date: "15 Jan 2023",
+    image: pixel,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
   {
     id: 7,
@@ -65,7 +105,13 @@ export const projects = [
     title: "Quick Cart",
     description: "Seamless shopping cart UX",
     date: "15 Jan 2023",
-    image: future,
+    image: quick,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
   {
     id: 8,
@@ -73,7 +119,13 @@ export const projects = [
     title: "Snap Serve",
     description: "Fast backend API development",
     date: "15 Jan 2023",
-    image: creative,
+    image: snap,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
   {
     id: 9,
@@ -81,31 +133,27 @@ export const projects = [
     title: "Trend Sync",
     description: "Real-time data syncing tool",
     date: "15 Jan 2023",
-    image: efforless,
+    image: trend,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
   {
     id: 10,
-    status: "ON GOING",
-    title: "Snap Serve",
-    description: "Fast backend API development",
+    status: "DRAFT",
+    title: "Bot Forge",
+    description: "Custom chatbot with AI",
     date: "15 Jan 2023",
-    image: tech,
-  },
-  {
-    id: 11,
-    status: "FINAL",
-    title: "Trend Sync",
-    description: "Real-time data syncing tool",
-    date: "15 Jan 2023",
-    image: monday,
-  },
-  {
-    id: 12,
-    status: "FINAL",
-    title: "Quick Cart",
-    description: "Seamless shopping cart UX",
-    date: "15 Jan 2023",
-    image: future,
+    image: bot,
+    miniImages: [
+      projectMember1,
+      projectMember2,
+      projectMember3,
+      projectMember4,
+    ],
   },
 ];
 
