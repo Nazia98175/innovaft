@@ -38,9 +38,7 @@ const GetStarted = () => {
             </a>
           </div>
         </div>
-        <div className="bg-white/30 max-w-[374px] w-full backdrop-blur-[27px] p-3 sm:p-5 rounded-[28px]">
           <AnimatedChat />
-        </div>
         <span className="hidden md:block max-w-[170px] lg:max-w-[240px] w-full absolute bottom-[-119px] lg:bottom-[-153px] left-[50%] transform -translate-x-1/2">
           <ThoughtIcon />
         </span>
