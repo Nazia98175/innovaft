@@ -13,6 +13,9 @@
   --color-mattBlack: #151515;
   --color-shadeGrey: #4f4f4f;
   --color-titanWhite: #EDF0FF;
+  --color-limeGreen: #D7FF81;
+  --color-darkYellow: #FFCF4B;
+  --color-lightGrey: #0000001A;
   --font-alata: "Alata", "sans-serif";
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
@@ -35,6 +38,8 @@
 
   --shadow-c1: 0px 6.442px 15.333px 0px rgba(0, 0, 0, 0.2);
   --shadow-chat-box: 0px 5.57px 20.46px 0px #00000026;
+  --shadow-light-grey:0px 2px 20px 0px #0000001A;
+  ;
   ;
 }
 
