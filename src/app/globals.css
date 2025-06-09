@@ -12,10 +12,14 @@
   --color-successfull: #3a5aff1a;
   --color-mattBlack: #151515;
   --color-shadeGrey: #4f4f4f;
-  --color-titanWhite: #EDF0FF;
+  --color-titanWhite: #edf0ff;
+  --color-limeGreen: #d7ff81;
+  --color-darkYellow: #ffcf4b;
+  --color-lightGrey: #0000001a;
   --font-alata: "Alata", "sans-serif";
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
+  --breakpoint-xs: 640px;
   --breakpoint-sm: 690px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
@@ -25,17 +29,21 @@
   --breakpoint-3xl: 1536px;
   --breakpoint-4xl: 1736px;
   --breakpoint-5xl: 1920px;
-  --background-image-get-started: linear-gradient(110deg,
-      rgba(0, 191, 255, 0.07) -19.75%,
-      rgba(58, 90, 255, 0.07) 41.17%);
+  --background-image-get-started: linear-gradient(
+    110deg,
+    rgba(0, 191, 255, 0.07) -19.75%,
+    rgba(58, 90, 255, 0.07) 41.17%
+  );
   --background-image-hero: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
-  --background-image-white-fade: linear-gradient(180deg,
-      #ffffff 35.59%,
-      rgba(255, 255, 255, 0) 100%);
+  --background-image-white-fade: linear-gradient(
+    180deg,
+    #ffffff 35.59%,
+    rgba(255, 255, 255, 0) 100%
+  );
 
   --shadow-c1: 0px 6.442px 15.333px 0px rgba(0, 0, 0, 0.2);
   --shadow-chat-box: 0px 5.57px 20.46px 0px #00000026;
-  ;
+  --shadow-light-grey: 0px 2px 20px 0px #0000001a;
 }
 
 .button {
@@ -95,7 +103,14 @@
   scrollbar-width: none;
 }
 
-/* WaterFlowButton.css */
+.radial-gradient-text {
+  @apply bg-gradient-to-b from-[#0923AD] to-[#3A5AFF] text-transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
 
 @keyframes fillFromLeft {
   0% {
@@ -106,8 +121,6 @@
     width: 100%;
   }
 }
-
-
 
 /* Base button styles */
 .water-flow-button {
@@ -222,10 +235,12 @@
 .animated-border {
   position: absolute;
   border-radius: 8px;
-  background: linear-gradient(120deg,
-      transparent,
-      rgba(255, 255, 255, 0.6),
-      transparent);
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
   background-size: 200% 100%;
   animation: borderMove 2s linear infinite;
   z-index: 5;
@@ -257,6 +272,6 @@
 .animate-slideInUp {
   animation: slideInUp 0.3s ease-out;
 }
-.scrollbar_hidden::-webkit-scrollbar{
+.scrollbar_hidden::-webkit-scrollbar {
   display: none !important;
 }

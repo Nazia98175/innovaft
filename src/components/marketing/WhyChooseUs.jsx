@@ -33,8 +33,8 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="min-h-screen bg-black text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-16">
-      <div className="max-w-[1150px] flex flex-col mx-auto relative">
+    <section className="min-h-screen bg-black text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-16 w-full overflow-x-hidden">
+      <div className="max-w-[1150px] w-full flex flex-col mx-auto relative">
         <div className="relative mb-12 lg:mb-0 flex justify-center items-center lg:absolute lg:block flex-col gap-3 w-full lg:top-10 lg:left-0 z-[11]">
           <div className="flex flex-col gap-3">
             <h2 className="lg:max-w-[50%] text-center lg:text-start leading-[1] font-[200] text-[16px] font-poppins">
@@ -51,7 +51,7 @@ export default function WhyChooseUs() {
             impact.
           </p>
         </div>
-        <div className="grid relative gap-3 w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid relative gap-3 w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <div className="bg-[#3552E7] pointer-events-none absolute top-0 left-0 w-[400px] aspect-square blur-[280px]"></div>
           <div className="bg-[#3552E7] pointer-events-none absolute bottom-0 right-0 w-[100px] aspect-square blur-[100px]"></div>
           <div className="hidden lg:block p-10"></div>
