@@ -5,7 +5,7 @@ import BusinessHours from "./BusinessHours";
 import ContactDetails from "./ContactDetails";
 
 const InfoCard = () => (
-  <div className="flex flex-col items-center w-full max-w-full xl:max-w-[608px] pr-0 md:pr-2 relative z-10">
+  <div className="flex flex-col items-center w-full max-w-full xl:max-w-[608px] pr-0 md:pr-2 relative ">
     <Image
       src={agentImg}
       alt="Agent"

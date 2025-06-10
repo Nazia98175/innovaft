@@ -24,9 +24,9 @@ const PreferredTimeSlot = () => {
   };
 
   return (
-    <div className="w-full">
-      <label className="block text-base md:text-xl font-semibold mb-2">
-        Preferred Time Slot<span className="text-[#D92323]">*</span>
+    <div className="w-full mt-5">
+      <label className="block text-base md:text-xl font-medium mb-2.5">
+        Preferred Time Slot<span className="text-darkRed">*</span>
       </label>
 
       {/* Radio Buttons */}
