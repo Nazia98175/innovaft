@@ -1,10 +1,10 @@
 'use client'
-import React, { useRef } from 'react'
 import { EnrollWeOffer } from '@/components/Helper/TechCardData'
 import gsap from 'gsap'
+import Link from 'next/link'
+import React, { useRef } from 'react'
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from '../common/AppIcons'
 import CommonButton from '../common/CommonButton'
-import Link from 'next/link'
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {
@@ -41,7 +41,7 @@ const EnrollWhatWeOffer: React.FC = () => {
   return (
     <section
       style={{
-        backgroundImage: `url("/images/section bg.png")`,
+        backgroundImage: `url("/images/section-bg.png")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',

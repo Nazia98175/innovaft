@@ -8,17 +8,17 @@ import { FBIcon, UtubeIcon, XIcon } from "../common/Icons";
 
 export default function FindUs() {
   return (
-    <section className="bg-white max-w-[1184px] mx-auto py-8 px-4 lg:my-[80px] sm:my-[100px] md:my-[120px]">
+    <section className="bg-white max-w-[1184px] mx-auto py-8 px-4 lg:my-[80px] sm:my-[100px] md:my-[120px] max-md:py-12">
       <div className=" flex flex-col lg:flex-row gap-6 mx-auto items-center">
         {/* Left Content */}
         <div className="w-full lg:w-1/2">
           <div className="text-[#3A5AFF] font-medium text-base sm:text-[18px] leading-[100%]">
             Our Office
           </div>
-          <h2 className="mt-2.5 font-semibold text-3xl sm:text-4xl md:text-[48px] leading-tight">
+          <h2 className="mt-2.5 font-semibold heading-title leading-tight">
             Find Us <span className="text-[#3A5AFF]">Easily</span>
           </h2>
-          <p className="mt-4 font-normal text-sm sm:text-base text-[#4F4F4F] leading-[150%] max-w-[437px]">
+          <p className="mt-3 md:mt-4 font-normal text-sm sm:text-base text-[#4F4F4F] leading-[150%] max-w-[437px]">
             We’re located in the heart of innovation. Whether you're visiting
             for a collaboration, consultation, or coffee — we’re happy to
             welcome you!
@@ -64,7 +64,7 @@ export default function FindUs() {
                   <XIcon />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/company/innovaft/posts/?feedView=all"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
@@ -72,7 +72,7 @@ export default function FindUs() {
                   <LinkedinIcon />
                 </a>
                 <a
-                  href="#"
+                  href="https://wa.me/919114244000"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transform transition duration-300 hover:scale-110 hover:animate-float cursor-pointer"
@@ -94,7 +94,8 @@ export default function FindUs() {
                     Sunday – Closed
                   </p>
                   <p className="font-medium text-[#4F4F4F] leading-[120%]">
-                    Location: 2nd Floor, SCF-2, Red Square Market, Railway Rd, Hisar (125001)
+                    Location: 2nd Floor, SCF-2, Red Square Market, Railway Rd,
+                    Hisar (125001)
                   </p>
                 </div>
               </div>
@@ -104,7 +105,7 @@ export default function FindUs() {
         </div>
 
         {/* Right Content - Map */}
-        <div className="w-full lg:w-1/2 border-1 border-white md:border-[#EAEAEA] h-[450px] sm:h-[550px] xl:h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] p-3 sm:p-4 xl:p-6">
+        <div className="w-full lg:w-1/2 border-1 border-white md:border-[#EAEAEA] h-[350px] sm:h-[550px] xl:h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] p-3 sm:p-4 xl:p-6">
           <iframe
             className="max-w-full w-full h-full rounded-[12px]"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3484.3001764904852!2d75.71838097570733!3d29.155825360125043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39123343647f51e3%3A0xc5ac22dd63813211!2sInnovaft%20Private%20Limited!5e0!3m2!1sen!2sin!4v1749196721797!5m2!1sen!2sin"

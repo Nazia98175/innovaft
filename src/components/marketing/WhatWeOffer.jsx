@@ -43,24 +43,24 @@ const WhatWeOffer = () => {
   return (
     <section
       style={{
-        backgroundImage: `url("/images/section bg.png")`,
+        backgroundImage: `url("/images/section-bg.png")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
       className="h-full w-full"
     >
-      <div className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
+      <div className="w-full text-white px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px]">
             <span className="font-medium text-[18px] ">Our Service</span>
-            <h2 className="font-semibold text-[48px]">What we offer</h2>
+            <h2 className="heading-title mb-3 mt-2">What we offer</h2>
             <p className="text-[#B2B2B2] font-normal text-base">
               Expert IT solutions to elevate your business and digital presence.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
             {WeOffer.map((offer, idx) => {
               const Icon = offer.icon;
               const isLastOddItem =
@@ -147,7 +147,7 @@ const WhatWeOffer = () => {
           <div className="flex justify-center ">
             <Link
               href="/book-a-free-demo"
-              className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer"
+              className="mt-6 md:mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer"
             >
               Join Now
               <span>

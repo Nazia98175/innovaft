@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import React from 'react'
+import Link from "next/link";
+import React from "react";
 import {
   FacebookFooterIcon,
   FooterDividerIcon,
@@ -9,7 +9,7 @@ import {
   YouTubeFooterIcon,
   LinkedInFooterIcon,
   WhatsAppFooterIcon,
-} from './Icons'
+} from "./Icons";
 
 const Footer = () => {
   return (
@@ -25,15 +25,16 @@ const Footer = () => {
           <div className="flex justify-between max-w-[316px] w-full sm:gap-2 md:gap-0">
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
-              href="#"
+              href="https://www.linkedin.com/company/innovaft/posts/?feedView=all"
               target="_blank"
             >
               <LinkedInFooterIcon />
             </Link>
             <Link
               className="hover:-translate-y-1 duration-300 ease-in-out"
-              href="#"
+              href="https://wa.me/919114244000"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <WhatsAppFooterIcon />
             </Link>
@@ -157,7 +158,10 @@ const Footer = () => {
         <h3 className="text-xs md:text-sm text-white font-poppins">
           @Innovaft. All Rights Reserved.
         </h3>
-        <Link href="privacy-policy" className="text-sm md:text-base text-white font-poppins">
+        <Link
+          href="/privacy-policy"
+          className="text-sm md:text-base text-white font-poppins"
+        >
           Privacy Policy
         </Link>
       </div>
@@ -170,7 +174,7 @@ const Footer = () => {
             Terms and Condition
           </Link>
           <Link
-            href="privacy-policy"
+            href="/privacy-policy"
             className="text-sm md:text-base text-white font-poppins"
           >
             Privacy Policy
@@ -182,6 +186,6 @@ const Footer = () => {
       </div>
     </footer>
   );
-}
+};
 
-export default Footer
+export default Footer;
