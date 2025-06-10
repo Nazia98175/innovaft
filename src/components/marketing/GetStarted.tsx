@@ -5,7 +5,7 @@ import { Space_Mono } from "next/font/google";
 
 const GetStarted = () => {
   return (
-    <section className="bg-get-started rounded-t-2xl px-4 lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 xl:pb-10 relative">
+    <section className="bg-get-started rounded-t-2xl px-4 lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 xl:pb-10 relative max-md:py-12">
       <div className="max-w-[1140px] w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-6 mx-auto relative">
         <img
           className="absolute right-[458px] max-w-[170px] top-32 w-full hidden lg:block"
@@ -17,12 +17,12 @@ const GetStarted = () => {
             {/* Ready to <span className="text-primary">Get Started?</span> */}
             Ready to <span className="text-primary"> Get Started?</span>
           </h3>
-          <p className="small-title text-shadeGrey pt-2 pb-6 xl:max-w-[80%]">
+          <p className="small-title text-shadeGrey pt-2 pb-3 md:pb-6 xl:max-w-[80%]">
             Innovaft is your gateway to industry-ready IT education and expert
             website development. Join our courses or explore our client services
             — we’re just a message away!{" "}
-            <span className="block mt-2">✅ Instant replies</span>{" "}
-            <span className="block">✅ Personalized guidance</span> ✅ Free
+            <span className="block mt-2"> Instant replies</span>{" "}
+            <span className="block"> Personalized guidance</span> Free
             consultation
           </p>
           <div className="flex items-center">
@@ -38,7 +38,7 @@ const GetStarted = () => {
             </a>
           </div>
         </div>
-          <AnimatedChat />
+        <AnimatedChat />
         <span className="hidden md:block max-w-[170px] lg:max-w-[240px] w-full absolute bottom-[-119px] lg:bottom-[-153px] left-[50%] transform -translate-x-1/2">
           <ThoughtIcon />
         </span>

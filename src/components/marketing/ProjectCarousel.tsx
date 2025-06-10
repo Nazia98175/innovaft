@@ -74,11 +74,11 @@ const ProjectCarousel = () => {
         className="absolute z-0 -top-20 right-0 pointer-events-none"
       />
 
-      <section className="py-16 px-4  max-w-[1184px] mx-auto  z-10 font-poppins relative overflow-visible">
+      <section className="py-12 md:py-16 px-4  max-w-[1184px] mx-auto  z-10 font-poppins relative overflow-visible">
         {/* Header */}
-        <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
+        <div className="flex justify-between items-center md:mb-8 flex-wrap gap-4">
           <div>
-            <h2 className="text-[36px] flex flex-col md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
+            <h2 className="flex flex-col font-semibold text-mattBlack leading-[120%] heading-title">
               Recent Work
               <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
                 We’re Proud Of
@@ -160,7 +160,7 @@ const ProjectCarousel = () => {
                     alt={project.title}
                     width={800}
                     height={600}
-                    className="rounded-[8px] object-cover w-full h-[361px]"
+                    className="rounded-[8px] object-cover w-full sm:h-[361px]"
                   />
                   <div className="flex justify-between mt-4 items-center">
                     <h3 className="font-semibold text-base md:text-lg lg:text-[22px] leading-[120%] text-mattBlack">

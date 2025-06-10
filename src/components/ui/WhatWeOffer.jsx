@@ -13,7 +13,7 @@ const WhatWeOffer = () => {
       }}
       className="min-h-screen w-full"
     >
-      <div className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
+      <div className="w-full text-white px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px]">
             <span className="font-medium text-[18px] ">Our Service</span>
@@ -23,7 +23,7 @@ const WhatWeOffer = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
             {WeOffer.map((offer, idx) => (
               <div
                 key={idx}

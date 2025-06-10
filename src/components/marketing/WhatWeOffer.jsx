@@ -3,8 +3,18 @@ import React, { useEffect, useRef } from "react";
 import { WeOffer } from "@/components/Helper/TechCardData";
 import { HandIcon, SaveIcon, UIIcon } from "../common/Icons";
 import gsap from "gsap";
+import Link from "next/link";
 
 const WhatWeOffer = () => {
+  const handleDownloadPDF = () => {
+    // Create a temporary link element
+    const link = document.createElement("a");
+    link.href = "/pdf/brochure.pdf";
+    link.download = "brochure.pdf"; // This will be the downloaded file name
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
   const cardsRef = useRef([]);
 
   useEffect(() => {
@@ -49,26 +59,33 @@ const WhatWeOffer = () => {
       }}
       className="h-full w-full"
     >
-      <div className="w-full text-white px-4 py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
+      <div className="w-full text-white px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px]">
             <span className="font-medium text-[18px] ">Our Service</span>
-            <h2 className="font-semibold text-[48px]">What we offer</h2>
+            <h2 className="heading-title mb-3 mt-2">What we offer</h2>
             <p className="text-[#B2B2B2] font-normal text-base">
               Expert IT solutions to elevate your business and digital presence.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
             {WeOffer.map((offer, idx) => {
               const Icon = offer.icon;
+              const isLastOddItem =
+                WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
+
               return (
                 <div
                   key={idx}
                   ref={(el) => (cardsRef.current[idx] = el)}
                   onMouseEnter={() => handleMouseEnter(idx)}
                   onMouseLeave={() => handleMouseLeave(idx)}
-                  className="p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10"
+                  className={`p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
+                    isLastOddItem
+                      ? "md:col-span-2 lg:max-w-[564px] md:mx-auto"
+                      : ""
+                  }`}
                   style={{
                     background:
                       "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
@@ -88,8 +105,9 @@ const WhatWeOffer = () => {
                           "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                       }}
                       className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px] cursor-pointer"
+                      onClick={handleDownloadPDF}
                     >
-                      <button className="text-[#B2B2B2] text-sm font-normal leading-[150%]">
+                      <button className="text-[#B2B2B2] text-sm font-normal leading-[150%] cursor-pointer">
                         Save
                       </button>
                       <span>
@@ -137,7 +155,10 @@ const WhatWeOffer = () => {
           </div>
 
           <div className="flex justify-center ">
-            <button className="mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer">
+            <Link
+              href="/book-a-free-demo"
+              className="mt-6 md:mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer"
+            >
               Join Now
               <span>
                 <svg
@@ -153,7 +174,7 @@ const WhatWeOffer = () => {
                   />
                 </svg>
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

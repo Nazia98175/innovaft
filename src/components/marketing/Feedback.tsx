@@ -181,9 +181,9 @@ const Feedback = () => {
       />
       <section
         ref={container}
-        className="bg-transparent py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto"
+        className="bg-transparent max-md:pb-4 pt-12 md:py-20 px-4 font-poppins relative overflow-visible z-10 max-w-[1184px] mx-auto"
       >
-        <div className="flex justify-between gap-4 xl:gap-0 flex-col lg:flex-row">
+        <div className="flex justify-between gap-3 sm:gap-4 flex-col lg:flex-row">
           {/* Testimonial Card */}
           <div className="bg-white h-[200px] relative shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
             <div
@@ -259,25 +259,26 @@ const Feedback = () => {
               </div>
             </div>
           </div>
+          <div className="flex gap-3 sm:gap-4 w-full">
+            {/* Stats: Projects Delivered */}
+            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+                500+
+              </h3>
+              <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">
+                Projects Delivered
+              </p>
+            </div>
 
-          {/* Stats: Projects Delivered */}
-          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
-            <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
-              500+
-            </h3>
-            <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
-              Projects Delivered
-            </p>
-          </div>
-
-          {/* Stats: Trusted Client */}
-          <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 md:p-6 max-w-full lg:max-w-[267px] w-full flex flex-col justify-center items-center text-center">
-            <h3 className="text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
-              <div className="flex items-center">250+</div>
-            </h3>
-            <p className="text-shadeGrey text-lg md:text-xl lg:text-[22px] mt-1 leading-[120%]">
-              Trusted Clients
-            </p>
+            {/* Stats: Trusted Client */}
+            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+                <div className="flex items-center">250+</div>
+              </h3>
+              <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">
+                Trusted Clients
+              </p>
+            </div>
           </div>
         </div>
       </section>

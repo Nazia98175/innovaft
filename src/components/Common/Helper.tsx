@@ -1,3 +1,5 @@
+import { FacebookIcon, InstaIcon, LinkedinIcon, TwitterIcon, WhatsappIcon, YoutubeIcon } from "./AppIcons";
+
 export const policyDataList = [
   {
     title: "1. Information We Collect",
@@ -188,6 +190,38 @@ export const termsDataList = [
       "Website: www.innovaft.com",
       "Address: Shop No. 2, 2nd Floor, MC Aria, Railway Road, Hisar, Haryana, India – 125001",
     ],
+  },
+];
+export const demoSocialLinks = [
+  {
+    href: "https://www.instagram.com/innovaft.co/",
+    label: "Follow us on Instagram",
+    icon: <InstaIcon />,
+  },
+  {
+    href: "https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8",
+    label: "Subscribe to our YouTube channel",
+    icon: <YoutubeIcon />,
+  },
+  {
+    href: "https://www.linkedin.com/company/innovaft",
+    label: "Connect with us on LinkedIn",
+    icon: <LinkedinIcon />,
+  },
+  {
+    href: "https://wa.me/919114244000",
+    label: "Chat with us on WhatsApp",
+    icon: <WhatsappIcon />,
+  },
+  {
+    href: "https://www.facebook.com/profile.php?id=61572956934556",
+    label: "Visit us on Facebook",
+    icon: <FacebookIcon />,
+  },
+  {
+    href: "https://x.com/InnovaftCo",
+    label: "Follow us on Twitter",
+    icon: <TwitterIcon />,
   },
 ];
   

@@ -1,12 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
-import {
-  ChatBoxIcon,
-  CrossWhiteIcon,
-  LogoBlueBgIcon,
-  SendIcon,
-} from "../common/Icons";
 import Image from "next/image";
 import Link from "next/link";
+import React, { useEffect, useRef, useState } from "react";
+import { CrossWhiteIcon, InnovaftHalfIcon, SendIcon } from "../common/Icons";
 
 interface ChatMessage {
   type: "user" | "support";
@@ -36,7 +31,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
-      userName: "Robert Fox",
+      userName: "Innovaft",
       text: "Hi there! Absolutely. Our course includes HTML, CSS, JavaScript, React, live projects, and job prep.",
       time: "10:02 AM",
       delay: 2000,
@@ -44,7 +39,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
-      userName: "Robert Fox",
+      userName: "Innovaft",
       text: "You'll also get internship + certification!",
       time: "10:02 AM",
       delay: 500,
@@ -60,7 +55,7 @@ const AnimatedChat: React.FC = () => {
     },
     {
       type: "support",
-      userName: "Robert Fox",
+      userName: "Innovaft",
       text: "You can join directly by clicking the button below 👇",
       time: "10:03 AM",
       delay: 1000,
@@ -167,27 +162,28 @@ const AnimatedChat: React.FC = () => {
                 >
                   <div className="flex gap-1">
                     {message.type !== "user" && (
-                      <Image
-                        src="images/svg/robert-fox-icon.svg"
-                        alt="user image"
-                        width={20}
-                        height={20}
-                        unoptimized
-                        sizes="100vw"
-                        className="w-5 h-5 object-cover rounded-full"
-                      />
+                      // <Image
+                      //   src="images/svg/robert-fox-icon.svg"
+                      //   alt="user image"
+                      //   width={20}
+                      //   height={20}
+                      //   unoptimized
+                      //   sizes="100vw"
+                      //   className="w-5 h-5 object-cover rounded-full"
+                      // />
+                      <InnovaftHalfIcon />
                     )}
 
                     <div
                       className={`inline-block max-w-[80%] ${
                         message.type === "user"
-                          ? "bg-primary text-white rounded-tl-2xl rounded-b-2xl text-right ml-auto"
-                          : "bg-titanWhite text-gray-800 rounded-tr-2xl rounded-b-2xl"
+                          ? "rounded-tl-2xl rounded-b-2xl text-right ml-auto bg-titanWhite text-gray-800"
+                          : "rounded-tr-2xl rounded-b-2xl bg-primary text-white"
                       } px-2.5 pb-2 pt-1`}
                     >
                       <p
                         className={`text-sm font-medium tracking-normal ${
-                          message.type === "user"
+                          message.type !== "user"
                             ? "text-white"
                             : "text-mattBlack"
                         } `}
@@ -196,7 +192,7 @@ const AnimatedChat: React.FC = () => {
                       </p>
                       <p
                         className={`text-xs font-normal ${
-                          message.type === "user"
+                          message.type !== "user"
                             ? "text-white"
                             : "text-shadeGrey"
                         }`}
@@ -205,7 +201,7 @@ const AnimatedChat: React.FC = () => {
                       </p>
                       <p
                         className={`text-xs font-normal mt-1 ${
-                          message.type === "user"
+                          message.type !== "user"
                             ? "text-white text-left"
                             : "text-mattBlack text-right"
                         }`}
@@ -227,9 +223,14 @@ const AnimatedChat: React.FC = () => {
                   </div>
                   {message.showCTA && (
                     <div className="mt-2 flex justify-start">
-                      <button className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse cursor-pointer">
+                      <Link
+                        href="https://wa.me/919114244000"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium animate-pulse cursor-pointer"
+                      >
                         Join Now
-                      </button>
+                      </Link>
                     </div>
                   )}
                 </div>
@@ -245,26 +246,26 @@ const AnimatedChat: React.FC = () => {
                   <div
                     className={`inline-block ${
                       typingSide === "user"
-                        ? "bg-primary rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
-                        : "bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
+                        ? "bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                        : "bg-primary rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
                     } px-4 py-3`}
                   >
                     <div className="flex gap-1">
                       <span
                         className={`w-2 h-2 ${
-                          typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                          typingSide !== "user" ? "bg-white/70" : "bg-gray-400"
                         } rounded-full animate-bounce`}
                         style={{ animationDelay: "0ms" }}
                       ></span>
                       <span
                         className={`w-2 h-2 ${
-                          typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                          typingSide !== "user" ? "bg-white/70" : "bg-gray-400"
                         } rounded-full animate-bounce`}
                         style={{ animationDelay: "150ms" }}
                       ></span>
                       <span
                         className={`w-2 h-2 ${
-                          typingSide === "user" ? "bg-white/70" : "bg-gray-400"
+                          typingSide !== "user" ? "bg-white/70" : "bg-gray-400"
                         } rounded-full animate-bounce`}
                         style={{ animationDelay: "300ms" }}
                       ></span>

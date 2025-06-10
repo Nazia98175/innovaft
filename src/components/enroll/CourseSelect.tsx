@@ -2,17 +2,16 @@ import React, { useState } from 'react'
 import { CourseIcon } from '../common/AppIcons'
 
 const mainCourses = [
-  'FRONTEND DEVELOPMENT',
-  'BACKEND DEVELOPMENT',
-  'UI/UX DESIGN',
-  'DATA SCIENCE',
-]
+  "FRONTEND DEVELOPMENT",
+  "BACKEND DEVELOPMENT",
+  "UI/UX DESIGN",
+  "FULL STACK DEVELOPMENT",
+  "MOBILE APP DEVELOPMENT",
+];
 
 const moreCourses = [
-  'MOBILE DEVELOPMENT',
-  'DEVOPS',
-  'CLOUD COMPUTING',
-  'CYBERSECURITY',
+ 
+  'CMS & WORDPRESS',
 ]
 
 const CourseSelect = () => {
@@ -22,11 +21,11 @@ const CourseSelect = () => {
   const allCourses = [...mainCourses, ...(showAll ? moreCourses : [])]
 
   return (
-    <div>
-      <label className="block text-base md:text-xl font-semibold mb-2">
-        Preferred Course<span className="text-[#D92323]">*</span>
+    <div className='mt-5'>
+      <label className="block text-base md:text-xl font-medium mb-2.5">
+        Preferred Course<span className="text-darkRed">*</span>
       </label>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {allCourses.map((course) => {
           const isSelected = selected === course
           return (
@@ -34,16 +33,16 @@ const CourseSelect = () => {
               key={course}
               type="button"
               onClick={() => setSelected(course)}
-              className={`flex items-center gap-2 border rounded-[12px] cursor-pointer px-4 md:px-6 py-4 transition max-w-full xl:max-w-[294px] h-[60px] w-full
+              className={`flex items-center gap-3 border rounded-xl cursor-pointer transition px-2.5 py-[13.2px] max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase
                 ${
                   isSelected
-                    ? 'bg-[#EDF0FF] border-[#EAEAEA] text-primary'
-                    : 'bg-white border-[#EAEAEA] text-mattBlack'
+                    ? 'bg-lightPurple border-richPurple text-primary'
+                    : 'bg-white border-richGrey text-mattBlack'
                 }
               `}
             >
               <span
-                className={`w-10 h-10 flex items-center justify-center rounded-full transition
+                className={`w-8 h-8 flex items-center justify-center rounded-full transition
                 ${isSelected ? 'bg-white ' : 'bg-[#EDF0FF] '}
               `}
               >
@@ -56,7 +55,7 @@ const CourseSelect = () => {
         {!showAll && (
           <button
             type="button"
-            className="flex items-center justify-center max-w-full xl:max-w-[294px] cursor-pointer border border-[#E0E7FF] bg-white text-primary font-semibold rounded-xl py-3 px-4 transition h-[60px]"
+            className="flex items-center justify-center max-w-full cursor-pointer border border-richGrey bg-white text-primary font-bold !leading-[100%] text-center rounded-xl py-[17.2px] px-4 transition"
             onClick={() => setShowAll(true)}
           >
             <span className="text-base font-bold">See All</span>
