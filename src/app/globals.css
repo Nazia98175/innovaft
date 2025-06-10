@@ -15,15 +15,15 @@
   --color-titanWhite: #edf0ff;
   --color-limeGreen: #d7ff81;
   --color-darkYellow: #ffcf4b;
-  --color-darkRed: #D92323;
+  --color-darkRed: #d92323;
   --color-lightGrey: #0000001a;
   --color-slate: #0000001a;
-  --color-lightGreen: #3B934E;
-  --color-lightBlue: #3993BF;
-  --color-lightPurple: #EDF0FF;
-  --color-richGrey: #EAEAEA;
+  --color-lightGreen: #3b934e;
+  --color-lightBlue: #3993bf;
+  --color-lightPurple: #edf0ff;
+  --color-richGrey: #eaeaea;
   --color-darkGrey: #323232;
-  --color-richPurple: #DBE0FF;
+  --color-richPurple: #dbe0ff;
   --font-alata: "Alata", "sans-serif";
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
@@ -37,7 +37,7 @@
   --breakpoint-3xl: 1536px;
   --breakpoint-4xl: 1736px;
   --breakpoint-5xl: 1920px;
-  --text-custom-5xl:26px;
+  --text-custom-5xl: 26px;
   --background-image-get-started: linear-gradient(
     110deg,
     rgba(0, 191, 255, 0.07) -19.75%,
@@ -53,8 +53,11 @@
   --shadow-c1: 0px 6.442px 15.333px 0px rgba(0, 0, 0, 0.2);
   --shadow-chat-box: 0px 5.57px 20.46px 0px #00000026;
   --shadow-light-grey: 0px 2px 20px 0px #0000001a;
-  --shadow-enroll: 0px 5.33px 26.67px 0px #0000001A;
+  --shadow-enroll: 0px 5.33px 26.67px 0px #0000001a;
+}
 
+::-webkit-scrollbar {
+  display: none !important;
 }
 
 .button {
@@ -121,7 +124,6 @@
   background-clip: text;
   color: transparent;
 }
-
 
 @keyframes fillFromLeft {
   0% {
@@ -283,6 +285,7 @@
 .animate-slideInUp {
   animation: slideInUp 0.3s ease-out;
 }
+
 .scrollbar_hidden::-webkit-scrollbar {
   display: none !important;
 }

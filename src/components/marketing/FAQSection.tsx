@@ -41,7 +41,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <div className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins">
+    <div className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins max-md:py-12">
       <div className="text-center max-w-[534px] w-full mx-auto">
         <p className="text-center text-[#3A5AFF] text-lg font-medium">FAQ's</p>
         <h2 className="heading-title text-mattBlack">
@@ -54,9 +54,9 @@ export default function FAQSection() {
       </div>
 
       {/* FAQ Grid Custom Layout (3 cards left, 3 cards right) */}
-      <div className="mt-10 flex flex-col md:flex-row gap-6">
+      <div className="mt-6 md:mt-10 flex flex-col md:flex-row gap-3 md:gap-6">
         {/* Left Column (First 3 Questions) */}
-        <div className="flex flex-col gap-6 w-full md:w-1/2">
+        <div className="flex flex-col gap-3 md:gap-6 w-full md:w-1/2">
           {questions.slice(0, 3).map((q, index) => {
             const isOpen = openIndex === index
             return (
@@ -96,7 +96,7 @@ export default function FAQSection() {
         </div>
 
         {/* Right Column (Last 3 Questions) */}
-        <div className="flex flex-col gap-6 w-full md:w-1/2">
+        <div className="flex flex-col gap-3 md:gap-6 w-full md:w-1/2">
           {questions.slice(3).map((q, index) => {
             const realIndex = index + 3
             const isOpen = openIndex === realIndex
@@ -138,7 +138,7 @@ export default function FAQSection() {
       </div>
 
       {/* CTA Button */}
-      <div className="flex justify-center mt-10">
+      <div className="flex justify-center mt-6 md:mt-10">
         <Link href="/book-a-free-demo">
           <CommonButton text="Ask More Questions" />
         </Link>

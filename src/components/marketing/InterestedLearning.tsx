@@ -2,10 +2,11 @@ import Image from "next/image";
 import React from "react";
 
 import desktop from "../../../public/images/display mockup.png"
+import Link from "next/link";
 
 const InterestedLearning = () => {
   return (
-    <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 pt-[263px] pb-10 max-w-[1184px] mx-auto px-4">
+    <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 py-10 max-w-[1184px] mx-auto px-4 max-md:py-4">
       {/* Left Column - Text Content */}
       <div className="w-full md:max-w-[527px]">
         <p className="text-lg font-poppins text-primary font-medium">
@@ -36,13 +37,13 @@ const InterestedLearning = () => {
             <span>Get internship + certification</span>
           </li>
         </ul>
-        <button className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button">
-          Join Our Course
-        </button>
+        <Link href={"/book-a-free-demo"} className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit">
+          Book A Demo
+        </Link>
       </div>
 
       {/* Right Column - Image */}
-      <div className="w-full md:w-1/2 mt-8 md:mt-0">
+      <div className="w-full md:w-1/2">
         <div className="relative w-full h-80 md:h-96 lg:h-[450px]">
           {/* Replace with your actual image path */}
           <Image

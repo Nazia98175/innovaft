@@ -10,7 +10,7 @@ const ChooseBox = ({ title, desc }: { title: string; desc: string }) => {
         alt="Choose Box Background"
       />
       <div className="absolute transition-all duration-300 ease-in-out group-hover:scale-100 scale-0 group-hover:translate-y-[-50%] translate-y-[-130%] top-0 z-[11] left-0 w-full h-full rounded-full bg-[#3552E7] blur-[100px] opacity-60"></div>
-      <div className="py-8 px-2 relative z-20">
+      <div className="py-8 px-3 relative z-20">
         <div className="flex relative justify-center items-center flex-col gap-4">
           <SpecializedIcon />
           <h2 className="text-[20px] leading-[1.2] text-center font-medium font-poppins text-white">
