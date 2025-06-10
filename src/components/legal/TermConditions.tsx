@@ -1,6 +1,6 @@
 import React from "react";
-import { HeadingIcon } from "../Common/AppIcons";
-import { termsDataList } from "../Common/Helper";
+import { HeadingIcon } from "./common/AppIcons";
+import { termsDataList } from "./common/Helper";
 
 const TermConditions = () => {
   return (

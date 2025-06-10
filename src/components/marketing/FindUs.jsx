@@ -3,8 +3,8 @@ import {
   InstaIcon,
   LinkedinIcon,
   WhatsappIcon,
-} from "../Common/AppIcons";
-import { FBIcon, UtubeIcon, XIcon } from "../common/Icons";
+} from "../legal/common/AppIcons";
+import { FBIcon, UtubeIcon, XIcon } from "../legal/common/Icons";
 
 export default function FindUs() {
   return (

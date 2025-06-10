@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { StarIcon } from "../common/AppIcons";
-import { demoSocialLinks } from "../Common/Helper";
-import { SmileIcon } from "../common/Icons";
+import { StarIcon } from "../legal/common/AppIcons";
+import { demoSocialLinks } from "../legal/common/Helper";
+import { SmileIcon } from "../legal/common/Icons";
 
 const RatingStats = () => (
   <div className="flex flex-col md:flex-row items-start justify-between gap-4 md:gap-0">

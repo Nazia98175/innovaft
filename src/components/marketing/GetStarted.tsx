@@ -1,5 +1,5 @@
 import React from "react";
-import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
+import { ThoughtIcon, WhatsappBtnIcon } from "../legal/common/Icons";
 import AnimatedChat from "./AnimatedChat";
 import { Space_Mono } from "next/font/google";
 

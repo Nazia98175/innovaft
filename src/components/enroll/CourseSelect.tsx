@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CourseIcon } from '../common/AppIcons'
+import { CourseIcon } from "../legal/common/AppIcons";
 
 const mainCourses = [
   "FRONTEND DEVELOPMENT",

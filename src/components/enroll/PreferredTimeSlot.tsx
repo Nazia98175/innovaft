@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { CalendarIcon, ClockIcon } from "../Common/AppIcons";
+import { CalendarIcon, ClockIcon } from "../legal/common/AppIcons";
 
 const daysInMonth = (year: number, month: number) =>
   new Date(year, month + 1, 0).getDate();

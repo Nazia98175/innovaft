@@ -2,7 +2,7 @@
 import React from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
-import { ContactIcon, EnvelopIcon, NameIcon } from "../Common/AppIcons";
+import { ContactIcon, EnvelopIcon, NameIcon } from "../legal/common/AppIcons";
 import PreferredTimeSlot from "./PreferredTimeSlot";
 
 const EnrollForm: React.FC = () => {

@@ -1,5 +1,5 @@
-import { HeadingIcon } from "../Common/AppIcons";
-import { policyDataList } from "../Common/Helper";
+import { HeadingIcon } from "./common/AppIcons";
+import { policyDataList } from "./common/Helper";
 
 const PrivacyPolicy = () => {
   return (
@@ -27,11 +27,11 @@ const PrivacyPolicy = () => {
             <h2 className="text-xl xs:text-2xl font-semibold leading-normal text-mattBlack tracking-normal mb-3">
               {section.title}
             </h2>
-            {section.description && 
-            <p className="mb-2 font-normal text-shadeGrey text-base max-sm:!leading-[150%] sm:!leading-[160%] tracking-normal">
-              {section.description}
-            </p>
-            }
+            {section.description && (
+              <p className="mb-2 font-normal text-shadeGrey text-base max-sm:!leading-[150%] sm:!leading-[160%] tracking-normal">
+                {section.description}
+              </p>
+            )}
             {section.list && (
               <ul className="list-disc pl-5 space-y-1">
                 {section.list.map((item, i) => {

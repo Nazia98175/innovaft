@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useRef } from 'react'
-import Dock from '../hover-ui/Dock'
+import Dock from '../../hover-ui/Dock'
 import gsap from 'gsap'
 import {
   FacebookIcon,
