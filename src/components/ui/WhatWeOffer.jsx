@@ -6,7 +6,7 @@ const WhatWeOffer = () => {
   return (
     <section
       style={{
-        backgroundImage: `url("/images/section bg.png")`,
+        backgroundImage: `url("/images/section-bg.png")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

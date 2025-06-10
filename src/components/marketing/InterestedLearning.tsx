@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 
-import desktop from "../../../public/images/display mockup.png"
+import desktop from "../../../public/images/display-mockup.png";
 
 const InterestedLearning = () => {
   return (
@@ -48,8 +48,8 @@ const InterestedLearning = () => {
           <Image
             src={desktop}
             alt="Website mockup on computer screen"
-            layout="fill"
-            objectFit="contain"
+            fill // replaces layout="fill"
+            className="object-contain"
             priority
           />
         </div>

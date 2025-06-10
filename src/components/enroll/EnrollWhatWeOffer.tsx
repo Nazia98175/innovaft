@@ -2,7 +2,7 @@
 import React, { useRef } from 'react'
 import { EnrollWeOffer } from '@/components/Helper/TechCardData'
 import gsap from 'gsap'
-import { CssIcon, HtmlIcon, NextIcon, TsIcon } from '../common/AppIcons'
+import { CssIcon, HtmlIcon, NextIcon, TsIcon } from '../Common/AppIcons'
 import CommonButton from '../common/CommonButton'
 import Link from 'next/link'
 
@@ -41,7 +41,7 @@ const EnrollWhatWeOffer: React.FC = () => {
   return (
     <section
       style={{
-        backgroundImage: `url("/images/section bg.png")`,
+        backgroundImage: `url("/images/section-bg.png")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',

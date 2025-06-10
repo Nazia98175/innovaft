@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ReactNode } from "react";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://innovaft.com"),
   title:
     "Innovaft – Build Your Future in Tech | Web Development, UI/UX & Full Stack Training in Hisar",
   description:

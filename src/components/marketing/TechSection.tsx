@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import React, { useRef } from "react";
-import arrowVector from "../../../public/images/arrow vector.png";
-import leftellipse from "../../../public/images/left vector.png";
-import rightellipse from "../../../public/images/right vector.png";
+import arrowVector from "../../../public/images/arrow-vector.png";
+import leftellipse from "../../../public/images/left-vector.png";
+import rightellipse from "../../../public/images/right-vector.png";
 import { CssIcon, FigmaIcon, HtmlIcon, NextJsIcon } from "../common/MainIcons";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";

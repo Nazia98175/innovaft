@@ -13,7 +13,7 @@ import {
   SkillReact,
   SkillTailwind,
   SkillWordpress,
-} from "../common/AppIcons";
+} from "../Common/AppIcons";
 
 // Skills with raw x/y positions
 const skills = [
@@ -76,7 +76,7 @@ export default function SkillsSection() {
   return (
     <section
       style={{
-        backgroundImage: `url("/images/section bg.png")`,
+        backgroundImage: `url("/images/section-bg.png")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

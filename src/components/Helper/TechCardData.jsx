@@ -1,8 +1,8 @@
 import efforless from "../../../public/images/efforless.png";
 import creative from "../../../public/images/creative.png";
 import tech from "../../../public/images/tech.png";
-import monday from "../../../public/images/monday blues.png";
-import future from "../../../public/images/prepare future.png";
+import monday from "../../../public/images/monday-blues.png";
+import future from "../../../public/images/prepare-future.png";
 import {
   DevelopmentIcon,
   HostingIcon,
