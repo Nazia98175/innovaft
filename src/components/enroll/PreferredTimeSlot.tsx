@@ -1,5 +1,4 @@
-"use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { CalendarIcon, ClockIcon } from "../common/AppIcons";
 
 const daysInMonth = (year: number, month: number) =>
@@ -11,13 +10,10 @@ const generateTimeSlots = () => {
     const time12 = hour > 12 ? hour - 12 : hour;
     const ampm = hour >= 12 ? "PM" : "AM";
     const displayHour = hour === 12 ? 12 : time12;
-
-    // Add on the hour slots
     slots.push({
       value: `${hour.toString().padStart(2, "0")}:00`,
       display: `${displayHour}:00 ${ampm}`,
     });
-
     if (hour < 18) {
       slots.push({
         value: `${hour.toString().padStart(2, "0")}:30`,
@@ -28,13 +24,26 @@ const generateTimeSlots = () => {
   return slots;
 };
 
-const PreferredTimeSlot = () => {
+interface PreferredTimeSlotProps {
+  date: Date | null;
+  setDate: (date: Date | null) => void;
+  time: string | null;
+  setTime: (time: string | null) => void;
+  errorDate?: string;
+  errorTime?: string;
+}
+
+const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
+  date,
+  setDate,
+  time,
+  setTime,
+  errorDate,
+  errorTime,
+}) => {
   const [selectedOption, setSelectedOption] = useState("today");
   const [showCalendar, setShowCalendar] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
-  const [date, setDate] = useState(new Date());
-  const [time, setTime] = useState("10:00 AM");
-  const [selectedTimeValue, setSelectedTimeValue] = useState("10:00");
 
   const calendarRef = useRef<HTMLDivElement>(null);
   const timePickerRef = useRef<HTMLDivElement>(null);
@@ -43,12 +52,9 @@ const PreferredTimeSlot = () => {
 
   const timeSlots = generateTimeSlots();
 
-  // Close popups when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
-
-      // Check if click is outside calendar
       if (
         showCalendar &&
         calendarRef.current &&
@@ -58,8 +64,6 @@ const PreferredTimeSlot = () => {
       ) {
         setShowCalendar(false);
       }
-
-      // Check if click is outside time picker
       if (
         showTimePicker &&
         timePickerRef.current &&
@@ -70,14 +74,29 @@ const PreferredTimeSlot = () => {
         setShowTimePicker(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [showCalendar, showTimePicker]);
 
+  // Set initial date/time on mount or option change
+  useEffect(() => {
+    if (selectedOption === "today") {
+      const today = new Date();
+      setDate(today);
+    } else if (selectedOption === "tomorrow") {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      setDate(tomorrow);
+    } else if (selectedOption === "custom" && !date) {
+      setDate(new Date());
+    }
+    // For custom, keep current date
+  }, [selectedOption]);
+
   const handleDateClick = (day: number) => {
+    if (!date) return;
     const newDate = new Date(date);
     newDate.setDate(day);
     setDate(newDate);
@@ -86,41 +105,32 @@ const PreferredTimeSlot = () => {
 
   const handleTimeSelect = (timeSlot: { value: string; display: string }) => {
     setTime(timeSlot.display);
-    setSelectedTimeValue(timeSlot.value);
     setShowTimePicker(false);
   };
 
   const handleOptionChange = (option: string) => {
     setSelectedOption(option);
-
-    if (option === "custom") {
-      setShowCalendar(false);
-      setShowTimePicker(false);
+    setShowCalendar(false);
+    setShowTimePicker(false);
+    if (option === "today") {
+      const today = new Date();
+      setDate(today);
+    } else if (option === "tomorrow") {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      setDate(tomorrow);
     } else {
-      const newDate = new Date();
-      if (option === "tomorrow") {
-        newDate.setDate(newDate.getDate() + 1);
-      }
-      setDate(newDate);
-      setShowCalendar(false);
-
-      setShowTimePicker(true);
+      setDate(new Date());
     }
   };
 
   const handleCalendarToggle = () => {
-    // Close time picker if open, then toggle calendar
-    if (showTimePicker) {
-      setShowTimePicker(false);
-    }
+    if (showTimePicker) setShowTimePicker(false);
     setShowCalendar(!showCalendar);
   };
 
   const handleTimePickerToggle = () => {
-    // Close calendar if open, then toggle time picker
-    if (showCalendar) {
-      setShowCalendar(false);
-    }
+    if (showCalendar) setShowCalendar(false);
     setShowTimePicker(!showTimePicker);
   };
 
@@ -160,14 +170,16 @@ const PreferredTimeSlot = () => {
               <CalendarIcon />
             </div>
             <span className="text-[16px]">
-              {date.toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              })}
+              {date
+                ? date.toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "Select Date"}
             </span>
 
-            {showCalendar && (
+            {showCalendar && date && (
               <div
                 ref={calendarRef}
                 className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-4 z-50 w-full"
@@ -204,7 +216,7 @@ const PreferredTimeSlot = () => {
             <ClockIcon />
           </div>
           <span className="text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
-            {time}
+            {time || "Select Time"}
           </span>
 
           {showTimePicker && (
@@ -222,7 +234,7 @@ const PreferredTimeSlot = () => {
                     key={slot.value}
                     type="button"
                     className={`py-2 px-3 rounded text-sm border transition-colors ${
-                      selectedTimeValue === slot.value
+                      time === slot.display
                         ? "bg-blue-600 text-white border-blue-600"
                         : "bg-white text-mattBlack border-gray-200 hover:bg-blue-50 hover:border-blue-300"
                     }`}
@@ -250,8 +262,15 @@ const PreferredTimeSlot = () => {
           : selectedOption === "tomorrow"
           ? "Tomorrow"
           : "Custom Date"}{" "}
-        - {date.toLocaleDateString("en-GB")} at {time}
+        - {date ? date.toLocaleDateString("en-GB") : "No date"} at{" "}
+        {time || "No time"}
       </div>
+      {(errorDate || errorTime) && (
+        <div className="text-red-500 text-xs mt-1">
+          {errorDate && <div>{errorDate}</div>}
+          {errorTime && <div>{errorTime}</div>}
+        </div>
+      )}
     </div>
   );
 };

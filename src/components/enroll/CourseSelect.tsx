@@ -9,10 +9,17 @@ const mainCourses = [
   "MOBILE APP DEVELOPMENT",
   "CMS & WORDPRESS",
 ];
+interface CourseSelectProps {
+  selected: string | null;
+  onSelect: (course: string) => void;
+  error?: string;
+}
 
-const CourseSelect = () => {
-  const [selected, setSelected] = useState<string | null>(null);
-
+const CourseSelect: React.FC<CourseSelectProps> = ({
+  selected,
+  onSelect,
+  error,
+}) => {
   return (
     <div className="mt-5">
       <label className="block text-base xs:text-lg md:text-xl font-medium mb-2.5">
@@ -25,7 +32,7 @@ const CourseSelect = () => {
             <button
               key={course}
               type="button"
-              onClick={() => setSelected(course)}
+              onClick={() => onSelect(course)}
               className={`flex items-center gap-3 border rounded-xl cursor-pointer transition px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase
                 ${
                   isSelected
@@ -46,6 +53,9 @@ const CourseSelect = () => {
           );
         })}
       </div>
+      {error && (
+        <span className="text-red-500 text-xs mt-1 block">{error}</span>
+      )}
     </div>
   );
 };

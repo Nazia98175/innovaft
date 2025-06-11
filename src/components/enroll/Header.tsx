@@ -7,7 +7,7 @@ const Header: React.FC = () => (
     <div className="max-w-[1239px] w-full mx-auto">
       <div className="w-full pt-16 xs:pt-20 pb-10 xs:pb-14 flex flex-col items-center relative">
         <Link
-          href="/learn"
+          href="/"
           className="absolute left-0 top-4 xs:top-6 w-7 md:w-[45px] h-7 md:h-[45px] rounded-full border flex items-center justify-center hover:bg-gray-100 transition"
           aria-label="Go back"
         >

@@ -2,6 +2,8 @@
 import EnrollForm from "@/components/enroll/EnrollForm";
 import Header from "@/components/enroll/Header";
 import InfoCard from "@/components/enroll/InfoCard";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer } from "react-toastify";
 
 const EnrollNow = () => (
   <>
@@ -14,6 +16,7 @@ const EnrollNow = () => (
         </div>
       </div>
     </div>
+    <ToastContainer position="top-right" autoClose={3000000000000000000000} />
   </>
 );
 
