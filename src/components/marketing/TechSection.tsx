@@ -10,7 +10,7 @@ import {
   HtmlIcon,
   NextJsIcon,
   SpecializedIcon,
-} from "../legal/common/MainIcons";
+} from "../common/MainIcons";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 gsap.registerPlugin(useGSAP);

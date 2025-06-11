@@ -1,7 +1,7 @@
 'use client'
 import React, { useState } from 'react'
-import { MinusIcon, PlusIcon } from "../legal/common/Icons";
-import CommonButton from "../legal/common/CommonButton";
+import { MinusIcon, PlusIcon } from "../common/Icons";
+import CommonButton from "../common/CommonButton";
 import Link from 'next/link'
 
 const questions = [

@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import agentImg from "../../../public/images/agent-enroll.png"; // Replace with your image
+import agentImg from "../../../public/images/webp/enroll-agent.webp";
 import BusinessHours from "./BusinessHours";
 import ContactDetails from "./ContactDetails";
 
@@ -9,11 +9,13 @@ const InfoCard = () => (
     <Image
       src={agentImg}
       alt="Agent"
-      className="mb-1 w-full xl:w-[608px] h-auto xl:h-[408px] object-contain"
+      className="mb-1 w-full xl:w-[608px] h-auto xl:h-[408px] object-cover"
       priority
       height={405}
+      width={608}
+      unoptimized
     />
-    <div className="rounded-br-[20px] shadow-[0px_5.33px_26.67px_0px_#0000001A] max-w-full xl:max-w-[608px] w-full h-[321px] bg-white pt-8">
+    <div className="rounded-br-[20px] shadow-enroll max-w-full xl:max-w-[608px] w-full bg-white pt-8">
       <BusinessHours />
       <ContactDetails />
     </div>

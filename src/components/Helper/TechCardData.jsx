@@ -12,7 +12,7 @@ import {
   HostingIcon,
   LaunchIcon,
   UIIcon,
-} from "../legal/common/Icons";
+} from "../common/Icons";
 
 export const projects = [
   {

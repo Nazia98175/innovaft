@@ -13,7 +13,7 @@ import {
   SkillReact,
   SkillTailwind,
   SkillWordpress,
-} from "../legal/common/AppIcons";
+} from "../common/AppIcons";
 
 // Skills with raw x/y positions
 const skills = [

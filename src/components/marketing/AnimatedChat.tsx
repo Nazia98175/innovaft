@@ -1,11 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
-import {
-  CrossWhiteIcon,
-  InnovaftHalfIcon,
-  SendIcon,
-} from "../legal/common/Icons";
+import { CrossWhiteIcon, InnovaftHalfIcon, SendIcon } from "../common/Icons";
 
 interface ChatMessage {
   type: "user" | "support";

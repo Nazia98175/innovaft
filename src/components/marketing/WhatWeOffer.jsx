@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import { WeOffer } from "@/components/Helper/TechCardData";
-import { HandIcon, SaveIcon, UIIcon } from "../legal/common/Icons";
+import { HandIcon, SaveIcon, UIIcon } from "../common/Icons";
 import gsap from "gsap";
 import Link from "next/link";
 

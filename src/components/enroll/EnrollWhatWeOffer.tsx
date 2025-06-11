@@ -3,8 +3,8 @@ import { EnrollWeOffer } from '@/components/Helper/TechCardData'
 import gsap from 'gsap'
 import Link from 'next/link'
 import React, { useRef } from 'react'
-import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../legal/common/AppIcons";
-import CommonButton from "../legal/common/CommonButton";
+import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
+import CommonButton from "../common/CommonButton";
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {

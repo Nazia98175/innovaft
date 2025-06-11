@@ -1,5 +1,5 @@
-import { HeadingIcon } from "./common/AppIcons";
-import { policyDataList } from "./common/Helper";
+import { HeadingIcon } from "../common/AppIcons";
+import { policyDataList } from "../common/Helper";
 
 const PrivacyPolicy = () => {
   return (
