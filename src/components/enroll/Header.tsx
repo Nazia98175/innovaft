@@ -13,10 +13,10 @@ const Header: React.FC = () => (
         >
           <BackArrow />
         </Link>
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-normal !leading-[120%] text-mattBlack relative text-center">
+        <h1 className="text-3xl xs:text-4xl md:text-5xl font-semibold tracking-normal !leading-[120%] text-mattBlack relative text-center">
           Book a Free <span className="text-primary">Demo</span>
         </h1>
-        <p className="mt-2 text-shadeGrey !leading-[150%] font-normal text-center text-sm md:text-base">
+        <p className="mt-2 max-xs:max-w-[300px] text-shadeGrey !leading-[150%] font-normal text-center text-sm md:text-base">
           Learn UI/UX Design, Coding, and Soft Skills from Industry Experts.
         </p>
       </div>
