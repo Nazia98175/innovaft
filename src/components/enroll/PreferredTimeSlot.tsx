@@ -1,9 +1,32 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CalendarIcon, ClockIcon } from "../common/AppIcons";
 
 const daysInMonth = (year: number, month: number) =>
   new Date(year, month + 1, 0).getDate();
+
+const generateTimeSlots = () => {
+  const slots = [];
+  for (let hour = 9; hour <= 18; hour++) {
+    const time12 = hour > 12 ? hour - 12 : hour;
+    const ampm = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour === 12 ? 12 : time12;
+
+    // Add on the hour slots
+    slots.push({
+      value: `${hour.toString().padStart(2, "0")}:00`,
+      display: `${displayHour}:00 ${ampm}`,
+    });
+
+    if (hour < 18) {
+      slots.push({
+        value: `${hour.toString().padStart(2, "0")}:30`,
+        display: `${displayHour}:30 ${ampm}`,
+      });
+    }
+  }
+  return slots;
+};
 
 const PreferredTimeSlot = () => {
   const [selectedOption, setSelectedOption] = useState("today");
@@ -11,6 +34,48 @@ const PreferredTimeSlot = () => {
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [date, setDate] = useState(new Date());
   const [time, setTime] = useState("10:00 AM");
+  const [selectedTimeValue, setSelectedTimeValue] = useState("10:00");
+
+  const calendarRef = useRef<HTMLDivElement>(null);
+  const timePickerRef = useRef<HTMLDivElement>(null);
+  const calendarButtonRef = useRef<HTMLDivElement>(null);
+  const timeButtonRef = useRef<HTMLDivElement>(null);
+
+  const timeSlots = generateTimeSlots();
+
+  // Close popups when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+
+      // Check if click is outside calendar
+      if (
+        showCalendar &&
+        calendarRef.current &&
+        !calendarRef.current.contains(target) &&
+        calendarButtonRef.current &&
+        !calendarButtonRef.current.contains(target)
+      ) {
+        setShowCalendar(false);
+      }
+
+      // Check if click is outside time picker
+      if (
+        showTimePicker &&
+        timePickerRef.current &&
+        !timePickerRef.current.contains(target) &&
+        timeButtonRef.current &&
+        !timeButtonRef.current.contains(target)
+      ) {
+        setShowTimePicker(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showCalendar, showTimePicker]);
 
   const handleDateClick = (day: number) => {
     const newDate = new Date(date);
@@ -19,18 +84,53 @@ const PreferredTimeSlot = () => {
     setShowCalendar(false);
   };
 
-  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTime(e.target.value);
+  const handleTimeSelect = (timeSlot: { value: string; display: string }) => {
+    setTime(timeSlot.display);
+    setSelectedTimeValue(timeSlot.value);
+    setShowTimePicker(false);
+  };
+
+  const handleOptionChange = (option: string) => {
+    setSelectedOption(option);
+
+    if (option === "custom") {
+      setShowCalendar(false);
+      setShowTimePicker(false);
+    } else {
+      const newDate = new Date();
+      if (option === "tomorrow") {
+        newDate.setDate(newDate.getDate() + 1);
+      }
+      setDate(newDate);
+      setShowCalendar(false);
+
+      setShowTimePicker(true);
+    }
+  };
+
+  const handleCalendarToggle = () => {
+    // Close time picker if open, then toggle calendar
+    if (showTimePicker) {
+      setShowTimePicker(false);
+    }
+    setShowCalendar(!showCalendar);
+  };
+
+  const handleTimePickerToggle = () => {
+    // Close calendar if open, then toggle time picker
+    if (showCalendar) {
+      setShowCalendar(false);
+    }
+    setShowTimePicker(!showTimePicker);
   };
 
   return (
     <div className="w-full mt-5">
-      <label className="block text-base md:text-xl font-medium mb-2.5">
+      <label className="block text-base xs:text-lg md:text-xl font-medium mb-2.5">
         Preferred Time Slot<span className="text-darkRed">*</span>
       </label>
 
-      {/* Radio Buttons */}
-      <div className="flex flex-col md:flex-row gap-3 md:gap-6 text-sm md:text-base font-medium mb-4">
+      <div className="flex flex-col md:flex-row gap-3 md:gap-6 text-sm md:text-base font-normal mb-3">
         {["today", "tomorrow", "custom"].map((option) => (
           <label
             key={option}
@@ -41,21 +141,7 @@ const PreferredTimeSlot = () => {
               name="slot"
               value={option}
               checked={selectedOption === option}
-              onChange={() => {
-                setSelectedOption(option);
-                if (option === "custom") {
-                  setShowCalendar(true);
-                  setShowTimePicker(true);
-                } else {
-                  const newDate = new Date();
-                  if (option === "tomorrow") {
-                    newDate.setDate(newDate.getDate() + 1);
-                  }
-                  setDate(newDate);
-                  setShowCalendar(false);
-                  setShowTimePicker(false);
-                }
-              }}
+              onChange={() => handleOptionChange(option)}
               className="accent-blue-600"
             />
             <span className="text-mattBlack capitalize">{option}</span>
@@ -63,86 +149,108 @@ const PreferredTimeSlot = () => {
         ))}
       </div>
 
-      {/* Date and Time Picker */}
-      <div className="flex gap-4 flex-wrap">
-        {/* Calendar */}
-        <div
-          onClick={() =>
-            selectedOption === "custom" && setShowCalendar(!showCalendar)
-          }
-          className="relative flex items-center gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-[#EAEAEA] px-4 py-4 w-[230px]"
-        >
-          <div className="bg-[#EAEAFF] p-2 rounded-full text-primary flex justify-center items-center">
-            <CalendarIcon />
-          </div>
-          <span className="text-[16px]">
-            {date.toLocaleDateString("en-GB", {
-              day: "2-digit",
-              month: "short",
-              year: "numeric",
-            })}
-          </span>
-
-          {showCalendar && (
-            <div className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-4 z-50 w-full">
-              <div className="grid grid-cols-7 gap-2 text-sm text-center">
-                {[
-                  ...Array(daysInMonth(date.getFullYear(), date.getMonth())),
-                ].map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`py-1 rounded ${
-                      date.getDate() === i + 1
-                        ? "bg-blue-500 text-white"
-                        : "hover:bg-blue-100"
-                    }`}
-                    onClick={() => handleDateClick(i + 1)}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-              </div>
+      <div className="flex gap-3 xs:gap-3.5 flex-wrap">
+        {selectedOption === "custom" && (
+          <div
+            ref={calendarButtonRef}
+            onClick={handleCalendarToggle}
+            className="relative flex items-center gap-3 text-shadeGrey cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
+          >
+            <div className="bg-titanWhite w-8 h-8 rounded-full text-primary flex justify-center items-center">
+              <CalendarIcon />
             </div>
-          )}
-        </div>
+            <span className="text-[16px]">
+              {date.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
 
-        {/* Time Picker */}
+            {showCalendar && (
+              <div
+                ref={calendarRef}
+                className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-4 z-50 w-full"
+              >
+                <div className="grid grid-cols-7 gap-2 text-sm text-center">
+                  {[
+                    ...Array(daysInMonth(date.getFullYear(), date.getMonth())),
+                  ].map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`py-1 rounded ${
+                        date.getDate() === i + 1
+                          ? "bg-blue-500 text-white"
+                          : "hover:bg-blue-100"
+                      }`}
+                      onClick={() => handleDateClick(i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         <div
-          onClick={(e) => {
-            if (selectedOption === "custom") {
-              e.stopPropagation();
-              setShowTimePicker(true);
-            }
-          }}
-          className="relative flex items-center gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-[#EAEAEA] px-4 py-4 w-[230px]"
+          ref={timeButtonRef}
+          onClick={handleTimePickerToggle}
+          className="relative flex items-center gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
         >
-          <div className="bg-[#EAEAFF] p-2 rounded-full text-primary">
+          <div className="bg-titanWhite w-8 h-8 flex justify-center items-center rounded-full text-primary">
             <ClockIcon />
           </div>
-          <span className="text-[16px]">{time}</span>
+          <span className="text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
+            {time}
+          </span>
 
           {showTimePicker && (
             <div
-              className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-4 z-50"
+              ref={timePickerRef}
+              className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl px-2.5 py-4 z-50 w-[280px] h-[200px] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <input
-                type="time"
-                value={time}
-                onChange={handleTimeChange}
-                className="text-mattBlack outline-none border p-2 rounded w-full"
-              />
+              <div className="text-sm font-medium mb-3 text-mattBlack">
+                Select Time (9 AM - 6 PM)
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {timeSlots.map((slot) => (
+                  <button
+                    key={slot.value}
+                    type="button"
+                    className={`py-2 px-3 rounded text-sm border transition-colors ${
+                      selectedTimeValue === slot.value
+                        ? "bg-blue-600 text-white border-blue-600"
+                        : "bg-white text-mattBlack border-gray-200 hover:bg-blue-50 hover:border-blue-300"
+                    }`}
+                    onClick={() => handleTimeSelect(slot)}
+                  >
+                    {slot.display}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
-                className="mt-2 w-full bg-blue-600 text-white py-1 rounded hover:bg-blue-700"
+                className="mt-3 w-full bg-gray-200 text-mattBlack py-2 rounded hover:bg-gray-300 transition-colors"
                 onClick={() => setShowTimePicker(false)}
               >
-                Set Time
+                Close
               </button>
             </div>
           )}
         </div>
+      </div>
+      <div className="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
+        <strong>Selected:</strong>{" "}
+        {selectedOption === "today"
+          ? "Today"
+          : selectedOption === "tomorrow"
+          ? "Tomorrow"
+          : "Custom Date"}{" "}
+        - {date.toLocaleDateString("en-GB")} at {time}
       </div>
     </div>
   );

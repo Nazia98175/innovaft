@@ -67,8 +67,9 @@ export const HeadingIcon = () => (
   </svg>
 );
 
-export const PhoneIcon = () => (
+export const PhoneIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="24"
     height="24"
     viewBox="0 0 24 24"
@@ -101,8 +102,9 @@ export const PhoneIcon = () => (
   </svg>
 );
 
-export const EmailIcon = () => (
+export const EmailIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="24"
     height="24"
     viewBox="0 0 24 24"
@@ -139,8 +141,9 @@ export const EmailIcon = () => (
   </svg>
 );
 
-export const LocationIcon = () => (
+export const LocationIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="24"
     height="24"
     viewBox="0 0 24 24"
@@ -440,8 +443,9 @@ export const TwitterIcon = () => (
   </svg>
 );
 
-export const NameIcon = () => (
+export const NameIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="54"
     height="55"
     viewBox="0 0 54 55"
@@ -456,8 +460,9 @@ export const NameIcon = () => (
   </svg>
 );
 
-export const EnvelopIcon = () => (
+export const EnvelopIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="54"
     height="55"
     viewBox="0 0 54 55"
@@ -476,8 +481,9 @@ export const EnvelopIcon = () => (
   </svg>
 );
 
-export const ContactIcon = () => (
+export const ContactIcon = ({ className = "" }) => (
   <svg
+    className={`${className}`}
     width="54"
     height="55"
     viewBox="0 0 54 55"
