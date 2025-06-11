@@ -16,7 +16,7 @@ const EnrollNow = () => (
         </div>
       </div>
     </div>
-    <ToastContainer position="top-right" autoClose={3000000000000000000000} />
+    <ToastContainer position="top-right" autoClose={3000} />
   </>
 );
 

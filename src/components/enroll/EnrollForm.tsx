@@ -199,9 +199,13 @@ const EnrollForm: React.FC = () => {
       />
       <button
         type="submit"
-        className="bg-gradient-blue-button mt-6 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 "
+        className="bg-gradient-blue-button mt-6 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 flex justify-center items-center "
       >
-        {isLoading ? "Submitting..." : "Submit"}
+        {isLoading ? (
+          <div className=" w-6 h-6 border-[3.5px] border-t-transparent border-white rounded-full animate-spin"></div>
+        ) : (
+          "Submit"
+        )}
       </button>
     </form>
   );
