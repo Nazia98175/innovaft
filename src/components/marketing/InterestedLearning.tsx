@@ -1,8 +1,7 @@
 import Image from "next/image";
-import React from "react";
 
-import desktop from "../../../public/images/display mockup.png"
 import Link from "next/link";
+import desktop from "../../../public/images/display-mockup.png";
 
 const InterestedLearning = () => {
   return (
@@ -37,7 +36,10 @@ const InterestedLearning = () => {
             <span>Get internship + certification</span>
           </li>
         </ul>
-        <Link href={"/book-a-free-demo"} className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit">
+        <Link
+          href={"/book-a-free-demo"}
+          className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit"
+        >
           Book A Demo
         </Link>
       </div>
@@ -49,8 +51,8 @@ const InterestedLearning = () => {
           <Image
             src={desktop}
             alt="Website mockup on computer screen"
-            layout="fill"
-            objectFit="contain"
+            fill // replaces layout="fill"
+            className="object-contain"
             priority
           />
         </div>

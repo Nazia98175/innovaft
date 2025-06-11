@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { Poppins } from "next/font/google";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://innovaft.com"),
   title:
     "Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training",
   description:

@@ -59,14 +59,14 @@ const Hero = () => {
         {/* Animated Highlight Lines */}
         <div className="inline-block relative">
           <h1 className="text-[36px] sm:text-[56px] md:text-[70px] lg:text-[84px] font-semibold leading-[100%] text-mattBlack relative">
-            Build{' '}
+            Build{" "}
             <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
               Your
             </span>
             <br />
             <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
               Future
-            </span>{' '}
+            </span>{" "}
             <span className="text-[#151515]">in Tech</span>
             <span className="absolute left-[22px] sm:left-10 md:left-12 lg:left-16 -top-[24px] sm:-top-[20px] md:-top-[22px] lg:-top-[20px] text-primary text-2xl">
               <HeadingIcon />
@@ -83,7 +83,7 @@ const Hero = () => {
         </Link>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;
