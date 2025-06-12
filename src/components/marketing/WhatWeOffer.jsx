@@ -1,20 +1,34 @@
 "use client";
-import React, { useEffect, useRef } from "react";
 import { WeOffer } from "@/components/Helper/TechCardData";
-import { HandIcon, SaveIcon, UIIcon } from "../common/Icons";
 import gsap from "gsap";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { toast } from "react-toastify";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
+import {
+  HandIcon,
+  PlusWhiteIcon,
+  RightArrowLineIcon,
+  SaveIcon,
+} from "../common/Icons";
 
 const WhatWeOffer = () => {
   const handleDownloadPDF = () => {
-    // Create a temporary link element
     const link = document.createElement("a");
     link.href = "/pdf/brochure.pdf";
-    link.download = "brochure.pdf"; // This will be the downloaded file name
+    link.download = "brochure.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    toast.success("PDF downloaded", {
+      position: "top-center",
+      autoClose: 4000,
+    });
   };
+
   const cardsRef = useRef([]);
 
   useEffect(() => {
@@ -59,17 +73,17 @@ const WhatWeOffer = () => {
       }}
       className="h-full w-full"
     >
-      <div className="w-full text-white px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
+      <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
-          <div className="mx-auto text-center max-w-[342px]">
-            <span className="font-medium text-[18px] ">Our Service</span>
+          <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
+            <span className="font-medium text-lg ">Our Service</span>
             <h2 className="heading-title mb-3 mt-2">What we offer</h2>
-            <p className="text-[#B2B2B2] font-normal text-base">
+            <p className="text-light-slate font-normal text-base">
               Expert IT solutions to elevate your business and digital presence.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
+          <div className="hidden xs:grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
             {WeOffer.map((offer, idx) => {
               const Icon = offer.icon;
               const isLastOddItem =
@@ -98,16 +112,13 @@ const WhatWeOffer = () => {
                       <Icon />
                     </div>
                     <div
-                      style={{
-                        background:
-                          "radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
-                        boxShadow:
-                          "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
-                      }}
-                      className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px] cursor-pointer"
+                      className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate flex items-center gap-[22px] cursor-pointer"
                       onClick={handleDownloadPDF}
                     >
-                      <button className="text-[#B2B2B2] text-sm font-normal leading-[150%] cursor-pointer">
+                      <button
+                        title="download brochure"
+                        className="text-light-slate text-sm font-normal leading-[150%] cursor-pointer"
+                      >
                         Save
                       </button>
                       <span>
@@ -117,62 +128,116 @@ const WhatWeOffer = () => {
                   </div>
 
                   <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
-                  <p className="text-[#B2B2B2] text-sm font-normal">
+                  <p className="text-light-slate text-sm font-normal">
                     {offer.description}
                   </p>
                   <div className="flex gap-2 items-center mt-4">
                     <span>
                       <HandIcon />
                     </span>
-                    <p className="text-[#D9D9D9] text-sm font-semibold">
+                    <p className="text-medium-slate text-sm font-semibold">
                       {offer.tools.join(", ")}
                     </p>
                   </div>
 
                   <a
                     href="#"
-                    className="text-sm font-bold text-[#FFFFFF] mt-6 flex gap-3 items-center"
+                    className="text-sm font-bold text-white mt-6 flex gap-3 items-center"
                   >
                     Know More
                     <span>
-                      <svg
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M7.056 3.16005V4.84005H4.368V7.52805H2.688V4.84005H0V3.16005H2.688V0.472046H4.368V3.16005H7.056Z"
-                          fill="white"
-                        />
-                      </svg>
+                      <PlusWhiteIcon />
                     </span>
                   </a>
                 </div>
               );
             })}
           </div>
+          <div className="xs:hidden mt-6">
+            <Swiper
+              spaceBetween={20}
+              centeredSlides={true}
+              slidesPerView={1.2}
+              loop={true}
+              autoplay={{
+                delay: 2500,
+                disableOnInteraction: false,
+              }}
+              speed={1500}
+              className="pb-10"
+              modules={[Autoplay]}
+            >
+              {WeOffer.map((offer, idx) => {
+                const Icon = offer.icon;
+
+                return (
+                  <SwiperSlide key={idx}>
+                    <div
+                      className="p-4 rounded-xl flex flex-col justify-between max-xs:h-full max-xs:min-h-[320px] shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10"
+                      style={{
+                        background:
+                          "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                        boxShadow:
+                          "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
+                      }}
+                    >
+                        <div className="flex flex-col">
+                          <div className="flex items-start justify-between mb-4">
+                            <div className="bg-white p-2 rounded-full">
+                              <Icon />
+                            </div>
+                            <div
+                              className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate flex items-center gap-[22px] cursor-pointer"
+                              onClick={handleDownloadPDF}
+                            >
+                              <button
+                                title="download brochure"
+                                className="text-light-slate text-sm font-normal leading-[150%] cursor-pointer"
+                              >
+                                Save
+                              </button>
+                              <span>
+                                <SaveIcon />
+                              </span>
+                            </div>
+                          </div>
+                          <h3 className="text-xl font-semibold mb-2">
+                            {offer.title}
+                          </h3>
+                          <p className="text-light-slate text-sm font-normal">
+                            {offer.description}
+                          </p>
+                          <div className="flex gap-2 items-center mt-4">
+                            <HandIcon />
+                            <p className="text-medium-slate text-sm font-semibold">
+                              {offer.tools.join(", ")}
+                            </p>
+                          </div>
+                        </div>
+                          <a
+                            href="#"
+                            className="text-sm font-bold text-white flex gap-3 items-center"
+                          >
+                            Know More
+                            <span>
+                              <PlusWhiteIcon />
+                            </span>
+                          </a>
+                    </div>
+                  </SwiperSlide>
+                );
+              })}
+            </Swiper>
+          </div>
 
           <div className="flex justify-center ">
             <Link
               href="/book-a-free-demo"
-              className="mt-6 md:mt-12 px-6 py-3 font-medium text-sm gap-3 button cursor-pointer"
+              className="mt-6 md:mt-12 px-6 py-3 lg:py-3.5 font-bold text-sm gap-3 button cursor-pointer"
             >
               Join Now
               <span>
-                <svg
-                  width="14"
-                  height="11"
-                  viewBox="0 0 14 11"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7.55328 4.72221L3.71822 1.1L4.88285 0L10.7061 5.50003L4.88285 11L3.71822 9.90001L7.5532 6.27785L1.64929e-05 6.27793L0 4.72229L7.55328 4.72221ZM12.3529 10.9447V0.0552331H14V10.9447H12.3529Z"
-                    fill="white"
-                  />
-                </svg>
+                <RightArrowLineIcon />
               </span>
             </Link>
           </div>

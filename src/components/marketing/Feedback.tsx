@@ -170,6 +170,7 @@ const Feedback = () => {
 
     { dependencies: [currentIndex], scope: container }
   );
+
   return (
     <div className="relative">
       <Image
@@ -204,7 +205,7 @@ const Feedback = () => {
                 </div>
                 <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
                   <div className="flex items-center space-x-3 ">
-                    <div className="h-[26px] flex items-center overflow-hidden">
+                    <div className={`h-[26px] flex items-center overflow-hidden`}>
                       <div
                         id="title-text-wrapper"
                         className="flex my-auto gap-0 flex-col"

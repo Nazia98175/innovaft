@@ -140,7 +140,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         Preferred Time Slot<span className="text-darkRed">*</span>
       </label>
 
-      <div className="flex flex-col md:flex-row gap-3 md:gap-6 text-sm md:text-base font-normal mb-3">
+      <div className="flex flex-wrap flex-row gap-3 md:gap-6 text-sm md:text-base font-normal mb-3">
         {["today", "tomorrow", "custom"].map((option) => (
           <label
             key={option}
@@ -159,17 +159,17 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         ))}
       </div>
 
-      <div className="flex gap-3 xs:gap-3.5 flex-wrap">
+      <div className="max-xs:grid max-xs:grid-cols-2 xs:flex gap-2 xs:gap-3.5 xs:flex-wrap">
         {selectedOption === "custom" && (
           <div
             ref={calendarButtonRef}
             onClick={handleCalendarToggle}
-            className="relative flex items-center gap-3 text-shadeGrey cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
+            className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-shadeGrey cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
           >
-            <div className="bg-titanWhite w-8 h-8 rounded-full text-primary flex justify-center items-center">
+            <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 rounded-full text-primary flex justify-center items-center">
               <CalendarIcon />
             </div>
-            <span className="text-[16px]">
+            <span className="text-sm xs:text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
               {date
                 ? date.toLocaleDateString("en-GB", {
                     day: "2-digit",
@@ -182,9 +182,9 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
             {showCalendar && date && (
               <div
                 ref={calendarRef}
-                className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-4 z-50 w-full"
+                className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl p-2 xs:p-4 z-50 w-full"
               >
-                <div className="grid grid-cols-7 gap-2 text-sm text-center">
+                <div className="grid grid-cols-5 xs:grid-cols-7 gap-1.5 xs:gap-2 text-sm text-center">
                   {[
                     ...Array(daysInMonth(date.getFullYear(), date.getMonth())),
                   ].map((_, i) => (
@@ -193,7 +193,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
                       type="button"
                       className={`py-1 rounded ${
                         date.getDate() === i + 1
-                          ? "bg-blue-500 text-white"
+                          ? "bg-gradient-blue text-white"
                           : "hover:bg-blue-100"
                       }`}
                       onClick={() => handleDateClick(i + 1)}
@@ -210,32 +210,32 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         <div
           ref={timeButtonRef}
           onClick={handleTimePickerToggle}
-          className="relative flex items-center gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
+          className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
         >
-          <div className="bg-titanWhite w-8 h-8 flex justify-center items-center rounded-full text-primary">
+          <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 flex justify-center items-center rounded-full text-primary">
             <ClockIcon />
           </div>
-          <span className="text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
+          <span className="text-sm xs:text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
             {time || "Select Time"}
           </span>
 
           {showTimePicker && (
             <div
               ref={timePickerRef}
-              className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl px-2.5 py-4 z-50 w-[280px] h-[200px] overflow-y-auto"
+              className="absolute top-[105%] left-0 bg-white shadow-lg rounded-xl px-2.5 py-4 z-50 w-full h-[200px] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="text-sm font-medium mb-3 text-mattBlack">
+              <div className="max-xs:max-w-[98px] max-xs:w-full max-xs:text-center max-xs:mx-auto text-sm font-normal xs:font-medium mb-3 text-mattBlack">
                 Select Time (9 AM - 6 PM)
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 xs:grid-cols-2 gap-2">
                 {timeSlots.map((slot) => (
                   <button
                     key={slot.value}
                     type="button"
                     className={`py-2 px-3 rounded text-sm border transition-colors ${
                       time === slot.display
-                        ? "bg-blue-600 text-white border-blue-600"
+                        ? "bg-gradient-blue text-white border-blue-600"
                         : "bg-white text-mattBlack border-gray-200 hover:bg-blue-50 hover:border-blue-300"
                     }`}
                     onClick={() => handleTimeSelect(slot)}
@@ -255,8 +255,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
           )}
         </div>
       </div>
-      <div className="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
-        <strong>Selected:</strong>{" "}
+      <div className="mt-4 p-3 bg-gray-50 rounded-lg text-sm xs:text-base font-normal">
+        <span className="text-sm xs:text-lg font-semibold xs:font-medium">Selected: </span>
         {selectedOption === "today"
           ? "Today"
           : selectedOption === "tomorrow"

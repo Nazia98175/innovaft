@@ -7,6 +7,7 @@ import arrowVector from "../../../public/images/arrow-vector.png";
 import leftellipse from "../../../public/images/left-vector.png";
 import rightellipse from "../../../public/images/right-vector.png";
 import { CssIcon, FigmaIcon, HtmlIcon, NextJsIcon } from "../common/MainIcons";
+import Link from "next/link";
 
 gsap.registerPlugin(useGSAP);
 const TechSection = () => {
@@ -29,7 +30,6 @@ const TechSection = () => {
           strokeDashoffset: length,
         });
 
-        // Add each path animation to timeline (one after another)
         tl.to(
           path,
           {
@@ -164,12 +164,12 @@ const TechSection = () => {
           results.
         </p>
 
-        <button className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px]  button mx-auto">
+        <Link href="/book-a-free-demo" className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px] w-fit button mx-auto">
           Get Started with Innovaft
           <span className="ms-2.5">
             <Image src={arrowVector} alt="arrow" width={14} height={11} />
           </span>
-        </button>
+        </Link>
 
         <p className="mt-2.5 text-[#4F4F4F] text-sm sm:text-base font-normal">
           No consultation fee. Talk to experts today.
