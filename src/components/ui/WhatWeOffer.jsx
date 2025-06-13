@@ -18,8 +18,7 @@ const WhatWeOffer = () => {
           <div className="mx-auto text-center max-w-[342px]">
             <span className="font-medium text-[18px] ">Our Service</span>
             <h2 className="font-semibold text-[48px]">What we offer</h2>
-            <p className="text-[#B2B2B2] font-normal text-base">
-            </p>
+            <p className="text-[#B2B2B2] font-normal text-base"></p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
@@ -51,9 +50,11 @@ const WhatWeOffer = () => {
             ))}
           </div>
           <div className="w-full flex justify-center">
-            <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
-              Join Now →
-            </button>
+            <Link href="/book-a-free-demo">
+              <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
+                Join Now →
+              </button>
+            </Link>
           </div>
         </div>
       </div>

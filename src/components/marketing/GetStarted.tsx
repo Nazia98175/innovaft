@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from "react";
 import VanillaTilt from "vanilla-tilt";
 import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
@@ -9,9 +10,9 @@ const GetStarted = () => {
   useEffect(() => {
     if (tiltRef.current) {
       VanillaTilt.init(tiltRef.current, {
-        max: 35, 
-        speed: 1000, 
-        glare: true, 
+        max: 35,
+        speed: 1000,
+        glare: true,
         "max-glare": 0.8,
         gyroscope: true,
       });

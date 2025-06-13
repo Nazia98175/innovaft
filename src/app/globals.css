@@ -18,9 +18,9 @@
   --color-darkRed: #d92323;
   --color-lightGrey: #0000001a;
   --color-slate: #0000001a;
-  --color-light-slate: #B2B2B2;
-  --color-medium-slate: #D9D9D9;
-  --color-rich-slate: #FFFFFF52;
+  --color-light-slate: #b2b2b2;
+  --color-medium-slate: #d9d9d9;
+  --color-rich-slate: #ffffff52;
   --color-lightGreen: #3b934e;
   --color-lightBlue: #3993bf;
   --color-richGrey: #eaeaea;
@@ -100,7 +100,7 @@
 }
 
 .whatsapp-btn-style {
-  @apply max-w-[271px] cursor-pointer w-full h-[53px] px-6 py-2 justify-center flex items-center gap-2 bg-[#60D669] rounded-[32px] text-base font-semibold font-poppins text-white;
+  @apply max-w-[271px] cursor-pointer w-full h-[53px] px-6 py-2 justify-center flex items-center gap-2 bg-[#60D669] rounded-[32px] hover:bg-[#1f9929] text-base font-semibold font-poppins text-white;
 }
 
 .small-title {
@@ -127,12 +127,12 @@
   background-clip: text;
   color: transparent;
 }
-.bg-gradient-blue-button{
+.bg-gradient-blue-button {
   @apply duration-300 ease-linear !leading-[150%] text-center tracking-normal rounded-[100px] cursor-pointer text-white w-full font-bold text-base;
-  background: linear-gradient(180deg, #3A5AFF 0%, #233699 100%);
+  background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
-.bg-gradient-blue{
-  background: linear-gradient(180deg, #3A5AFF 0%, #233699 100%);
+.bg-gradient-blue {
+  background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
 
 @keyframes fillFromLeft {
@@ -149,7 +149,9 @@
 .water-flow-button {
   position: relative;
   overflow: hidden;
-  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out;
 }
 
 /* Button text styles to keep text above animation */
@@ -204,7 +206,9 @@
 }
 
 .customShadow {
-  box-shadow: 0px 2px 1px 0px #ffffff40 inset, 0px -4px 2px 0px #00000040 inset,
+  box-shadow:
+    0px 2px 1px 0px #ffffff40 inset,
+    0px -4px 2px 0px #00000040 inset,
     0px 0px 1px 4px #ffffff1a;
 }
 

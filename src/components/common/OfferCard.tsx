@@ -2,6 +2,7 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,16 +110,16 @@ const OfferCard: React.FC<OfferCardProps> = ({
     >
       {/* Shadow overlay */}
       <div
-      ref={shadowRef}
-      className="pointer-events-none absolute inset-0 rounded-xl"
-      style={{
-        boxShadow: "0 0 30px 10px rgba(255, 255, 255, 0.25)",
-        opacity: 0,
-        transition: "opacity 0.3s ease",
-        willChange: "opacity",
-        zIndex: 5,
-      }}
-    />
+        ref={shadowRef}
+        className="pointer-events-none absolute inset-0 rounded-xl"
+        style={{
+          boxShadow: "0 0 30px 10px rgba(255, 255, 255, 0.25)",
+          opacity: 0,
+          transition: "opacity 0.3s ease",
+          willChange: "opacity",
+          zIndex: 5,
+        }}
+      />
 
       <div className="flex items-start justify-between mb-4 relative z-10">
         <div className="text-white bg-white p-2 rounded-full">
@@ -158,10 +159,11 @@ const OfferCard: React.FC<OfferCardProps> = ({
             </span>
           ))}
         </div>
-
-        <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
-          Book Now
-        </button>
+        <Link href="/book-a-free-demo">
+          <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
+            Book Now
+          </button>
+        </Link>
       </div>
     </div>
   );

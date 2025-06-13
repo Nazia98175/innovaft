@@ -1,8 +1,8 @@
-'use client'
-import { EnrollWeOffer } from '@/components/Helper/TechCardData'
-import gsap from 'gsap'
-import Link from 'next/link'
-import React, { useRef } from 'react'
+"use client";
+import { EnrollWeOffer } from "@/components/Helper/TechCardData";
+import gsap from "gsap";
+import Link from "next/link";
+import React, { useRef } from "react";
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
 

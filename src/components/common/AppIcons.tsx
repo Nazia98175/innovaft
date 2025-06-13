@@ -879,7 +879,7 @@ export const SkillJs = () => (
   <Image src={skilljs} alt="" className="w-[24px] h-[24px]" />
 );
 export const SkillReact = () => (
-  <Image src={skillreact} alt="" className="w-[24px] h-[24px] " />
+  <Image src={skillreact} alt="" className="w-[34px] h-[34px] " />
 );
 
 export const SkillTypeScript = () => (

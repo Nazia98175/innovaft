@@ -35,13 +35,13 @@ const Navbar = () => {
     },
     {
       title: "Blog",
-      link: "/",
+      link: "#blog",
     },
   ];
   return (
     <>
       {/* Top Navbar */}
-      <div className="flex items-center justify-between py-4 px-4 md:px-6 xl:px-[150px] relative z-50 bg-transparent max-w-[1440px] w-full mx-auto">
+      <div className="flex items-center justify-between py-3 px-4 md:px-6 xl:px-[150px] relative z-50 bg-transparent max-w-[1440px] w-full mx-auto">
         {/* Logo */}
         <div className="cursor-pointer">
           <Image

@@ -1,14 +1,14 @@
-import Image from 'next/image'
-import React from 'react'
-import arrowVector from '../../../public/images/arrow vector.png'
-import leftellipse from '../../../public/images/hero-left-ellipse.png'
-import rightellipse from '../../../public/images/hero-right-ellipse.png'
-import Link from 'next/link'
+import Image from "next/image";
+import React from "react";
+import arrowVector from "../../../public/images/arrow vector.png";
+import leftellipse from "../../../public/images/hero-left-ellipse.png";
+import rightellipse from "../../../public/images/hero-right-ellipse.png";
+import Link from "next/link";
 import { HeadingIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
-import herocss from '../../../public/images/svg/hero-css.svg'
-import herofigma from '../../../public/images/svg/hero-figma.svg'
-import herojs from '../../../public/images/svg/hero-js.svg'
+import herocss from "../../../public/images/svg/hero-css.svg";
+import herofigma from "../../../public/images/svg/hero-figma.svg";
+import herojs from "../../../public/images/svg/hero-js.svg";
 
 const Hero = () => {
   return (
@@ -16,7 +16,7 @@ const Hero = () => {
       {/* Background Ellipses */}
       <div className="max-w-[1138px] w-full mx-auto relative">
         <Image
-          className="absolute -left-[0%] -top-18 md:left-[0%] md:top-20 sm:left-[5%] sm:top-16 w-[67px] md:w-[85.35px] h-[67px] md:h-[85.35px]"
+          className="absolute left-[5%] -top-18 md:left-[0%] md:top-20 sm:left-[5%] sm:top-16 w-[30px] md:w-[85.35px] h-[30px] md:h-[85.35px]"
           src={herocss}
           alt="CSS Icon"
           width={85.35}
@@ -24,7 +24,7 @@ const Hero = () => {
         />
 
         <Image
-          className="absolute z-11 -right-[0%] -top-18 md:right-[5%] md:top-40 sm:right-[5%] sm:top-[20%] w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          className="absolute z-11 right-[5%] -top-18 md:right-[5%] md:top-40 sm:right-[5%] sm:top-[20%] w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src={herofigma}
           alt="Figma Icon"
           width={78}
@@ -32,7 +32,7 @@ const Hero = () => {
         />
 
         <Image
-          className="hidden md:block absolute right-[28%] -top-20 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[60px] md:w-[78px] h-[60px] md:h-[78px]"
+          className=" absolute right-[40%] -top-14 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src={herojs}
           alt="JS Icon"
           width={78}

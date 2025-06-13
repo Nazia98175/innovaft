@@ -29,7 +29,10 @@ export default function WhyChooseUs() {
   }, []);
 
   return (
-    <section className="min-h-screen bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-12 md:py-16 w-full overflow-x-hidden">
+    <section
+      id="about"
+      className="min-h-screen bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center text-white flex items-center justify-center px-4 sm:px-6 md:px-12 py-12 md:py-16 w-full overflow-x-hidden"
+    >
       <div className="max-w-[1150px] w-full flex flex-col mx-auto relative">
         {/* Heading Section */}
         <div className="mx-auto text-center max-w-[770px]">
@@ -45,7 +48,12 @@ export default function WhyChooseUs() {
 
         <div className="hidden xs:grid relative gap-3 w-full grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 mt-6 lg:mt-16">
           {trustedSolutionsDataList.map((item, index) => (
-            <ChooseBox className="choose-box" key={index} title={item.title} desc={item.desc} />
+            <ChooseBox
+              className="choose-box"
+              key={index}
+              title={item.title}
+              desc={item.desc}
+            />
           ))}
         </div>
 
@@ -65,7 +73,7 @@ export default function WhyChooseUs() {
           >
             {trustedSolutionsDataList.map((item, index) => (
               <SwiperSlide key={index}>
-                  <ChooseBox title={item.title} desc={item.desc} />
+                <ChooseBox title={item.title} desc={item.desc} />
               </SwiperSlide>
             ))}
           </Swiper>

@@ -63,6 +63,7 @@ const TechSection = () => {
   );
   return (
     <section
+     
       ref={containerRef}
       className="relative overflow-visible px-4 sm:px-6 lg:px-8"
     >
@@ -164,7 +165,10 @@ const TechSection = () => {
           results.
         </p>
 
-        <Link href="/book-a-free-demo" className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px] w-fit button mx-auto">
+        <Link
+          href="/book-a-free-demo"
+          className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px] w-fit button mx-auto"
+        >
           Get Started with Innovaft
           <span className="ms-2.5">
             <Image src={arrowVector} alt="arrow" width={14} height={11} />
