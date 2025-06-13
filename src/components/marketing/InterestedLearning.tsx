@@ -13,7 +13,7 @@ const InterestedLearning = () => {
         </p>
 
         <h1 className="title-heading text-black pt-4 md:pt-6">
-          Want to <span className="text-blue-600">Build Websites</span> Like
+          Want to <span className="text-primary">Build Websites</span> Like
           These?
         </h1>
 

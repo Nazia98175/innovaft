@@ -104,7 +104,7 @@ const NextChevron: React.FC<ChevronProps> = ({
     className={`absolute top-1/2 -translate-y-1/2 right-0 md:-right-2 p-3 rounded-full border z-10 cursor-pointer transition hover:scale-105
       ${
         disabled
-          ? "bg-white border-blue-600 text-blue-600 cursor-not-allowed"
+          ? "bg-white border-primary text-primary cursor-not-allowed"
           : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
       }
     `}
@@ -140,7 +140,7 @@ const PrevChevron: React.FC<ChevronProps> = ({
     className={`absolute top-1/2 -translate-y-1/2 left-0 md:-left-2 p-3 rounded-full border z-10 cursor-pointer transition hover:scale-105
       ${
         disabled
-          ? "bg-white border-blue-600 text-blue-600 cursor-not-allowed"
+          ? "bg-white border-primary text-primary cursor-not-allowed"
           : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
       }
     `}

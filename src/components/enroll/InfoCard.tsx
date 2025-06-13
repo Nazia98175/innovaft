@@ -40,13 +40,21 @@ const InfoCard = () => (
         <div className="max-w-full flex-wrap xl:max-w-[530px] w-full flex flex-col md:flex-row gap-2 md:gap-4 text-sm text-mattBlack">
           <div className="flex items-center gap-1">
             <PhoneIcon className="min-w-6 min-h-6 max-w-6 max-h-6" />
-            <Link className="font-normal text-sm xs:text-base !leading-[150%] tracking-normal text-mattBlack" href="tel:+91 95128 44000">
-              +91 95128 44000
+            <Link
+              className="font-normal text-sm xs:text-base !leading-[150%] tracking-normal text-mattBlack"
+              href="tel:+91 95128 44000"
+            >
+              +91 91142 44000
             </Link>
           </div>
           <div className="flex items-center gap-1">
             <EmailIcon className="min-w-6 min-h-6 max-w-6 max-h-6" />
-            <Link className="font-normal text-sm xs:text-base !leading-[150%] tracking-normal text-mattBlack" href="mailto:contact@innovaft.com">contact@innovaft.com</Link>
+            <Link
+              className="font-normal text-sm xs:text-base !leading-[150%] tracking-normal text-mattBlack"
+              href="mailto:contact@innovaft.com"
+            >
+              contact@innovaft.com
+            </Link>
           </div>
           <div className="flex xs:items-center gap-1">
             <LocationIcon className="min-w-6 min-h-6 max-w-6 max-h-6" />

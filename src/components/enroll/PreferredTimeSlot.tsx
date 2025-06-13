@@ -152,7 +152,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
               value={option}
               checked={selectedOption === option}
               onChange={() => handleOptionChange(option)}
-              className="accent-blue-600"
+              className="accent-primary"
             />
             <span className="text-mattBlack capitalize">{option}</span>
           </label>
@@ -235,8 +235,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
                     type="button"
                     className={`py-2 px-3 rounded text-sm border transition-colors ${
                       time === slot.display
-                        ? "bg-gradient-blue text-white border-blue-600"
-                        : "bg-white text-mattBlack border-gray-200 hover:bg-blue-50 hover:border-blue-300"
+                        ? "bg-gradient-blue text-white border-primary"
+                        : "bg-white text-mattBlack border-gray-200 hover:bg-primary/10 hover:border-primary/50"
                     }`}
                     onClick={() => handleTimeSelect(slot)}
                   >
@@ -256,12 +256,14 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         </div>
       </div>
       <div className="mt-4 p-3 bg-gray-50 rounded-lg text-sm xs:text-base font-normal">
-        <span className="text-sm xs:text-lg font-semibold xs:font-medium">Selected: </span>
+        <span className="text-sm xs:text-lg font-semibold xs:font-medium">
+          Selected:{" "}
+        </span>
         {selectedOption === "today"
           ? "Today"
           : selectedOption === "tomorrow"
-          ? "Tomorrow"
-          : "Custom Date"}{" "}
+            ? "Tomorrow"
+            : "Custom Date"}{" "}
         - {date ? date.toLocaleDateString("en-GB") : "No date"} at{" "}
         {time || "No time"}
       </div>

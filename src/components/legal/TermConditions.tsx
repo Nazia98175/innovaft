@@ -1,10 +1,32 @@
+"use client";
+import { useEffect, useRef } from "react";
 import React from "react";
 import { HeadingIcon } from "../common/AppIcons";
 import { termsDataList } from "../common/Helper";
+import { ThoughtIcon } from "../common/Icons";
+import VanillaTilt from "vanilla-tilt";
 
 const TermConditions = () => {
+  const tiltRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (tiltRef.current) {
+      VanillaTilt.init(tiltRef.current, {
+        max: 35,
+        speed: 1000,
+        glare: true,
+        "max-glare": 0.8,
+        gyroscope: true,
+      });
+    }
+    return () => {
+      if (tiltRef.current && (tiltRef.current as any).vanillaTilt) {
+        (tiltRef.current as any).vanillaTilt.destroy();
+      }
+    };
+  }, []);
   return (
-    <div className="relative px-4 sm:px-6 lg:px-8 py-10 xs:py-14 sm:py-16 lg:py-20">
+    <div className="relative px-4 sm:px-6 lg:px-8 py-10 xs:py-14 sm:py-16 bg-[#F0F7FF]">
       <div className="max-w-[800px] mx-auto text-center">
         <div className="relative inline-block">
           <h1 className="text-4xl xs:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-normal !leading-[110%] text-mattBlack relative text-center">
@@ -44,7 +66,7 @@ const TermConditions = () => {
             )}
 
             {section.list && (
-              <ul className="list-disc pl-5 space-y-1">
+              <ul className="list-disc pl-5 space-y-1 mb-16">
                 {section.list.map((item, i) => {
                   if (item.toLowerCase().includes("email:")) {
                     const email = item.split("Email:")[1].trim();
@@ -102,6 +124,12 @@ const TermConditions = () => {
           </div>
         ))}
       </div>
+      <span
+        ref={tiltRef}
+        className="hidden md:block rounded-full max-w-[130px] lg:max-w-[240px] w-full absolute bottom-[-65px] lg:bottom-[-120px] left-[50%] transform -translate-x-1/2"
+      >
+        <ThoughtIcon />
+      </span>
     </div>
   );
 };

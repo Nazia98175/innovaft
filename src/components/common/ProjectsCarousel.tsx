@@ -52,6 +52,7 @@ const ProjectsCarousel: React.FC = () => {
 
   return (
     <div
+      id="gallery"
       ref={sliderRef}
       className="slider cursor-grab active:scale-[0.97] scale-100 transition-all duration-200 ease-linear max-w-full overflow-x-hidden ps-4"
     >

@@ -169,7 +169,7 @@ const SocialLinks = () => {
       {/* Desktop version with Dock */}
       <div
         ref={dockRef}
-        className="h-[68px] flex items-center justify-center relative opacity-0 hidden sm:flex"
+        className="h-[68px] items-center justify-center relative opacity-0 hidden sm:flex"
       >
         <Dock
           items={dockItems}

@@ -64,15 +64,7 @@ const WhatWeOffer = () => {
     });
   };
   return (
-    <section
-      style={{
-        backgroundImage: `url("/images/section-bg.png")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-      className="h-full w-full"
-    >
+    <section id="services" className="h-full w-full">
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
@@ -181,48 +173,48 @@ const WhatWeOffer = () => {
                           "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                       }}
                     >
-                        <div className="flex flex-col">
-                          <div className="flex items-start justify-between mb-4">
-                            <div className="bg-white p-2 rounded-full">
-                              <Icon />
-                            </div>
-                            <div
-                              className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate flex items-center gap-[22px] cursor-pointer"
-                              onClick={handleDownloadPDF}
-                            >
-                              <button
-                                title="download brochure"
-                                className="text-light-slate text-sm font-normal leading-[150%] cursor-pointer"
-                              >
-                                Save
-                              </button>
-                              <span>
-                                <SaveIcon />
-                              </span>
-                            </div>
+                      <div className="flex flex-col">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="bg-white p-2 rounded-full">
+                            <Icon />
                           </div>
-                          <h3 className="text-xl font-semibold mb-2">
-                            {offer.title}
-                          </h3>
-                          <p className="text-light-slate text-sm font-normal">
-                            {offer.description}
-                          </p>
-                          <div className="flex gap-2 items-center mt-4">
-                            <HandIcon />
-                            <p className="text-medium-slate text-sm font-semibold">
-                              {offer.tools.join(", ")}
-                            </p>
+                          <div
+                            className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate flex items-center gap-[22px] cursor-pointer"
+                            onClick={handleDownloadPDF}
+                          >
+                            <button
+                              title="download brochure"
+                              className="text-light-slate text-sm font-normal leading-[150%] cursor-pointer"
+                            >
+                              Save
+                            </button>
+                            <span>
+                              <SaveIcon />
+                            </span>
                           </div>
                         </div>
-                          <a
-                            href="#"
-                            className="text-sm font-bold text-white flex gap-3 items-center"
-                          >
-                            Know More
-                            <span>
-                              <PlusWhiteIcon />
-                            </span>
-                          </a>
+                        <h3 className="text-xl font-semibold mb-2">
+                          {offer.title}
+                        </h3>
+                        <p className="text-light-slate text-sm font-normal">
+                          {offer.description}
+                        </p>
+                        <div className="flex gap-2 items-center mt-4">
+                          <HandIcon />
+                          <p className="text-medium-slate text-sm font-semibold">
+                            {offer.tools.join(", ")}
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href="#"
+                        className="text-sm font-bold text-white flex gap-3 items-center"
+                      >
+                        Know More
+                        <span>
+                          <PlusWhiteIcon />
+                        </span>
+                      </a>
                     </div>
                   </SwiperSlide>
                 );
