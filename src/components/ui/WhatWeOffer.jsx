@@ -42,7 +42,7 @@ const WhatWeOffer = () => {
                 </p>
                 <a
                   href="#"
-                  className="text-sm font-semibold text-blue-400 mt-3 inline-block hover:underline"
+                  className="text-sm font-semibold text-primary/70 mt-3 inline-block hover:underline"
                 >
                   Know More →
                 </a>
@@ -51,7 +51,7 @@ const WhatWeOffer = () => {
           </div>
           <div className="w-full flex justify-center">
             <Link href="/book-a-free-demo">
-              <button className="mt-12 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
+              <button className="mt-12 px-6 py-3 bg-primary hover:bg-blue-700 text-white rounded-full font-medium text-sm transition">
                 Join Now →
               </button>
             </Link>

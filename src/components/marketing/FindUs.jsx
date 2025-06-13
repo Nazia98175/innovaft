@@ -30,7 +30,7 @@ export default function FindUs() {
               <span className="font-medium text-base xl:text-[18px] flex items-center justify-center bg-white rounded-br-[20px] rounded-tl-[20px] py-2.5 px-[18px] shadow-[0px_4px_24.2px_0px_#0000001F]">
                 Company Info
               </span>
-              <div className="flex space-x-3 space-y-2 text-blue-600 text-xl mt-4 me-4 max-sm:mx-auto flex-wrap justify-center">
+              <div className="flex space-x-3 space-y-2 text-primary text-xl mt-4 me-4 max-sm:mx-auto flex-wrap justify-center">
                 <a
                   href="https://www.instagram.com/innovaft.co/"
                   target="_blank"

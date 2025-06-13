@@ -1,4 +1,4 @@
-
+"use client";
 import { useEffect, useRef } from "react";
 import VanillaTilt from "vanilla-tilt";
 import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";

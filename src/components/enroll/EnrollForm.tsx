@@ -1,10 +1,10 @@
+"use client";
 import React, { useState } from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
 import { ContactIcon, EnvelopIcon, NameIcon } from "../common/AppIcons";
 import PreferredTimeSlot from "./PreferredTimeSlot";
 import { toast } from "react-toastify";
-
 
 const EnrollForm: React.FC = () => {
   const [name, setName] = useState("");
@@ -37,7 +37,6 @@ const EnrollForm: React.FC = () => {
 
     return newErrors;
   };
-  
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,7 +68,7 @@ const EnrollForm: React.FC = () => {
       }, 3000);
     }
   };
-  
+
   return (
     <form
       onSubmit={handleSubmit}

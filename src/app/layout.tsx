@@ -6,9 +6,9 @@ import { Poppins } from "next/font/google";
 export const metadata: Metadata = {
   metadataBase: new URL("https://innovaft.com"),
   title:
-    "Innovaft | Top IT Company in Hisar – Web Development, Full Stack & UI/UX Training",
+    "Innovaft - Learn. Build. Launch with Innovaft! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training",
   description:
-    "Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!",
+    "From creating standout websites to empowering future tech talent — Innovaft blends expertise, innovation, and mentorship to deliver real results.",
   keywords:
     "IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design",
   icons: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Innovaft | Top IT Company in Hisar – Web Development, Full Stack & UI/UX Training",
+      "Innovaft - Learn. Build. Launch with Innovaft! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training",
     description:
       "Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.",
     url: "https://innovaft.com",

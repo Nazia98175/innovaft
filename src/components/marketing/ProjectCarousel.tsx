@@ -112,7 +112,7 @@ const ProjectCarousel = () => {
             className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex === 0
-                  ? "bg-white border-blue-600 text-blue-600"
+                  ? "bg-white border-primary text-primary"
                   : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
               }
             `}
@@ -127,7 +127,7 @@ const ProjectCarousel = () => {
             className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex >= projects.length - 2
-                  ? "bg-white border-blue-600 text-blue-600"
+                  ? "bg-white border-primary text-primary"
                   : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
               }
             `}

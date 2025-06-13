@@ -42,7 +42,7 @@ const HomePage = () => {
             url: "https://innovaft.com",
             logo: logoUrl,
             description:
-              "nnovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!",
+              "Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Hisar",
