@@ -18,6 +18,9 @@
   --color-darkRed: #d92323;
   --color-lightGrey: #0000001a;
   --color-slate: #0000001a;
+  --color-light-slate: #B2B2B2;
+  --color-medium-slate: #D9D9D9;
+  --color-rich-slate: #FFFFFF52;
   --color-lightGreen: #3b934e;
   --color-lightBlue: #3993bf;
   --color-richGrey: #eaeaea;
@@ -126,6 +129,9 @@
 }
 .bg-gradient-blue-button{
   @apply duration-300 ease-linear !leading-[150%] text-center tracking-normal rounded-[100px] cursor-pointer text-white w-full font-bold text-base;
+  background: linear-gradient(180deg, #3A5AFF 0%, #233699 100%);
+}
+.bg-gradient-blue{
   background: linear-gradient(180deg, #3A5AFF 0%, #233699 100%);
 }
 

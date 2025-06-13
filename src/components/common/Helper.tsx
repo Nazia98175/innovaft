@@ -224,4 +224,32 @@ export const demoSocialLinks = [
     icon: <TwitterIcon />,
   },
 ];
+
+ export const trustedSolutionsDataList = [
+    {
+      title: "Full Stack Development",
+      desc: "We deliver complete end-to-end solutions, seamlessly managing both frontend and backend — ensuring high performance, scalability, and a consistent user experience",
+    },
+    {
+      title: "Specialized Expertise",
+      desc: "Our team consists of experts highly proficient in modern programming languages, frameworks, and scalable database systems — ensuring advanced technical solutions for your needs.",
+    },
+    {
+      title: "Committed Manager",
+      desc: "Every project is assigned a dedicated manager who partners with you throughout the journey — from planning and design to development and deployment.",
+    },
+
+    {
+      title: "Efficient Execution",
+      desc: "We turn ideas into reality with speed and precision. Our UI/UX design strategies focus on boosting user engagement and maximizing conversions.",
+    },
+    {
+      title: "Effective Communication",
+      desc: "We ensure transparent, timely communication throughout the project. Our process is built on trust and collaboration for smooth execution and quality delivery.",
+    },
+    {
+      title: "Trusted Support",
+      desc: "We provide reliable, ongoing support to keep your systems running smoothly — whether it's regular updates, new feature rollouts, or technical maintenance.",
+    },
+  ];
   

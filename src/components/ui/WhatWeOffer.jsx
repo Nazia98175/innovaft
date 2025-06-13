@@ -19,7 +19,6 @@ const WhatWeOffer = () => {
             <span className="font-medium text-[18px] ">Our Service</span>
             <h2 className="font-semibold text-[48px]">What we offer</h2>
             <p className="text-[#B2B2B2] font-normal text-base">
-              Expert IT solutions to elevate your business and digital presence.
             </p>
           </div>
 

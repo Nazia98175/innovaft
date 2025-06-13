@@ -82,20 +82,20 @@ const Navbar = () => {
           <div className="relative w-6 h-6">
             {/* Top Line */}
             <span
-              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
                 isOpen ? "rotate-45 top-1/2" : "top-[6px]"
               }`}
             />
             {/* Middle Line */}
             <span
-              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
                 isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
               }`}
             />
             {/* Bottom Line */}
             <span
-              className={`absolute left-0 w-full h-[2px] bg-black transition-all duration-300 ease-in-out ${
-                isOpen ? "-rotate-45 top-1/2" : "top-[18px]"
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
+                isOpen ? "-rotate-45 top-1/2" : "top-[18.5px]"
               }`}
             />
           </div>
@@ -108,23 +108,17 @@ const Navbar = () => {
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex flex-col items-start justify-start pt-24 px-6 gap-0 text-left min-h-screen">
+        <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
           {["Home", "About", "Services", "Portfolio", "Blogs"].map((text) => (
             <Link
               key={text}
               href="#"
               onClick={() => setIsOpen(false)}
-              className="w-full py-4 text-lg font-medium text-[#333] hover:text-primary transition duration-200 border-b border-[#B2B2B2]/40"
+              className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200"
             >
               {text}
             </Link>
           ))}
-
-          {/* <div className="w-full flex justify-end mt-6">
-            <Link href="/book-a-free-demo" onClick={() => setIsOpen(false)}>
-              <CommonButton text="Join Now" />
-            </Link>
-          </div> */}
         </div>
       </div>
     </>
