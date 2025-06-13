@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
 import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
-import { QuoteIcon, StarIcon } from "../Common/AppIcons";
+import { QuoteIcon, StarIcon } from "../common/AppIcons";
 import VideoCarousel from "./VideoCarousel";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore from "swiper";
@@ -93,7 +93,10 @@ const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden font-poppins">
+    <section
+      id="portfolio"
+      className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden font-poppins"
+    >
       <div className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden">
         {/* Header */}
         <div className="text-center mb-8">

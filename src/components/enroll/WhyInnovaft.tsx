@@ -9,7 +9,10 @@ import Link from "next/link";
 
 const WhyInnovaft: React.FC = () => {
   return (
-    <section className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins">
+    <section
+      id="about"
+      className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins"
+    >
       <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">
