@@ -64,16 +64,7 @@ const WhatWeOffer = () => {
     });
   };
   return (
-    <section
-      id="services"
-      style={{
-        backgroundImage: `url("/images/section-bg.png")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-      className="h-full w-full"
-    >
+    <section id="services" className="h-full w-full">
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px] max-xs:px-4">

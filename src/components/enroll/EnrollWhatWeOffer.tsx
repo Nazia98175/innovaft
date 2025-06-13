@@ -39,15 +39,7 @@ const EnrollWhatWeOffer: React.FC = () => {
   };
 
   return (
-    <section
-      style={{
-        backgroundImage: `url("/images/section-bg.png")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-      className="w-full font-poppins"
-    >
+    <section className="w-full font-poppins">
       <section className="w-full text-white px-4 py-8 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="w-full text-white px-0 md:px-4">
           <div className="max-w-6xl mx-auto">
