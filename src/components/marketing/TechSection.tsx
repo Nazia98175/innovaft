@@ -3,11 +3,11 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Image from "next/image";
 import { useRef } from "react";
-import arrowVector from "../../../public/images/arrow-vector.png";
-import leftellipse from "../../../public/images/left-vector.png";
-import rightellipse from "../../../public/images/right-vector.png";
+import leftellipse from "/public/images/left-vector.png";
+import rightellipse from "/public/images/right-vector.png";
 import { CssIcon, FigmaIcon, HtmlIcon, NextJsIcon } from "../common/MainIcons";
 import Link from "next/link";
+import CommonButton from "../common/CommonButton";
 
 gsap.registerPlugin(useGSAP);
 const TechSection = () => {
@@ -63,7 +63,6 @@ const TechSection = () => {
   );
   return (
     <section
-     
       ref={containerRef}
       className="relative overflow-visible px-4 sm:px-6 lg:px-8"
     >
@@ -165,14 +164,11 @@ const TechSection = () => {
           results.
         </p>
 
-        <Link
-          href="/book-a-free-demo"
-          className="mt-6 sm:mt-8 px-6 py-3 font-semibold text-[14px] md:text-base lg:text-[18px] w-fit button mx-auto"
-        >
-          Get Started with Innovaft
-          <span className="ms-2.5">
-            <Image src={arrowVector} alt="arrow" width={14} height={11} />
-          </span>
+        <Link href="/book-a-free-demo">
+          <CommonButton
+            text="Get Started with Innovaft"
+            className="mx-auto mt-6 sm:mt-8 font-semibold text-[14px] md:text-base lg:text-[18px]"
+          />
         </Link>
 
         <p className="mt-2.5 text-[#4F4F4F] text-sm sm:text-base font-normal">

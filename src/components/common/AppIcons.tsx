@@ -1,6 +1,6 @@
 import Image from "next/image";
-import skilljs from "../../../public/images/svg/skill-js-logo.svg";
-import skillreact from "../../../public/images/svg/skill-react-logo.svg";
+import skilljs from "/public/images/svg/skill-js-logo.svg";
+import skillreact from "/public/images/svg/skill-react-logo.svg";
 
 export const HeadingIcon = () => (
   <svg
@@ -2583,5 +2583,101 @@ export const ClockIcon = () => (
         <rect width="20" height="20" fill="white" />
       </clipPath>
     </defs>
+  </svg>
+);
+
+export const FullStackIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect x="6" y="6" width="36" height="8" rx="2" fill="white" />
+    <rect x="6" y="18" width="36" height="8" rx="2" fill="white" />
+    <rect x="6" y="30" width="36" height="8" rx="2" fill="white" />
+    <path d="M6 42h36v-2H6v2Z" fill="white" />
+  </svg>
+);
+
+export const ExpertiseIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 24 24"
+    fill="white"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.94-2.06a7.97 7.97 0 0 0 0-1.88l2.06-1.6-2-3.46-2.44 1a7.99 7.99 0 0 0-1.6-.93L15 2h-6l-.36 3.07a7.99 7.99 0 0 0-1.6.93l-2.44-1-2 3.46 2.06 1.6a7.97 7.97 0 0 0 0 1.88l-2.06 1.6 2 3.46 2.44-1c.5.36 1.04.67 1.6.93L9 22h6l.36-3.07a7.99 7.99 0 0 0 1.6-.93l2.44 1 2-3.46-2.06-1.6Z" />
+  </svg>
+);
+
+export const ManagerIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="24" cy="14" r="6" fill="white" />
+    <path
+      d="M12 36c0-6.627 5.373-12 12-12s12 5.373 12 12v2H12v-2Z"
+      fill="white"
+    />
+    <path
+      d="M34 26l4 2 4-2v6c0 4-2.667 6.667-4 8-1.333-1.333-4-4-4-8v-6Z"
+      fill="white"
+    />
+  </svg>
+);
+
+export const ExecutionIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M34 4C24 6 16 14 14 24l10 10c10-2 18-10 20-20L34 4Z"
+      fill="white"
+    />
+    <circle cx="34" cy="14" r="2" fill="#121212" />
+    <path d="M14 34l-6 2 2-6 4 4Z" fill="white" />
+  </svg>
+);
+
+export const CommunicationIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect x="6" y="10" width="28" height="16" rx="3" fill="white" />
+    <path d="M14 26l-4 6 6-2 6 2-4-6h-4Z" fill="white" />
+    <rect x="20" y="28" width="22" height="10" rx="2" fill="white" />
+    <path d="M30 38l-2 4 5-2 5 2-2-4h-6Z" fill="white" />
+  </svg>
+);
+
+export const SupportIcon = () => (
+  <svg
+    width="48"
+    height="48"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="24" cy="24" r="20" stroke="white" strokeWidth="4" />
+    <path
+      d="M10 24v6a4 4 0 0 0 4 4h2v-14h-2a4 4 0 0 0-4 4Zm24-4h-2v14h2a4 4 0 0 0 4-4v-6a4 4 0 0 0-4-4Z"
+      fill="white"
+    />
+    <path d="M24 34v2a4 4 0 0 0 4 4h4" stroke="white" strokeWidth="2" />
   </svg>
 );

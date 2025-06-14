@@ -42,7 +42,7 @@ export default function FAQSection() {
 
   return (
     <div
-      id="blog"
+      id="faq"
       className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent overflow-visible relative z-10 font-poppins max-md:py-12"
     >
       <div className="text-center max-w-[534px] w-full mx-auto">

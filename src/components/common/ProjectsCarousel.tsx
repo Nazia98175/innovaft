@@ -1,5 +1,5 @@
 "use client";
-import { projects } from "@/components/Helper/TechCardData";
+import { projects } from "../common/Helper";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";

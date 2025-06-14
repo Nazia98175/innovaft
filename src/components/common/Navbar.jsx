@@ -2,8 +2,10 @@
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import logo from "../../../public/images/svg/logo.svg";
+import logo from "/public/images/svg/logo.svg";
 import CommonButton from "./CommonButton";
+import { Link as ScrollLink } from "react-scroll";
+import { navData } from "./Helper";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,28 +18,6 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const navData = [
-    {
-      title: "Home",
-      link: "/",
-    },
-    {
-      title: "About",
-      link: "#about",
-    },
-    {
-      title: "Services",
-      link: "#services",
-    },
-    {
-      title: "Portfolio",
-      link: "#portfolio",
-    },
-    {
-      title: "Blog",
-      link: "#blog",
-    },
-  ];
   return (
     <>
       {/* Top Navbar */}
@@ -53,15 +33,30 @@ const Navbar = () => {
 
         {/* Desktop Navigation */}
         <div className="gap-7 items-center hidden lg:flex">
-          {navData.map((obj, idx) => (
-            <Link
-              key={idx}
-              className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200"
-              href={obj.link}
-            >
-              {obj.title}
-            </Link>
-          ))}
+          {navData.map((obj, idx) =>
+            obj.type === "section" ? (
+              <ScrollLink
+                key={idx}
+                to={obj.link}
+                smooth={true}
+                duration={500}
+                offset={-80} // Adjust offset for your navbar height
+                className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
+                activeClass="text-primary"
+                spy={true}
+              >
+                {obj.title}
+              </ScrollLink>
+            ) : (
+              <Link
+                key={idx}
+                href={obj.link}
+                className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200"
+              >
+                {obj.title}
+              </Link>
+            )
+          )}
         </div>
 
         {/* Join Now Button (Desktop Only) */}
@@ -109,16 +104,32 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
-          {["Home", "About", "Services", "Portfolio", "Blogs"].map((text) => (
-            <Link
-              key={text}
-              href="#"
-              onClick={() => setIsOpen(false)}
-              className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200"
-            >
-              {text}
-            </Link>
-          ))}
+          {navData.map((obj, idx) =>
+            obj.type === "section" ? (
+              <ScrollLink
+                key={idx}
+                to={obj.link}
+                smooth={true}
+                duration={10000}
+                offset={-80}
+                onClick={() => setIsOpen(false)}
+                className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200 cursor-pointer "
+                activeClass="text-primary"
+                spy={true}
+              >
+                {obj.title}
+              </ScrollLink>
+            ) : (
+              <Link
+                key={idx}
+                href={obj.link}
+                onClick={() => setIsOpen(false)}
+                className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200"
+              >
+                {obj.title}
+              </Link>
+            )
+          )}
         </div>
       </div>
     </>

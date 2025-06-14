@@ -1,10 +1,10 @@
 "use client";
-import { EnrollWeOffer } from "@/components/Helper/TechCardData";
 import gsap from "gsap";
 import Link from "next/link";
 import React, { useRef } from "react";
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
+import { EnrollWeOffer } from "../common/Helper";
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {
@@ -39,14 +39,14 @@ const EnrollWhatWeOffer: React.FC = () => {
   };
 
   return (
-    <section className="w-full font-poppins">
+    <section id="services" className="w-full font-poppins">
       <section className="w-full text-white px-4 py-8 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="w-full text-white px-0 md:px-4">
           <div className="max-w-6xl mx-auto">
             <div className="mx-auto text-center max-w-[342px] mb-10">
               <div className="inline-block p-[1px] rounded-[4px] bg-[linear-gradient(91.84deg,_#181819_0.73%,_#FFFFFF_89.5%)] mb-4">
                 <span className="block px-3 py-2 text-sm md:text-lg font-medium bg-[#181819] rounded-[4px] ">
-                  Our Service
+                  Our Course
                 </span>
               </div>
               <h2 className="heading-title">What we offer</h2>

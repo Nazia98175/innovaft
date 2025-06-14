@@ -66,7 +66,7 @@ const ProjectCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   return (
-    <div className="relative overflow-visible">
+    <div id="portfolio" className="relative overflow-visible">
       <Image
         src="/images/carousel-vector.png"
         alt="vector"

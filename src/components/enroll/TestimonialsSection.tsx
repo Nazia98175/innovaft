@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { NextChevron, PrevChevron } from "../common/Icons";
-import testimonialbg from "../../../public/images/svg/testimonial-bg.svg";
+import testimonialbg from "/public/images/svg/testimonial-bg.svg";
 import { QuoteIcon, StarIcon } from "../common/AppIcons";
 import VideoCarousel from "./VideoCarousel";
 import { Swiper, SwiperSlide } from "swiper/react";

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import businessimg from "../../../public/images/svg/business-icon.svg";
-import agentImg from "../../../public/images/webp/enroll-agent.webp";
+import businessimg from "/public/images/svg/business-icon.svg";
+import agentImg from "/public/images/webp/enroll-agent.webp";
 import { EmailIcon, LocationIcon, PhoneIcon } from "../common/AppIcons";
 import Link from "next/link";
 const InfoCard = () => (

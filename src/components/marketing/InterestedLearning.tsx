@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import Link from "next/link";
-import desktop from "../../../public/images/display-mockup.png";
+import desktop from "/public/images/display-mockup.png";
 
 const InterestedLearning = () => {
   return (

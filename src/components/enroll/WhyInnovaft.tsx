@@ -2,17 +2,14 @@
 
 import Image from "next/image";
 import React from "react";
-import studentimg from "../../../public/images/why-innovaft-1.png";
-import readyflex from "../../../public/images/why-innovaft-2.png";
+import studentimg from "/public/images/why-innovaft-1.png";
+import readyflex from "/public/images/why-innovaft-2.png";
 import CommonButton from "../common/CommonButton";
 import Link from "next/link";
 
 const WhyInnovaft: React.FC = () => {
   return (
-    <section
-      id="about"
-      className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins"
-    >
+    <section className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins">
       <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">

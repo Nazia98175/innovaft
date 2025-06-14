@@ -1,11 +1,11 @@
 import Image from "next/image";
 import React from "react";
 
-import manWithLaptop from "../../../public/images/learn-hero-1.png";
-import boyWithLaptop from "../../../public/images/learn-hero-2.png";
-import girlWithCertificate from "../../../public/images/learn-hero-3.png";
-import wavebg from "../../../public/images/learn-hero-4.png";
-import verifyicon from "../../../public/images/svg/verify-icon.svg";
+import manWithLaptop from "/public/images/learn-hero-1.png";
+import boyWithLaptop from "/public/images/learn-hero-2.png";
+import girlWithCertificate from "/public/images/learn-hero-3.png";
+import wavebg from "/public/images/learn-hero-4.png";
+import verifyicon from "/public/images/svg/verify-icon.svg";
 
 const StatsSection = () => {
   return (

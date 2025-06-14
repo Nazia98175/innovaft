@@ -1,9 +1,8 @@
 "use client";
-import { WeOffer } from "@/components/Helper/TechCardData";
 import gsap from "gsap";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -13,6 +12,8 @@ import {
   RightArrowLineIcon,
   SaveIcon,
 } from "../common/Icons";
+import CommonButton from "../common/CommonButton";
+import { WeOffer } from "../common/Helper";
 
 const WhatWeOffer = () => {
   const handleDownloadPDF = () => {
@@ -87,7 +88,7 @@ const WhatWeOffer = () => {
                   ref={(el) => (cardsRef.current[idx] = el)}
                   onMouseEnter={() => handleMouseEnter(idx)}
                   onMouseLeave={() => handleMouseLeave(idx)}
-                  className={`p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
+                  className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
                     isLastOddItem
                       ? "md:col-span-2 lg:max-w-[564px] md:mx-auto"
                       : ""
@@ -99,17 +100,17 @@ const WhatWeOffer = () => {
                       "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                   }}
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="text-white bg-[white] p-2 rounded-full">
+                  <div className="flex items-start justify-between mb-4 ">
+                    <div className="text-white bg-white p-2 rounded-full">
                       <Icon />
                     </div>
                     <div
-                      className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate flex items-center gap-[22px] cursor-pointer"
+                      className="group px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate text-light-slate fill-[#B2B2B2] flex items-center gap-[22px] cursor-pointer transition-all duration-200 hover:border-white/70 hover:text-white hover:fill-white"
                       onClick={handleDownloadPDF}
                     >
                       <button
                         title="download brochure"
-                        className="text-light-slate text-sm font-normal leading-[150%] cursor-pointer"
+                        className="text-sm font-normal leading-[150%] cursor-pointer group-hover:text-white transition-all duration-200"
                       >
                         Save
                       </button>
@@ -222,15 +223,13 @@ const WhatWeOffer = () => {
             </Swiper>
           </div>
 
-          <div className="flex justify-center ">
-            <Link
-              href="/book-a-free-demo"
-              className="mt-6 md:mt-12 px-6 py-3 lg:py-3.5 font-bold text-sm gap-3 button cursor-pointer"
-            >
-              Join Now
-              <span>
-                <RightArrowLineIcon />
-              </span>
+          <div className="flex justify-center">
+            <Link href="/book-a-free-demo">
+              <CommonButton
+                text="Join Now"
+                className="text-white border-white hover:bg-white/10 mt-6 md:mt-12 text-sm "
+                noShadow
+              />
             </Link>
           </div>
         </div>

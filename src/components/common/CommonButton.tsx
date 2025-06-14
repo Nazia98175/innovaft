@@ -1,4 +1,6 @@
 import React from "react";
+import arrowVector from "/public/images/arrow-vector.png";
+import Image from "next/image";
 
 interface ButtonProps {
   text: string;
@@ -21,8 +23,11 @@ const CommonButton: React.FC<ButtonProps> = ({
       } ${className ?? ""}`}
     >
       {text}
+      <span className="ms-2.5">
+        <Image src={arrowVector} alt="arrow" width={14} height={11} />
+      </span>
     </button>
   );
-};  
+};
 
 export default CommonButton;

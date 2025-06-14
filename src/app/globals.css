@@ -62,6 +62,9 @@
 ::-webkit-scrollbar {
   display: none !important;
 }
+body {
+  scroll-behavior: smooth !important;
+}
 
 .button {
   @apply bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-full transition flex items-center hover:scale-105 duration-200 cursor-pointer justify-center;

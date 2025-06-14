@@ -1,14 +1,14 @@
 import Image from "next/image";
 import React from "react";
-import arrowVector from "../../../public/images/arrow vector.png";
-import leftellipse from "../../../public/images/hero-left-ellipse.png";
-import rightellipse from "../../../public/images/hero-right-ellipse.png";
+import arrowVector from "/public/images/arrow vector.png";
+import leftellipse from "/public/images/hero-left-ellipse.png";
+import rightellipse from "/public/images/hero-right-ellipse.png";
 import Link from "next/link";
 import { HeadingIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
-import herocss from "../../../public/images/svg/hero-css.svg";
-import herofigma from "../../../public/images/svg/hero-figma.svg";
-import herojs from "../../../public/images/svg/hero-js.svg";
+import herocss from "/public/images/svg/hero-css.svg";
+import herofigma from "/public/images/svg/hero-figma.svg";
+import herojs from "/public/images/svg/hero-js.svg";
 
 const Hero = () => {
   return (
