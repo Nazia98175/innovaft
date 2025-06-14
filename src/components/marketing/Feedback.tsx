@@ -4,64 +4,9 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { testimonials } from "../common/Helper";
 gsap.registerPlugin(useGSAP, SplitText);
-const testimonials = [
-  {
-    name: "Sarah L",
-    avatar: "/images/svg/testimonial-avatar.svg",
-    quote:
-      "ORGANIC GROWTH transformed our social media presence! Engagement is up, and we’re seeing real results—no bots.",
-    rating: 5,
-  },
-  {
-    name: "James K",
-    avatar:
-      "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!",
-    rating: 5,
-  },
-  {
-    name: "Amira D",
-    avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!",
-    rating: 5,
-  },
-  {
-    name: "Carlos T",
-    avatar:
-      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "Professional and timely. The results speak for themselves. My listings are getting traction like never before.",
-    rating: 5,
-  },
-  {
-    name: "James K",
-    avatar:
-      "https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!",
-    rating: 5,
-  },
-  {
-    name: "Amira D",
-    avatar:
-      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!",
-    rating: 5,
-  },
-  {
-    name: "Carlos T",
-    avatar:
-      "https://images.unsplash.com/photo-1586297135537-94bc9ba060aa?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote:
-      "Professional and timely. The results speak for themselves. My listings are getting traction like never before. Professional and timely. The results speak for themselves. My listings are getting traction like never before.Professional and timely.",
-    rating: 5,
-  },
-];
+
 type DescHeight = {
   height: number;
 };

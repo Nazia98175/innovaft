@@ -3,39 +3,7 @@ import React, { useState } from "react";
 import { MinusIcon, PlusIcon } from "../common/Icons";
 import CommonButton from "../common/CommonButton";
 import Link from "next/link";
-
-const questions = [
-  {
-    question: "How can I enroll in a program?",
-    answer:
-      "To enroll, first submit a request through our Demo Form. You’ll be invited to visit our office, meet our team and founder, and attend a live demo session. After the demo and environment walkthrough, we’ll discuss the course and guide you through the next steps for enrollment.",
-  },
-  {
-    question: "What payment methods are accepted?",
-    answer:
-      "We accept UPI, debit/credit cards, net banking, and EMI options. For cash payments, please visit our office and submit the payment directly to our administration team.",
-  },
-  {
-    question: "Are the courses beginner-friendly?",
-    answer:
-      "Absolutely! Our programs are designed for beginners and those looking to upskill. We start from the fundamentals and gradually build up to advanced, real-world projects.",
-  },
-  {
-    question: "Do I get a certificate after completing a course?",
-    answer:
-      "Yes, you’ll receive an industry-recognized completion certificate, which can be added to your resume and LinkedIn profile.",
-  },
-  {
-    question: "Are classes online or offline?",
-    answer:
-      "All our programs are conducted offline at our center, providing in-person interaction, hands-on learning, and real-time guidance. Online support is available if needed.",
-  },
-  {
-    question: "Do you provide job assistance?",
-    answer:
-      "Yes, we offer 100% job assistance, including resume building, LinkedIn optimization, mock interviews, portfolio development, and career mentorship to help you become job-ready.",
-  },
-];
+import { questions } from "../common/Helper";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

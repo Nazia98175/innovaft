@@ -23,8 +23,11 @@ import quick from "/public/images/webp/quick.webp";
 import snap from "/public/images/webp/snap.webp";
 import trend from "/public/images/webp/trend.webp";
 import {
+  CSSIcon,
   DevelopmentIcon,
+  FigmaIcon,
   HostingIcon,
+  HTMLIcon,
   LaunchIcon,
   UIIcon,
 } from "../common/Icons";
@@ -599,5 +602,127 @@ export const EnrollWeOffer = [
     tools: ["HTML", "CSS", "JavaScript", "WordPress", "Elementor", "Webflow"],
     duration: "6 Months",
     icon: DevelopmentIcon,
+  },
+];
+
+export const questions = [
+  {
+    question: "How can I enroll in a program?",
+    answer:
+      "To enroll, first submit a request through our Demo Form. You’ll be invited to visit our office, meet our team and founder, and attend a live demo session. After the demo and environment walkthrough, we’ll discuss the course and guide you through the next steps for enrollment.",
+  },
+  {
+    question: "What payment methods are accepted?",
+    answer:
+      "We accept UPI, debit/credit cards, net banking, and EMI options. For cash payments, please visit our office and submit the payment directly to our administration team.",
+  },
+  {
+    question: "Are the courses beginner-friendly?",
+    answer:
+      "Absolutely! Our programs are designed for beginners and those looking to upskill. We start from the fundamentals and gradually build up to advanced, real-world projects.",
+  },
+  {
+    question: "Do I get a certificate after completing a course?",
+    answer:
+      "Yes, you’ll receive an industry-recognized completion certificate, which can be added to your resume and LinkedIn profile.",
+  },
+  {
+    question: "Are classes online or offline?",
+    answer:
+      "All our programs are conducted offline at our center, providing in-person interaction, hands-on learning, and real-time guidance. Online support is available if needed.",
+  },
+  {
+    question: "Do you provide job assistance?",
+    answer:
+      "Yes, we offer 100% job assistance, including resume building, LinkedIn optimization, mock interviews, portfolio development, and career mentorship to help you become job-ready.",
+  },
+];
+
+export const testimonials = [
+  {
+    name: "Sarah L",
+    avatar: "/images/svg/testimonial-avatar.svg",
+    quote:
+      "ORGANIC GROWTH transformed our social media presence! Engagement is up, and we’re seeing real results—no bots.",
+    rating: 5,
+  },
+  {
+    name: "James K",
+    avatar:
+      "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!",
+    rating: 5,
+  },
+  {
+    name: "Amira D",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!",
+    rating: 5,
+  },
+  {
+    name: "Carlos T",
+    avatar:
+      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "Professional and timely. The results speak for themselves. My listings are getting traction like never before.",
+    rating: 5,
+  },
+  {
+    name: "James K",
+    avatar:
+      "https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!",
+    rating: 5,
+  },
+  {
+    name: "Amira D",
+    avatar:
+      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!",
+    rating: 5,
+  },
+  {
+    name: "Carlos T",
+    avatar:
+      "https://images.unsplash.com/photo-1586297135537-94bc9ba060aa?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote:
+      "Professional and timely. The results speak for themselves. My listings are getting traction like never before. Professional and timely. The results speak for themselves. My listings are getting traction like never before.Professional and timely.",
+    rating: 5,
+  },
+];
+
+export const carouselprojects = [
+  {
+    id: 1,
+    title: "Zeel AI A Business Growth",
+    image: "/images/project-carousel-1.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Three Days Delivered Time",
+  },
+  {
+    id: 2,
+    title: "NextUp CRM Dashboard",
+    image: "/images/project-carousel-2.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Five Days Delivered Time",
+  },
+  {
+    id: 3,
+    title: "Creative Campaign",
+    image: "/images/project-carousel-2.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Two Days Delivered Time",
+  },
+  {
+    id: 4,
+    title: "Prepare Future",
+    image: "/images/project-carousel-1.png",
+    tech: [FigmaIcon, CSSIcon, HTMLIcon],
+    delivery: "Four Days Delivered Time",
   },
 ];

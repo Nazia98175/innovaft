@@ -14,37 +14,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import Link from "next/link";
-
-const projects = [
-  {
-    id: 1,
-    title: "Zeel AI A Business Growth",
-    image: "/images/project-carousel-1.png",
-    tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Three Days Delivered Time",
-  },
-  {
-    id: 2,
-    title: "NextUp CRM Dashboard",
-    image: "/images/project-carousel-2.png",
-    tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Five Days Delivered Time",
-  },
-  {
-    id: 3,
-    title: "Creative Campaign",
-    image: "/images/project-carousel-2.png",
-    tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Two Days Delivered Time",
-  },
-  {
-    id: 4,
-    title: "Prepare Future",
-    image: "/images/project-carousel-1.png",
-    tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Four Days Delivered Time",
-  },
-];
+import { carouselprojects } from "../common/Helper";
 
 const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
   <div
@@ -123,16 +93,16 @@ const ProjectCarousel = () => {
           {/* Next Button */}
           <button
             onClick={() => swiperRef.current?.slideNext()}
-            disabled={currentIndex >= projects.length - 2}
+            disabled={currentIndex >= carouselprojects.length - 2}
             className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
-                currentIndex >= projects.length - 2
+                currentIndex >= carouselprojects.length - 2
                   ? "bg-white border-primary text-primary"
                   : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
               }
             `}
           >
-            <NextChevron isWhite={currentIndex < projects.length - 2} />
+            <NextChevron isWhite={currentIndex < carouselprojects.length - 2} />
           </button>
 
           {/* Swiper Carousel */}
@@ -152,7 +122,7 @@ const ProjectCarousel = () => {
             }}
             className=" w-full"
           >
-            {projects.map((project) => (
+            {carouselprojects.map((project) => (
               <SwiperSlide
                 key={project.id}
                 className="w-full !overflow-visible"
