@@ -9,7 +9,7 @@ import {
   TwitterIcon,
   WhatappIcon,
   YoutubeIcon,
-} from './Icons'
+} from '@/components/Common/Icons'
 
 const SocialLinks = () => {
   // Create refs for animation
