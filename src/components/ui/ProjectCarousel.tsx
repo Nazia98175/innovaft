@@ -1,6 +1,6 @@
-"use client";
-import { useRef, useState } from "react";
-import Image from "next/image";
+'use client'
+import { useRef, useState } from 'react'
+import Image from 'next/image'
 import {
   ExploreArrow,
   FigmaIcon,
@@ -8,49 +8,49 @@ import {
   HTMLIcon,
   PrevChevron,
   NextChevron,
-} from "../common/Icons";
+} from '@/components/Common/Icons'
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation } from 'swiper/modules'
+import 'swiper/css'
 
 const projects = [
   {
     id: 1,
-    title: "Zeel AI A Business Growth",
-    image: "/images/project-carousel-1.png",
+    title: 'Zeel AI A Business Growth',
+    image: '/images/project-carousel-1.png',
     tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Three Days Delivered Time",
+    delivery: 'Three Days Delivered Time',
   },
   {
     id: 2,
-    title: "NextUp CRM Dashboard",
-    image: "/images/project-carousel-2.png",
+    title: 'NextUp CRM Dashboard',
+    image: '/images/project-carousel-2.png',
     tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Five Days Delivered Time",
+    delivery: 'Five Days Delivered Time',
   },
   {
     id: 3,
-    title: "Creative Campaign",
-    image: "/images/project-carousel-2.png",
+    title: 'Creative Campaign',
+    image: '/images/project-carousel-2.png',
     tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Two Days Delivered Time",
+    delivery: 'Two Days Delivered Time',
   },
   {
     id: 4,
-    title: "Prepare Future",
-    image: "/images/project-carousel-1.png",
+    title: 'Prepare Future',
+    image: '/images/project-carousel-1.png',
     tech: [FigmaIcon, CSSIcon, HTMLIcon],
-    delivery: "Four Days Delivered Time",
+    delivery: 'Four Days Delivered Time',
   },
-];
+]
 
 const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
   <div
     className="w-[32px] md:w-[48px] h-[32px] md:h-[48px] rounded-full flex items-center justify-center shadow-[0_6px_12px_rgba(0,0,0,0.06)] relative"
     style={{
       background:
-        "linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)",
+        'linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)',
     }}
   >
     <div className="absolute inset-0 rounded-full border-[6px] border-white z-0" />
@@ -58,11 +58,11 @@ const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
       <Icon />
     </div>
   </div>
-);
+)
 
 const ProjectCarousel = () => {
-  const swiperRef = useRef<any>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const swiperRef = useRef<any>(null)
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   return (
     <div className="relative overflow-visible">
@@ -79,7 +79,7 @@ const ProjectCarousel = () => {
         <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
           <div>
             <h2 className="text-[36px] md:text-[40px] lg:text-[48px] font-semibold text-mattBlack leading-[120%]">
-              See What{" "}
+              See What{' '}
               <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
                 We’ve Built
               </span>
@@ -92,7 +92,7 @@ const ProjectCarousel = () => {
             className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] flex items-center justify-center cursor-pointer gap-2 max-w-[212px] w-full h-[55px] text-white px-6 py-3 rounded-full font-bold transition duration-200 ease-in-out hover:scale-105 transform-gpu will-change-transform"
             style={{
               boxShadow:
-                "0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A",
+                '0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A',
             }}
           >
             Explore More <ExploreArrow />
@@ -108,8 +108,8 @@ const ProjectCarousel = () => {
             className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex === 0
-                  ? "bg-white border-blue-600 text-blue-600"
-                  : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+                  ? 'bg-white border-blue-600 text-blue-600'
+                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
               }
             `}
           >
@@ -123,8 +123,8 @@ const ProjectCarousel = () => {
             className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex >= projects.length - 2
-                  ? "bg-white border-blue-600 text-blue-600"
-                  : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+                  ? 'bg-white border-blue-600 text-blue-600'
+                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
               }
             `}
           >
@@ -134,7 +134,7 @@ const ProjectCarousel = () => {
           {/* Swiper Carousel */}
           <Swiper
             onSwiper={(swiper) => {
-              swiperRef.current = swiper;
+              swiperRef.current = swiper
             }}
             onSlideChange={(swiper) => setCurrentIndex(swiper.activeIndex)}
             modules={[Navigation]}
@@ -184,7 +184,7 @@ const ProjectCarousel = () => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default ProjectCarousel;
+export default ProjectCarousel
