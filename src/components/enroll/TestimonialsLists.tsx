@@ -2,81 +2,16 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { NextChevron, PrevChevron } from "../common/Icons";
+import { NextChevron, PrevChevron, SmileIcon } from "../common/Icons";
 import testimonialbg from "/public/images/svg/testimonial-bg.svg";
 import { QuoteIcon, StarIcon } from "../common/AppIcons";
 import VideoCarousel from "./VideoCarousel";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore from "swiper";
 import "swiper/css";
+import { testimonialslists } from "../common/Helper";
 
-const testimonials = [
-  {
-    name: "Nazia",
-    role: "Student",
-    quote:
-      "Innovaft transformed my career mindset. I entered with doubts, and now I feel confident handling complex tasks and explaining my work professionally.",
-    image: "/images/svg/profile-nazia.svg",
-  },
-  {
-    name: "Anshul",
-    role: "Student",
-    quote:
-      "The hands-on projects and constant guidance at Innovaft helped me become job-ready. I built real applications and improved my problem-solving skills. Truly grateful!",
-    image: "/images/svg/profile-anshul.svg",
-  },
-  // {
-  //   name: "Aakansha",
-  //   role: "Student",
-  //   quote:
-  //     "Innovaft gave me clarity, structure, and direction. I got to work on real client projects, which boosted my portfolio and confidence. A must for any aspiring designer!",
-  //   image: "/images/svg/testimonial-innovaft.svg",
-  // },
-  {
-    name: "Rakesh Olla",
-    role: "Student",
-    quote:
-      "From React basics to advanced deployment, Innovaft covered it all. The mentorship is incredible, and they truly care about your growth. 10/10!",
-    image: "/images/svg/profile-rakesh.svg",
-  },
-  // {
-  //   name: "Gourav Bishnoi",
-  //   role: "Student",
-  //   quote:
-  //     "From Innovaft, I received expert mentorship, real-world project experience, and strong technical training that helped me grow into a confident and capable developer.",
-  //   image: "/images/svg/testimonial-innovaft.svg",
-  // },
-  {
-    name: "Preeti Yadav",
-    role: "Student",
-    quote:
-      "Great mentorship and environment! The team made sure I understood every concept. I never felt lost, even with zero background in tech.",
-    image: "/images/svg/profile-preeti.svg",
-  },
-  {
-    name: "Sunil Choudhry",
-    role: "Student",
-    quote:
-      "I got more than I expected—supportive mentors, industry-standard tools, and a career roadmap that actually works. Thank you, Innovaft!",
-    image: "/images/svg/profile-sunil.svg",
-  },
-  {
-    name: "Tanu Choudhry",
-    role: "Student",
-    quote:
-      "Learning design at Innovaft was a game changer. The sessions were clear, engaging, and project-focused. I now freelance with confidence!",
-    image: "/images/svg/profile-tanu.svg",
-  },
-  {
-    name: "Rohit Choudhry",
-    role: "Student",
-    quote:
-      "Joining Innovaft was the turning point in my journey. The personalized feedback and real-world exposure helped me improve faster than I thought possible.",
-    image: "/images/svg/profile-rohit.svg",
-  },
-];
-
-const TestimonialsSection: React.FC = () => {
+const TestimonialsLists: React.FC = () => {
   const swiperRef = useRef<SwiperCore | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -155,24 +90,7 @@ const TestimonialsSection: React.FC = () => {
                   Happy Students
                 </span>
                 <div>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 64 64"
-                    width="22"
-                    height="22"
-                    fill="none"
-                  >
-                    <circle cx="32" cy="32" r="30" fill="#FDB022" />
-                    <circle cx="22" cy="24" r="4" fill="#000000" />
-                    <circle cx="42" cy="24" r="4" fill="#000000" />
-                    <path
-                      d="M26 40c2.5 4 9.5 4 12 0"
-                      stroke="#000000"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <SmileIcon />
                 </div>
               </div>
             </div>
@@ -189,7 +107,7 @@ const TestimonialsSection: React.FC = () => {
               slidesPerView={1}
               className="w-full"
             >
-              {testimonials.map((item, index) => (
+              {testimonialslists.map((item, index) => (
                 <SwiperSlide key={index}>
                   <div className="transition-opacity duration-500 ease-in-out opacity-100">
                     <div className="flex justify-between items-center mb-2">
@@ -241,14 +159,14 @@ const TestimonialsSection: React.FC = () => {
                 onClick={goNext}
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
-                    activeIndex === testimonials.length - 1
+                    activeIndex === testimonialslists.length - 1
                       ? "bg-white border-primary text-primary"
-                      : "bg-[#3A5AFF] text-white border-transparent"
+                      : "bg-primary text-white border-transparent"
                   }
                 `}
               >
                 <NextChevron
-                  isWhite={activeIndex !== testimonials.length - 1}
+                  isWhite={activeIndex !== testimonialslists.length - 1}
                 />
               </button>
             </div>
@@ -259,4 +177,4 @@ const TestimonialsSection: React.FC = () => {
   );
 };
 
-export default TestimonialsSection;
+export default TestimonialsLists;

@@ -1,7 +1,11 @@
 "use client";
 import gsap from "gsap";
 import Link from "next/link";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
+
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
 import CommonButton from "../common/CommonButton";
 import { EnrollWeOffer } from "../common/Helper";
@@ -16,6 +20,16 @@ const toolIconMap: Record<string, React.ReactNode> = {
 
 const EnrollWhatWeOffer: React.FC = () => {
   const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const handleMouseEnter = (index: number) => {
     const card = cardsRef.current[index];
@@ -38,6 +52,78 @@ const EnrollWhatWeOffer: React.FC = () => {
     });
   };
 
+  const renderCard = (offer: any, idx: number) => {
+    const Icon = offer.icon as React.ElementType;
+    return (
+      <div
+        key={idx}
+        ref={(el) => {
+          cardsRef.current[idx] = el;
+        }}
+        onMouseEnter={() => handleMouseEnter(idx)}
+        onMouseLeave={() => handleMouseLeave(idx)}
+        className="flex flex-col justify-between h-full min-h-[350px] md:max-h-[480px] p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-75"
+        style={{
+          background:
+            "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+          boxShadow:
+            "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
+        }}
+      >
+        <div>
+          <div className="flex items-start justify-between mb-4">
+            <div className="bg-white p-2 rounded-full">
+              <Icon />
+            </div>
+            <div
+              style={{
+                background:
+                  "radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
+                boxShadow:
+                  "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
+              }}
+              className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px]"
+            >
+              <span className="text-[#B2B2B2] text-xs md:text-sm font-normal">
+                Duration: {offer.duration}
+              </span>
+            </div>
+          </div>
+          <h3 className="text-white text-base md:text-xl font-semibold mb-1">
+            {offer.title}
+          </h3>
+          <p className="text-[#B2B2B2] text-sm md:text-base mb-4">
+            {offer.description}
+          </p>
+          <div className="flex flex-wrap gap-3 mb-4">
+            {offer.tools.map((tool: string) => (
+              <span
+                key={tool}
+                className="flex gap-2 items-center text-xs md:text-sm font-medium text-white"
+              >
+                <span className="text-xl">
+                  {toolIconMap[tool] || (
+                    <span className="w-7 h-7 flex items-center justify-center bg-white/10 rounded-full text-white font-bold">
+                      {tool[0]}
+                    </span>
+                  )}
+                </span>
+                <span>{tool}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <Link href="/book-a-free-demo">
+            <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
+              Book Now
+            </button>
+          </Link>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section id="services" className="w-full font-poppins">
       <section className="w-full text-white px-4 py-8 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
@@ -56,77 +142,29 @@ const EnrollWhatWeOffer: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-              {EnrollWeOffer.map((offer, idx) => {
-                const Icon = offer.icon as React.ElementType;
-                return (
-                  <div
-                    key={idx}
-                    ref={(el) => {
-                      cardsRef.current[idx] = el;
-                    }}
-                    onMouseEnter={() => handleMouseEnter(idx)}
-                    onMouseLeave={() => handleMouseLeave(idx)}
-                    className="p-4 rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-75"
-                    style={{
-                      background:
-                        "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
-                      boxShadow:
-                        "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
-                    }}
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="bg-white p-2 rounded-full">
-                        <Icon />
-                      </div>
-                      <div
-                        style={{
-                          background:
-                            "radial-gradient(circle at top center, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
-                          boxShadow:
-                            "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
-                        }}
-                        className="px-[16px] py-2 rounded-[16px] border-[1.17px] border-[#FFFFFF52] flex items-center gap-[22px]"
-                      >
-                        <span className="text-[#B2B2B2] text-xs md:text-sm font-normal">
-                          Duration: {offer.duration}
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="text-white text-base md:text-xl font-semibold mb-1">
-                        {offer.title}
-                      </h3>
-                      <p className="text-[#B2B2B2] text-sm md:text-base mb-4">
-                        {offer.description}
-                      </p>
-                      <div className="flex flex-wrap gap-3 mb-6">
-                        {offer.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="flex gap-2 items-center text-xs md:text-sm font-medium text-white"
-                          >
-                            <span className="text-xl">
-                              {toolIconMap[tool] || (
-                                <span className="w-7 h-7 flex items-center justify-center bg-white/10 rounded-full text-white font-bold">
-                                  {tool[0]}
-                                </span>
-                              )}
-                            </span>
-                            <span>{tool}</span>
-                          </span>
-                        ))}
-                      </div>
-                      <Link href="/book-a-free-demo">
-                        <button className="w-fit px-6 py-2 cursor-pointer rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition">
-                          Book Now
-                        </button>
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            {isMobile ? (
+              <Swiper
+                spaceBetween={20}
+                centeredSlides={true}
+                slidesPerView={1.1}
+                loop={true}
+                autoplay={{
+                  delay: 2500,
+                  disableOnInteraction: false,
+                }}
+                speed={1000}
+                className="pb-10"
+                modules={[Autoplay]}
+              >
+                {EnrollWeOffer.map((offer, idx) => (
+                  <SwiperSlide key={idx}>{renderCard(offer, idx)}</SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                {EnrollWeOffer.map((offer, idx) => renderCard(offer, idx))}
+              </div>
+            )}
 
             <div className="flex justify-center">
               <a href="/pdf/brochure.pdf" download className="mt-6 sm:mt-8">

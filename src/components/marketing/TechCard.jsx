@@ -115,8 +115,8 @@ const TechCard = () => {
                 <span
                   className={`text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-[5px] ${
                     project.status === "FINAL"
-                      ? "bg-[#D7FF81] text-[#151515]"
-                      : "bg-[#FFCF4B] text-[#151515]"
+                      ? "bg-limeGreen text-[#151515]"
+                      : "bg-darkYellow text-[#151515]"
                   }`}
                 >
                   <svg width="6" height="6" viewBox="0 0 6 6" fill="none">

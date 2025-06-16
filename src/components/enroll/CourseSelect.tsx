@@ -21,7 +21,7 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
   error,
 }) => {
   return (
-    <div className="mt-5">
+    <div className="mt-3 md:mt-5">
       <label className="block text-base xs:text-lg md:text-xl font-medium mb-2.5">
         Preferred Course<span className="text-darkRed">*</span>
       </label>

@@ -3,13 +3,13 @@ import NavbarPage from "@/components/common/Navbar";
 import EnrollWhatWeOffer from "@/components/enroll/EnrollWhatWeOffer";
 import Hero from "@/components/enroll/Hero";
 import StatsSection from "@/components/enroll/StatsSection";
-import TestimonialsSection from "@/components/enroll/TestimonialsSection";
 import WhyInnovaft from "@/components/enroll/WhyInnovaft";
 import GetStarted from "@/components/marketing/GetStarted";
 import FindUsSection from "@/components/marketing/FindUs";
 import FAQSection from "@/components/marketing/FAQSection";
 import SkillsSection from "@/components/enroll/SkillsSection";
 import { Metadata } from "next";
+import TestimonialsLists from "@/components/enroll/TestimonialsLists";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://innovaft.com"),
@@ -80,7 +80,7 @@ const LearnPage = () => {
       </div>
       <EnrollWhatWeOffer />
       <WhyInnovaft />
-      <TestimonialsSection />
+      <TestimonialsLists />
       <SkillsSection />
       <FAQSection />
       <FindUsSection />

@@ -726,3 +726,93 @@ export const carouselprojects = [
     delivery: "Four Days Delivered Time",
   },
 ];
+
+export const testimonialslists = [
+  {
+    name: "Nazia",
+    role: "Student",
+    quote:
+      "Innovaft transformed my career mindset. I entered with doubts, and now I feel confident handling complex tasks and explaining my work professionally.",
+    image: "/images/svg/profile-nazia.svg",
+  },
+  {
+    name: "Anshul",
+    role: "Student",
+    quote:
+      "The hands-on projects and constant guidance at Innovaft helped me become job-ready. I built real applications and improved my problem-solving skills. Truly grateful!",
+    image: "/images/svg/profile-anshul.svg",
+  },
+  // {
+  //   name: "Aakansha",
+  //   role: "Student",
+  //   quote:
+  //     "Innovaft gave me clarity, structure, and direction. I got to work on real client projects, which boosted my portfolio and confidence. A must for any aspiring designer!",
+  //   image: "/images/svg/testimonial-innovaft.svg",
+  // },
+  {
+    name: "Rakesh Olla",
+    role: "Student",
+    quote:
+      "From React basics to advanced deployment, Innovaft covered it all. The mentorship is incredible, and they truly care about your growth. 10/10!",
+    image: "/images/svg/profile-rakesh.svg",
+  },
+  // {
+  //   name: "Gourav Bishnoi",
+  //   role: "Student",
+  //   quote:
+  //     "From Innovaft, I received expert mentorship, real-world project experience, and strong technical training that helped me grow into a confident and capable developer.",
+  //   image: "/images/svg/testimonial-innovaft.svg",
+  // },
+  {
+    name: "Preeti Yadav",
+    role: "Student",
+    quote:
+      "Great mentorship and environment! The team made sure I understood every concept. I never felt lost, even with zero background in tech.",
+    image: "/images/svg/profile-preeti.svg",
+  },
+  {
+    name: "Sunil Choudhry",
+    role: "Student",
+    quote:
+      "I got more than I expected—supportive mentors, industry-standard tools, and a career roadmap that actually works. Thank you, Innovaft!",
+    image: "/images/svg/profile-sunil.svg",
+  },
+  {
+    name: "Tanu Choudhry",
+    role: "Student",
+    quote:
+      "Learning design at Innovaft was a game changer. The sessions were clear, engaging, and project-focused. I now freelance with confidence!",
+    image: "/images/svg/profile-tanu.svg",
+  },
+  {
+    name: "Rohit Choudhry",
+    role: "Student",
+    quote:
+      "Joining Innovaft was the turning point in my journey. The personalized feedback and real-world exposure helped me improve faster than I thought possible.",
+    image: "/images/svg/profile-rohit.svg",
+  },
+];
+
+export type Video = {
+  thumbnail: string;
+  videoUrl: string;
+};
+
+export const videoData: Video[] = [
+  {
+    thumbnail: "/images/testimonial-video-5.png",
+    videoUrl: "https://www.example.com/videos/video1.mp4",
+  },
+  {
+    thumbnail: "/images/testimonial-video-2.png",
+    videoUrl: "https://www.example.com/videos/video2.mp4",
+  },
+  {
+    thumbnail: "/images/testimonial-video-3.png",
+    videoUrl: "https://www.example.com/videos/video3.mp4",
+  },
+  {
+    thumbnail: "/images/testimonial-video-4.png",
+    videoUrl: "https://www.example.com/videos/video4.mp4",
+  },
+];
