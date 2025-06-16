@@ -8,12 +8,12 @@ import {
   SquareIcon5,
   SquareIcon6,
   SquareIcon7,
-} from '@/components/common/Icons'
-import Logo from '@/components/common/Logo'
-import PrimaryButton from '@/components/common/PrimaryButton'
+} from '@/components/Common/Icons'
+import Logo from '@/components/Common/Logo'
+import PrimaryButton from '@/components/Common/PrimaryButton'
 import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
-import SocialLinks from '../common/SocialLinks'
+import SocialLinks from '../Common/SocialLinks'
 import { Dialog, DialogTrigger } from '../ui/dialog'
 import GetEarlyAccessPopup from './GetEarlyAccessPopup'
 
@@ -21,9 +21,7 @@ const ComingSoon = () => {
   const logoRef = useRef<HTMLImageElement | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
-  // This will be called when the form submission is successful
   const handleFormSuccess = () => {
-    // Only close the dialog - don't prevent it from reopening
     setIsDialogOpen(false)
   }
 
@@ -81,60 +79,78 @@ const ComingSoon = () => {
 
   return (
     <section className="sm:h-dvh text-center w-full overflow-hidden relative">
-      {/* Animated background shapes */}
-      <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[120px] w-full opacity-100 translate-y-0 !!-z-10 pointer-events-none">
+      {/* Background shapes (unchanged) */}
+      <div className="shapes origin-top-left scale-0 absolute top-0 left-0 transform xl:max-w-[289px] lg:max-w-[255px] md:max-w-[200px] max-w-[90px] w-full opacity-100 translate-y-0 !!-z-10 pointer-events-none">
         <SquareIcon />
       </div>
       <div className="shapes origin-top scale-0 absolute top-0 xl:max-w-[284px] lg:max-w-[250px] md:max-w-[200px] sm:max-w-[150px] max-w-[124px] w-full lg:right-[41.5%] right-[3%] opacity-100 translate-y-0 !!-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon2 />
       </div>
-      <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden ">
+      <div className="shapes origin-top scale-0 absolute xl:max-w-[158px] max-w-[140px] w-full top-0 right-[15.5%] opacity-100 translate-y-0 !-z-10 pointer-events-none lg:block hidden">
         <SquareIcon3 />
       </div>
       <div className="shapes origin-bottom scale-0 absolute xl:max-w-[303px] lg:max-w-[250px] md:max-w-[200px] max-w-[190px] w-full sm:left-1/12 opacity-100 sm:translate-x-0 translate-x-1/2 translate-y-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon4 />
       </div>
-      <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
+      <div className="shapes origin-bottom-right scale-0 absolute lg:max-w-[121px] md:max-w-[110px] max-w-[74px] w-full opacity-100 translate-y-0 right-0 bottom-0 !-z-10 pointer-events-none">
         <SquareIcon5 />
       </div>
-      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 left-0 bottom-1/4 !-z-10 pointer-events-none 4xl:block hidden">
+      <div className="shapes origin-left scale-0 absolute lg:max-w-[100px] md:max-w-[110px] max-w-[74px] w-full opacity-100 translate-y-0 left-0 bottom-1/4 !-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon6 />
       </div>
-      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full  opacity-100 translate-y-0 right-0 bottom-1/2 !-z-10 pointer-events-none 4xl:block hidden">
+      <div className="shapes origin-right scale-0 absolute lg:max-w-[110px] max-w-[74px] w-full opacity-100 translate-y-0 right-0 bottom-1/2 !-z-10 pointer-events-none 4xl:block hidden">
         <SquareIcon7 />
       </div>
-      <div className="grid h-full w-full max-w-[1100px] mx-auto place-content-center px-4 relative z-50 sm:py-6 py-24">
+
+      {/* Main content */}
+      <div className="grid h-full w-full max-w-[1100px] mx-auto place-content-center px-4 relative z-50 sm:py-6 pt-8 pb-20">
         <div className="grid text-center w-full grow no-scrollbar overflow-auto place-items-center">
-          {/* Logo with animation */}
-          <div ref={logoRef} className="opacity-0 z-50 relative font-">
+          {/* Logo */}
+          <div ref={logoRef} className="opacity-0 z-50 relative">
             <Logo />
           </div>
-          {/* Heading with animation */}
-          <h1 className="text_wrapper opacity-0  sm:my-5 mb-2.5 mt-3 page-heading relative">
-            We are launching {''}
+
+          {/* Heading */}
+          <h1 className="text_wrapper opacity-0 sm:my-5 mb-2.5 mt-3 page-heading relative">
+            We are now {''}
             <div className="w-fit mx-auto relative">
-              soon in Hisar!
+              live in Hisar!
               <span className="absolute scale-x-0 center_line bottom-[-1px] sm:bottom-1 pointer-events-none bg-primary h-2 rounded-full w-full !-z-10 left-0 md:h-2.5 "></span>
             </div>
             <InnovaftIcon className="absolute md:top-7 top-0 pointer-events-none transition-all duration-700 transform" />
           </h1>
-          {/* Subheading with animation */}
+
+          {/* Subheading */}
           <h2 className="text_wrapper opacity-0 page-subheading max-w-[850px]">
-            Innovaft is a growing IT company launching soon in Hisar! We build
-            powerful tech solutions and help students learn Full Stack
-            Development and UI/UX Design. Want to start your tech journey? Click
-            below to register your interest!
+            Innovaft is now officially open in Hisar! Join our mission to
+            empower the next generation of tech talent. Whether you want to
+            master Full Stack Development or become a UI/UX Designer — we're
+            here to help you succeed. Enroll today and take your career forward!
           </h2>
-          <div className="text_wrapper opacity-0">
+
+          {/* Button */}
+          <div className="text_wrapper flex flex-col sm:flex-row opacity-0 space-y-2 sm:space-x-4 mt-5 w-full">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <PrimaryButton className="mt-5 w-fit" type="button">
-                  Get Early Access
+                <PrimaryButton className="w-full " type="button">
+                  Join Now
                 </PrimaryButton>
               </DialogTrigger>
               <GetEarlyAccessPopup onSuccess={handleFormSuccess} />
             </Dialog>
+
+            <PrimaryButton
+              as="a"
+              href="https://g.co/kgs/EkXscTG"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+            >
+              Visit Our Institute
+            </PrimaryButton>
           </div>
+
+          {/* Social Links */}
           <SocialLinks />
         </div>
       </div>

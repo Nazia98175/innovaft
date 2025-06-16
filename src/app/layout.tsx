@@ -1,12 +1,11 @@
 import './globals.css'
 import Script from 'next/script'
 import { Metadata } from 'next'
-import { Poppins } from "next/font/google";
-
+import { Poppins } from 'next/font/google'
 
 export const metadata: Metadata = {
   title:
-    'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+    'Innovaft - Where innovation meets learning! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
   description:
     'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
   keywords:
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      'Innovaft - We are launching soon in Hisar! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+      'Innovaft - Where innovation meets learning! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
     description:
       'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
     url: 'https://innovaft.com',
@@ -62,9 +61,9 @@ export const metadata: Metadata = {
 }
 
 const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
-});
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '900'],
+})
 
 export default function RootLayout({
   children,

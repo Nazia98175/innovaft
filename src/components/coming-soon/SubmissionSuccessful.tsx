@@ -1,5 +1,5 @@
 import React from 'react'
-import PrimaryButton from '../common/PrimaryButton'
+import PrimaryButton from '../Common/PrimaryButton'
 import Image from 'next/image'
 
 interface SubmissionSuccessfulProps {
@@ -22,22 +22,23 @@ const SubmissionSuccessful: React.FC<SubmissionSuccessfulProps> = ({
             unoptimized
           />
         </div>
-        <div className="mb-4 w-fit xl:text-[50px] lg:text-[40px] md:text-3xl text-2xl  font-alata leading-[120%] capitalize text-black">
+        <div className="mb-4 w-fit xl:text-[50px] lg:text-[40px] md:text-3xl text-2xl font-alata leading-[120%] capitalize text-black">
           Submission Successful!
         </div>
         <p className="lg:text-xl md:text-lg text-base text-black lg:mb-11 mb-7 font-alata">
-          🎉 Thank you for showing interest in Innovaft! We're excited to launch
-          soon in Hisar. Our team will contact you with updates and exclusive
-          launch details. <br />
+          🎉 Thank you for reaching out to Innovaft! We’re now officially
+          launched in Hisar and excited to help you start your tech journey.{' '}
           <br />
-          🎁 Be one of the first 1000 to follow us on social media and unlock
-          early-bird admission offers. <br />
           <br />
-          💡 Stay connected — your tech journey starts here!
+          🚀 Our team will contact you shortly to guide you through the
+          enrollment process and upcoming batches. <br />
+          <br />
+          💬 Stay connected with us on social media for updates, offers, and
+          student success stories!
         </p>
 
         <PrimaryButton onClick={onClose} className="w-full">
-          Follow Us & Stay Updated
+          Follow Us & Stay Connected
         </PrimaryButton>
       </div>
     </div>
