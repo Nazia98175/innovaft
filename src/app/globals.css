@@ -29,6 +29,7 @@
   --font-alata: "Alata", "sans-serif";
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
+  --breakpoint-xxs: 500px;
   --breakpoint-xs: 640px;
   --breakpoint-sm: 690px;
   --breakpoint-md: 768px;
@@ -52,11 +53,13 @@
     #ffffff 35.59%,
     rgba(255, 255, 255, 0) 100%
   );
+  --background-radial-grey: radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
 
   --shadow-c1: 0px 6.442px 15.333px 0px rgba(0, 0, 0, 0.2);
   --shadow-chat-box: 0px 5.57px 20.46px 0px #00000026;
   --shadow-light-grey: 0px 2px 20px 0px #0000001a;
   --shadow-enroll: 0px 5.33px 26.67px 0px #0000001a;
+  --shadow-choose-box: 0px 4px 20px rgba(255,255,255,0.15);
 }
 
 ::-webkit-scrollbar {

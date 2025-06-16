@@ -11,9 +11,6 @@ import ProjectCarousel from '@/components/marketing/ProjectCarousel'
 import Footer from '@/components/common/Footer'
 import TechSection from '@/components/marketing/TechSection'
 import ProjectsCarousel from '@/components/common/ProjectsCarousel'
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
-
 const HomePage = () => {
   const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
   const logoUrl = `${domain}/images/logo.png`
@@ -31,7 +28,6 @@ const HomePage = () => {
       <FindUs />
       <GetStarted />
       <Footer />
-      <ToastContainer />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

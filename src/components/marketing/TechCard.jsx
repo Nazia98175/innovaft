@@ -103,6 +103,8 @@ const TechCard = () => {
           >
             <div className="w-full aspect-video relative">
               <Image
+              width={500}
+              height={300}
                 src={project.image}
                 alt={project.title}
                 fill

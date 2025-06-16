@@ -44,14 +44,12 @@ const InterestedLearning = () => {
         </Link>
       </div>
 
-      {/* Right Column - Image */}
       <div className="w-full md:w-1/2">
         <div className="relative w-full h-80 md:h-96 lg:h-[450px]">
-          {/* Replace with your actual image path */}
           <Image
             src={desktop}
             alt="Website mockup on computer screen"
-            fill // replaces layout="fill"
+            fill 
             className="object-contain"
             priority
           />
