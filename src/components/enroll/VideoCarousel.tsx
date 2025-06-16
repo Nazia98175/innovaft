@@ -4,30 +4,7 @@ import Image from "next/image";
 import { useMediaQuery } from "react-responsive";
 import "swiper/css";
 import "swiper/css/navigation";
-
-type Video = {
-  thumbnail: string;
-  videoUrl: string;
-};
-
-const videoData: Video[] = [
-  {
-    thumbnail: "/images/testimonial-video-5.png",
-    videoUrl: "https://www.example.com/videos/video1.mp4",
-  },
-  {
-    thumbnail: "/images/testimonial-video-2.png",
-    videoUrl: "https://www.example.com/videos/video2.mp4",
-  },
-  {
-    thumbnail: "/images/testimonial-video-3.png",
-    videoUrl: "https://www.example.com/videos/video3.mp4",
-  },
-  {
-    thumbnail: "/images/testimonial-video-4.png",
-    videoUrl: "https://www.example.com/videos/video4.mp4",
-  },
-];
+import { Video, videoData } from "../common/Helper";
 
 type VideoCardProps = {
   video: Video;

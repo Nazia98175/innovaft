@@ -5,7 +5,7 @@ import { demoSocialLinks } from "../common/Helper";
 import { SmileIcon } from "../common/Icons";
 
 const RatingStats = () => (
-  <div className="flex max-sm:flex-wrap flex-row items-start justify-between gap-5">
+  <div className="flex max-sm:flex-wrap flex-row items-start justify-between gap-3 md:gap-5">
     <div className="flex items-start justify-between gap-6 max-w-[290px] xs:max-w-[255px] w-full">
       <div className="flex flex-col items-start w-fit">
         <span className="text-xl xs:text-2xl lg:text-custom-5xl font-medium !leading-[100%] tracking-normal text-mattBlack">
@@ -32,7 +32,7 @@ const RatingStats = () => (
       </div>
     </div>
 
-    <div className="flex flex-row items-center max-xs:w-full max-xs:justify-between max-xs:max-w-[320px] gap-[2px] md:gap-3">
+    <div className="flex flex-row items-center max-xs:w-full max-xs:justify-between max-xs:max-w-full gap-[2px] md:gap-3">
       {demoSocialLinks.map(({ href, label, icon }, idx) => (
         <Link
           key={idx}

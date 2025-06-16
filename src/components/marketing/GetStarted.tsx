@@ -3,6 +3,8 @@ import { useEffect, useRef } from "react";
 import VanillaTilt from "vanilla-tilt";
 import { ThoughtIcon, WhatsappBtnIcon } from "../common/Icons";
 import AnimatedChat from "./AnimatedChat";
+import Image from "next/image";
+import getstarted from "/public/images/svg/get-started-arrow.svg";
 
 const GetStarted = () => {
   const tiltRef = useRef<HTMLSpanElement>(null);
@@ -26,9 +28,9 @@ const GetStarted = () => {
   return (
     <section className="bg-get-started rounded-t-2xl px-4 lg:rounded-t-[40px] pt-10 lg:pt-[72px] pb-8 md:pb-14 lg:pb-16 relative max-md:py-12">
       <div className="max-w-[1140px] w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-6 mx-auto relative">
-        <img
+        <Image
           className="absolute right-[458px] max-w-[170px] top-32 w-full hidden lg:block"
-          src="/images/svg/get-started-arrow.svg"
+          src={getstarted}
           alt="get started"
         />
         <div className="max-w-[610px] w-full">

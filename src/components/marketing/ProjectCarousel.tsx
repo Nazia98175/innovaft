@@ -1,15 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Image from "next/image";
-import {
-  ExploreArrow,
-  FigmaIcon,
-  CSSIcon,
-  HTMLIcon,
-  PrevChevron,
-  NextChevron,
-} from "../common/Icons";
-
+import { ExploreArrow, PrevChevron, NextChevron } from "../common/Icons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";

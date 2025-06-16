@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import skilljs from "/public/images/svg/skill-js-logo.svg";
 import skillreact from "/public/images/svg/skill-react-logo.svg";
@@ -2681,3 +2682,5 @@ export const SupportIcon = () => (
     <path d="M24 34v2a4 4 0 0 0 4 4h4" stroke="white" strokeWidth="2" />
   </svg>
 );
+
+
