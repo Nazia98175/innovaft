@@ -138,6 +138,14 @@ body {
   background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
 
+
+.gradient-text {
+  background: linear-gradient(90deg, #3A5AFF, #233699);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
 @keyframes fillFromLeft {
   0% {
     width: 0%;

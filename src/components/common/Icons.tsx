@@ -1718,3 +1718,45 @@ export const RightArrowLineIcon = () => (
     />
   </svg>
 );
+
+
+export const ProfileIcon = () =>{
+  return(
+    <svg width="23" height="28" viewBox="0 0 23 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.6062 13.8218C15.108 13.8218 17.9468 10.983 17.9468 7.4812C17.9468 3.9794 15.108 1.14062 11.6062 1.14062C8.1044 1.14062 5.26562 3.9794 5.26562 7.4812C5.26562 10.983 8.1044 13.8218 11.6062 13.8218Z" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.46094 26.9652C1.46094 24.2746 2.52977 21.6942 4.43231 19.7917C6.33485 17.8891 8.91525 16.8203 11.6059 16.8203C14.2965 16.8203 16.8769 17.8891 18.7794 19.7917C20.6819 21.6942 21.7508 24.2746 21.7508 26.9652" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+  )
+}
+export const EmailIcon = () =>{
+  return(
+    <svg width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.0273 1.05273H3.02734C1.92277 1.05273 1.02734 1.94816 1.02734 3.05273V15.0527C1.02734 16.1573 1.92277 17.0527 3.02734 17.0527H22.0273C23.1319 17.0527 24.0273 16.1573 24.0273 15.0527V3.05273C24.0273 1.94816 23.1319 1.05273 22.0273 1.05273Z" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.4392 1.63477L12.5282 10.5528L1.61719 1.63477" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+  )
+}
+export const PhoneIcon = () =>{
+  return(
+   <svg width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.0273 1.05273H3.02734C1.92277 1.05273 1.02734 1.94816 1.02734 3.05273V15.0527C1.02734 16.1573 1.92277 17.0527 3.02734 17.0527H22.0273C23.1319 17.0527 24.0273 16.1573 24.0273 15.0527V3.05273C24.0273 1.94816 23.1319 1.05273 22.0273 1.05273Z" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.4392 1.63477L12.5282 10.5528L1.61719 1.63477" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+  )
+}
+export const CompanyIcon = () =>{
+  return(
+    <svg width="17" height="31" viewBox="0 0 17 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.438 30.0389V6.39463C15.4379 6.14125 15.3582 5.8943 15.2101 5.68872C15.0619 5.48314 14.8529 5.32933 14.6126 5.24903L2.54512 1.22652C2.36367 1.16571 2.17035 1.14899 1.98115 1.17774C1.79195 1.20648 1.61232 1.27987 1.45712 1.39183C1.30192 1.50379 1.17561 1.6511 1.08865 1.82157C1.00168 1.99204 0.95657 2.18076 0.957035 2.37213V30.0389" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6094 22.418V23.6247" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6094 16.3848V17.5915" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6094 10.3516V11.5583" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.78516 22.418V23.6247" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.78516 16.3848V17.5915" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.78516 10.3516V11.5583" stroke="#A0A3BD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+  )
+}
