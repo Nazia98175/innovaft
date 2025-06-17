@@ -1,54 +1,54 @@
-"use client";
-import { projects } from "../common/Helper";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
-import { ProjectsWhiteicon } from "./Icons";
+'use client'
+import { projects } from '../common/Helper'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import React, { useEffect, useRef, useState } from 'react'
+import { ProjectsWhiteicon } from './MainIcons'
 
-type SliderRef = HTMLDivElement | null;
-type SlidesRef = HTMLDivElement | null;
+type SliderRef = HTMLDivElement | null
+type SlidesRef = HTMLDivElement | null
 
 const ProjectsCarousel: React.FC = () => {
-  const sliderRef = useRef<SliderRef>(null);
-  const slidesRef = useRef<SlidesRef>(null);
+  const sliderRef = useRef<SliderRef>(null)
+  const slidesRef = useRef<SlidesRef>(null)
 
-  const [sliderWidth, setSliderWidth] = useState<number>(0);
-  const [slidesWidth, setSlidesWidth] = useState<number>(0);
+  const [sliderWidth, setSliderWidth] = useState<number>(0)
+  const [slidesWidth, setSlidesWidth] = useState<number>(0)
 
-  const slideMarginRight = 15;
-  const totalSlidesMarginRight = slideMarginRight * projects.length;
+  const slideMarginRight = 15
+  const totalSlidesMarginRight = slideMarginRight * projects.length
 
   useEffect(() => {
     const measureSliderWidth = () => {
       if (sliderRef.current) {
-        setSliderWidth(sliderRef.current.clientWidth);
+        setSliderWidth(sliderRef.current.clientWidth)
       }
-    };
+    }
 
     const measureSlidesWidth = () => {
       if (slidesRef.current) {
-        const slidesNode = slidesRef.current.childNodes;
-        const slidesArr = Array.from(slidesNode) as HTMLDivElement[];
+        const slidesNode = slidesRef.current.childNodes
+        const slidesArr = Array.from(slidesNode) as HTMLDivElement[]
         const slidesSumWidth = slidesArr.reduce(
           (acc, node) => acc + (node as HTMLDivElement).clientWidth,
-          0
-        );
-        setSlidesWidth(slidesSumWidth);
+          0,
+        )
+        setSlidesWidth(slidesSumWidth)
       }
-    };
+    }
 
-    measureSliderWidth();
-    measureSlidesWidth();
+    measureSliderWidth()
+    measureSlidesWidth()
 
-    window.addEventListener("resize", measureSliderWidth);
-    window.addEventListener("resize", measureSlidesWidth);
+    window.addEventListener('resize', measureSliderWidth)
+    window.addEventListener('resize', measureSlidesWidth)
 
     return () => {
-      window.removeEventListener("resize", measureSliderWidth);
-      window.removeEventListener("resize", measureSlidesWidth);
-    };
-  }, [projects.length]);
+      window.removeEventListener('resize', measureSliderWidth)
+      window.removeEventListener('resize', measureSlidesWidth)
+    }
+  }, [projects.length])
 
   return (
     <div
@@ -95,11 +95,11 @@ const ProjectsCarousel: React.FC = () => {
                         src={img}
                         alt="mini-image"
                         className={`rounded-full border-2 border-solid border-darkGrey ${
-                          idx === 0 && "translate-none"
+                          idx === 0 && 'translate-none'
                         }
-                           ${idx === 1 && "-translate-x-2"}
-                           ${idx === 2 && "-translate-x-4"}
-                           ${idx === 3 && "-translate-x-6"}
+                           ${idx === 1 && '-translate-x-2'}
+                           ${idx === 2 && '-translate-x-4'}
+                           ${idx === 3 && '-translate-x-6'}
                            `}
                       />
                     ))}
@@ -112,26 +112,26 @@ const ProjectsCarousel: React.FC = () => {
                 <span
                   className={`text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-[5px] 
                     ${
-                      project.status === "FINAL" &&
-                      "bg-limeGreen text-mattBlack"
+                      project.status === 'FINAL' &&
+                      'bg-limeGreen text-mattBlack'
                     }
                     ${
-                      project.status === "ON GOING" &&
-                      "bg-darkYellow text-mattBlack"
+                      project.status === 'ON GOING' &&
+                      'bg-darkYellow text-mattBlack'
                     }
                     ${
-                      project.status === "COMPLETED" &&
-                      "bg-lightGreen text-white"
+                      project.status === 'COMPLETED' &&
+                      'bg-lightGreen text-white'
                     }
-                    ${project.status === "DRAFT" && "bg-lightBlue text-white"}
+                    ${project.status === 'DRAFT' && 'bg-lightBlue text-white'}
                     `}
                 >
                   <svg width="6" height="6" viewBox="0 0 6 6" fill="none">
                     <circle
                       className={`${
-                        project.status === "COMPLETED" && "fill-white"
+                        project.status === 'COMPLETED' && 'fill-white'
                       }
-                      ${project.status === "DRAFT" && "fill-white"}
+                      ${project.status === 'DRAFT' && 'fill-white'}
                       `}
                       cx="3.0879"
                       cy="3.01783"
@@ -163,7 +163,7 @@ const ProjectsCarousel: React.FC = () => {
         ))}
       </motion.div>
     </div>
-  );
-};
+  )
+}
 
-export default ProjectsCarousel;
+export default ProjectsCarousel

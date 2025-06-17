@@ -1,12 +1,12 @@
-"use client";
-import { useEffect, useRef } from "react";
-import { HeadingIcon } from "../common/AppIcons";
-import { policyDataList } from "../common/Helper";
-import { ThoughtIcon } from "../common/Icons";
-import VanillaTilt from "vanilla-tilt";
+'use client'
+import { useEffect, useRef } from 'react'
+import { HeadingIcon } from '../common/AppIcons'
+import { policyDataList } from '../common/Helper'
+import { ThoughtIcon } from '../common/MainIcons'
+import VanillaTilt from 'vanilla-tilt'
 
 const PrivacyPolicy = () => {
-  const tiltRef = useRef<HTMLSpanElement>(null);
+  const tiltRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     if (tiltRef.current) {
@@ -14,16 +14,16 @@ const PrivacyPolicy = () => {
         max: 35,
         speed: 1000,
         glare: true,
-        "max-glare": 0.8,
+        'max-glare': 0.8,
         gyroscope: true,
-      });
+      })
     }
     return () => {
       if (tiltRef.current && (tiltRef.current as any).vanillaTilt) {
-        (tiltRef.current as any).vanillaTilt.destroy();
+        ;(tiltRef.current as any).vanillaTilt.destroy()
       }
-    };
-  }, []);
+    }
+  }, [])
   return (
     <div className="relative px-4 sm:px-6 lg:px-8 py-10 xs:py-14 sm:py-16  bg-[#F0F7FF]">
       <div className="max-w-[800px] mx-auto text-center">
@@ -57,11 +57,11 @@ const PrivacyPolicy = () => {
             {section.list && (
               <ul className="list-disc pl-5 space-y-1 mb-16">
                 {section.list.map((item, i) => {
-                  if (item.toLowerCase().includes("email:")) {
-                    const email = item.split("Email:")[1].trim();
+                  if (item.toLowerCase().includes('email:')) {
+                    const email = item.split('Email:')[1].trim()
                     return (
                       <li key={i}>
-                        Email:{" "}
+                        Email:{' '}
                         <a
                           href={`mailto:${email}`}
                           className="duration-300 ease-linear underline font-semibold text-primary"
@@ -69,14 +69,14 @@ const PrivacyPolicy = () => {
                           {email}
                         </a>
                       </li>
-                    );
+                    )
                   }
 
-                  if (item.toLowerCase().includes("website:")) {
-                    const site = item.split("Website:")[1].trim();
+                  if (item.toLowerCase().includes('website:')) {
+                    const site = item.split('Website:')[1].trim()
                     return (
                       <li key={i}>
-                        Website:{" "}
+                        Website:{' '}
                         <a
                           href={`https://${site}`}
                           target="_blank"
@@ -86,14 +86,14 @@ const PrivacyPolicy = () => {
                           {site}
                         </a>
                       </li>
-                    );
+                    )
                   }
 
                   return (
                     <li className="text-shadeGrey" key={i}>
                       {item}
                     </li>
-                  );
+                  )
                 })}
               </ul>
             )}
@@ -121,7 +121,7 @@ const PrivacyPolicy = () => {
         <ThoughtIcon />
       </span>
     </div>
-  );
-};
+  )
+}
 
-export default PrivacyPolicy;
+export default PrivacyPolicy

@@ -1,19 +1,19 @@
-"use client";
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { ExploreArrow, PrevChevron, NextChevron } from "../common/Icons";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
-import Link from "next/link";
-import { carouselprojects } from "../common/Helper";
+'use client'
+import { useRef, useState } from 'react'
+import Image from 'next/image'
+import { ExploreArrow, PrevChevron, NextChevron } from '../common/MainIcons'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation } from 'swiper/modules'
+import 'swiper/css'
+import Link from 'next/link'
+import { carouselprojects } from '../common/Helper'
 
 const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
   <div
     className="w-[32px] md:w-[48px] h-[32px] md:h-[48px] rounded-full flex items-center justify-center shadow-[0_6px_12px_rgba(0,0,0,0.06)] relative"
     style={{
       background:
-        "linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)",
+        'linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)',
     }}
   >
     <div className="absolute inset-0 rounded-full border-[6px] border-white z-0" />
@@ -21,11 +21,11 @@ const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
       <Icon />
     </div>
   </div>
-);
+)
 
 const ProjectCarousel = () => {
-  const swiperRef = useRef<any>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const swiperRef = useRef<any>(null)
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   return (
     <div id="portfolio" className="relative overflow-visible">
@@ -57,7 +57,7 @@ const ProjectCarousel = () => {
               className=" gap-2 max-xs:w-fit xs:max-w-[212px] w-full text-white px-6 py-3 max-xs:text-sm font-bold button"
               style={{
                 boxShadow:
-                  "0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A",
+                  '0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A',
               }}
             >
               Explore More <ExploreArrow />
@@ -74,8 +74,8 @@ const ProjectCarousel = () => {
             className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex === 0
-                  ? "bg-white border-primary text-primary"
-                  : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+                  ? 'bg-white border-primary text-primary'
+                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
               }
             `}
           >
@@ -89,8 +89,8 @@ const ProjectCarousel = () => {
             className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
               ${
                 currentIndex >= carouselprojects.length - 2
-                  ? "bg-white border-primary text-primary"
-                  : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+                  ? 'bg-white border-primary text-primary'
+                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
               }
             `}
           >
@@ -100,7 +100,7 @@ const ProjectCarousel = () => {
           {/* Swiper Carousel */}
           <Swiper
             onSwiper={(swiper) => {
-              swiperRef.current = swiper;
+              swiperRef.current = swiper
             }}
             onSlideChange={(swiper) => setCurrentIndex(swiper.activeIndex)}
             modules={[Navigation]}
@@ -150,7 +150,7 @@ const ProjectCarousel = () => {
         </div>
       </section>
     </div>
-  );
-};
+  )
+}
 
-export default ProjectCarousel;
+export default ProjectCarousel

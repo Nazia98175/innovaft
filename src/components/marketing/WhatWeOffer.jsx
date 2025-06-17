@@ -6,7 +6,7 @@ import { toast, Toaster } from "react-hot-toast";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import { HandIcon, PlusWhiteIcon, SaveIcon } from "@/components/common/Icons";
+import { HandIcon, PlusWhiteIcon, SaveIcon } from "../common/MainIcons";
 import CommonButton from "../common/CommonButton";
 import { WeOffer } from "../common/Helper";
 

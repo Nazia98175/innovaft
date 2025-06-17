@@ -4,7 +4,7 @@ import {
   LinkedinIcon,
   WhatsappIcon,
 } from "../common/AppIcons";
-import { FBIcon, UtubeIcon, XIcon } from "../common/Icons";
+import { FBIcon, UtubeIcon, XIcon } from "../common/MainIcons";
 
 export default function FindUs() {
   return (

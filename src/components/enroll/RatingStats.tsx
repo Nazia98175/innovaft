@@ -1,8 +1,8 @@
-"use client";
-import Link from "next/link";
-import { StarIcon } from "../common/AppIcons";
-import { demoSocialLinks } from "../common/Helper";
-import { SmileIcon } from "../common/Icons";
+'use client'
+import Link from 'next/link'
+import { StarIcon } from '../common/AppIcons'
+import { demoSocialLinks } from '../common/Helper'
+import { SmileIcon } from '../common/MainIcons'
 
 const RatingStats = () => (
   <div className="flex max-sm:flex-wrap flex-row items-start justify-between gap-3 md:gap-5">
@@ -47,6 +47,6 @@ const RatingStats = () => (
       ))}
     </div>
   </div>
-);
+)
 
-export default RatingStats;
+export default RatingStats

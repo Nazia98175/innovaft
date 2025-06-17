@@ -38,7 +38,7 @@ const Navbar = () => {
                 to={obj.link}
                 smooth={true}
                 duration={500}
-                offset={-80} 
+                offset={-80}
                 className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
                 activeClass="text-primary"
                 spy={true}
@@ -57,9 +57,9 @@ const Navbar = () => {
           )}
         </div>
 
-        <Link href="/book-a-free-demo">
+        <Link href="/request-a-call">
           <CommonButton
-            text="Join Now"
+            text="Request a Call"
             className="lg:flex hidden text-center"
           />
         </Link>

@@ -1,12 +1,12 @@
-"use client";
-import React from "react";
-import { MinusIcon, PlusIcon } from "../common/Icons";
+'use client'
+import React from 'react'
+import { MinusIcon, PlusIcon } from '../common/MainIcons'
 
 interface FAQItemProps {
-  question: string;
-  answer: string;
-  isOpen: boolean;
-  onClick: () => void;
+  question: string
+  answer: string
+  isOpen: boolean
+  onClick: () => void
 }
 
 const FAQItem: React.FC<FAQItemProps> = ({
@@ -27,7 +27,7 @@ const FAQItem: React.FC<FAQItemProps> = ({
           </span>
           <h3
             className={`font-semibold text-base md:text-lg ${
-              isOpen ? "text-gray-900" : "text-gray-800"
+              isOpen ? 'text-gray-900' : 'text-gray-800'
             }`}
           >
             {question}
@@ -36,13 +36,13 @@ const FAQItem: React.FC<FAQItemProps> = ({
       </button>
       <div
         className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-60 mt-3" : "max-h-0"
+          isOpen ? 'max-h-60 mt-3' : 'max-h-0'
         }`}
       >
         <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">{answer}</p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default FAQItem;
+export default FAQItem
