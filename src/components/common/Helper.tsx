@@ -260,7 +260,6 @@ export const demoSocialLinks = [
 export const trustedSolutionsDataList = [
   {
     icons: <FullStackIcon />,
-    // icons: <SpecializedIcon />,
     title: "Full Stack Development",
     desc: "We deliver complete end-to-end solutions, seamlessly managing both frontend and backend — ensuring high performance, scalability, and a consistent user experience",
   },
