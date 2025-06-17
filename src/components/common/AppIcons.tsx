@@ -1,7 +1,7 @@
-"use client";
-import Image from "next/image";
-import skilljs from "/public/images/svg/skill-js-logo.svg";
-import skillreact from "/public/images/svg/skill-react-logo.svg";
+'use client'
+import Image from 'next/image'
+import skilljs from '/public/images/svg/skill-js-logo.svg'
+import skillreact from '/public/images/svg/skill-react-logo.svg'
 
 export const HeadingIcon = () => (
   <svg
@@ -66,9 +66,9 @@ export const HeadingIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 
-export const PhoneIcon = ({ className = "" }) => (
+export const PhoneIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="24"
@@ -101,9 +101,9 @@ export const PhoneIcon = ({ className = "" }) => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 
-export const EmailIcon = ({ className = "" }) => (
+export const EmailIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="24"
@@ -140,9 +140,9 @@ export const EmailIcon = ({ className = "" }) => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 
-export const LocationIcon = ({ className = "" }) => (
+export const LocationIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="24"
@@ -177,7 +177,7 @@ export const LocationIcon = ({ className = "" }) => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 
 export const BackArrow = () => (
   <svg
@@ -193,7 +193,7 @@ export const BackArrow = () => (
       fill="black"
     />
   </svg>
-);
+)
 
 export const StarIcon = () => (
   <svg
@@ -208,7 +208,7 @@ export const StarIcon = () => (
       fill="#FDB022"
     />
   </svg>
-);
+)
 
 export const InstaIcon = () => (
   <svg
@@ -244,7 +244,7 @@ export const InstaIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 export const YoutubeIcon = () => (
   <svg
     width="40"
@@ -279,7 +279,7 @@ export const YoutubeIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 export const LinkedinIcon = () => (
   <svg
     width="40"
@@ -314,7 +314,7 @@ export const LinkedinIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 export const WhatsappIcon = () => (
   <svg
     width="40"
@@ -349,7 +349,7 @@ export const WhatsappIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 export const FacebookIcon = () => (
   <svg
     width="40"
@@ -384,7 +384,7 @@ export const FacebookIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-);
+)
 export const TwitterIcon = () => (
   <svg
     width="40"
@@ -404,7 +404,7 @@ export const TwitterIcon = () => (
     <g clipPath="url(#clip0_8054_8889)">
       <mask
         id="mask0_8054_8889"
-        style={{ maskType: "luminance" }}
+        style={{ maskType: 'luminance' }}
         maskUnits="userSpaceOnUse"
         x="12"
         y="11"
@@ -442,9 +442,9 @@ export const TwitterIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
-export const NameIcon = ({ className = "" }) => (
+export const NameIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="54"
@@ -459,9 +459,9 @@ export const NameIcon = ({ className = "" }) => (
       fill="#DF9F32"
     />
   </svg>
-);
+)
 
-export const EnvelopIcon = ({ className = "" }) => (
+export const EnvelopIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="54"
@@ -480,9 +480,9 @@ export const EnvelopIcon = ({ className = "" }) => (
       fill="#E22E2F"
     />
   </svg>
-);
+)
 
-export const ContactIcon = ({ className = "" }) => (
+export const ContactIcon = ({ className = '' }) => (
   <svg
     className={`${className}`}
     width="54"
@@ -505,7 +505,7 @@ export const ContactIcon = ({ className = "" }) => (
       fill="#00C9D5"
     />
   </svg>
-);
+)
 
 export const AddressIcon = () => (
   <svg
@@ -525,7 +525,7 @@ export const AddressIcon = () => (
       fill="#DF9F32"
     />
   </svg>
-);
+)
 export const CourseIcon = () => (
   <svg
     width="32"
@@ -560,7 +560,7 @@ export const CourseIcon = () => (
       fill="#3A5AFF"
     />
   </svg>
-);
+)
 
 export const HtmlIcon = () => (
   <svg
@@ -595,7 +595,7 @@ export const HtmlIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const CssIcon = () => (
   <svg
@@ -642,7 +642,7 @@ export const CssIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 export const NextIcon = () => (
   <svg
     width="20"
@@ -656,7 +656,7 @@ export const NextIcon = () => (
       fill="#FAFAFA"
     />
   </svg>
-);
+)
 export const TsIcon = () => (
   <svg
     width="20"
@@ -678,7 +678,7 @@ export const TsIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const QuoteIcon = () => (
   <svg
@@ -706,7 +706,7 @@ export const QuoteIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const SkillHtml = () => (
   <svg
@@ -745,7 +745,7 @@ export const SkillHtml = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const SkillTailwind = () => (
   <svg
@@ -762,7 +762,7 @@ export const SkillTailwind = () => (
       fill="#06B6D4"
     />
   </svg>
-);
+)
 
 export const SkillPhotoshop = () => (
   <svg
@@ -797,7 +797,7 @@ export const SkillPhotoshop = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const SkillWordpress = () => (
   <svg
@@ -812,7 +812,7 @@ export const SkillWordpress = () => (
       fill="white"
     />
   </svg>
-);
+)
 
 export const SkillNextjs = () => (
   <svg
@@ -827,7 +827,7 @@ export const SkillNextjs = () => (
       fill="white"
     />
   </svg>
-);
+)
 
 export const SkillCss = () => (
   <svg
@@ -874,14 +874,14 @@ export const SkillCss = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const SkillJs = () => (
   <Image src={skilljs} alt="" className="w-[24px] h-[24px]" />
-);
+)
 export const SkillReact = () => (
   <Image src={skillreact} alt="" className="w-[34px] h-[34px] " />
-);
+)
 
 export const SkillTypeScript = () => (
   <svg
@@ -912,7 +912,7 @@ export const SkillTypeScript = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const HeroFigma = () => (
   <svg
@@ -987,7 +987,7 @@ export const HeroFigma = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const HeroCss = () => (
   <svg
@@ -1016,7 +1016,7 @@ export const HeroCss = () => (
       rx="21.0378"
       transform="rotate(-8.56507 0.683896 13.2167)"
       stroke="url(#paint0_linear_8020_11312)"
-      stroke-width="1.20216"
+      strokeWidth="1.20216"
     />
     <g clipPath="url(#clip0_8020_11312)">
       <g clipPath="url(#clip1_8020_11312)">
@@ -1064,7 +1064,7 @@ export const HeroCss = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const CompanyInfoIcon = () => (
   <svg
@@ -1075,7 +1075,7 @@ export const CompanyInfoIcon = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <g clipPath="url(#clip0_7880_10792)">
-      <g style={{ mixBlendMode: "multiply" }}>
+      <g style={{ mixBlendMode: 'multiply' }}>
         <path
           opacity="0.04"
           d="M76.2446 146.443C119.484 146.443 154.536 126.206 154.536 101.243C154.536 76.279 119.484 56.042 76.2446 56.042C33.0054 56.042 -2.04688 76.279 -2.04688 101.243C-2.04688 126.206 33.0054 146.443 76.2446 146.443Z"
@@ -1342,7 +1342,7 @@ export const CompanyInfoIcon = () => (
           fill="#3A5AFF"
         />
       </g>
-      <g style={{ mixBlendMode: "multiply" }}>
+      <g style={{ mixBlendMode: 'multiply' }}>
         <path
           d="M117.445 97.1493L83.5158 77.5722L81.3305 74.7811H81.3701L122.177 52.6167L79.2754 72.4826L77.3675 71.5767V73.2752L76.5919 71.1804L47.7188 57.4006L73.4611 75.3755L70.2794 78.6308L77.3675 76.7003L82.944 78.1496L116.686 97.6248C116.834 97.692 117.001 97.7021 117.156 97.6531C117.23 97.6348 117.301 97.6042 117.365 97.5626C117.592 97.4324 117.614 97.2512 117.445 97.1493Z"
           fill="#CEC3BC"
@@ -1394,7 +1394,7 @@ export const CompanyInfoIcon = () => (
         d="M75.6754 71.107C74.9847 70.6938 75.0073 70.0314 75.7263 69.6351C76.1199 69.4343 76.5555 69.3296 76.9973 69.3296C77.4392 69.3296 77.8747 69.4343 78.2683 69.6351C78.959 70.0484 78.9364 70.7107 78.2174 71.107C77.8238 71.3078 77.3882 71.4125 76.9464 71.4125C76.5045 71.4125 76.069 71.3078 75.6754 71.107Z"
         fill="url(#paint4_linear_7880_10792)"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.7">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.7">
         <path
           d="M85.3004 89.9425L82.3565 87.7402L66.448 93.0563L56.75 98.6554L65.2874 103.581H71.3621L71.2715 101.543L82.6452 94.9812H85.6005V91.239L85.3004 89.9425Z"
           fill="#ADACAC"
@@ -1476,7 +1476,7 @@ export const CompanyInfoIcon = () => (
         d="M118.798 65.8365L115.526 63.9456C115.494 63.9316 115.459 63.9243 115.424 63.9243C115.389 63.9243 115.354 63.9316 115.322 63.9456L110.691 66.6404C110.634 66.6687 110.634 66.7253 110.691 66.7593L113.963 68.6445C113.996 68.6614 114.031 68.6702 114.068 68.6702C114.104 68.6702 114.14 68.6614 114.173 68.6445L118.798 65.9554C118.855 65.9158 118.855 65.8705 118.798 65.8365Z"
         fill="#EDE9E6"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.3">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.3">
         <path
           d="M117.046 66.6915L115.523 67.5747C115.503 67.5831 115.482 67.5875 115.461 67.5875C115.439 67.5875 115.418 67.5831 115.398 67.5747L114.385 67.0086C114.351 67.0086 114.351 66.9576 114.385 66.935L115.913 66.0518C115.933 66.0434 115.954 66.0391 115.976 66.0391C115.997 66.0391 116.018 66.0434 116.038 66.0518L117.046 66.618C117.085 66.6406 117.085 66.6746 117.046 66.6915Z"
           fill="#D0CCC8"
@@ -1678,7 +1678,7 @@ export const CompanyInfoIcon = () => (
         d="M67.4844 87.5819L69.9584 86.1553L73.4345 88.1594L70.9605 89.5861L67.4844 87.5819Z"
         fill="#FCFCFC"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.3">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.3">
         <path
           d="M72.388 90.8256H72.4333C72.5604 90.7998 72.6913 90.7998 72.8183 90.8256C73.2259 90.8935 73.4694 91.1313 73.3845 91.3917C73.2972 91.5074 73.1814 91.5984 73.0485 91.656C72.9155 91.7135 72.7699 91.7356 72.6258 91.7201H71.9578L71.4766 91.1539C71.5823 91.0191 71.7238 90.9167 71.8851 90.8586C72.0463 90.8006 72.2206 90.7891 72.388 90.8256Z"
           fill="#5B4141"
@@ -1736,7 +1736,7 @@ export const CompanyInfoIcon = () => (
         d="M80.423 87.9952L77.1507 86.1043C77.1194 86.0874 77.0844 86.0786 77.0488 86.0786C77.0133 86.0786 76.9782 86.0874 76.9469 86.1043L72.3159 88.7934C72.2593 88.8274 72.2593 88.884 72.3159 88.9123L75.5882 90.8032C75.6205 90.8201 75.6565 90.8289 75.6929 90.8289C75.7294 90.8289 75.7653 90.8201 75.7977 90.8032L80.423 88.1141C80.4796 88.0801 80.4796 88.0292 80.423 87.9952Z"
         fill="#EDE9E6"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.3">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.3">
         <path
           d="M78.6608 88.8497L77.1322 89.7329C77.1125 89.7413 77.0913 89.7457 77.0699 89.7457C77.0485 89.7457 77.0273 89.7413 77.0076 89.7329L75.9942 89.1668C75.9603 89.1668 75.9603 89.1102 75.9942 89.0932L77.5228 88.21C77.5425 88.2016 77.5637 88.1973 77.5851 88.1973C77.6065 88.1973 77.6277 88.2016 77.6474 88.21L78.6608 88.7762C78.6947 88.7988 78.6947 88.8328 78.6608 88.8497Z"
           fill="#D0CCC8"
@@ -1959,7 +1959,7 @@ export const CompanyInfoIcon = () => (
         fill="#281E28"
       />
       <path
-        style={{ mixBlendMode: "multiply" }}
+        style={{ mixBlendMode: 'multiply' }}
         opacity="0.2"
         d="M31.5566 63.1989C31.1333 62.6747 30.7545 62.1161 30.4243 61.5288C30.2997 61.3193 30.1695 61.1099 30.0393 60.9004C29.9072 61.4568 29.6709 61.9831 29.3429 62.4516C29.0085 62.953 28.7686 63.5113 28.6353 64.0991C28.6234 64.1463 28.6218 64.1955 28.6306 64.2433C28.6394 64.2912 28.6584 64.3366 28.6862 64.3765C29.0202 64.8068 30.1469 65.0898 31.2678 64.9936C31.8383 64.9411 32.3897 64.7611 32.8813 64.4671C32.4123 64.074 31.9697 63.6504 31.5566 63.1989Z"
         fill="url(#paint13_linear_7880_10792)"
@@ -2036,7 +2036,7 @@ export const CompanyInfoIcon = () => (
         d="M40.5871 64.9931L37.3148 63.0852C37.2827 63.0712 37.248 63.064 37.2129 63.064C37.1778 63.064 37.1431 63.0712 37.111 63.0852L32.48 65.7801C32.4233 65.8084 32.4233 65.865 32.48 65.899L35.7523 67.7842C35.7846 67.8011 35.8205 67.8099 35.857 67.8099C35.8935 67.8099 35.9294 67.8011 35.9617 67.7842L40.5927 65.095C40.6494 65.078 40.6437 65.0271 40.5871 64.9931Z"
         fill="#EDE9E6"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.3">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.3">
         <path
           d="M36.9661 64.7834L35.4375 65.6609C35.4186 65.6718 35.3971 65.6776 35.3753 65.6776C35.3534 65.6776 35.3319 65.6718 35.313 65.6609L34.2996 65.0948C34.2906 65.0948 34.2819 65.0912 34.2756 65.0848C34.2692 65.0784 34.2656 65.0698 34.2656 65.0608C34.2656 65.0518 34.2692 65.0431 34.2756 65.0368C34.2819 65.0304 34.2906 65.0268 34.2996 65.0268L35.8282 64.1436C35.8471 64.1327 35.8686 64.127 35.8904 64.127C35.9123 64.127 35.9338 64.1327 35.9527 64.1436L36.9661 64.7098C37.0001 64.7211 37.0001 64.7494 36.9661 64.7834Z"
           fill="#D0CCC8"
@@ -2183,7 +2183,7 @@ export const CompanyInfoIcon = () => (
         fill="#90BCF2"
       />
       <path
-        style={{ mixBlendMode: "multiply" }}
+        style={{ mixBlendMode: 'multiply' }}
         opacity="0.3"
         d="M67.242 39.415C67.4855 39.6358 67.7459 39.8566 68.0176 40.0661C68.5278 40.4669 69.065 40.832 69.6255 41.1587C70.2725 41.4425 70.8827 41.8037 71.4428 42.2344C70.2256 43.1969 66.9816 43.4912 67.0722 42.1268C67.2047 41.6772 67.2845 41.2136 67.3099 40.7455C67.2986 40.3775 67.2703 39.9132 67.242 39.415Z"
         fill="url(#paint16_linear_7880_10792)"
@@ -2264,7 +2264,7 @@ export const CompanyInfoIcon = () => (
         d="M78.9599 42.8338L75.682 40.9485C75.6507 40.9317 75.6156 40.9229 75.5801 40.9229C75.5445 40.9229 75.5095 40.9317 75.4782 40.9485L70.8471 43.6377C70.7905 43.6716 70.7905 43.7226 70.8471 43.7566L74.1194 45.6475C74.1526 45.6613 74.1882 45.6685 74.2242 45.6685C74.2601 45.6685 74.2957 45.6613 74.3289 45.6475L78.9543 42.9527C79.0165 42.9243 79.0165 42.8677 78.9599 42.8338Z"
         fill="#EDE9E6"
       />
-      <g style={{ mixBlendMode: "multiply" }} opacity="0.3">
+      <g style={{ mixBlendMode: 'multiply' }} opacity="0.3">
         <path
           d="M75.3411 42.6131L73.8125 43.4963C73.7929 43.5047 73.7717 43.5091 73.7503 43.5091C73.7289 43.5091 73.7077 43.5047 73.688 43.4963L72.6746 42.9302C72.6656 42.9302 72.6569 42.9266 72.6506 42.9202C72.6442 42.9138 72.6406 42.9052 72.6406 42.8962C72.6406 42.8872 72.6442 42.8785 72.6506 42.8722C72.6569 42.8658 72.6656 42.8622 72.6746 42.8622L74.2032 41.9791C74.2229 41.9706 74.244 41.9663 74.2655 41.9663C74.2869 41.9663 74.308 41.9706 74.3277 41.9791L75.3411 42.5452C75.3751 42.5622 75.3751 42.5905 75.3411 42.6131Z"
           fill="#D0CCC8"
@@ -2537,7 +2537,7 @@ export const CompanyInfoIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const CalendarIcon = () => (
   <svg
@@ -2563,7 +2563,7 @@ export const CalendarIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const ClockIcon = () => (
   <svg
@@ -2585,7 +2585,7 @@ export const ClockIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export const FullStackIcon = () => (
   <svg
@@ -2600,7 +2600,7 @@ export const FullStackIcon = () => (
     <rect x="6" y="30" width="36" height="8" rx="2" fill="white" />
     <path d="M6 42h36v-2H6v2Z" fill="white" />
   </svg>
-);
+)
 
 export const ExpertiseIcon = () => (
   <svg
@@ -2612,7 +2612,7 @@ export const ExpertiseIcon = () => (
   >
     <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.94-2.06a7.97 7.97 0 0 0 0-1.88l2.06-1.6-2-3.46-2.44 1a7.99 7.99 0 0 0-1.6-.93L15 2h-6l-.36 3.07a7.99 7.99 0 0 0-1.6.93l-2.44-1-2 3.46 2.06 1.6a7.97 7.97 0 0 0 0 1.88l-2.06 1.6 2 3.46 2.44-1c.5.36 1.04.67 1.6.93L9 22h6l.36-3.07a7.99 7.99 0 0 0 1.6-.93l2.44 1 2-3.46-2.06-1.6Z" />
   </svg>
-);
+)
 
 export const ManagerIcon = () => (
   <svg
@@ -2632,7 +2632,7 @@ export const ManagerIcon = () => (
       fill="white"
     />
   </svg>
-);
+)
 
 export const ExecutionIcon = () => (
   <svg
@@ -2649,7 +2649,7 @@ export const ExecutionIcon = () => (
     <circle cx="34" cy="14" r="2" fill="#121212" />
     <path d="M14 34l-6 2 2-6 4 4Z" fill="white" />
   </svg>
-);
+)
 
 export const CommunicationIcon = () => (
   <svg
@@ -2664,7 +2664,7 @@ export const CommunicationIcon = () => (
     <rect x="20" y="28" width="22" height="10" rx="2" fill="white" />
     <path d="M30 38l-2 4 5-2 5 2-2-4h-6Z" fill="white" />
   </svg>
-);
+)
 
 export const SupportIcon = () => (
   <svg
@@ -2681,6 +2681,4 @@ export const SupportIcon = () => (
     />
     <path d="M24 34v2a4 4 0 0 0 4 4h4" stroke="white" strokeWidth="2" />
   </svg>
-);
-
-
+)
