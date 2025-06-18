@@ -1,12 +1,24 @@
 'use client'
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { CompanyIcon, DevelopIcon, EmailIcon, PhoneIcon, ProfileIcon, SettingIcon, UploadIcon, WebIcon } from "./Icons";
+import Confetti from 'react-confetti';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function ProjectQuoteForm() {
-    const [step, setStep] = useState(1);
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const urlStep = parseInt(searchParams.get('step') || '1');
+    const [step, setStep] = useState(urlStep);
+    const [showConfetti, setShowConfetti] = useState(false);
+    
+    const [windowSize, setWindowSize] = useState({
+        width: typeof window !== 'undefined' ? window.innerWidth : 0,
+        height: typeof window !== 'undefined' ? window.innerHeight : 0,
+    });
+
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -18,9 +30,28 @@ export default function ProjectQuoteForm() {
     });
     const [errors, setErrors] = useState({});
 
+    useEffect(() => {
+        // Update URL when step changes
+        const newUrl = new URL(window.location.href);
+        console.log(newUrl,"New url")
+        newUrl.searchParams.set('step', step.toString());
+        router.replace(newUrl.toString(), { scroll: false });
+    }, [step, router]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setWindowSize({
+                width: window.innerWidth,
+                height: window.innerHeight,
+            });
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     const handleNext = () => {
         if (step === 1) {
-            // Validate contact details
             const newErrors = {};
             if (!formData.name) newErrors.name = 'Name is required';
             if (!formData.email) newErrors.email = 'Email is required';
@@ -48,7 +79,6 @@ export default function ProjectQuoteForm() {
             ...formData,
             [name]: value
         });
-        // Clear error when typing
         if (errors[name]) {
             setErrors({
                 ...errors,
@@ -68,7 +98,7 @@ export default function ProjectQuoteForm() {
         const updatedReferral = formData.referral.includes(source)
             ? formData.referral.filter(item => item !== source)
             : [...formData.referral, source];
-        
+
         setFormData({
             ...formData,
             referral: updatedReferral
@@ -76,26 +106,34 @@ export default function ProjectQuoteForm() {
     };
 
     const handleSubmit = () => {
-        if (!formData.service) {
-            toast.error('Please select a service');
-            return;
-        }
-        if (!formData.description) {
-            toast.error('Please describe your project');
-            return;
-        }
+        setShowConfetti(true);
+        setTimeout(() => {
+            setShowConfetti(true);
+            setStep(4);
+        }, 1000);
+        setShowConfetti(false);
+    };
 
-        console.log('Form submitted:', formData);
-        toast.success('Quote request submitted successfully!');
-        // Reset form or redirect here
+    const handleGoToHome = () => {
+        router.push('/');
+        // setStep(1)
     };
 
     return (
-        <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12">
+        <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12 relative">
+            {showConfetti && (
+                <Confetti
+                    width={windowSize.width}
+                    height={windowSize.height}
+                    recycle={false}
+                    numberOfPieces={500}
+                    colors={['#4A3AFF', '#FF00CC', '#00CCFF', '#FFFFFF']}
+                />
+            )}
+
             <div className="max-w-xl w-full lg:max-w-2xl">
                 <ToastContainer position="top-right" autoClose={3000} />
-                
-                {/* Heading */}
+
                 <h2 className="text-2xl md:text-[34px] font-bold text-center text-black mb-2">
                     Get a project quote
                 </h2>
@@ -105,12 +143,10 @@ export default function ProjectQuoteForm() {
                     Feel free to add as much detail as needed.
                 </p>
 
-                {/* Form Card */}
                 <div
                     style={{ boxShadow: "0px 5px 16px 0px rgba(8, 15, 52, 0.06)" }}
                     className="bg-white rounded-2xl p-6 md:p-10 mt-10"
                 >
-                    {/* Step Indicator */}
                     <div className="flex items-center mb-6 overflow-x-auto justify-center">
                         {[1, 2, 3, 4].map((s, i) => (
                             <React.Fragment key={s}>
@@ -131,7 +167,6 @@ export default function ProjectQuoteForm() {
 
                     <div className="w-full h-[1px] bg-[#D9DBE9]"></div>
 
-                    {/* Step Contents */}
                     {step === 1 && (
                         <div className="mt-12 md:mt-[64px]">
                             <h3 className="text-[22px] md:text-[24px] font-semibold text-[#170F49]">
@@ -143,7 +178,6 @@ export default function ProjectQuoteForm() {
 
                             <div className="space-y-4 mt-8 md:mt-10 mb-20">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    {/* Name */}
                                     <div>
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Name <span className="text-red-500">*</span>
@@ -162,12 +196,11 @@ export default function ProjectQuoteForm() {
                                         {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                                     </div>
 
-                                    {/* Email */}
                                     <div>
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Email <span className="text-red-500">*</span>
                                         </label>
-                                        <div className={`flex mt-4 items-center border rounded-full ${errors.email ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
+                                        <div className={`flex mt-4 gap-3 items-center border rounded-full ${errors.email ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
                                             <input
                                                 name="email"
                                                 value={formData.email}
@@ -181,7 +214,6 @@ export default function ProjectQuoteForm() {
                                         {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                                     </div>
 
-                                    {/* Phone */}
                                     <div className="md:col-span-1">
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Phone Number <span className="text-red-500">*</span>
@@ -195,12 +227,11 @@ export default function ProjectQuoteForm() {
                                                 placeholder="+91 00000 00000"
                                                 className="outline-none flex-grow bg-transparent text-sm md:text-base"
                                             />
-                                           <span className="h-[28px]"> <PhoneIcon /></span>
+                                            <span className="h-[28px]"> <PhoneIcon /></span>
                                         </div>
                                         {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                                     </div>
 
-                                    {/* Company */}
                                     <div className="md:col-span-1">
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Company <span className="text-red-500">*</span>
@@ -233,7 +264,7 @@ export default function ProjectQuoteForm() {
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-10 md:pb-20 mt-8 md:mt-10">
                                 {['Development', 'Web Design', 'Marketing', 'Other'].map((service) => (
-                                    <button 
+                                    <button
                                         key={service}
                                         type="button"
                                         onClick={() => handleServiceSelect(service)}
@@ -296,11 +327,11 @@ export default function ProjectQuoteForm() {
                                             key={source}
                                             className="flex items-center gap-2 text-black/70 text-sm md:text-lg font-normal"
                                         >
-                                            <input 
-                                                type="checkbox" 
+                                            <input
+                                                type="checkbox"
                                                 checked={formData.referral.includes(source)}
                                                 onChange={() => handleReferralChange(source)}
-                                                className="accent-[#4A3AFF]" 
+                                                className="accent-[#4A3AFF]"
                                             />
                                             {source}
                                         </label>
@@ -320,7 +351,7 @@ export default function ProjectQuoteForm() {
                             </div>
 
                             <h3 className="text-[20px] md:text-[24px] font-semibold text-[#170F49]">
-                                Submit your quote request
+                                Thank you your quote request Was submitted
                             </h3>
 
                             <p className="mt-3 text-[#6F6C90] text-[15px] md:text-[16px] max-w-md mx-auto leading-relaxed">
@@ -328,36 +359,36 @@ export default function ProjectQuoteForm() {
                                 and if all is okay, submit your message to receive a project quote in 24 –
                                 48 hours.
                             </p>
-
-                            <button
-                                type="button"
-                                onClick={handleSubmit}
-                                className="mt-6 button mx-auto text-white font-semibold px-8 py-3 md:px-10 md:py-5 rounded-full text-base md:text-lg mb-10 md:mb-20 cursor-pointer"
-                            >
-                                Submit
-                            </button>
                         </div>
                     )}
                 </div>
 
-                {/* Navigation Buttons */}
                 <div className="flex justify-end mt-8 gap-4">
-                    {step > 1 && (
+                    {step > 1 && step < 4 && (
                         <button
                             type="button"
                             onClick={handlePrev}
-                            className="gradient-border text-white bg-transparent rounded-full px-6 py-2 cursor-pointer text-sm md:text-base"
+                            className="gradient-border-button"
                         >
-                            Previous step
+                            <p className="gradient-text">Previous step</p>
+                        </button>
+                    )}
+                    {step === 4 && (
+                        <button
+                            type="button"
+                            onClick={handleGoToHome}
+                            className="button text-white px-10 py-5"
+                        >
+                            <p className="">Go to Home</p>
                         </button>
                     )}
                     {step < 4 && (
                         <button
                             type="button"
-                            onClick={handleNext}
-                            className="button text-white rounded-full px-6 py-2 ml-auto cursor-pointer text-sm md:text-base"
+                            onClick={step === 3 ? handleSubmit : handleNext}
+                            className="button text-white rounded-full px-10 py-4 ml-auto cursor-pointer text-sm md:text-base"
                         >
-                            Next step
+                            {step === 3 ? 'Submit' : 'Next step'}
                         </button>
                     )}
                 </div>

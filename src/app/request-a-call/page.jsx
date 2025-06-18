@@ -2,7 +2,7 @@
 import Footer from '@/components/Common/Footer'
 import Navbar from '@/components/common/Navbar'
 import GetStarted from '@/components/marketing/GetStarted'
-import ProjectQuoteForm from "@/components/common/ProgressBar"
+import ProjectQuoteForm from "@/components/Common/ProjectQuoteForm"
 import React from 'react'
 
 function page() {

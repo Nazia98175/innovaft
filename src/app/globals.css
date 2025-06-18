@@ -309,10 +309,3 @@ body {
   display: none !important;
 }
 
-.gradient-border {
-  border: 1px solid transparent;
-  background: linear-gradient(#3a5aff, #233699);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  border-radius: 66px;
-}
