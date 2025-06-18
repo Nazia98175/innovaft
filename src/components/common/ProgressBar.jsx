@@ -116,14 +116,14 @@ export default function ProjectQuoteForm() {
                             <React.Fragment key={s}>
                                 <div
                                     className={`w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium ${step >= s
-                                        ? "bg-[#4A3AFF] text-white"
+                                        ? "button text-white"
                                         : "bg-[#EFF0F6] text-[#6F6C90]"
                                         }`}
                                 >
                                     {s}
                                 </div>
                                 {i < 3 && (
-                                    <div className={`w-[60px] md:w-[98px] h-[6px] rounded-[40px] mx-2 ${step > s ? 'bg-[#4A3AFF]' : 'bg-[#EFF0F6]'}`}></div>
+                                    <div className={`w-[60px] md:w-[98px] h-[6px] rounded-[40px] mx-2 ${step > s ? 'button' : 'bg-[#EFF0F6]'}`}></div>
                                 )}
                             </React.Fragment>
                         ))}
@@ -332,7 +332,7 @@ export default function ProjectQuoteForm() {
                             <button
                                 type="button"
                                 onClick={handleSubmit}
-                                className="mt-6 bg-[#4A3AFF] text-white font-semibold px-8 py-3 md:px-10 md:py-5 rounded-full text-base md:text-lg mb-10 md:mb-20 cursor-pointer"
+                                className="mt-6 button mx-auto text-white font-semibold px-8 py-3 md:px-10 md:py-5 rounded-full text-base md:text-lg mb-10 md:mb-20 cursor-pointer"
                             >
                                 Submit
                             </button>
@@ -346,7 +346,7 @@ export default function ProjectQuoteForm() {
                         <button
                             type="button"
                             onClick={handlePrev}
-                            className="text-[#4A3AFF] border border-[#4A3AFF] rounded-full px-6 py-2 cursor-pointer text-sm md:text-base"
+                            className="gradient-border text-white bg-transparent rounded-full px-6 py-2 cursor-pointer text-sm md:text-base"
                         >
                             Previous step
                         </button>
@@ -355,7 +355,7 @@ export default function ProjectQuoteForm() {
                         <button
                             type="button"
                             onClick={handleNext}
-                            className="bg-[#4A3AFF] text-white rounded-full px-6 py-2 ml-auto cursor-pointer text-sm md:text-base"
+                            className="button text-white rounded-full px-6 py-2 ml-auto cursor-pointer text-sm md:text-base"
                         >
                             Next step
                         </button>

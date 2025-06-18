@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { EmailIcn, PhoneIcn } from './Icons';
 
 function ContactUsForm() {
   const [formData, setFormData] = useState({
@@ -11,7 +12,7 @@ function ContactUsForm() {
     email: '',
     message: ''
   });
-  
+
 
   const [errors, setErrors] = useState({
     name: '',
@@ -213,32 +214,31 @@ function ContactUsForm() {
             </h2>
           </div>
 
-          <div className="w-full lg:w-7/12 flex flex-col sm:flex-row gap-6">
+          <div className="w-full lg:w-7/12 flex flex-col sm:flex-row gap-15">
             {/* Email Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto shadow-lg">
-              <h3 className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black">
-                Email Address
-              </h3>
-              <div className="h-[3px] w-[27px] bg-black my-4 sm:my-6"></div>
-              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap">
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+              <div className='h-12 w-12 rounded-full button'>
+                <span><EmailIcn /></span>
+              </div>
+              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4">
                 contact@innovaft.com
               </p>
-              <p className="text-[16px] sm:text-[18px] md:text-[20px] text-black font-normal mt-4">
+              <p className="text-[16px] sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
                 Assistance hours: <br />
                 Monday - Friday 9 am to 6 pm EST
               </p>
             </div>
 
             {/* Number Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto shadow-lg">
-              <h3 className="text-[18px] sm:text-[20px] md:text-[20px] lg:text-[20px] font-semibold text-black">
-                Contact Number
-              </h3>
-              <div className="h-[3px] w-[27px] bg-black my-4 sm:my-6"></div>
-              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black">
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+              <div className='h-12 w-12 rounded-full button'>
+                <span><PhoneIcn /></span>
+              </div>
+
+              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black mt-4">
                 91142 44000
               </p>
-              <p className="text-[16px] sm:text-[18px] md:text-[20px] text-black font-normal mt-4">
+              <p className="text-[16px] sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
                 Assistance hours: <br />
                 Monday - Friday 9 am to 6 pm EST
               </p>
@@ -248,7 +248,7 @@ function ContactUsForm() {
       </div>
 
       {/* Toast Container */}
-      <ToastContainer/>
+      <ToastContainer />
     </div>
   );
 }
