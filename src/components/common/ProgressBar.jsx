@@ -1,12 +1,40 @@
 'use client'
 import React, { useState } from "react";
-import { CompanyIcon, DevelopIcon, EmailIcon, PhoneIcon, ProfileIcon, SettingIcon, UploadIcon, WebIcon } from "./Icons";
 import Image from "next/image";
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { CompanyIcon, DevelopIcon, EmailIcon, PhoneIcon, ProfileIcon, SettingIcon, UploadIcon, WebIcon } from "./Icons";
 
 export default function ProjectQuoteForm() {
     const [step, setStep] = useState(1);
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        service: '',
+        description: '',
+        referral: []
+    });
+    const [errors, setErrors] = useState({});
 
     const handleNext = () => {
+        if (step === 1) {
+            // Validate contact details
+            const newErrors = {};
+            if (!formData.name) newErrors.name = 'Name is required';
+            if (!formData.email) newErrors.email = 'Email is required';
+            else if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Invalid email format';
+            if (!formData.phone) newErrors.phone = 'Phone is required';
+            if (!formData.company) newErrors.company = 'Company is required';
+
+            if (Object.keys(newErrors).length > 0) {
+                setErrors(newErrors);
+                toast.error('Please fill all required fields');
+                return;
+            }
+        }
+
         if (step < 4) setStep(step + 1);
     };
 
@@ -14,9 +42,59 @@ export default function ProjectQuoteForm() {
         if (step > 1) setStep(step - 1);
     };
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+        // Clear error when typing
+        if (errors[name]) {
+            setErrors({
+                ...errors,
+                [name]: ''
+            });
+        }
+    };
+
+    const handleServiceSelect = (service) => {
+        setFormData({
+            ...formData,
+            service
+        });
+    };
+
+    const handleReferralChange = (source) => {
+        const updatedReferral = formData.referral.includes(source)
+            ? formData.referral.filter(item => item !== source)
+            : [...formData.referral, source];
+        
+        setFormData({
+            ...formData,
+            referral: updatedReferral
+        });
+    };
+
+    const handleSubmit = () => {
+        if (!formData.service) {
+            toast.error('Please select a service');
+            return;
+        }
+        if (!formData.description) {
+            toast.error('Please describe your project');
+            return;
+        }
+
+        console.log('Form submitted:', formData);
+        toast.success('Quote request submitted successfully!');
+        // Reset form or redirect here
+    };
+
     return (
         <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12">
             <div className="max-w-xl w-full lg:max-w-2xl">
+                <ToastContainer position="top-right" autoClose={3000} />
+                
                 {/* Heading */}
                 <h2 className="text-2xl md:text-[34px] font-bold text-center text-black mb-2">
                     Get a project quote
@@ -63,22 +141,25 @@ export default function ProjectQuoteForm() {
                                 Please enter your contact information.
                             </p>
 
-                            <form className="space-y-4 mt-8 md:mt-10 mb-20">
+                            <div className="space-y-4 mt-8 md:mt-10 mb-20">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* Name */}
                                     <div>
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Name <span className="text-red-500">*</span>
                                         </label>
-                                        <div className="flex mt-4 items-center border rounded-full border-[#EFF0F6] px-4 py-3">
+                                        <div className={`flex mt-4 items-center border rounded-full ${errors.name ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
                                             <input
-                                                required
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleChange}
                                                 type="text"
                                                 placeholder="John Carter"
                                                 className="outline-none flex-grow bg-transparent text-sm md:text-base"
                                             />
                                             <span className="h-[28px]"><ProfileIcon /></span>
                                         </div>
+                                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                                     </div>
 
                                     {/* Email */}
@@ -86,15 +167,18 @@ export default function ProjectQuoteForm() {
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Email <span className="text-red-500">*</span>
                                         </label>
-                                        <div className="flex mt-4 items-center border rounded-full border-[#EFF0F6] px-4 py-3">
+                                        <div className={`flex mt-4 items-center border rounded-full ${errors.email ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
                                             <input
-                                                required
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
                                                 type="email"
                                                 placeholder="example@email.com"
                                                 className="outline-none flex-grow bg-transparent text-sm md:text-base"
                                             />
                                             <span className="h-[28px]"><EmailIcon /></span>
                                         </div>
+                                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                                     </div>
 
                                     {/* Phone */}
@@ -102,15 +186,18 @@ export default function ProjectQuoteForm() {
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Phone Number <span className="text-red-500">*</span>
                                         </label>
-                                        <div className="flex mt-4 items-center border rounded-full border-[#EFF0F6] px-4 py-3">
+                                        <div className={`flex mt-4 items-center border rounded-full ${errors.phone ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
                                             <input
-                                                required
+                                                name="phone"
+                                                value={formData.phone}
+                                                onChange={handleChange}
                                                 type="tel"
                                                 placeholder="+91 00000 00000"
                                                 className="outline-none flex-grow bg-transparent text-sm md:text-base"
                                             />
                                            <span className="h-[28px]"> <PhoneIcon /></span>
                                         </div>
+                                        {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                                     </div>
 
                                     {/* Company */}
@@ -118,18 +205,21 @@ export default function ProjectQuoteForm() {
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Company <span className="text-red-500">*</span>
                                         </label>
-                                        <div className="flex mt-4 items-center border rounded-full border-[#EFF0F6] px-4 py-3">
+                                        <div className={`flex mt-4 items-center border rounded-full ${errors.company ? 'border-red-500' : 'border-[#EFF0F6]'} px-4 py-3`}>
                                             <input
-                                                required
+                                                name="company"
+                                                value={formData.company}
+                                                onChange={handleChange}
                                                 type="text"
                                                 placeholder="Company Name"
                                                 className="outline-none flex-grow bg-transparent text-sm md:text-base"
                                             />
                                             <span className="h-[28px]"><CompanyIcon /></span>
                                         </div>
+                                        {errors.company && <p className="text-red-500 text-xs mt-1">{errors.company}</p>}
                                     </div>
                                 </div>
-                            </form>
+                            </div>
                         </div>
                     )}
 
@@ -142,30 +232,22 @@ export default function ProjectQuoteForm() {
                                 Please select which service you are interested in.
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-10 md:pb-20 mt-8 md:mt-10">
-                                <button className="border-2 border-[#EFF0F6] rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 hover:border-[#4A3AFF]">
-                                    <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
-                                        <DevelopIcon />
-                                    </span>
-                                    Development
-                                </button>
-                                <button className="border-2 border-[#EFF0F6] rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 hover:border-[#4A3AFF]">
-                                    <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
-                                        <WebIcon />
-                                    </span>
-                                    Web Design
-                                </button>
-                                <button className="border-2 border-[#EFF0F6] rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 hover:border-[#4A3AFF]">
-                                    <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
-                                        <WebIcon />
-                                    </span>
-                                    Marketing
-                                </button>
-                                <button className="border-2 border-[#EFF0F6] rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 hover:border-[#4A3AFF]">
-                                    <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
-                                        <SettingIcon />
-                                    </span>
-                                    Other
-                                </button>
+                                {['Development', 'Web Design', 'Marketing', 'Other'].map((service) => (
+                                    <button 
+                                        key={service}
+                                        type="button"
+                                        onClick={() => handleServiceSelect(service)}
+                                        className={`border-2 rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 ${formData.service === service ? 'border-[#4A3AFF]' : 'border-[#EFF0F6] hover:border-[#4A3AFF]'}`}
+                                    >
+                                        <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
+                                            {service === 'Development' && <DevelopIcon />}
+                                            {service === 'Web Design' && <WebIcon />}
+                                            {service === 'Marketing' && <WebIcon />}
+                                            {service === 'Other' && <SettingIcon />}
+                                        </span>
+                                        {service}
+                                    </button>
+                                ))}
                             </div>
                         </div>
                     )}
@@ -184,6 +266,9 @@ export default function ProjectQuoteForm() {
                                     Describe
                                 </label>
                                 <textarea
+                                    name="description"
+                                    value={formData.description}
+                                    onChange={handleChange}
                                     rows={5}
                                     placeholder="Briefly describe your project..."
                                     className="w-full px-4 py-3 border border-[#EFF0F6] rounded-xl resize-none outline-none bg-[#FCFCFC] text-sm md:text-base"
@@ -209,9 +294,14 @@ export default function ProjectQuoteForm() {
                                     {["Blog", "Facebook", "LinkedIn", "Other", "Referral"].map((source) => (
                                         <label
                                             key={source}
-                                            className="flex items-center gap-2 text-black/70 text-sm md:text-lg font-normal font-poppins"
+                                            className="flex items-center gap-2 text-black/70 text-sm md:text-lg font-normal"
                                         >
-                                            <input type="checkbox" className="accent-[#4A3AFF]" />
+                                            <input 
+                                                type="checkbox" 
+                                                checked={formData.referral.includes(source)}
+                                                onChange={() => handleReferralChange(source)}
+                                                className="accent-[#4A3AFF]" 
+                                            />
                                             {source}
                                         </label>
                                     ))}
@@ -240,8 +330,9 @@ export default function ProjectQuoteForm() {
                             </p>
 
                             <button
-                                type="submit"
-                                className="mt-6 bg-[#4A3AFF] text-white font-semibold px-8 py-3 md:px-10 md:py-5 rounded-full text-base md:text-lg mb-10 md:mb-20"
+                                type="button"
+                                onClick={handleSubmit}
+                                className="mt-6 bg-[#4A3AFF] text-white font-semibold px-8 py-3 md:px-10 md:py-5 rounded-full text-base md:text-lg mb-10 md:mb-20 cursor-pointer"
                             >
                                 Submit
                             </button>
