@@ -1,10 +1,117 @@
-import React from 'react';
+'use client'
+import Image from 'next/image';
+import React, { useState } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function ContactUsForm() {
+  const [formData, setFormData] = useState({
+    name: '',
+    mobile: '',
+    email: '',
+    message: ''
+  });
+
+  const [errors, setErrors] = useState({
+    name: '',
+    mobile: '',
+    email: '',
+    message: ''
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value
+    });
+
+    // Clear error when user starts typing in a field
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: ''
+      });
+    }
+  };
+
+  const validateForm = () => {
+    let valid = true;
+    const newErrors = { ...errors };
+
+    // Name validation
+    if (!formData.name.trim()) {
+      newErrors.name = 'Name is required';
+      valid = false;
+    }
+
+    // Mobile validation
+    if (!formData.mobile.trim()) {
+      newErrors.mobile = 'Mobile number is required';
+      valid = false;
+    } else if (!/^\d{10}$/.test(formData.mobile.trim())) {
+      newErrors.mobile = 'Please enter a valid 10-digit mobile number';
+      valid = false;
+    }
+
+    // Email validation
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+      valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      newErrors.email = 'Please enter a valid email address';
+      valid = false;
+    }
+
+    // Message validation
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+      valid = false;
+    }
+
+    setErrors(newErrors);
+    return valid;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (validateForm()) {
+      setIsSubmitting(true);
+
+      // Simulate API call
+      setTimeout(() => {
+        console.log('Form submitted:', formData);
+
+        // Show success message
+        toast.success('Form submitted successfully!');
+
+        // Reset form
+        setFormData({
+          name: '',
+          mobile: '',
+          email: '',
+          message: ''
+        });
+
+        setIsSubmitting(false);
+      }, 1500);
+    } else {
+      toast.error('Please fill all required fields correctly');
+    }
+  };
+
   return (
     <div className="bg-white">
+      {/* Background images */}
+      <Image className='absolute right-0' src={"/images/right ellipse.png"} alt='right ellipse' height={417} width={360} />
+      <Image className='absolute left-0 top-40 hidden md:block' src={"/images/left ellipse.png"} alt='left ellipse' height={417} width={360} />
+
       {/* Contact Form Section */}
-      <div className="max-w-[1140px] w-full mx-auto flex flex-col md:flex-row justify-between items-center py-6 px-4  lg:my-[120px] gap-10">
+      <div className="max-w-[1140px] w-full mx-auto flex flex-col md:flex-row justify-between items-center py-6 px-4 lg:my-[120px] gap-10">
+        {/* Left side - Contact info */}
         <div className="w-full md:w-7/12">
           <h2 className="font-semibold text-[40px] text-black">
             Contact <span className="gradient-text">Us</span>
@@ -17,7 +124,8 @@ function ContactUsForm() {
           </p>
         </div>
 
-        <form className="w-full md:w-5/12 bg-[#F3F5FA] shadow-md rounded-[16px] px-4 py-6 space-y-4 h-full">
+        {/* Right side - Form */}
+        <form onSubmit={handleSubmit} className="w-full z-10 relative md:w-5/12 bg-[#F3F5FA] shadow-md rounded-[16px] px-4 py-6 space-y-4 h-full">
           {/* Name and Mobile */}
           <div className="flex flex-col md:flex-row gap-4">
             <div className="w-full">
@@ -25,11 +133,14 @@ function ContactUsForm() {
                 Name <span className="text-red-500">*</span>
               </label>
               <input
-                required
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 type="text"
                 placeholder="Name"
-                className="w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal"
+                className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal ${errors.name ? 'border border-red-500' : ''}`}
               />
+              {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
             </div>
 
             <div className="w-full">
@@ -37,11 +148,14 @@ function ContactUsForm() {
                 Mobile no. <span className="text-red-500">*</span>
               </label>
               <input
-                required
+                name="mobile"
+                value={formData.mobile}
+                onChange={handleChange}
                 type="text"
                 placeholder="Mobile no."
-                className="w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A]"
+                className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A] ${errors.mobile ? 'border border-red-500' : ''}`}
               />
+              {errors.mobile && <p className="text-red-500 text-xs mt-1">{errors.mobile}</p>}
             </div>
           </div>
 
@@ -51,52 +165,56 @@ function ContactUsForm() {
               Email <span className="text-red-500">*</span>
             </label>
             <input
-              required
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
               type="email"
               placeholder="Email"
-              className="w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A]"
+              className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A] ${errors.email ? 'border border-red-500' : ''}`}
             />
+            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
           </div>
 
           {/* Message */}
           <div>
+            <label className="block text-sm font-medium text-black mb-1">
+              Message <span className="text-red-500">*</span>
+            </label>
             <textarea
-              required
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
               rows="4"
               placeholder="Write your message..."
-              className="w-full px-4 py-4 rounded-xl bg-white outline-none text-base font-normal text-[#01030A] resize-none"
+              className={`w-full px-4 py-4 rounded-xl bg-white outline-none text-base font-normal text-[#01030A] resize-none ${errors.message ? 'border border-red-500' : ''}`}
             ></textarea>
+            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
           </div>
 
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-4 font-bold text-base rounded-[500px] text-white button transition duration-200"
+            disabled={isSubmitting}
+            className={`w-full py-4 font-bold text-base rounded-[500px] text-white button transition duration-200 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
-            Submit
+            {isSubmitting ? 'Submitting...' : 'Submit'}
           </button>
         </form>
       </div>
 
-      {/* Assist Section */}
+      {/* Contact Information Section */}
       <div className="max-w-[1140px] w-full mx-auto px-4 md:pb-15">
         <div className="text-left mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
-
-          {/* Text Side */}
-          <div className="w-full  lg:w-5/12">
+          <div className="w-full lg:w-5/12">
             <h2 className="text-[28px] sm:text-[32px] md:text-[30px] lg:text-[40px] font-semibold text-black leading-tight">
               We are always <br className="hidden md:block" />
               happy to assist you
             </h2>
           </div>
 
-          {/* Cards Side */}
           <div className="w-full lg:w-7/12 flex flex-col sm:flex-row gap-6">
             {/* Email Card */}
-            <div
-              style={{ boxShadow: '0px 4px 50px rgba(0, 0, 0, 0.12)' }}
-              className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto"
-            >
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto shadow-lg">
               <h3 className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black">
                 Email Address
               </h3>
@@ -111,10 +229,7 @@ function ContactUsForm() {
             </div>
 
             {/* Number Card */}
-            <div
-              style={{ boxShadow: '0px 4px 50px rgba(0, 0, 0, 0.12)' }}
-              className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto"
-            >
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto shadow-lg">
               <h3 className="text-[18px] sm:text-[20px] md:text-[20px] lg:text-[20px] font-semibold text-black">
                 Contact Number
               </h3>
@@ -131,6 +246,8 @@ function ContactUsForm() {
         </div>
       </div>
 
+      {/* Toast Container */}
+      <ToastContainer/>
     </div>
   );
 }
