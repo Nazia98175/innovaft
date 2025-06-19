@@ -1,6 +1,6 @@
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="20" cy="20" r="20" fill="url(#paint0_linear_10014_8345)"/>
-<path d="M13 21.8125C13 21.8125 14.5625 21.8125 16.6458 25.4583C16.6458 25.4583 22.4365 15.9094 27.5833 14" stroke="#FEFEFE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 21.8125C13 21.8125 14.5625 21.8125 16.6458 25.4583C16.6458 25.4583 22.4365 15.9094 27.5833 14" stroke="#FEFEFE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
 <defs>
 <linearGradient id="paint0_linear_10014_8345" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
 <stop stop-color="#3A5AFF"/>

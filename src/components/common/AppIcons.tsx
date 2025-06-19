@@ -1016,7 +1016,7 @@ export const HeroCss = () => (
       rx="21.0378"
       transform="rotate(-8.56507 0.683896 13.2167)"
       stroke="url(#paint0_linear_8020_11312)"
-      stroke-width="1.20216"
+      strokeWidth="1.20216"
     />
     <g clipPath="url(#clip0_8020_11312)">
       <g clipPath="url(#clip1_8020_11312)">
