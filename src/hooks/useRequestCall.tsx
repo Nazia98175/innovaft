@@ -1,7 +1,6 @@
 'use client'
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { toast } from "react-toastify";
 
 // Define types for the form data
 interface FormData {
@@ -9,9 +8,11 @@ interface FormData {
     email: string;
     phone: string;
     company: string;
-    service: string;
+    service: string[];
     description: string;
     referral: string[];
+    customService: string;
+    fileName?: string;
 }
 
 interface Errors {
@@ -48,9 +49,10 @@ export const useRequestCall = () => {
         email: '',
         phone: '',
         company: '',
-        service: '',
+        service: [],
         description: '',
-        referral: []
+        referral: [],
+        customService: ''
     });
 
     const [errors, setErrors] = useState<Errors>({});
@@ -88,7 +90,6 @@ export const useRequestCall = () => {
 
             if (Object.keys(newErrors).length > 0) {
                 setErrors(newErrors);
-                toast.error('Please fill all required fields');
                 return;
             }
         }
@@ -120,13 +121,15 @@ export const useRequestCall = () => {
             });
         }
     };
-
     const handleServiceSelect = (service: string) => {
-        setFormData({
-            ...formData,
-            service
-        });
+        setFormData(prev => ({
+            ...prev,
+            service: prev.service.includes(service)
+                ? prev.service.filter(s => s !== service) // Remove if exists
+                : [...prev.service, service] // Add if doesn't exist
+        }));
     };
+
 
     const handleReferralChange = (source: string) => {
         const updatedReferral = formData.referral.includes(source)
@@ -140,16 +143,26 @@ export const useRequestCall = () => {
     };
 
     const handleSubmit = () => {
+
         setShowConfetti(true);
+
         setTimeout(() => {
-            setShowConfetti(false);
             setCurrentStep('confirmation');
         }, 1000);
+
+
+        setTimeout(() => {
+            setShowConfetti(false);
+        }, 5000);
     };
 
     const handleGoToHome = () => {
+        setShowConfetti(false);
         router.push('/');
     };
+
+
+
 
     return {
         formData,
@@ -164,6 +177,7 @@ export const useRequestCall = () => {
         goToNextStep,
         showConfetti,
         windowSize,
-        setFormData
+        setFormData,
+        setShowConfetti
     };
 };

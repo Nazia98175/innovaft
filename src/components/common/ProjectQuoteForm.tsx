@@ -20,6 +20,7 @@ const ProjectQuoteForm: React.FC = () => {
         goToNextStep,
         showConfetti,
         windowSize,
+        setFormData
     } = useRequestCall();
 
     // Define the steps in order for the progress indicator
@@ -58,7 +59,7 @@ const ProjectQuoteForm: React.FC = () => {
                         {steps.map((step, i) => (
                             <React.Fragment key={step}>
                                 <div
-                                    className={`w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium ${currentStepIndex >= i
+                                    className={`h-[20px] w-[30px] sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-sm font-medium ${currentStepIndex >= i
                                         ? "button text-white"
                                         : "bg-[#EFF0F6] text-[#6F6C90]"
                                         }`}
@@ -84,7 +85,7 @@ const ProjectQuoteForm: React.FC = () => {
                             </p>
 
                             <div className="space-y-4 mt-8 md:mt-10 mb-20">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                     <div>
                                         <label className="text-[#170F49] font-medium text-[16px] md:text-[18px]">
                                             Name <span className="text-red-500">*</span>
@@ -167,17 +168,24 @@ const ProjectQuoteForm: React.FC = () => {
                                 Our Services
                             </h3>
                             <p className="text-base md:text-[18px] text-[#6F6C90] mt-2">
-                                Please select which service you are interested in.
+                                Please select which services you are interested in (select multiple).
                             </p>
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-10 md:pb-20 mt-8 md:mt-10">
                                 {['Development', 'Web Design', 'Marketing', 'Other'].map((service) => (
                                     <button
                                         key={service}
                                         type="button"
                                         onClick={() => handleServiceSelect(service)}
-                                        className={`border-2 rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 ${formData.service === service ? 'border-[#4A3AFF]' : 'border-[#EFF0F6] hover:border-[#4A3AFF]'}`}
+                                        className={`border-2 rounded-xl py-4 cursor-pointer flex items-center justify-center gap-2 ${formData.service.includes(service)
+                                            ? 'border-[#4A3AFF] bg-[#4A3AFF]/10'
+                                            : 'border-[#EFF0F6] hover:border-[#4A3AFF]'
+                                            }`}
                                     >
-                                        <span className="h-[50px] w-[50px] md:h-[66px] md:w-[66px] bg-[#4A3AFF]/15 rounded-full flex items-center justify-center">
+                                        <span className={`h-[50px] w-[50px] md:h-[66px] md:w-[66px] rounded-full flex items-center justify-center ${formData.service.includes(service)
+                                            ? 'bg-[#4A3AFF]/20'
+                                            : 'bg-[#4A3AFF]/15'
+                                            }`}>
                                             {service === 'Development' && <DevelopIcon />}
                                             {service === 'Web Design' && <WebIcon />}
                                             {service === 'Marketing' && <WebIcon />}
@@ -215,12 +223,20 @@ const ProjectQuoteForm: React.FC = () => {
 
                             <div className="mt-6">
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                                    <label style={{ boxShadow: '0px 2px 6px 0px #13124212' }} className="text-black/70 border-[#D2D2D3] py-3 ps-3 pe-7 justify-between border flex rounded-[50px] gap-8 text-base font-normal">
+                                    <label style={{ boxShadow: '0px 2px 6px 0px #13124212' }} className="text-black/70 border-[#D2D2D3] py-3 ps-3 pe-7 justify-between border flex rounded-[10px] gap-8 text-base font-normal">
                                         Upload file
                                         <span><UploadIcon /></span>
-                                        <input type="file" className="hidden" />
+                                        <input type="file" className="hidden" onChange={(e) => {
+                                            const file = e.target.files?.[0];
+                                            if (file) {
+                                                setFormData({
+                                                    ...formData,
+                                                    fileName: file.name
+                                                });
+                                            }
+                                        }} />
                                     </label>
-                                    <span className="text-black/70 text-base font-normal">No file selected</span>
+                                    <span className="text-black/70 text-base font-normal">{formData.fileName || "No file selected"}</span>
                                 </div>
                             </div>
 
@@ -232,15 +248,34 @@ const ProjectQuoteForm: React.FC = () => {
                                     {["Blog", "Facebook", "LinkedIn", "Other", "Referral"].map((source) => (
                                         <label
                                             key={source}
-                                            className="flex items-center gap-2 text-black/70 text-sm md:text-lg font-normal"
+                                            className="flex items-center gap-2 cursor-pointer group"
                                         >
-                                            <input
-                                                type="checkbox"
-                                                checked={formData.referral.includes(source)}
-                                                onChange={() => handleReferralChange(source)}
-                                                className="accent-[#4A3AFF]"
-                                            />
-                                            {source}
+                                            <div className="relative">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={formData.referral.includes(source)}
+                                                    onChange={() => handleReferralChange(source)}
+                                                    className="absolute opacity-0 h-0 w-0"
+                                                />
+                                                <div className={`w-5 h-5 flex items-center justify-center rounded-md border-2 transition-all duration-200
+                        ${formData.referral.includes(source)
+                                                        ? 'bg-[#4A3AFF] border-[#4A3AFF]'
+                                                        : 'border-[#D9DBE9] group-hover:border-[#4A3AFF]'}`}
+                                                >
+                                                    {formData.referral.includes(source) && (
+                                                        <svg className="w-3 h-3 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                        </svg>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <span className={`text-sm md:text-lg transition-colors duration-200
+                    ${formData.referral.includes(source)
+                                                    ? 'text-[#4A3AFF] font-medium'
+                                                    : 'text-[#6F6C90]'}`}
+                                            >
+                                                {source}
+                                            </span>
                                         </label>
                                     ))}
                                 </div>
@@ -257,15 +292,25 @@ const ProjectQuoteForm: React.FC = () => {
                                 </div>
                             </div>
 
-                            <h3 className="text-[20px] md:text-[24px] font-semibold text-[#170F49]">
-                                Thank you your quote request Was submitted
+                            <h3 className="text-[20px] md:text-2xl font-semibold max-w-md mx-auto text-[#170F49]">
+                                Thank you your quote request Was submitted.
                             </h3>
 
-                            <p className="mt-3 text-[#6F6C90] text-[15px] md:text-[16px] max-w-md mx-auto leading-relaxed">
+                            <p className="mt-3 text-[#6F6C90] text-[15px] md:text-lg mx-auto leading-7">
                                 Please review all the information you previously typed in the past steps,
                                 and if all is okay, submit your message to receive a project quote in 24 –
                                 48 hours.
                             </p>
+
+                            {currentStep === "confirmation" && (
+                                <button
+                                    type="button"
+                                    onClick={handleGoToHome}
+                                    className="button text-white px-10 py-5 mt-5 mx-auto"
+                                >
+                                    <p className="">Go to Home</p>
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
@@ -275,20 +320,12 @@ const ProjectQuoteForm: React.FC = () => {
                         <button
                             type="button"
                             onClick={goToPreviousStep}
-                            className="gradient-border-button"
-                        >
-                            <p className="gradient-text">Previous step</p>
-                        </button>
-                    )}
-                    {currentStep === "confirmation" && (
-                        <button
-                            type="button"
-                            onClick={handleGoToHome}
                             className="button text-white px-10 py-5"
                         >
-                            <p className="">Go to Home</p>
+                            <p className="text-white">Previous step</p>
                         </button>
                     )}
+
                     {currentStepIndex < 3 && (
                         <button
                             type="button"

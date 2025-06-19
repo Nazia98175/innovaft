@@ -67,12 +67,6 @@ function ContactUsForm() {
       valid = false;
     }
 
-    // Message validation
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-      valid = false;
-    }
-
     setErrors(newErrors);
     return valid;
   };
@@ -100,8 +94,6 @@ function ContactUsForm() {
 
         setIsSubmitting(false);
       }, 1500);
-    } else {
-      toast.error('Please fill all required fields correctly');
     }
   };
 
