@@ -1,123 +1,30 @@
 'use client'
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { CompanyIcon, DevelopIcon, EmailIcon, PhoneIcon, ProfileIcon, SettingIcon, UploadIcon, WebIcon } from "./Icons";
+import { useRequestCall } from "@/hooks/useRequestCall";
+import React from "react";
 import Confetti from 'react-confetti';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { ToastContainer } from "react-toastify";
+import { CompanyIcon, DevelopIcon, EmailIcon, PhoneIcon, ProfileIcon, SettingIcon, UploadIcon, WebIcon } from "./Icons";
+import Image from "next/image";
 
-export default function ProjectQuoteForm() {
-    const router = useRouter();
-    const searchParams = useSearchParams();
-    const urlStep = parseInt(searchParams.get('step') || '1');
-    const [step, setStep] = useState(urlStep);
-    const [showConfetti, setShowConfetti] = useState(false);
-    
-    const [windowSize, setWindowSize] = useState({
-        width: typeof window !== 'undefined' ? window.innerWidth : 0,
-        height: typeof window !== 'undefined' ? window.innerHeight : 0,
-    });
+const ProjectQuoteForm: React.FC = () => {
+    const {
+        formData,
+        errors,
+        currentStep,
+        handleGoToHome,
+        handleSubmit,
+        handleReferralChange,
+        handleServiceSelect,
+        handleChange,
+        goToPreviousStep,
+        goToNextStep,
+        showConfetti,
+        windowSize,
+    } = useRequestCall();
 
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        service: '',
-        description: '',
-        referral: []
-    });
-    const [errors, setErrors] = useState({});
-
-    useEffect(() => {
-        // Update URL when step changes
-        const newUrl = new URL(window.location.href);
-        console.log(newUrl,"New url")
-        newUrl.searchParams.set('step', step.toString());
-        router.replace(newUrl.toString(), { scroll: false });
-    }, [step, router]);
-
-    useEffect(() => {
-        const handleResize = () => {
-            setWindowSize({
-                width: window.innerWidth,
-                height: window.innerHeight,
-            });
-        };
-
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    const handleNext = () => {
-        if (step === 1) {
-            const newErrors = {};
-            if (!formData.name) newErrors.name = 'Name is required';
-            if (!formData.email) newErrors.email = 'Email is required';
-            else if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Invalid email format';
-            if (!formData.phone) newErrors.phone = 'Phone is required';
-            if (!formData.company) newErrors.company = 'Company is required';
-
-            if (Object.keys(newErrors).length > 0) {
-                setErrors(newErrors);
-                toast.error('Please fill all required fields');
-                return;
-            }
-        }
-
-        if (step < 4) setStep(step + 1);
-    };
-
-    const handlePrev = () => {
-        if (step > 1) setStep(step - 1);
-    };
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({
-            ...formData,
-            [name]: value
-        });
-        if (errors[name]) {
-            setErrors({
-                ...errors,
-                [name]: ''
-            });
-        }
-    };
-
-    const handleServiceSelect = (service) => {
-        setFormData({
-            ...formData,
-            service
-        });
-    };
-
-    const handleReferralChange = (source) => {
-        const updatedReferral = formData.referral.includes(source)
-            ? formData.referral.filter(item => item !== source)
-            : [...formData.referral, source];
-
-        setFormData({
-            ...formData,
-            referral: updatedReferral
-        });
-    };
-
-    const handleSubmit = () => {
-        setShowConfetti(true);
-        setTimeout(() => {
-            setShowConfetti(true);
-            setStep(4);
-        }, 1000);
-        setShowConfetti(false);
-    };
-
-    const handleGoToHome = () => {
-        router.push('/');
-        // setStep(1)
-    };
+    // Define the steps in order for the progress indicator
+    const steps = ['contact-details', 'services', 'project-info', 'confirmation'] as const;
+    const currentStepIndex = steps.indexOf(currentStep);
 
     return (
         <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12 relative">
@@ -148,18 +55,18 @@ export default function ProjectQuoteForm() {
                     className="bg-white rounded-2xl p-6 md:p-10 mt-10"
                 >
                     <div className="flex items-center mb-6 overflow-x-auto justify-center">
-                        {[1, 2, 3, 4].map((s, i) => (
-                            <React.Fragment key={s}>
+                        {steps.map((step, i) => (
+                            <React.Fragment key={step}>
                                 <div
-                                    className={`w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium ${step >= s
+                                    className={`w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium ${currentStepIndex >= i
                                         ? "button text-white"
                                         : "bg-[#EFF0F6] text-[#6F6C90]"
                                         }`}
                                 >
-                                    {s}
+                                    {i + 1}
                                 </div>
-                                {i < 3 && (
-                                    <div className={`w-[60px] md:w-[98px] h-[6px] rounded-[40px] mx-2 ${step > s ? 'button' : 'bg-[#EFF0F6]'}`}></div>
+                                {i < steps.length - 1 && (
+                                    <div className={`w-[60px] md:w-[98px] h-[6px] rounded-[40px] mx-2 ${currentStepIndex > i ? 'button' : 'bg-[#EFF0F6]'}`}></div>
                                 )}
                             </React.Fragment>
                         ))}
@@ -167,7 +74,7 @@ export default function ProjectQuoteForm() {
 
                     <div className="w-full h-[1px] bg-[#D9DBE9]"></div>
 
-                    {step === 1 && (
+                    {currentStep === "contact-details" && (
                         <div className="mt-12 md:mt-[64px]">
                             <h3 className="text-[22px] md:text-[24px] font-semibold text-[#170F49]">
                                 Contact details
@@ -254,7 +161,7 @@ export default function ProjectQuoteForm() {
                         </div>
                     )}
 
-                    {step === 2 && (
+                    {currentStep === "services" && (
                         <div className="mt-10 md:mt-15">
                             <h3 className="text-[22px] md:text-[24px] font-semibold text-[#170F49]">
                                 Our Services
@@ -283,7 +190,7 @@ export default function ProjectQuoteForm() {
                         </div>
                     )}
 
-                    {step === 3 && (
+                    {currentStep === "project-info" && (
                         <div className="mt-8 md:mt-10 max-w-[698px] mx-auto">
                             <h3 className="text-[22px] md:text-[24px] font-semibold text-[#170F49]">
                                 Tell us about your Project
@@ -341,7 +248,7 @@ export default function ProjectQuoteForm() {
                         </div>
                     )}
 
-                    {step === 4 && (
+                    {currentStep === "confirmation" && (
                         <div className="mt-8 md:mt-10 text-center">
                             <div className="flex items-center justify-center mb-6 relative">
                                 <Image src="/images/quote request.png" alt="Description" width={157} height={143} />
@@ -364,16 +271,16 @@ export default function ProjectQuoteForm() {
                 </div>
 
                 <div className="flex justify-end mt-8 gap-4">
-                    {step > 1 && step < 4 && (
+                    {currentStepIndex > 0 && currentStepIndex < 3 && (
                         <button
                             type="button"
-                            onClick={handlePrev}
+                            onClick={goToPreviousStep}
                             className="gradient-border-button"
                         >
                             <p className="gradient-text">Previous step</p>
                         </button>
                     )}
-                    {step === 4 && (
+                    {currentStep === "confirmation" && (
                         <button
                             type="button"
                             onClick={handleGoToHome}
@@ -382,17 +289,19 @@ export default function ProjectQuoteForm() {
                             <p className="">Go to Home</p>
                         </button>
                     )}
-                    {step < 4 && (
+                    {currentStepIndex < 3 && (
                         <button
                             type="button"
-                            onClick={step === 3 ? handleSubmit : handleNext}
+                            onClick={currentStep === "project-info" ? handleSubmit : goToNextStep}
                             className="button text-white rounded-full px-10 py-4 ml-auto cursor-pointer text-sm md:text-base"
                         >
-                            {step === 3 ? 'Submit' : 'Next step'}
+                            {currentStep === "project-info" ? 'Submit' : 'Next step'}
                         </button>
                     )}
                 </div>
             </div>
         </div>
     );
-}
+};
+
+export default ProjectQuoteForm;
