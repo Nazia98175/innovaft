@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "react-toastify";
 
 // Define types for the form data
 interface FormData {
@@ -20,6 +21,8 @@ interface Errors {
     email?: string;
     phone?: string;
     company?: string;
+    service?: string;
+    fileName?: string;
     [key: string]: string | undefined;
 }
 
@@ -77,23 +80,59 @@ export const useRequestCall = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const goToNextStep = () => {
-        const steps: FormStep[] = ['contact-details', 'services', 'project-info', 'confirmation'];
-        const currentIndex = steps.indexOf(currentStep);
-        if (currentStep === 'contact-details') {
-            const newErrors: Errors = {};
-            if (!formData.name) newErrors.name = 'Name is required';
-            if (!formData.email) newErrors.email = 'Email is required';
-            else if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Invalid email format';
-            if (!formData.phone) newErrors.phone = 'Phone is required';
-            if (!formData.company) newErrors.company = 'Company is required';
+    const validateCurrentStep = (): boolean => {
+        const newErrors: Errors = {};
+        let isValid = true;
 
-            if (Object.keys(newErrors).length > 0) {
-                setErrors(newErrors);
-                return;
+        if (currentStep === 'contact-details') {
+            if (!formData.name) {
+                newErrors.name = 'Name is required';
+                isValid = false;
+            }
+            if (!formData.email) {
+                newErrors.email = 'Email is required';
+                isValid = false;
+            }
+            else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+                newErrors.email = 'Invalid email format';
+                isValid = false;
+            }
+            if (!formData.phone) {
+                newErrors.phone = 'Phone is required';
+                isValid = false;
+            }
+            if (!formData.company) {
+                newErrors.company = 'Company is required';
+                isValid = false;
             }
         }
 
+        if (currentStep === 'services') {
+            if (formData.service.length === 0) {
+
+                toast.error("Please select at least one service");
+                isValid = false;
+            }
+        }
+
+        if (currentStep === 'project-info') {
+            if (!formData.fileName) {
+                toast.error("Please upload a file");
+                isValid = false;
+            }
+        }
+
+        setErrors(newErrors);
+        return isValid;
+    };
+
+    const goToNextStep = () => {
+        if (!validateCurrentStep()) {
+            return;
+        }
+
+        const steps: FormStep[] = ['contact-details', 'services', 'project-info', 'confirmation'];
+        const currentIndex = steps.indexOf(currentStep);
         if (currentIndex < steps.length - 1) {
             setCurrentStep(steps[currentIndex + 1]);
         }
@@ -121,15 +160,23 @@ export const useRequestCall = () => {
             });
         }
     };
+
     const handleServiceSelect = (service: string) => {
         setFormData(prev => ({
             ...prev,
             service: prev.service.includes(service)
-                ? prev.service.filter(s => s !== service) // Remove if exists
-                : [...prev.service, service] // Add if doesn't exist
+                ? prev.service.filter(s => s !== service)
+                : [...prev.service, service]
         }));
-    };
 
+        // Clear service error when a service is selected
+        if (errors.service) {
+            setErrors(prev => ({
+                ...prev,
+                service: ''
+            }));
+        }
+    };
 
     const handleReferralChange = (source: string) => {
         const updatedReferral = formData.referral.includes(source)
@@ -142,14 +189,33 @@ export const useRequestCall = () => {
         });
     };
 
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            setFormData({
+                ...formData,
+                fileName: file.name
+            });
+
+            // Clear file error when a file is selected
+            if (errors.fileName) {
+                setErrors(prev => ({
+                    ...prev,
+                    fileName: ''
+                }));
+            }
+        }
+    };
+
     const handleSubmit = () => {
+        if (!validateCurrentStep()) {
+            return;
+        }
 
         setShowConfetti(true);
-
         setTimeout(() => {
             setCurrentStep('confirmation');
         }, 1000);
-
 
         setTimeout(() => {
             setShowConfetti(false);
@@ -161,9 +227,6 @@ export const useRequestCall = () => {
         router.push('/');
     };
 
-
-
-
     return {
         formData,
         errors,
@@ -173,6 +236,7 @@ export const useRequestCall = () => {
         handleReferralChange,
         handleServiceSelect,
         handleChange,
+        handleFileChange,
         goToPreviousStep,
         goToNextStep,
         showConfetti,

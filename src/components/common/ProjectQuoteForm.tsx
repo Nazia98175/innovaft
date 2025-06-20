@@ -16,11 +16,11 @@ const ProjectQuoteForm: React.FC = () => {
         handleReferralChange,
         handleServiceSelect,
         handleChange,
+        handleFileChange,
         goToPreviousStep,
         goToNextStep,
         showConfetti,
         windowSize,
-        setFormData
     } = useRequestCall();
 
     // Define the steps in order for the progress indicator
@@ -59,7 +59,7 @@ const ProjectQuoteForm: React.FC = () => {
                         {steps.map((step, i) => (
                             <React.Fragment key={step}>
                                 <div
-                                    className={`h-[20px] w-[30px] sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-sm font-medium ${currentStepIndex >= i
+                                    className={`h-[30px] w-[66px] sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-sm font-medium ${currentStepIndex >= i
                                         ? "button text-white"
                                         : "bg-[#EFF0F6] text-[#6F6C90]"
                                         }`}
@@ -171,6 +171,10 @@ const ProjectQuoteForm: React.FC = () => {
                                 Please select which services you are interested in (select multiple).
                             </p>
 
+                            {errors.service && (
+                                <p className="text-red-500 text-sm mt-2">{errors.service}</p>
+                            )}
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-10 md:pb-20 mt-8 md:mt-10">
                                 {['Development', 'Web Design', 'Marketing', 'Other'].map((service) => (
                                     <button
@@ -224,20 +228,21 @@ const ProjectQuoteForm: React.FC = () => {
                             <div className="mt-6">
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                                     <label style={{ boxShadow: '0px 2px 6px 0px #13124212' }} className="text-black/70 border-[#D2D2D3] py-3 ps-3 pe-7 justify-between border flex rounded-[10px] gap-8 text-base font-normal">
-                                        Upload file
+                                        <span>
+                                            Upload file <span className="text-red-500">*</span>
+                                        </span>
                                         <span><UploadIcon /></span>
-                                        <input type="file" className="hidden" onChange={(e) => {
-                                            const file = e.target.files?.[0];
-                                            if (file) {
-                                                setFormData({
-                                                    ...formData,
-                                                    fileName: file.name
-                                                });
-                                            }
-                                        }} />
+                                        <input
+                                            type="file"
+                                            className="hidden"
+                                            onChange={handleFileChange}
+                                        />
                                     </label>
                                     <span className="text-black/70 text-base font-normal">{formData.fileName || "No file selected"}</span>
                                 </div>
+                                {errors.fileName && (
+                                    <p className="text-red-500 text-xs mt-1">{errors.fileName}</p>
+                                )}
                             </div>
 
                             <div className="my-6 md:my-8">
@@ -320,9 +325,9 @@ const ProjectQuoteForm: React.FC = () => {
                         <button
                             type="button"
                             onClick={goToPreviousStep}
-                            className="button text-white px-10 py-5"
+                            className="button text-white px-6 py-3 md:px-10 md:py-5"
                         >
-                            <p className="text-white">Previous step</p>
+                            <p className="text-white">Previous</p>
                         </button>
                     )}
 
@@ -330,9 +335,9 @@ const ProjectQuoteForm: React.FC = () => {
                         <button
                             type="button"
                             onClick={currentStep === "project-info" ? handleSubmit : goToNextStep}
-                            className="button text-white rounded-full px-10 py-4 ml-auto cursor-pointer text-sm md:text-base"
+                            className="button text-white rounded-full px-6 py-3 md:px-10 md:py-5 ml-auto cursor-pointer text-sm md:text-base"
                         >
-                            {currentStep === "project-info" ? 'Submit' : 'Next step'}
+                            {currentStep === "project-info" ? 'Submit' : 'Next'}
                         </button>
                     )}
                 </div>

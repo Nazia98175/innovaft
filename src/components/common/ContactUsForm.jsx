@@ -172,15 +172,15 @@ function ContactUsForm() {
           {/* Message */}
           <div>
             <label className="block text-sm font-medium text-black mb-1">
-              Message <span className="text-red-500">*</span>
+              Message
             </label>
             <textarea
               name="message"
               value={formData.message}
               onChange={handleChange}
-              rows="4"
+              // rows="4"
               placeholder="Write your message..."
-              className={`w-full px-4 py-4 rounded-xl bg-white outline-none text-base font-normal text-[#01030A] resize-none ${errors.message ? 'border border-red-500' : ''}`}
+              className={`w-full px-4 py-4 rounded-xl bg-white outline-none text-base font-normal text-[#01030A] resize-none  min-h-[72px] md:min-h-[96px] ${errors.message ? 'border border-red-500' : ''}`}
             ></textarea>
             {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
           </div>
@@ -189,7 +189,7 @@ function ContactUsForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full py-4 font-bold text-base rounded-[500px] text-white button transition duration-200 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+            className={`w-full py-3 md:py-4 font-bold text-base rounded-[500px] text-white button transition duration-200 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             {isSubmitting ? 'Submitting...' : 'Submit'}
           </button>
