@@ -12,7 +12,7 @@ export default function FindUs() {
       <div className=" flex flex-col lg:flex-row gap-6 mx-auto items-center">
         {/* Left Content */}
         <div className="w-full lg:w-1/2">
-          <div className="text-[#3A5AFF] font-medium text-base sm:text-[18px] leading-[100%]">
+          <div className="text-[#3A5AFF] font-medium text-base sm:text-lg leading-[100%]">
             Our Office
           </div>
           <h2 className="mt-2.5 font-semibold heading-title leading-tight">
@@ -27,7 +27,7 @@ export default function FindUs() {
           {/* Info Card */}
           <div className="bg-[#EDF0FF] rounded-[20px] w-full shadow-md relative mt-10 sm:mt-[50px] xl:mt-[70px] border border-[#3A5AFF33]">
             <div className="flex flex-wrap justify-between mb-4">
-              <span className="font-medium text-base xl:text-[18px] flex items-center justify-center bg-white rounded-br-[20px] rounded-tl-[20px] py-2.5 px-[18px] shadow-[0px_4px_24.2px_0px_#0000001F]">
+              <span className="font-medium text-base xl:text-lg flex items-center justify-center bg-white rounded-br-[20px] rounded-tl-[20px] py-2.5 px-[18px] shadow-[0px_4px_24.2px_0px_#0000001F]">
                 Company Info
               </span>
               <div className="flex space-x-3 space-y-2 text-primary text-xl mt-4 me-4 max-sm:mx-auto flex-wrap justify-center">

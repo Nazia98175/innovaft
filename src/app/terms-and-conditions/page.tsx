@@ -64,9 +64,9 @@ export const metadata: Metadata = {
 const TermsAndConditions = () => {
   return (
     <>
-      <Navbar />
+
       <TermConditions />
-      <Footer />
+
     </>
   );
 };

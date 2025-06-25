@@ -38,7 +38,7 @@ const TestimonialsLists: React.FC = () => {
           <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Testimonials
           </p>
-          <h2 className="text-[36px] md:text-[40px] lg:text-[48px] leading-[120%] font-semibold mb-4 text-mattBlack">
+          <h2 className="text-4xl md:text-[40px] lg:text-5xl leading-[120%] font-semibold mb-4 text-mattBlack">
             What Our <span className="text-primary">Students Say</span>
           </h2>
         </div>
@@ -58,7 +58,7 @@ const TestimonialsLists: React.FC = () => {
 
           {/* Left Column */}
           <div className="flex flex-col max-w-[450px] w-full">
-            <h3 className="text-xl md:text-2xl lg:text-[36px] font-medium mb-2 leading-[100%] text-mattBlack">
+            <h3 className="text-xl md:text-2xl lg:text-4xl font-medium mb-2 leading-[100%] text-mattBlack">
               What Our Students Say
             </h3>
             <p className="text-[#4F4F4F] mb-4 text-xs md:text-sm">

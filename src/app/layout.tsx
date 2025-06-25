@@ -3,6 +3,8 @@ import Script from 'next/script'
 import { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
 import NextTopLoader from 'nextjs-toploader';
+import Navbar from '@/components/common/Navbar';
+import Footer from '@/components/common/Footer';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
@@ -76,7 +78,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={`bg-white  ${poppins.className}`}>
         <NextTopLoader height={5} />
+        <Navbar />
         {children}
+        <Footer />
 
         {/* Google Analytics */}
         <Script

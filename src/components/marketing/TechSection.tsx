@@ -151,14 +151,14 @@ const TechSection = () => {
       />
       {/* Text Content */}
       <div className="max-w-[751px] pb-16 md:pb-[100px] mx-auto text-center z-10 relative max-sm:py-12">
-        <h1 className="text-[36px] tracking-tight leading-[1] sm:text-[48px] md:text-[60px] font-semibold text-[#151515]">
+        <h1 className="text-4xl tracking-tight leading-[1] sm:text-5xl md:text-6xl font-semibold text-[#151515]">
           Learn. Build. Launch <br />
           <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
             with Innovaft
           </span>
         </h1>
 
-        <p className="text-[#4F4F4F] text-base sm:text-lg md:text-[18px] mt-4 sm:mt-5 max-w-[599px] mx-auto leading-[1.3]">
+        <p className="text-[#4F4F4F] text-base sm:text-lg md:text-lg mt-4 sm:mt-5 max-w-[599px] mx-auto leading-[1.3]">
           From creating standout websites to empowering future tech talent —
           Innovaft blends expertise, innovation, and mentorship to deliver real
           results.
@@ -167,7 +167,7 @@ const TechSection = () => {
         <Link href="/book-a-free-demo">
           <CommonButton
             text="Get Started with Innovaft"
-            className="mx-auto mt-6 sm:mt-8 font-semibold text-[14px] md:text-base lg:text-[18px]"
+            className="mx-auto mt-6 sm:mt-8 font-semibold text-[14px] md:text-base lg:text-lg"
           />
         </Link>
 

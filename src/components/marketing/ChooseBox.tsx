@@ -26,7 +26,7 @@ const ChooseBox = ({
         <div className="flex relative justify-center items-center flex-col gap-4">
           {icon}
           {/* <SpecializedIcon /> */}
-          <h2 className="text-[20px] leading-[1.2] text-center font-medium font-poppins text-white">
+          <h2 className="text-xl leading-[1.2] text-center font-medium font-poppins text-white">
             {title}
           </h2>
           <p className="text-[#B2B2B2] text-[14px] text-center font-poppins font-raleway">

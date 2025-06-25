@@ -210,7 +210,7 @@ const Feedback = () => {
           <div className="flex gap-3 sm:gap-4 w-full">
             {/* Stats: Projects Delivered */}
             <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
-              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-5xl font-medium text-mattBlack leading-[120%]">
                 500+
               </h3>
               <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">
@@ -220,7 +220,7 @@ const Feedback = () => {
 
             {/* Stats: Trusted Client */}
             <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
-              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-[48px] font-medium text-mattBlack leading-[120%]">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-5xl font-medium text-mattBlack leading-[120%]">
                 <div className="flex items-center">250+</div>
               </h3>
               <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">

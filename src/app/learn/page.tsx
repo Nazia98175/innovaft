@@ -74,7 +74,7 @@ const LearnPage = () => {
   return (
     <>
       <div className="bg-[#F2F4FF]">
-        <NavbarPage />
+
         <Hero />
         <StatsSection />
       </div>
@@ -85,7 +85,7 @@ const LearnPage = () => {
       <FAQSection />
       <FindUsSection />
       <GetStarted />
-      <Footer />
+
     </>
   );
 };

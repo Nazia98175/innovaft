@@ -79,7 +79,7 @@ body {
 }
 
 .page-heading {
-  @apply text-black 3xl:text-[100px] xl:text-[100px] lg:text-[75px] md:text-[60px] sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
+  @apply text-black 3xl:text-[100px] xl:text-[100px] lg:text-[75px] md:text-6xl sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
 
 .page-subheading {
@@ -95,7 +95,7 @@ body {
 }
 
 .title-heading {
-  @apply text-2xl md:text-3xl lg:text-[48px] font-semibold font-poppins leading-[120%];
+  @apply text-2xl md:text-3xl lg:text-5xl font-semibold font-poppins leading-[120%];
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -115,7 +115,7 @@ body {
 }
 
 .heading-title {
-  @apply font-semibold text-[28px] md:text-[40px] lg:text-[48px] leading-[120%];
+  @apply font-semibold text-[28px] md:text-[40px] lg:text-5xl leading-[120%];
 }
 
 .no-scrollbar {

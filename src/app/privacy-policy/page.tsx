@@ -62,9 +62,8 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <Navbar />
       <PrivacyPolicy />
-      <Footer />
+
     </>
   );
 };

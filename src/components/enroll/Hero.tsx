@@ -58,7 +58,7 @@ const Hero = () => {
 
         {/* Animated Highlight Lines */}
         <div className="inline-block relative">
-          <h1 className="text-[36px] sm:text-[56px] md:text-[70px] lg:text-[84px] font-semibold leading-[100%] text-mattBlack relative">
+          <h1 className="text-4xl sm:text-[56px] md:text-[70px] lg:text-[84px] font-semibold leading-[100%] text-mattBlack relative">
             Build{" "}
             <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
               Your

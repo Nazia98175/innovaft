@@ -37,7 +37,7 @@ const InterestedLearning = () => {
         </ul>
         <Link
           href={"/book-a-free-demo"}
-          className="mt-6 mx-auto md:mx-0 sm:mt-[20px]: md:mt-[40px] lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit"
+          className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-10 lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit"
         >
           Book A Demo
         </Link>
