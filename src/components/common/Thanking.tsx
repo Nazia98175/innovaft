@@ -1,6 +1,19 @@
+'use client'
 import React from "react";
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export const ThankingPage = () => {
+
+    const router = useRouter();
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            router.push('/');
+        }, 5000);
+
+        return () => clearTimeout(timer); // Cleanup
+    }, [router]);
     return (
 
         <div className="p-6 max-w-md w-full text-center mx-auto">
