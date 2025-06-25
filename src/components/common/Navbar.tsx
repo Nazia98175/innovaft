@@ -1,22 +1,22 @@
-"use client";
-import Link from "next/link";
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import logo from "/public/images/svg/logo.svg";
-import { ScrollLink } from "react-scroll";
-import { navData } from "./Helper";
-import CommonButton from "./CommonButton";
+'use client'
+import Link from 'next/link'
+import React, { useState, useEffect } from 'react'
+import Image from 'next/image'
+import logo from '/public/images/svg/logo.svg'
+import { ScrollLink } from 'react-scroll'
+import { navData } from './Helper'
+import CommonButton from './CommonButton'
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
 
   // Prevent body scroll when menu is open
   useEffect(() => {
-    document.body.classList.toggle("overflow-hidden", isOpen);
+    document.body.classList.toggle('overflow-hidden', isOpen)
     return () => {
-      document.body.classList.remove("overflow-hidden");
-    };
-  }, [isOpen]);
+      document.body.classList.remove('overflow-hidden')
+    }
+  }, [isOpen])
 
   return (
     <>
@@ -34,14 +34,14 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <div className="gap-7 items-center hidden lg:flex">
           {navData.map((obj, idx) =>
-            obj.type === "section" ? (
+            obj.type === 'section' ? (
               <ScrollLink
                 key={idx}
                 to={obj.link}
                 smooth={true}
                 duration={500}
                 offset={-80} // Adjust offset for your navbar height
-                className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
+                className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
                 activeClass="text-primary"
                 spy={true}
               >
@@ -51,11 +51,11 @@ const Navbar = () => {
               <Link
                 key={idx}
                 href={obj.link}
-                className="font-normal text-[16px] text-[#4F4F4F] hover:text-primary transition duration-200"
+                className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200"
               >
                 {obj.title}
               </Link>
-            )
+            ),
           )}
         </div>
 
@@ -77,18 +77,21 @@ const Navbar = () => {
           <div className="relative w-6 h-6">
             {/* Top Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "rotate-45 top-1/2" : "top-[6px]"
-                }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
+                isOpen ? 'rotate-45 top-1/2' : 'top-[6px]'
+              }`}
             />
             {/* Middle Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
-                }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
+                isOpen ? 'opacity-0 top-1/2' : 'top-[12px] opacity-100'
+              }`}
             />
             {/* Bottom Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "-rotate-45 top-1/2" : "top-[18.5px]"
-                }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
+                isOpen ? '-rotate-45 top-1/2' : 'top-[18.5px]'
+              }`}
             />
           </div>
         </div>
@@ -96,12 +99,13 @@ const Navbar = () => {
 
       {/* Full-Screen Slide-in Menu */}
       <div
-        className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
       >
         <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
           {navData.map((obj, idx) =>
-            obj.type === "section" ? (
+            obj.type === 'section' ? (
               <ScrollLink
                 key={idx}
                 to={obj.link}
@@ -124,12 +128,12 @@ const Navbar = () => {
               >
                 {obj.title}
               </Link>
-            )
+            ),
           )}
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar
