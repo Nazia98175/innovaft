@@ -1,0 +1,95 @@
+"use client";
+import Image from "next/image";
+import "react-toastify/dist/ReactToastify.css";
+import { EmailIcn, PhoneIcn } from "./Icons";
+import ContactUsForm from "./ContactUsForm";
+
+function ContactUsPage() {
+  return (
+    <div className="bg-white">
+      {/* Background images */}
+      <Image
+        className="absolute right-0"
+        src={"/images/right ellipse.png"}
+        alt="right ellipse"
+        height={417}
+        width={360}
+      />
+      <Image
+        className="absolute left-0 top-40 hidden md:block"
+        src={"/images/left ellipse.png"}
+        alt="left ellipse"
+        height={417}
+        width={360}
+      />
+
+      {/* Contact Form Section */}
+      <div className="max-w-[1140px] w-full mx-auto flex flex-col md:flex-row justify-between items-center py-6 px-4 lg:my-[120px] gap-10">
+        {/* Left side - Contact info */}
+        <div className="w-full md:w-7/12">
+          <h2 className="font-semibold text-[40px] text-black">
+            Contact <span className="gradient-text">Us</span>
+          </h2>
+          <p className="text-[#01030A] font-normal text-base mt-4 opacity-[70%] leading-[150%] max-w-[558px]">
+            We'd love to hear from you! Whether you have questions about our
+            services, need assistance with a project, or simply want to say
+            hello, feel free to reach out to us using the contact information
+            below.
+          </p>
+        </div>
+
+        {/* Right side - Form */}
+        <ContactUsForm />
+      </div>
+
+      {/* Contact Information Section */}
+      <div className="max-w-[1140px] w-full mx-auto px-4 md:pb-15">
+        <div className="text-left mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+          <div className="w-full lg:w-5/12">
+            <h2 className="text-[28px] sm:text-[32px] md:text-[30px] lg:text-[40px] font-semibold text-black leading-tight">
+              We are always <br className="hidden md:block" />
+              happy to assist you
+            </h2>
+          </div>
+
+          <div className="w-full lg:w-7/12 flex flex-col sm:flex-row gap-15">
+            {/* Email Card */}
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+              <div className="h-12 w-12 rounded-full button">
+                <span>
+                  <EmailIcn />
+                </span>
+              </div>
+              <p className="text-lg md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4">
+                contact@innovaft.com
+              </p>
+              <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
+                Assistance hours: <br />
+                Monday - Friday 9 am to 6 pm EST
+              </p>
+            </div>
+
+            {/* Number Card */}
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+              <div className="h-12 w-12 rounded-full button">
+                <span>
+                  <PhoneIcn />
+                </span>
+              </div>
+
+              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black mt-4">
+                91142 44000
+              </p>
+              <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
+                Assistance hours: <br />
+                Monday - Friday 9 am to 6 pm EST
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ContactUsPage;

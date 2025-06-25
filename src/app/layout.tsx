@@ -5,6 +5,7 @@ import { Poppins } from 'next/font/google'
 import NextTopLoader from 'nextjs-toploader';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
+import { ToastContainer } from 'react-toastify';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
@@ -81,6 +82,8 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+
+        <ToastContainer />
 
         {/* Google Analytics */}
         <Script
