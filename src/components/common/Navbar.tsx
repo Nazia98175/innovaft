@@ -35,7 +35,7 @@ const Navbar = () => {
         <div className="gap-7 items-center hidden lg:flex">
           {navData.map((obj, idx) =>
             obj.type === "section" ? (
-              <ScrollLink
+              <ScrollLink 
                 key={idx}
                 to={obj.link}
                 smooth={true}
