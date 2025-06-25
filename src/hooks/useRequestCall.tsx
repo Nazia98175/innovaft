@@ -37,6 +37,8 @@ export const useRequestCall = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
 
+
+
     // Default to first step if no step in URL
     const urlStep = searchParams?.get('step') as FormStep || 'contact-details';
     const [currentStep, setCurrentStep] = useState<FormStep>(urlStep);

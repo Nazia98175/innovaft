@@ -1,15 +1,14 @@
-
-import Footer from '@/components/Common/Footer'
-import Navbar from '@/components/common/Navbar'
+import Navbar from '../../components/common/Navbar'
+import Footer from '../../components/common/Navbar'
 import GetStarted from '@/components/marketing/GetStarted'
-import ProjectQuoteForm from "@/components/Common/ProjectQuoteForm"
-import React from 'react'
+import ProjectQuoteForm from "@/components/common/ProjectQuoteForm"
+
 
 function page() {
     return (
         <div>
             <Navbar />
-            <ProjectQuoteForm/>
+            <ProjectQuoteForm />
             <GetStarted />
             <Footer />
         </div>

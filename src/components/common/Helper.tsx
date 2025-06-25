@@ -30,7 +30,7 @@ import {
   HTMLIcon,
   LaunchIcon,
   UIIcon,
-} from "../common/Icons";
+} from "./Icons";
 
 export const policyDataList = [
   {

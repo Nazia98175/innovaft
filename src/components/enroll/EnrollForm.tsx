@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
-import { ContactIcon, EnvelopIcon, NameIcon } from "../common/AppIcons";
+import { ContactIcon, EnvelopIcon, NameIcon } from "@/components/common/AppIcons";
 import PreferredTimeSlot from "./PreferredTimeSlot";
 import { toast } from "react-toastify";
 

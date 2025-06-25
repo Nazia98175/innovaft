@@ -3,9 +3,9 @@ import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import logo from "/public/images/svg/logo.svg";
-import CommonButton from "./CommonButton";
-import { Link as ScrollLink } from "react-scroll";
+import { ScrollLink } from "react-scroll";
 import { navData } from "./Helper";
+import CommonButton from "./CommonButton";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,21 +77,18 @@ const Navbar = () => {
           <div className="relative w-6 h-6">
             {/* Top Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                isOpen ? "rotate-45 top-1/2" : "top-[6px]"
-              }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "rotate-45 top-1/2" : "top-[6px]"
+                }`}
             />
             {/* Middle Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
-              }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
+                }`}
             />
             {/* Bottom Line */}
             <span
-              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                isOpen ? "-rotate-45 top-1/2" : "top-[18.5px]"
-              }`}
+              className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${isOpen ? "-rotate-45 top-1/2" : "top-[18.5px]"
+                }`}
             />
           </div>
         </div>
@@ -99,9 +96,8 @@ const Navbar = () => {
 
       {/* Full-Screen Slide-in Menu */}
       <div
-        className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
           {navData.map((obj, idx) =>

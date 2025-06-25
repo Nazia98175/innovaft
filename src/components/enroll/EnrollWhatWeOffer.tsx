@@ -6,9 +6,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
-import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
-import CommonButton from "../common/CommonButton";
 import { EnrollWeOffer } from "../common/Helper";
+import CommonButton from "../common/CommonButton";
+import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
+
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {

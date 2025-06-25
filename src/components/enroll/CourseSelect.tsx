@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { CourseIcon } from "../common/AppIcons";
 
 const mainCourses = [
@@ -34,10 +33,9 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
               type="button"
               onClick={() => onSelect(course)}
               className={`flex items-center gap-3 border rounded-xl cursor-pointer transition px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase
-                ${
-                  isSelected
-                    ? "bg-titanWhite border-richPurple text-primary"
-                    : "bg-white border-richGrey text-mattBlack"
+                ${isSelected
+                  ? "bg-titanWhite border-richPurple text-primary"
+                  : "bg-white border-richGrey text-mattBlack"
                 }
               `}
             >

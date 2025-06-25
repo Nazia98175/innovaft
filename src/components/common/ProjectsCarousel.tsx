@@ -1,10 +1,11 @@
 "use client";
-import { projects } from "../common/Helper";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
+import { projects } from "@/components/common/Helper";
 import { ProjectsWhiteicon } from "./Icons";
+
 
 type SliderRef = HTMLDivElement | null;
 type SlidesRef = HTMLDivElement | null;
@@ -94,9 +95,8 @@ const ProjectsCarousel: React.FC = () => {
                         height={27}
                         src={img}
                         alt="mini-image"
-                        className={`rounded-full border-2 border-solid border-darkGrey ${
-                          idx === 0 && "translate-none"
-                        }
+                        className={`rounded-full border-2 border-solid border-darkGrey ${idx === 0 && "translate-none"
+                          }
                            ${idx === 1 && "-translate-x-2"}
                            ${idx === 2 && "-translate-x-4"}
                            ${idx === 3 && "-translate-x-6"}
@@ -111,26 +111,22 @@ const ProjectsCarousel: React.FC = () => {
               <div className="flex items-center gap-2 mb-3 flex-wrap">
                 <span
                   className={`text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-[5px] 
-                    ${
-                      project.status === "FINAL" &&
-                      "bg-limeGreen text-mattBlack"
+                    ${project.status === "FINAL" &&
+                    "bg-limeGreen text-mattBlack"
                     }
-                    ${
-                      project.status === "ON GOING" &&
-                      "bg-darkYellow text-mattBlack"
+                    ${project.status === "ON GOING" &&
+                    "bg-darkYellow text-mattBlack"
                     }
-                    ${
-                      project.status === "COMPLETED" &&
-                      "bg-lightGreen text-white"
+                    ${project.status === "COMPLETED" &&
+                    "bg-lightGreen text-white"
                     }
                     ${project.status === "DRAFT" && "bg-lightBlue text-white"}
                     `}
                 >
                   <svg width="6" height="6" viewBox="0 0 6 6" fill="none">
                     <circle
-                      className={`${
-                        project.status === "COMPLETED" && "fill-white"
-                      }
+                      className={`${project.status === "COMPLETED" && "fill-white"
+                        }
                       ${project.status === "DRAFT" && "fill-white"}
                       `}
                       cx="3.0879"
