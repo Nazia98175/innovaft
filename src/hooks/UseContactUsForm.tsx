@@ -75,13 +75,12 @@ const useContactUsForm = () => {
             // Simulate async action
             setTimeout(() => {
                 console.log('Form submitted:', formData);
-                toast.success('Form submitted successfully!');
                 setFormData({ name: '', mobile: '', email: '', message: '' });
 
                 // ✅ Redirect after 1.5 seconds
                 setTimeout(() => {
                     router.push('/Thank-you');
-                }, 1000);
+                }, 500);
 
                 setIsSubmitting(false);
             }, 1000);

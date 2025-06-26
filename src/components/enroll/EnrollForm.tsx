@@ -1,10 +1,11 @@
 "use client";
+
 import React, { useState } from "react";
 import RatingStats from "./RatingStats";
 import CourseSelect from "./CourseSelect";
-import { ContactIcon, EnvelopIcon, NameIcon } from "@/components/common/AppIcons";
 import PreferredTimeSlot from "./PreferredTimeSlot";
-import { toast } from "react-toastify";
+import { ContactIcon, EnvelopIcon, NameIcon } from "@/components/common/AppIcons";
+import DemoSuccessPage from "@/components/common/DemoSuccesspage";
 
 type FormData = {
   name: string;
@@ -26,6 +27,11 @@ const EnrollForm: React.FC = () => {
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(true);
+  const [submittedData, setSubmittedData] = useState<{
+    course: string;
+    datetime: string;
+  } | null>(null);
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
@@ -59,12 +65,16 @@ const EnrollForm: React.FC = () => {
 
       setTimeout(() => {
         setIsLoading(false);
+        setShowSuccess(true);
 
-        console.log("Form Data Submitted:", {
-          ...formData,
-          date: formData.date?.toISOString().split("T")[0],
+        const formattedDate = formData.date?.toLocaleDateString();
+        const datetimeString = `${formattedDate} / ${formData.time}`;
+
+        setSubmittedData({
+          course: formData.course!,
+          datetime: datetimeString,
         });
-        toast.success("Successfully enrolled!");
+
         setFormData({
           name: "",
           phone: "",
@@ -73,160 +83,174 @@ const EnrollForm: React.FC = () => {
           date: null,
           time: null,
         });
+
         setErrors({});
-      }, 3000);
+      }, 2000);
     }
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="bg-white max-md:order-1 relative z-10 max-w-full xl:max-w-[660px] w-full rounded-xl shadow-enroll pt-6 pb-4 px-3 xs:px-4 flex flex-col"
-    >
-      <RatingStats />
-      <div className="grid xs:grid-cols-2 gap-3 xs:gap-3.5 mt-4 xs:mt-8 lg:mt-10">
-        {/* Name */}
-        <div className="max-xs:col-span-1">
-          <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-xl px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll">
-            <NameIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
-            <input
-              className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
-              type="text"
-              placeholder="Enter your Name"
-              value={formData.name}
-              onChange={(e) => {
-                const value = e.target.value;
-                setFormData((prev) => ({ ...prev, name: value }));
-                if (value.trim()) {
-                  setErrors((prev) => ({ ...prev, name: "" }));
-                } else {
-                  setErrors((prev) => ({ ...prev, name: "Name is required." }));
-                }
-              }}
-            />
-          </div>
-          {errors.name && (
-            <p className="text-red-500 text-xs mt-1 ml-2">{errors.name}</p>
-          )}
-        </div>
-
-        {/* Phone */}
-        <div className="max-xs:col-span-1">
-          <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-xl px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll">
-            <ContactIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
-            <input
-              className="bg-transparent outline-none border-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
-              placeholder="Enter your Phone No."
-              type="number"
-              min={0}
-              value={formData.phone}
-              onChange={(e) => {
-                const value = e.target.value.replace(/\D/g, "").slice(0, 10);
-                setFormData((prev) => ({ ...prev, phone: value }));
-                if (!value) {
-                  setErrors((prev) => ({
-                    ...prev,
-                    phone: "Phone number is required.",
-                  }));
-                } else if (!/^\d{10}$/.test(value)) {
-                  setErrors((prev) => ({
-                    ...prev,
-                    phone: "Phone number must be 10 digits.",
-                  }));
-                } else {
-                  setErrors((prev) => ({ ...prev, phone: "" }));
-                }
-              }}
-            />
-          </div>
-          {errors.phone && (
-            <p className="text-red-500 text-xs mt-1 ml-2">{errors.phone}</p>
-          )}
-        </div>
-
-        {/* Email */}
-        <div className="max-xs:col-span-1 col-span-2 w-full">
-          <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-xl px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll">
-            <EnvelopIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
-            <input
-              className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
-              placeholder="Enter your Email"
-              type="email"
-              value={formData.email}
-              onChange={(e) => {
-                const value = e.target.value;
-                setFormData((prev) => ({ ...prev, email: value }));
-                if (!value.trim()) {
-                  setErrors((prev) => ({
-                    ...prev,
-                    email: "Email is required.",
-                  }));
-                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-                  setErrors((prev) => ({
-                    ...prev,
-                    email:
-                      "Please enter a valid email (e.g., name@example.com).",
-                  }));
-                } else {
-                  setErrors((prev) => ({ ...prev, email: "" }));
-                }
-              }}
-            />
-          </div>
-          {errors.email && (
-            <p className="text-red-500 text-xs mt-1 ml-2">{errors.email}</p>
-          )}
-        </div>
-      </div>
-
-      {/* Course Select */}
-      <CourseSelect
-        selected={formData.course}
-        onSelect={(c) => {
-          setFormData((prev) => ({ ...prev, course: c }));
-          if (c) setErrors((prev) => ({ ...prev, course: "" }));
-          else
-            setErrors((prev) => ({
-              ...prev,
-              course: "Please select a course.",
-            }));
-        }}
-        error={errors.course}
-      />
-
-      {/* Preferred Time Slot */}
-      <PreferredTimeSlot
-        date={formData.date}
-        setDate={(d) => {
-          setFormData((prev) => ({ ...prev, date: d }));
-          if (d) setErrors((prev) => ({ ...prev, date: "" }));
-          else
-            setErrors((prev) => ({ ...prev, date: "Please select a date." }));
-        }}
-        time={formData.time}
-        setTime={(t) => {
-          setFormData((prev) => ({ ...prev, time: t }));
-          if (t) setErrors((prev) => ({ ...prev, time: "" }));
-          else
-            setErrors((prev) => ({ ...prev, time: "Please select a time." }));
-        }}
-        errorDate={errors.date}
-        errorTime={errors.time}
-      />
-
-      {/* Submit Button */}
-      <button
-        type="submit"
-        className="bg-gradient-blue-button mt-4 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 flex justify-center items-center "
+    <>
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="bg-white max-md:order-1 relative z-10 max-w-full xl:max-w-[660px] w-full rounded-xl shadow-enroll pt-6 pb-4 px-3 xs:px-4 flex flex-col"
       >
-        {isLoading ? (
-          <div className="w-6 h-6 border-[3.5px] border-t-transparent border-white rounded-full animate-spin"></div>
-        ) : (
-          "Submit"
-        )}
-      </button>
-    </form>
+        <RatingStats />
+
+        <div className="grid xs:grid-cols-2 gap-3 xs:gap-3.5 mt-4 xs:mt-8 lg:mt-10">
+          {/* Name */}
+          <div className="max-xs:col-span-1">
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between ">
+
+              <input
+                className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
+                type="text"
+                placeholder="Enter your Name"
+                value={formData.name}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setFormData((prev) => ({ ...prev, name: value }));
+                  if (value.trim()) {
+                    setErrors((prev) => ({ ...prev, name: "" }));
+                  } else {
+                    setErrors((prev) => ({ ...prev, name: "Name is required." }));
+                  }
+                }}
+              />
+              <NameIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
+            </div>
+            {errors.name && (
+              <p className="text-red-500 text-xs mt-1 ml-2">{errors.name}</p>
+            )}
+          </div>
+
+          {/* Phone */}
+          <div className="max-xs:col-span-1">
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between">
+
+              <input
+                className="bg-transparent outline-none border-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
+                placeholder="Enter your Phone No."
+                type="number"
+                min={0}
+                value={formData.phone}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                  setFormData((prev) => ({ ...prev, phone: value }));
+                  if (!value) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      phone: "Phone number is required.",
+                    }));
+                  } else if (!/^\d{10}$/.test(value)) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      phone: "Phone number must be 10 digits.",
+                    }));
+                  } else {
+                    setErrors((prev) => ({ ...prev, phone: "" }));
+                  }
+                }}
+              />
+              <ContactIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
+            </div>
+            {errors.phone && (
+              <p className="text-red-500 text-xs mt-1 ml-2">{errors.phone}</p>
+            )}
+          </div>
+
+          {/* Email */}
+          <div className="max-xs:col-span-1 col-span-2 w-full">
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-2 md:px-3.5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between">
+
+              <input
+                className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
+                placeholder="Enter your Email"
+                type="email"
+                value={formData.email}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setFormData((prev) => ({ ...prev, email: value }));
+                  if (!value.trim()) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      email: "Email is required.",
+                    }));
+                  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      email:
+                        "Please enter a valid email (e.g., name@example.com).",
+                    }));
+                  } else {
+                    setErrors((prev) => ({ ...prev, email: "" }));
+                  }
+                }}
+              />
+              <EnvelopIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
+            </div>
+            {errors.email && (
+              <p className="text-red-500 text-xs mt-1 ml-2">{errors.email}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Course Select */}
+        <CourseSelect
+          selected={formData.course}
+          onSelect={(c) => {
+            setFormData((prev) => ({ ...prev, course: c }));
+            if (c) setErrors((prev) => ({ ...prev, course: "" }));
+            else
+              setErrors((prev) => ({
+                ...prev,
+                course: "Please select a course.",
+              }));
+          }}
+          error={errors.course}
+        />
+
+        {/* Preferred Time Slot */}
+        <PreferredTimeSlot
+          date={formData.date}
+          setDate={(d) => {
+            setFormData((prev) => ({ ...prev, date: d }));
+            if (d) setErrors((prev) => ({ ...prev, date: "" }));
+            else
+              setErrors((prev) => ({ ...prev, date: "Please select a date." }));
+          }}
+          time={formData.time}
+          setTime={(t) => {
+            setFormData((prev) => ({ ...prev, time: t }));
+            if (t) setErrors((prev) => ({ ...prev, time: "" }));
+            else
+              setErrors((prev) => ({ ...prev, time: "Please select a time." }));
+          }}
+          errorDate={errors.date}
+          errorTime={errors.time}
+        />
+        <button
+          type="submit"
+          className="bg-gradient-blue-button mt-4 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 flex justify-center items-center "
+        >
+          {isLoading ? (
+            <div className="w-6 h-6 border-[3.5px] border-t-transparent border-white rounded-full animate-spin"></div>
+          ) : (
+            "Submit"
+          )}
+        </button>
+      </form>
+
+      {/* Success Popup */}
+      {showSuccess && submittedData && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4 animate-fade-in">
+          <DemoSuccessPage onClose={() => setShowSuccess(false)}
+            selectedCourse={submittedData.course}
+            selectedDateTime={submittedData.datetime} />
+        </div>
+      )}
+    </>
   );
 };
 
