@@ -8,11 +8,11 @@ export const ThankingPage = () => {
     const router = useRouter();
 
     useEffect(() => {
-        // const timer = setTimeout(() => {
-        //     router.push('/');
-        // }, 5000);
+        const timer = setTimeout(() => {
+            router.push('/');
+        }, 3000);
 
-        // return () => clearTimeout(timer);
+        return () => clearTimeout(timer);
     }, [router]);
 
     
@@ -31,7 +31,7 @@ export const ThankingPage = () => {
             <img
                 src="/images/thank you.png"
                 alt="Thank You"
-                className="mx-auto mt-8 w-60"
+                className="mx-auto mt-8 md:w-[540px]"
             />
         </div>
     );

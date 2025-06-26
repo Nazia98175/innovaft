@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'react-toastify'
 
 // Define types for the form data
-interface FormData {
+export interface FormData {
   name: string
   email: string
   phone: string
@@ -16,7 +16,7 @@ interface FormData {
   fileName?: string
 }
 
-interface Errors {
+export interface Errors {
   name?: string
   email?: string
   phone?: string

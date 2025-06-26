@@ -1,15 +1,11 @@
-import Navbar from "../../components/common/Navbar";
-import Footer from "../../components/common/Navbar";
 import GetStarted from "@/components/marketing/GetStarted";
-import ProjectQuoteForm from "@/components/common/ProjectQuoteForm";
+import ProjectQuoteForm from "@/components/common/ProjectQuoteForm/index";
 
 function RequestACallPage() {
   return (
     <>
-   
       <ProjectQuoteForm />
       <GetStarted />
-      
     </>
   );
 }

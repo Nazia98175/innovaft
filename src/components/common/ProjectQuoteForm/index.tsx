@@ -1,0 +1,121 @@
+'use client'
+import { useRequestCall } from '@/hooks/useRequestCall'
+import React from 'react'
+import Confetti from 'react-confetti'
+import { ToastContainer } from 'react-toastify'
+import ProgressIndicator from '@/components/common/ProjectQuoteForm/progressIndicator'
+import ContactDetails from '@/components/common/ProjectQuoteForm/Steps/ContactDetails'
+import Services from '@/components/common/ProjectQuoteForm/Steps/Services'
+import ProjectInfo from '@/components/common/ProjectQuoteForm/Steps/ProjectInfo'
+import Confirmation from '@/components/common/ProjectQuoteForm/Steps/Confirmation'
+
+const ProjectQuoteForm: React.FC = () => {
+  const {
+    formData,
+    errors,
+    currentStep,
+    handleGoToHome,
+    handleSubmit,
+    handleReferralChange,
+    handleServiceSelect,
+    handleChange,
+    handleFileChange,
+    goToPreviousStep,
+    goToNextStep,
+    showConfetti,
+    windowSize,
+  } = useRequestCall()
+
+  const steps = ['contact-details', 'services', 'project-info', 'confirmation'] as const
+  const currentStepIndex = steps.indexOf(currentStep)
+
+  return (
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12 relative">
+      {showConfetti && (
+        <Confetti
+          width={windowSize.width}
+          height={windowSize.height}
+          recycle={false}
+          numberOfPieces={500}
+          colors={['#4A3AFF', '#FF00CC', '#00CCFF', '#FFFFFF']}
+        />
+      )}
+
+      <div className="max-w-xl w-full lg:max-w-2xl">
+        <ToastContainer position="top-right" autoClose={3000} />
+
+        <h2 className="text-2xl md:text-[34px] font-bold text-center text-black mb-2">
+          Get a project quote
+        </h2>
+        <p className="text-center text-[#6F6C90] mt-3 text-base md:text-lg">
+          Please fill the form below to receive a quote for your project.
+          <br className="hidden md:block" />
+          Feel free to add as much detail as needed.
+        </p>
+
+        <div
+          style={{ boxShadow: '0px 5px 16px 0px rgba(8, 15, 52, 0.06)' }}
+          className="bg-white rounded-[34px] p-6 md:p-10 mt-10"
+        >
+          <ProgressIndicator steps={steps} currentStep={currentStep} />
+
+          <div className="w-full h-[1px] bg-[#D9DBE9]"></div>
+
+          {currentStep === 'contact-details' && (
+            <ContactDetails 
+              formData={formData} 
+              errors={errors} 
+              handleChange={handleChange} 
+            />
+          )}
+
+          {currentStep === 'services' && (
+            <Services 
+              formData={formData} 
+              errors={errors} 
+              handleServiceSelect={handleServiceSelect} 
+            />
+          )}
+
+          {currentStep === 'project-info' && (
+            <ProjectInfo 
+              formData={formData} 
+              errors={errors} 
+              handleChange={handleChange} 
+              handleFileChange={handleFileChange} 
+              handleReferralChange={handleReferralChange} 
+            />
+          )}
+
+          {currentStep === 'confirmation' && (
+            <Confirmation handleGoToHome={handleGoToHome} />
+          )}
+        </div>
+
+        <div className="flex justify-end mt-8 gap-4">
+          {currentStepIndex > 0 && currentStepIndex < 3 && (
+            <button
+              type="button"
+              onClick={goToPreviousStep}
+              className="button text-white px-6 py-3 md:px-14 md:py-5"
+            >
+              <p className="text-white">Previous</p>
+            </button>
+          )}
+
+          {currentStepIndex < 3 && (
+            <button
+              type="button"
+              onClick={currentStep === 'project-info' ? handleSubmit : goToNextStep}
+              className="button text-white rounded-full px-6 py-3 md:px-14 md:py-5 ml-auto cursor-pointer text-sm md:text-base leading-[100%]"
+            >
+              {currentStep === 'project-info' ? 'Submit' : 'Next'}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ProjectQuoteForm
