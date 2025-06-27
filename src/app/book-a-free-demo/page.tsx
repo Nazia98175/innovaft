@@ -3,6 +3,7 @@ import InfoCard from "@/components/enroll/InfoCard";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
 import { Metadata } from "next";
+import GetStarted from "@/components/marketing/GetStarted";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://innovaft.com"),
@@ -70,6 +71,7 @@ const EnrollNow = () => (
         </div>
       </div>
     </div>
+    <GetStarted />
     <ToastContainer position="top-right" autoClose={3000} />
   </>
 );
