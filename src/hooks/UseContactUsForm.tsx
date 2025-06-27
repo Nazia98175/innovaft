@@ -1,17 +1,29 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-const useContactUsForm = () => {
-    const router = useRouter(); 
 
-    const [formData, setFormData] = useState({
+type FormData = {
+    name: string;
+    mobile: string;
+    email: string;
+    message: string;
+};
+
+type FormErrors = {
+    name: string;
+    mobile: string;
+    email: string;
+    message: string;
+};
+
+const useContactUsForm = () => {
+    const [formData, setFormData] = useState<FormData>({
         name: '',
         mobile: '',
         email: '',
         message: '',
     });
 
-    const [errors, setErrors] = useState({
+    const [errors, setErrors] = useState<FormErrors>({
         name: '',
         mobile: '',
         email: '',
@@ -19,73 +31,89 @@ const useContactUsForm = () => {
     });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSuccess, setIsSuccess] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
 
-        if (errors[name as keyof typeof errors]) {
-            setErrors((prev) => ({
-                ...prev,
-                [name]: '',
-            }));
+        if (name === 'mobile') {
+            const numericValue = value.replace(/\D/g, '').slice(0, 10);
+            setFormData(prev => ({ ...prev, [name]: numericValue }));
+
+            if (errors.mobile) {
+                setErrors(prev => ({ ...prev, mobile: '' }));
+            }
+        } else {
+            setFormData(prev => ({ ...prev, [name]: value }));
+
+            if (errors[name as keyof FormErrors]) {
+                setErrors(prev => ({ ...prev, [name]: '' }));
+            }
         }
     };
 
-    const validateForm = () => {
-        let valid = true;
-        const newErrors = { name: '', mobile: '', email: '', message: '' };
+    const validateForm = (): boolean => {
+        let isValid = true;
+        const newErrors: FormErrors = {
+            name: '',
+            mobile: '',
+            email: '',
+            message: '',
+        };
 
+        // Name validation
         if (!formData.name.trim()) {
             newErrors.name = 'Name is required';
-            valid = false;
+            isValid = false;
         }
 
+        // Mobile validation
         if (!formData.mobile.trim()) {
             newErrors.mobile = 'Mobile number is required';
-            valid = false;
-        } else if (!/^\d{10}$/.test(formData.mobile.trim())) {
-            newErrors.mobile = 'Please enter a valid 10-digit mobile number';
-            valid = false;
+            isValid = false;
+        } else if (formData.mobile.length !== 10) {
+            newErrors.mobile = 'Mobile number must be 10 digits';
+            isValid = false;
         }
 
+        // Email validation
         if (!formData.email.trim()) {
             newErrors.email = 'Email is required';
-            valid = false;
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-            newErrors.email = 'Please enter a valid email address';
-            valid = false;
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            newErrors.email = 'Invalid email format';
+            isValid = false;
         }
 
         setErrors(newErrors);
-        return valid;
+        return isValid;
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (validateForm()) {
-            setIsSubmitting(true);
+        const isValid = validateForm();
+        if (!isValid) return;
 
-            // Simulate async action
-            setTimeout(() => {
-                console.log('Form submitted:', formData);
-                setFormData({ name: '', mobile: '', email: '', message: '' });
+        setIsSubmitting(true);
 
-                setIsSubmitting(false);
-            }, 1000);
+        try {
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            setFormData({ name: '', mobile: '', email: '', message: '' });
+            setIsSuccess(true);
+            setTimeout(() => setIsSuccess(false), 3000);
+        } catch (error) {
+            console.error('Error:', error);
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     return {
         formData,
-        setFormData,
         errors,
-        setErrors,
         isSubmitting,
+        isSuccess,
         handleChange,
         handleSubmit,
     };

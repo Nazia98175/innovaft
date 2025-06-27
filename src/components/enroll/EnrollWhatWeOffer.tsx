@@ -5,11 +5,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-
 import { EnrollWeOffer } from "../common/Helper";
 import CommonButton from "../common/CommonButton";
 import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "../common/AppIcons";
-
 
 // Map tool names to icons
 const toolIconMap: Record<string, React.ReactNode> = {
@@ -19,9 +17,72 @@ const toolIconMap: Record<string, React.ReactNode> = {
   TypeScript: <TsIcon />,
 };
 
+const ToolCarousel = ({ tools }: { tools: string[] }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<gsap.core.Tween | null>(null);
+  const [itemsWidth, setItemsWidth] = useState(0);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const container = containerRef.current;
+    const items = gsap.utils.toArray(".tool-item") as HTMLElement[];
+    if (items.length === 0) return;
+
+    // Calculate total width only once
+    if (itemsWidth === 0) {
+      const width = items.reduce((sum, item) => sum + item.offsetWidth + 24, 0);
+      setItemsWidth(width);
+    }
+
+    // Duplicate items for seamless looping
+    items.forEach(item => {
+      const clone = item.cloneNode(true) as HTMLElement;
+      container.appendChild(clone);
+    });
+
+    // Only create animation if we have the width calculated
+    if (itemsWidth > 0) {
+      animationRef.current = gsap.to(container, {
+        x: -itemsWidth,
+        duration: 40,
+        ease: "none",
+        repeat: -1,
+      });
+    }
+
+    return () => {
+      animationRef.current?.kill();
+    };
+  }, [tools, itemsWidth]); // Add itemsWidth to dependencies
+
+  return (
+    <div className="relative overflow-hidden py-2">
+      <div ref={containerRef} className="flex items-center gap-6 w-max">
+        {tools.map((tool, index) => (
+          <div
+            key={index}
+            className="tool-item flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full"
+          >
+            <span className="text-xl">
+              {toolIconMap[tool] || (
+                <span className="w-7 h-7 flex items-center justify-center bg-white/10 rounded-full text-white font-bold">
+                  {tool[0]}
+                </span>
+              )}
+            </span>
+            <span className="text-white text-xs md:text-sm">{tool}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const EnrollWhatWeOffer: React.FC = () => {
   const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
   const [isMobile, setIsMobile] = useState(false);
+  const masterTimeline = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -30,6 +91,18 @@ const EnrollWhatWeOffer: React.FC = () => {
     checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Create a master timeline to sync all animations
+  useEffect(() => {
+    masterTimeline.current = gsap.timeline({
+      repeat: -1,
+      defaults: { ease: "none" }
+    });
+
+    return () => {
+      masterTimeline.current?.kill();
+    };
   }, []);
 
   const handleMouseEnter = (index: number) => {
@@ -96,22 +169,8 @@ const EnrollWhatWeOffer: React.FC = () => {
           <p className="text-[#B2B2B2] text-sm md:text-base mb-4">
             {offer.description}
           </p>
-          <div className="flex flex-wrap gap-3 mb-4">
-            {offer.tools.map((tool: string) => (
-              <span
-                key={tool}
-                className="flex gap-2 items-center text-xs md:text-sm font-medium text-white"
-              >
-                <span className="text-xl">
-                  {toolIconMap[tool] || (
-                    <span className="w-7 h-7 flex items-center justify-center bg-white/10 rounded-full text-white font-bold">
-                      {tool[0]}
-                    </span>
-                  )}
-                </span>
-                <span>{tool}</span>
-              </span>
-            ))}
+          <div className="mb-4">
+            <ToolCarousel tools={offer.tools} />
           </div>
         </div>
         <div>

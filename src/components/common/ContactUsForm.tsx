@@ -5,10 +5,9 @@ import { useState } from 'react';
 
 const ContactUsForm = () => {
     const { formData,
-        setFormData,
         errors,
-        setErrors,
         isSubmitting,
+        isSuccess,
         handleChange,
         handleSubmit: originalHandleSubmit,
     } = useContactUsForm();
@@ -57,7 +56,7 @@ const ContactUsForm = () => {
     return (
         <div className="w-full z-10 relative md:w-6/12 bg-[#F3F5FA] rounded-2xl px-4 h-full p-6">
             <AnimatePresence mode="wait">
-                {!showSuccess ? (
+                {!isSuccess ? (
                     <motion.form
                         key="form"
                         onSubmit={handleSubmit}

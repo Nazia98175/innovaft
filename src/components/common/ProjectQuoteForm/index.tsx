@@ -93,7 +93,7 @@ const ProjectQuoteForm: React.FC = () => {
 
         <div
           style={{ boxShadow: '0px 5px 16px 0px rgba(8, 15, 52, 0.06)' }}
-          className="bg-white rounded-[34px] p-6 md:p-10 mt-10 relative"
+          className="bg-white rounded-[34px] p-6 md:p-10 mt-10 relative overflow-hidden"
         >
           <ProgressIndicator steps={steps} currentStep={currentStep} />
 
@@ -110,28 +110,28 @@ const ProjectQuoteForm: React.FC = () => {
               className="w-full"
             >
               {currentStep === 'contact-details' && (
-                <ContactDetails 
-                  formData={formData} 
-                  errors={errors} 
-                  handleChange={handleChange} 
+                <ContactDetails
+                  formData={formData}
+                  errors={errors}
+                  handleChange={handleChange}
                 />
               )}
 
               {currentStep === 'services' && (
-                <Services 
-                  formData={formData} 
-                  errors={errors} 
-                  handleServiceSelect={handleServiceSelect} 
+                <Services
+                  formData={formData}
+                  errors={errors}
+                  handleServiceSelect={handleServiceSelect}
                 />
               )}
 
               {currentStep === 'project-info' && (
-                <ProjectInfo 
-                  formData={formData} 
-                  errors={errors} 
-                  handleChange={handleChange} 
-                  handleFileChange={handleFileChange} 
-                  handleReferralChange={handleReferralChange} 
+                <ProjectInfo
+                  formData={formData}
+                  errors={errors}
+                  handleChange={handleChange}
+                  handleFileChange={handleFileChange}
+                  handleReferralChange={handleReferralChange}
                 />
               )}
 
@@ -147,19 +147,22 @@ const ProjectQuoteForm: React.FC = () => {
             <motion.button
               type="button"
               onClick={handlePrevious}
-              className="button text-white px-6 py-3 md:px-14 md:py-5"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="relative w-[189px] h-14 rounded-full bg-gradient-to-r from-[#0923AD] to-[#3A5AFF] border border-transparent cursor-pointer"
             >
-              <p className="text-white">Previous</p>
+              <span className="flex items-center justify-center w-full h-full bg-white rounded-full">
+                <p className="gradient-text font-medium text-sm md:text-base">Previous</p>
+              </span>
             </motion.button>
+
           )}
 
           {currentStepIndex < 3 && (
             <motion.button
               type="button"
               onClick={currentStep === 'project-info' ? handleSubmit : handleNext}
-              className="button text-white rounded-full px-6 py-3 md:px-14 md:py-5 ml-auto cursor-pointer text-sm md:text-base leading-[100%]"
+              className="button text-white rounded-full ml-auto cursor-pointer text-sm md:text-base leading-[100%] w-[189px] h-14"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

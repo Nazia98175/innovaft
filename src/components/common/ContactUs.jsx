@@ -52,34 +52,35 @@ function ContactUsPage() {
             </h2>
           </div>
 
-          <div className="w-full lg:w-7/12 flex flex-col sm:flex-row  md:gap-15">
+          <div className="w-full lg:w-7/12 flex flex-col sm:flex-row md:gap-15">
             {/* Email Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto ">
               <div className="h-12 w-12 rounded-full button">
-                <span>
-                  <EmailIcn />
-                </span>
+                <EmailIcn />
               </div>
-              <p className="text-lg md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4">
+              <a
+                href="mailto:contact@innovaft.com"
+                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4 hover:text-blue-600 transition-colors"
+              >
                 contact@innovaft.com
-              </p>
+              </a>
               <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
                 Assistance hours: <br />
                 Monday - Friday 9 am to 6 pm EST
               </p>
             </div>
 
-            {/* Number Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto">
+            {/* Phone Card */}
+            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto mt-4 sm:mt-0">
               <div className="h-12 w-12 rounded-full button">
-                <span>
-                  <PhoneIcn />
-                </span>
+                <PhoneIcn />
               </div>
-
-              <p className="text-[18px] sm:text-[18px] md:text-[20px] lg:text-[22px] font-semibold text-black mt-4">
-                91142 44000
-              </p>
+              <a
+                href="tel:9114244000"
+                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black mt-4 hover:text-blue-600 transition-colors"
+              >
+                +91 91142 44000
+              </a>
               <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
                 Assistance hours: <br />
                 Monday - Friday 9 am to 6 pm EST

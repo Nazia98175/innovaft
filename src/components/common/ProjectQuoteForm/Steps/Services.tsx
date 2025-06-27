@@ -26,13 +26,13 @@ const Services: React.FC<ServicesProps> = ({ formData, errors, handleServiceSele
                         key={service}
                         type="button"
                         onClick={() => handleServiceSelect(service)}
-                        className={`border-2 rounded-[90px] py-4 cursor-pointer flex items-center justify-start ps-7 gap-2 ${formData.service.includes(service)
+                        className={`border-2 rounded-[90px] py-3 cursor-pointer flex items-center justify-start ps-7 gap-2 ${formData.service.includes(service)
                                 ? 'border-[#4A3AFF] bg-[#4A3AFF]/10'
                                 : 'border-[#EFF0F6] hover:border-[#4A3AFF]'
                             }`}
                     >
                         <span
-                            className={`h-[50px] w-[50px] md:h-[66px] md:w-[66px] rounded-full flex items-center justify-center ${formData.service.includes(service)
+                            className={`h-[40px] w-[40px] md:h-[50px] md:w-[50px] rounded-full flex items-center justify-center ${formData.service.includes(service)
                                     ? 'bg-[#4A3AFF]/20'
                                     : 'bg-[#4A3AFF]/15'
                                 }`}

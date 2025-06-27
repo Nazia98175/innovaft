@@ -28,6 +28,6 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "src/components/common/Loader.jsx"
-  ],
+, "src/components/common/ContactUs.jsx"  ],
   "exclude": ["node_modules"]
 }

@@ -37,10 +37,11 @@ export const useRequestCall = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  // Default to first step if no step in URL
   const urlStep = (searchParams?.get('step') as FormStep) || 'contact-details'
   const [currentStep, setCurrentStep] = useState<FormStep>(urlStep)
   const [showConfetti, setShowConfetti] = useState<boolean>(false)
+  const [isNavigating, setIsNavigating] = useState<boolean>(false)
+
 
   const [windowSize, setWindowSize] = useState<WindowSize>({
     width: typeof window !== 'undefined' ? window.innerWidth : 0,
@@ -59,7 +60,6 @@ export const useRequestCall = () => {
   })
 
   const [errors, setErrors] = useState<Errors>({})
-  const [confettiTimer, setConfettiTimer] = useState<NodeJS.Timeout | null>(null);
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const newUrl = new URL(window.location.href)
@@ -217,40 +217,42 @@ export const useRequestCall = () => {
     }
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validateCurrentStep()) {
       return;
-    }
-
-    // Clear any existing timer
-    if (confettiTimer) {
-      clearTimeout(confettiTimer);
     }
 
     setShowConfetti(true);
     setCurrentStep('confirmation');
 
-    // Set new timer
-    const timer = setTimeout(() => {
-      setShowConfetti(false);
-      router.push('/');
-    }, 5000);
+    // Start confetti animation
+    await new Promise(resolve => setTimeout(resolve, 3000)); // Show confetti for 3 seconds
 
-    setConfettiTimer(timer);
+    // Start navigation process
+    setIsNavigating(true);
+
+    // Add a slight delay before actual navigation for smooth transition
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Navigate to home
+    router.push('/');
+
+    // Keep confetti visible during the transition
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    
+    setShowConfetti(false);
+    setIsNavigating(false);
   };
 
-  // Add cleanup in useEffect
-  useEffect(() => {
-    return () => {
-      if (confettiTimer) {
-        clearTimeout(confettiTimer);
-      }
-    };
-  }, [confettiTimer]);
+  const handleGoToHome = async () => {
+    setIsNavigating(true);
+    setShowConfetti(false);
 
-  const handleGoToHome = () => {
-    setShowConfetti(false)
-    router.push('/')
+    await new Promise(resolve => setTimeout(resolve, 300));
+
+    router.push('/');
+    setIsNavigating(false);
   }
 
   return {

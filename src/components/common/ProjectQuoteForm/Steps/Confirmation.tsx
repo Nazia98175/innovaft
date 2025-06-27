@@ -31,7 +31,7 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
             <button
                 type="button"
                 onClick={handleGoToHome}
-                className="button text-white px-14 py-5 mt-5 mx-auto"
+                className="button text-white h-14 w-[189px] mt-5 mx-auto"
             >
                 <p className="">Go to Home</p>
             </button>

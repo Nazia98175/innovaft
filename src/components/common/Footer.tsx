@@ -136,9 +136,9 @@ const Footer = () => {
         </div>
 
         {/* Logo */}
-        {/* <div className="flex justify-center items-center pb-5 px-4">
+        <div className="flex justify-center items-center pb-5 px-4">
           <FooterLogoIcon />
-        </div> */}
+        </div>
       </div>
 
       {/* Divider */}
