@@ -140,12 +140,12 @@ const TechSection = () => {
         {/* Background Ellipses */}
       </div>
       <Image
-        className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40"
+        className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40 hidden md:block"
         src={leftellipse}
         alt="left ellipse"
       />
       <Image
-        className="absolute right-0 top-1/2 w-24 sm:w-32 md:w-40"
+        className="absolute right-0 top-1/2 w-24 sm:w-32 md:w-40 hidden md:block"
         src={rightellipse}
         alt="right ellipse"
       />

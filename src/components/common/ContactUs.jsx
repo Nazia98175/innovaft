@@ -9,7 +9,7 @@ function ContactUsPage() {
     <div className="bg-white">
       {/* Background images */}
       <Image
-        className="absolute right-0"
+        className="absolute right-0 bottom-0"
         src={"/images/hero-right-ellipse.png"}
         alt="right ellipse"
         height={417}
