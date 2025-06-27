@@ -8,6 +8,7 @@ import ContactDetails from '@/components/common/ProjectQuoteForm/Steps/ContactDe
 import Services from '@/components/common/ProjectQuoteForm/Steps/Services'
 import ProjectInfo from '@/components/common/ProjectQuoteForm/Steps/ProjectInfo'
 import Confirmation from '@/components/common/ProjectQuoteForm/Steps/Confirmation'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const ProjectQuoteForm: React.FC = () => {
   const {
@@ -29,8 +30,45 @@ const ProjectQuoteForm: React.FC = () => {
   const steps = ['contact-details', 'services', 'project-info', 'confirmation'] as const
   const currentStepIndex = steps.indexOf(currentStep)
 
+  // Animation variants
+  const stepVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut"
+      }
+    },
+    exit: (direction: number) => ({
+      x: direction > 0 ? -1000 : 1000,
+      opacity: 0,
+      transition: {
+        duration: 0.3,
+        ease: "easeIn"
+      }
+    })
+  }
+
+  // Track direction for animation
+  const [direction, setDirection] = React.useState(1)
+
+  const handleNext = () => {
+    setDirection(1)
+    goToNextStep()
+  }
+
+  const handlePrevious = () => {
+    setDirection(-1)
+    goToPreviousStep()
+  }
+
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12 relative">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-12 relative overflow-hidden">
       {showConfetti && (
         <Confetti
           width={windowSize.width}
@@ -55,62 +93,78 @@ const ProjectQuoteForm: React.FC = () => {
 
         <div
           style={{ boxShadow: '0px 5px 16px 0px rgba(8, 15, 52, 0.06)' }}
-          className="bg-white rounded-[34px] p-6 md:p-10 mt-10"
+          className="bg-white rounded-[34px] p-6 md:p-10 mt-10 relative"
         >
           <ProgressIndicator steps={steps} currentStep={currentStep} />
 
           <div className="w-full h-[1px] bg-[#D9DBE9]"></div>
 
-          {currentStep === 'contact-details' && (
-            <ContactDetails 
-              formData={formData} 
-              errors={errors} 
-              handleChange={handleChange} 
-            />
-          )}
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={currentStep}
+              custom={direction}
+              variants={stepVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="w-full"
+            >
+              {currentStep === 'contact-details' && (
+                <ContactDetails 
+                  formData={formData} 
+                  errors={errors} 
+                  handleChange={handleChange} 
+                />
+              )}
 
-          {currentStep === 'services' && (
-            <Services 
-              formData={formData} 
-              errors={errors} 
-              handleServiceSelect={handleServiceSelect} 
-            />
-          )}
+              {currentStep === 'services' && (
+                <Services 
+                  formData={formData} 
+                  errors={errors} 
+                  handleServiceSelect={handleServiceSelect} 
+                />
+              )}
 
-          {currentStep === 'project-info' && (
-            <ProjectInfo 
-              formData={formData} 
-              errors={errors} 
-              handleChange={handleChange} 
-              handleFileChange={handleFileChange} 
-              handleReferralChange={handleReferralChange} 
-            />
-          )}
+              {currentStep === 'project-info' && (
+                <ProjectInfo 
+                  formData={formData} 
+                  errors={errors} 
+                  handleChange={handleChange} 
+                  handleFileChange={handleFileChange} 
+                  handleReferralChange={handleReferralChange} 
+                />
+              )}
 
-          {currentStep === 'confirmation' && (
-            <Confirmation handleGoToHome={handleGoToHome} />
-          )}
+              {currentStep === 'confirmation' && (
+                <Confirmation handleGoToHome={handleGoToHome} />
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="flex justify-end mt-8 gap-4">
           {currentStepIndex > 0 && currentStepIndex < 3 && (
-            <button
+            <motion.button
               type="button"
-              onClick={goToPreviousStep}
+              onClick={handlePrevious}
               className="button text-white px-6 py-3 md:px-14 md:py-5"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               <p className="text-white">Previous</p>
-            </button>
+            </motion.button>
           )}
 
           {currentStepIndex < 3 && (
-            <button
+            <motion.button
               type="button"
-              onClick={currentStep === 'project-info' ? handleSubmit : goToNextStep}
+              onClick={currentStep === 'project-info' ? handleSubmit : handleNext}
               className="button text-white rounded-full px-6 py-3 md:px-14 md:py-5 ml-auto cursor-pointer text-sm md:text-base leading-[100%]"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {currentStep === 'project-info' ? 'Submit' : 'Next'}
-            </button>
+            </motion.button>
           )}
         </div>
       </div>

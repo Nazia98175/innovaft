@@ -59,7 +59,7 @@ export const useRequestCall = () => {
   })
 
   const [errors, setErrors] = useState<Errors>({})
-
+  const [confettiTimer, setConfettiTimer] = useState<NodeJS.Timeout | null>(null);
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const newUrl = new URL(window.location.href)
@@ -219,18 +219,34 @@ export const useRequestCall = () => {
 
   const handleSubmit = () => {
     if (!validateCurrentStep()) {
-      return
+      return;
     }
 
-    setShowConfetti(true)
-    setTimeout(() => {
-      setCurrentStep('confirmation')
-    }, 1000)
+    // Clear any existing timer
+    if (confettiTimer) {
+      clearTimeout(confettiTimer);
+    }
 
-    setTimeout(() => {
-      setShowConfetti(false)
-    }, 5000)
-  }
+    setShowConfetti(true);
+    setCurrentStep('confirmation');
+
+    // Set new timer
+    const timer = setTimeout(() => {
+      setShowConfetti(false);
+      router.push('/');
+    }, 5000);
+
+    setConfettiTimer(timer);
+  };
+
+  // Add cleanup in useEffect
+  useEffect(() => {
+    return () => {
+      if (confettiTimer) {
+        clearTimeout(confettiTimer);
+      }
+    };
+  }, [confettiTimer]);
 
   const handleGoToHome = () => {
     setShowConfetti(false)

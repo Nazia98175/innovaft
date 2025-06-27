@@ -16,7 +16,7 @@ const ContactDetails: React.FC<ContactDetailsProps> = ({ formData, errors, handl
                 Please enter your contact information.
             </p>
 
-            <div className="space-y-4 mt-8 md:mt-10 mb-20">
+            <div className="space-y-4 mt-8 md:mt-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
                         <label className="text-[#170F49] font-medium text-base md:text-lg">

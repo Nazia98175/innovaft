@@ -88,7 +88,7 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
               key={course}
               type="button"
               onClick={() => onSelect(course)}
-              className={`flex items-center gap-3 border rounded-[50px] cursor-pointer transition px-4 py-4 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase justify-between
+              className={`flex items-center gap-3 border rounded-[50px] cursor-pointer transition px-4 py-4 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] md:px-5 max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase justify-between h-14
                 ${isSelected
                   ? "bg-titanWhite border-richPurple text-primary"
                   : "bg-white border-richGrey text-grey-neutral"
@@ -96,12 +96,7 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
               `}
             >
               <span className="text-sm md:text-base font-normal">{course}</span>
-              <span
-                className={`w-8 h-8 flex items-center justify-center rounded-full transition ${isSelected ? "bg-white" : "bg-titanWhite"
-                  }`}
-              >
-                <CourseIcon />
-              </span>
+              <CourseIcon fill={isSelected ? "#3A5AFF" : "#A0A3BD"} />
             </button>
           );
         })}

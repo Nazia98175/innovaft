@@ -16,21 +16,21 @@ const ContactUsForm = () => {
         <>
             <form
                 onSubmit={handleSubmit}
-                className="w-full z-10 relative md:w-5/12 bg-[#F3F5FA] shadow-md rounded-[16px] px-4 py-6 space-y-4 h-full"
+                className="w-full z-10 relative md:w-6/12 bg-[#F3F5FA] rounded-2xl px-4 space-y-4 h-full p-6"
             >
                 {/* Name and Mobile */}
                 <div className="flex flex-col md:flex-row gap-4">
                     <div className="w-full">
-                        <label className="block text-sm font-medium text-black mb-1">
+                        {/* <label className="block text-sm font-medium text-black mb-1">
                             Name <span className="text-red-500">*</span>
-                        </label>
+                        </label> */}
                         <input
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
                             type="text"
                             placeholder="Name"
-                            className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal ${errors.name ? "border border-red-500" : ""
+                            className={`w-full px-5 h-14 rounded-full bg-white outline-none text-base border-[0.5px] border-[#1111111A] font-normal ${errors.name ? "border border-red-500" : ""
                                 }`}
                         />
                         {errors.name && (
@@ -39,16 +39,16 @@ const ContactUsForm = () => {
                     </div>
 
                     <div className="w-full">
-                        <label className="block text-sm font-medium text-black mb-1">
+                        {/* <label className="block text-sm font-medium text-black mb-1">
                             Mobile no. <span className="text-red-500">*</span>
-                        </label>
+                        </label> */}
                         <input
                             name="mobile"
                             value={formData.mobile}
                             onChange={handleChange}
                             type="text"
                             placeholder="Mobile no."
-                            className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A] ${errors.mobile ? "border border-red-500" : ""
+                            className={`w-full px-5 h-14 border-[0.5px] border-[#1111111A] py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A] ${errors.mobile ? "border border-red-500" : ""
                                 }`}
                         />
                         {errors.mobile && (
@@ -59,16 +59,16 @@ const ContactUsForm = () => {
 
                 {/* Email */}
                 <div>
-                    <label className="block text-sm font-medium text-black mb-1">
+                    {/* <label className="block text-sm font-medium text-black mb-1">
                         Email <span className="text-red-500">*</span>
-                    </label>
+                    </label> */}
                     <input
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
                         type="email"
                         placeholder="Email"
-                        className={`w-full px-4 py-4 rounded-full bg-white outline-none text-base font-normal text-[#01030A] ${errors.email ? "border border-red-500" : ""
+                        className={`w-full px-5 h-14 rounded-full bg-white outline-none text-base font-normal text-[#01030A] border-[0.5px] border-[#1111111A] ${errors.email ? "border border-red-500" : ""
                             }`}
                     />
                     {errors.email && (
@@ -78,16 +78,16 @@ const ContactUsForm = () => {
 
                 {/* Message */}
                 <div>
-                    <label className="block text-sm font-medium text-black mb-1">
+                    {/* <label className="block text-sm font-medium text-black mb-1">
                         Message
-                    </label>
+                    </label> */}
                     <textarea
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
                         // rows="4"
                         placeholder="Write your message..."
-                        className={`w-full px-4 py-4 rounded-xl bg-white outline-none text-base font-normal text-[#01030A] resize-none  min-h-[72px] md:min-h-[96px] ${errors.message ? "border border-red-500" : ""
+                        className={`w-full px-4 py-4 rounded-2xl bg-white outline-none text-base font-normal text-[#01030A] border-[0.5px] border-[#1111111A] resize-none  min-h-[116px] ${errors.message ? "border border-red-500" : ""
                             }`}
                     ></textarea>
                     {errors.message && (

@@ -1,14 +1,13 @@
 import Image from "next/image";
 import businessimg from "/public/images/svg/business-icon.svg";
-import agentImg from "/public/images/webp/enroll-agent.webp";
 import { EmailIcon, LocationIcon, PhoneIcon } from "../common/AppIcons";
 import Link from "next/link";
 const InfoCard = () => (
   <div className="flex max-xs:order-2 flex-col items-center w-full max-w-full xl:max-w-[608px] relative ">
     <Image
-      src={agentImg}
+      src={'/images/webp/enroll-agent.webp'}
       alt="Agent"
-      className="xs:mb-1 w-full xl:max-w-[608px] h-auto object-top xl:h-[408px] object-cover"
+      className="xs:mb-1 w-full xl:max-w-[608px] h-auto object-top xl:h-[405px] object-cover"
       priority
       height={405}
       width={608}

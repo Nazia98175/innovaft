@@ -63,7 +63,7 @@ const Navbar = () => {
         {/* Join Now Button (Desktop Only) */}
         <Link href="/book-a-free-demo">
           <CommonButton
-            text="Join Now"
+            text="Book Demo"
             className="lg:flex hidden text-center"
           />
         </Link>

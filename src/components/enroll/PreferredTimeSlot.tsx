@@ -4,26 +4,6 @@ import { CalendarIcon, ClockIcon } from "../common/AppIcons";
 const daysInMonth = (year: number, month: number) =>
   new Date(year, month + 1, 0).getDate();
 
-const generateTimeSlots = () => {
-  const slots = [];
-  for (let hour = 9; hour <= 18; hour++) {
-    const time12 = hour > 12 ? hour - 12 : hour;
-    const ampm = hour >= 12 ? "PM" : "AM";
-    const displayHour = hour === 12 ? 12 : time12;
-    slots.push({
-      value: `${hour.toString().padStart(2, "0")}:00`,
-      display: `${displayHour}:00 ${ampm}`,
-    });
-    if (hour < 18) {
-      slots.push({
-        value: `${hour.toString().padStart(2, "0")}:30`,
-        display: `${displayHour}:30 ${ampm}`,
-      });
-    }
-  }
-  return slots;
-};
-
 interface PreferredTimeSlotProps {
   date: Date | null;
   setDate: (date: Date | null) => void;
@@ -41,7 +21,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
   errorDate,
   errorTime,
 }) => {
-  const [selectedOption, setSelectedOption] = useState("today");
+  const [selectedOption, setSelectedOption] = useState<"today" | "tomorrow" | "custom">("today");
   const [showCalendar, setShowCalendar] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
 
@@ -50,7 +30,52 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
   const calendarButtonRef = useRef<HTMLDivElement>(null);
   const timeButtonRef = useRef<HTMLDivElement>(null);
 
-  const timeSlots = generateTimeSlots();
+  const generateTimeSlots = (currentDate: Date | null) => {
+    const slots = [];
+    const now = new Date();
+    const isToday = currentDate?.toDateString() === now.toDateString();
+    
+    for (let hour = 9; hour <= 18; hour++) {
+      const time12 = hour > 12 ? hour - 12 : hour;
+      const ampm = hour >= 12 ? "PM" : "AM";
+      const displayHour = hour === 12 ? 12 : time12;
+      
+      // Full hour slot
+      const fullHourValue = `${hour.toString().padStart(2, "0")}:00`;
+      const fullHourDisplay = `${displayHour}:00 ${ampm}`;
+      
+      // Check if this time is in the past (only if it's today)
+      const isPast = isToday && (
+        hour < now.getHours() || 
+        (hour === now.getHours() && 0 < now.getMinutes())
+      );
+      
+      slots.push({
+        value: fullHourValue,
+        display: fullHourDisplay,
+        disabled: isPast
+      });
+      
+      // Half hour slot (except for 6 PM)
+      if (hour < 18) {
+        const halfHourValue = `${hour.toString().padStart(2, "0")}:30`;
+        const halfHourDisplay = `${displayHour}:30 ${ampm}`;
+        const isPastHalfHour = isToday && (
+          hour < now.getHours() || 
+          (hour === now.getHours() && 30 < now.getMinutes())
+        );
+        
+        slots.push({
+          value: halfHourValue,
+          display: halfHourDisplay,
+          disabled: isPastHalfHour
+        });
+      }
+    }
+    return slots;
+  };
+
+  const timeSlots = generateTimeSlots(date);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -80,7 +105,6 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
     };
   }, [showCalendar, showTimePicker]);
 
-  // Set initial date/time on mount or option change
   useEffect(() => {
     if (selectedOption === "today") {
       const today = new Date();
@@ -92,7 +116,6 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
     } else if (selectedOption === "custom" && !date) {
       setDate(new Date());
     }
-    // For custom, keep current date
   }, [selectedOption]);
 
   const handleDateClick = (day: number) => {
@@ -108,7 +131,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
     setShowTimePicker(false);
   };
 
-  const handleOptionChange = (option: string) => {
+  const handleOptionChange = (option: "today" | "tomorrow" | "custom") => {
     setSelectedOption(option);
     setShowCalendar(false);
     setShowTimePicker(false);
@@ -151,7 +174,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
               name="slot"
               value={option}
               checked={selectedOption === option}
-              onChange={() => handleOptionChange(option)}
+              onChange={() => handleOptionChange(option as "today" | "tomorrow" | "custom")}
               className="accent-primary"
             />
             <span className="text-mattBlack capitalize">{option}</span>
@@ -164,11 +187,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
           <div
             ref={calendarButtonRef}
             onClick={handleCalendarToggle}
-            className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-shadeGrey cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
+            className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-shadeGrey cursor-pointer rounded-[32px] border border-richGrey px-2.5 md:px-5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px] justify-between"
           >
-            <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 rounded-full text-primary flex justify-center items-center">
-              <CalendarIcon />
-            </div>
             <span className="text-sm xs:text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
               {date
                 ? date.toLocaleDateString("en-GB", {
@@ -178,6 +198,9 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
                   })
                 : "Select Date"}
             </span>
+            <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 rounded-full text-primary flex justify-center items-center">
+              <CalendarIcon />
+            </div>
 
             {showCalendar && date && (
               <div
@@ -210,14 +233,14 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         <div
           ref={timeButtonRef}
           onClick={handleTimePickerToggle}
-          className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-[#B2B2B2] cursor-pointer rounded-[16px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] w-[230px]"
+          className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-[#B2B2B2] cursor-pointer rounded-[32px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] md:px-5 w-[230px] justify-between"
         >
-          <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 flex justify-center items-center rounded-full text-primary">
-            <ClockIcon />
-          </div>
           <span className="text-sm xs:text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
             {time || "Select Time"}
           </span>
+          <div className="bg-titanWhite max-xs:w-7 xs:w-8 max-xs:h-7 xs:h-8 flex justify-center items-center rounded-full text-primary">
+            <ClockIcon />
+          </div>
 
           {showTimePicker && (
             <div
@@ -233,12 +256,15 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
                   <button
                     key={slot.value}
                     type="button"
+                    disabled={slot.disabled}
                     className={`py-2 px-3 rounded text-sm border transition-colors ${
                       time === slot.display
                         ? "bg-gradient-blue text-white border-primary"
+                        : slot.disabled
+                        ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
                         : "bg-white text-mattBlack border-gray-200 hover:bg-primary/10 hover:border-primary/50"
                     }`}
-                    onClick={() => handleTimeSelect(slot)}
+                    onClick={() => !slot.disabled && handleTimeSelect(slot)}
                   >
                     {slot.display}
                   </button>
@@ -262,8 +288,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         {selectedOption === "today"
           ? "Today"
           : selectedOption === "tomorrow"
-            ? "Tomorrow"
-            : "Custom Date"}{" "}
+          ? "Tomorrow"
+          : "Custom Date"}{" "}
         - {date ? date.toLocaleDateString("en-GB") : "No date"} at{" "}
         {time || "No time"}
       </div>
@@ -277,4 +303,4 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
   );
 };
 
-export default PreferredTimeSlot;
+export default PreferredTimeSlot; 

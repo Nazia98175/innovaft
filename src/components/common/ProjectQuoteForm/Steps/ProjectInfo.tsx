@@ -67,7 +67,7 @@ const ProjectInfo = ({
                 )}
             </div>
 
-            <div className="my-6 md:my-8">
+            <div className="mt-6">
                 <label className="block text-[#170F49] font-bold text-base md:text-2xl mb-3">
                     How did you hear about us?
                 </label>

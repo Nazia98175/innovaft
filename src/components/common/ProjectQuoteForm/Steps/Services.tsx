@@ -20,13 +20,13 @@ const Services: React.FC<ServicesProps> = ({ formData, errors, handleServiceSele
                 <p className="text-red-500 text-sm mt-2">{errors.service}</p>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-10 md:pb-20 mt-8 md:mt-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 md:mt-10">
                 {['Development', 'Web Design', 'Marketing', 'Other'].map((service) => (
                     <button
                         key={service}
                         type="button"
                         onClick={() => handleServiceSelect(service)}
-                        className={`border-2 rounded-[90px] py-4 cursor-pointer flex items-center justify-center gap-2 ${formData.service.includes(service)
+                        className={`border-2 rounded-[90px] py-4 cursor-pointer flex items-center justify-start ps-7 gap-2 ${formData.service.includes(service)
                                 ? 'border-[#4A3AFF] bg-[#4A3AFF]/10'
                                 : 'border-[#EFF0F6] hover:border-[#4A3AFF]'
                             }`}

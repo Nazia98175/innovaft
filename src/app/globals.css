@@ -311,3 +311,34 @@ body {
   display: none !important;
 }
 
+
+
+.animate-close-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.animate-close-icon span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  background: #6b7280;
+  transform-origin: center;
+}
+
+.animate-close-icon span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.animate-close-icon span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.group:hover .animate-close-icon span {
+  background: #ef4444;
+  width: 24px;
+}
+

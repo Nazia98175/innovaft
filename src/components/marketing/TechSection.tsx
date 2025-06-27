@@ -164,9 +164,9 @@ const TechSection = () => {
           results.
         </p>
 
-        <Link href="/book-a-free-demo">
+        <Link href="/request-a-call">
           <CommonButton
-            text="Get Started with Innovaft"
+            text="Request a Call"
             className="mx-auto mt-6 sm:mt-8 font-semibold text-[14px] md:text-base lg:text-lg"
           />
         </Link>
