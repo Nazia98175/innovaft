@@ -191,30 +191,30 @@
 <use xlink:href="#image2_10001_8305" transform="translate(-0.258065) scale(0.00215054)"/>
 </pattern>
 <linearGradient id="paint0_linear_10001_8305" x1="1035.5" y1="108" x2="1035.5" y2="411" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 <linearGradient id="paint1_linear_10001_8305" x1="744.5" y1="231" x2="744.5" y2="525" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 <linearGradient id="paint2_linear_10001_8305" x1="744.5" y1="311" x2="744.5" y2="359" gradientUnits="userSpaceOnUse">
-<stop offset="1" stop-color="#010101"/>
+<stop offset="1" stopColor="#010101"/>
 </linearGradient>
 <linearGradient id="paint3_linear_10001_8305" x1="744.5" y1="365" x2="744.5" y2="387" gradientUnits="userSpaceOnUse">
-<stop offset="1" stop-color="#010101"/>
+<stop offset="1" stopColor="#010101"/>
 </linearGradient>
 <linearGradient id="paint4_linear_10001_8305" x1="453.5" y1="168" x2="453.5" y2="525" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 <linearGradient id="paint5_linear_10001_8305" x1="162.5" y1="108" x2="162.5" y2="411" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 <linearGradient id="paint6_linear_10001_8305" x1="281" y1="98" x2="281" y2="138" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 <clipPath id="clip0_10001_8305">
 <rect x="611" y="231" width="267" height="294" rx="16" fill="white"/>

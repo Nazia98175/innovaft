@@ -1,10 +1,8 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { toast } from 'react-toastify';
-
 const useContactUsForm = () => {
-    const router = useRouter(); // <-- for navigation
+    const router = useRouter(); 
 
     const [formData, setFormData] = useState({
         name: '',
@@ -76,11 +74,6 @@ const useContactUsForm = () => {
             setTimeout(() => {
                 console.log('Form submitted:', formData);
                 setFormData({ name: '', mobile: '', email: '', message: '' });
-
-                // ✅ Redirect after 1.5 seconds
-                setTimeout(() => {
-                    router.push('/Thank-you');
-                }, 500);
 
                 setIsSubmitting(false);
             }, 1000);

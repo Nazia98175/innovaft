@@ -3,8 +3,8 @@
 <path d="M13 21.8125C13 21.8125 14.5625 21.8125 16.6458 25.4583C16.6458 25.4583 22.4365 15.9094 27.5833 14" stroke="#FEFEFE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
 <defs>
 <linearGradient id="paint0_linear_10014_8345" x1="20" y1="0" x2="20" y2="40" gradientUnits="userSpaceOnUse">
-<stop stop-color="#3A5AFF"/>
-<stop offset="1" stop-color="#233699"/>
+<stop stopColor="#3A5AFF"/>
+<stop offset="1" stopColor="#233699"/>
 </linearGradient>
 </defs>
 </svg>

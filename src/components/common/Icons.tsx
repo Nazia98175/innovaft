@@ -1861,12 +1861,12 @@ export const BrochureDownload = () => {
       <path d="M13.5863 4.97064C13.2263 4.64531 12.6708 4.6742 12.3464 5.0342L10.4634 7.1206V1.44912C10.4634 0.740674 9.88876 0.166016 9.18032 0.166016C8.47188 0.166016 7.89722 0.740674 7.89722 1.44912V7.1206L6.01422 5.0342C5.6898 4.67389 5.13369 4.64531 4.7743 4.97064C4.414 5.29537 4.38572 5.85088 4.71075 6.21057L8.52873 10.4408C8.69505 10.6254 8.9319 10.7306 9.18062 10.7306C9.42903 10.7306 9.66619 10.6254 9.8322 10.4408L13.6502 6.21057C13.9749 5.85088 13.9466 5.29568 13.5863 4.97064Z" fill="url(#paint1_linear_82_8132)" />
       <defs>
         <linearGradient id="paint0_linear_82_8132" x1="9.1804" y1="7.73535" x2="9.1804" y2="14.8845" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint1_linear_82_8132" x1="9.18034" y1="0.166016" x2="9.18034" y2="10.7306" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
       </defs>
     </svg>
@@ -2030,56 +2030,56 @@ export const BookedDemo = () => {
       <path d="M110.717 55.6402C112.733 55.7554 113.378 53.3066 113.378 53.3066L112.078 52.9316C111.84 54.3937 109.927 54.6937 109.927 54.6937L110.717 55.6402Z" fill="url(#paint12_linear_82_7681)" />
       <defs>
         <linearGradient id="paint0_linear_82_7681" x1="67.7517" y1="122.931" x2="67.7517" y2="136.107" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint1_linear_82_7681" x1="68.6368" y1="78.9365" x2="68.6368" y2="95.9152" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint2_linear_82_7681" x1="69.2653" y1="84.8096" x2="69.2653" y2="90.042" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint3_linear_82_7681" x1="158.312" y1="61.0771" x2="158.312" y2="91.5615" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint4_linear_82_7681" x1="163.177" y1="52.4561" x2="163.177" y2="64.7405" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint5_linear_82_7681" x1="154.279" y1="50.1055" x2="154.279" y2="65.1061" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint6_linear_82_7681" x1="100.485" y1="87.5312" x2="100.485" y2="91.6777" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint7_linear_82_7681" x1="65.4964" y1="56.8291" x2="65.4964" y2="59.7225" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint8_linear_82_7681" x1="87.5325" y1="28.2715" x2="87.5325" y2="32.5889" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint9_linear_82_7681" x1="37.4856" y1="82.8398" x2="37.4856" y2="85.7333" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint10_linear_82_7681" x1="45.1385" y1="37.2373" x2="45.1385" y2="40.7974" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint11_linear_82_7681" x1="14.3475" y1="69.4404" x2="14.3475" y2="74.6482" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
         <linearGradient id="paint12_linear_82_7681" x1="111.652" y1="52.9316" x2="111.652" y2="55.6442" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3A5AFF" />
-          <stop offset="1" stop-color="#233699" />
+          <stop stopColor="#3A5AFF" />
+          <stop offset="1" stopColor="#233699" />
         </linearGradient>
       </defs>
     </svg>

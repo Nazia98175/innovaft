@@ -1,7 +1,6 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
-import Image from "next/image";
-import { BookedDemo, BrochureDownload, LeftSideIcon } from "./Icons";
+import React, { useRef, useEffect } from "react";
+import { BookedDemo, BrochureDownload } from "./Icons";
 import gsap from "gsap";
 
 interface Props {
@@ -90,7 +89,7 @@ const DemoSuccessPage: React.FC<Props> = ({
                 >
                     <svg
                         ref={xIconRef}
-                        className="w-6 h-6 text-gray-600 hover:text-red-500"
+                        className="w-6 h-6 text-gray-600"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -134,7 +133,7 @@ const DemoSuccessPage: React.FC<Props> = ({
 
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-5 mt-4">
                     <a
-                        href="/brochure.pdf"
+                        href="/public/pdf/brochure.pdf"
                         download
                         className="text-sm sm:text-base font-normal gradient-text flex items-center gap-2"
                     >

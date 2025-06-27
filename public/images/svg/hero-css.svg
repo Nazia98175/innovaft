@@ -10,8 +10,8 @@
 </g>
 <defs>
 <linearGradient id="paint0_linear_8020_11312" x1="85.3532" y1="12.7118" x2="-5.25154" y2="81.1147" gradientUnits="userSpaceOnUse">
-<stop stop-color="white" stop-opacity="0.8"/>
-<stop offset="1" stop-color="#615F5F"/>
+<stop stopColor="white" stop-opacity="0.8"/>
+<stop offset="1" stopColor="#615F5F"/>
 </linearGradient>
 <clipPath id="clip0_8020_11312">
 <rect width="54.2244" height="54.2244" fill="white" transform="translate(17.1406 25.3627) rotate(-8.56507)"/>
