@@ -41,7 +41,7 @@ const Navbar = () => {
                 to={obj.link}
                 smooth={true}
                 duration={500}
-                offset={-80} // Adjust offset for your navbar height
+                offset={300} // Adjust offset for your navbar height
                 className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
                 activeClass="text-primary"
                 spy={true}

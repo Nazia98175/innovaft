@@ -73,7 +73,6 @@ const LearnPage = () => {
   return (
     <>
       <div className="bg-[#F2F4FF]">
-
         <Hero />
         <StatsSection />
       </div>

@@ -1,13 +1,31 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { CssIcon, HtmlIcon, NextIcon, TsIcon } from "@/components/common/AppIcons";
+import { AbobeiIcon, AdobeIcon, AdobePsIcon, CssIcon, DartIcon, ElementorIcon, FirebaseIcon, FlutterIcon, HtmlIcon, JsIcon, MongoDbIcon, NextIcon, NodeIcon, PostGresSql, ReactNativeIcon, TailwindIcon, TsIcon, UiFigmaIcon, WordPressIcon } from "@/components/common/AppIcons";
 
 const toolIconMap: Record<string, React.ReactNode> = {
     HTML: <HtmlIcon />,
     CSS: <CssIcon />,
+    JavaScript: <JsIcon />,
     "Next.js": <NextIcon />,
     TypeScript: <TsIcon />,
+    Tailwind: <TailwindIcon />,
+    "Express.js": <JsIcon />,
+    "Node js": <NodeIcon />,
+    MongoDb: <MongoDbIcon />,
+    PostGresSql: <PostGresSql />,
+    Figma: <UiFigmaIcon />,
+    "Adobe XD": <AdobeIcon />,
+    "Adobe Photoshop": <AdobePsIcon />,
+    "Adobe Illustrator": <AbobeiIcon />,
+    Flutter: <FlutterIcon />,
+    Dart: <DartIcon />,
+    "React Native": <ReactNativeIcon />,
+    Firebase: <FirebaseIcon />,
+    WordPress: <WordPressIcon />,
+    Elementor: <ElementorIcon />,
+    React: <ReactNativeIcon />
+
 };
 
 export const ToolCarousel = ({ tools }: { tools: string[] }) => {
@@ -70,7 +88,7 @@ export const ToolCarousel = ({ tools }: { tools: string[] }) => {
                 {tools.map((tool, index) => (
                     <div
                         key={index}
-                        className="tool-item flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full"
+                        className="tool-item flex items-center gap-2"
                     >
                         <span className="text-xl">
                             {toolIconMap[tool] || (

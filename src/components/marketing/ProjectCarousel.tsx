@@ -5,7 +5,6 @@ import { ExploreArrow, PrevChevron, NextChevron } from "../common/Icons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
-import Link from "next/link";
 import { carouselprojects } from "../common/Helper";
 
 const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
@@ -28,7 +27,7 @@ const ProjectCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   return (
-    <div id="portfolio" className="relative overflow-visible">
+    <div  className="relative overflow-visible">
       <Image
         src="/images/carousel-vector.png"
         alt="vector"
@@ -37,7 +36,7 @@ const ProjectCarousel = () => {
         className="absolute z-0 -top-20 right-0 pointer-events-none"
       />
 
-      <section className="py-12 md:py-16 px-4  max-w-[1184px] mx-auto  z-10 font-poppins relative overflow-visible">
+      <section id="portfolio" className="py-12 md:py-16 px-4  max-w-[1184px] mx-auto  z-10 font-poppins relative overflow-visible">
         {/* Header */}
         <div className="flex justify-between items-center md:mb-8 flex-wrap gap-4">
           <div>
@@ -52,17 +51,7 @@ const ProjectCarousel = () => {
               websites, dashboards, e-commerce stores, SaaS platforms, and more.
             </p>
           </div>
-          <Link href="/book-a-free-demo">
-            <button
-              className=" gap-2 max-xs:w-fit xs:max-w-[212px] w-full text-white px-6 py-3 max-xs:text-sm font-bold button"
-              style={{
-                boxShadow:
-                  "0px 2px 1px 0px #FFFFFF40 inset, 0px -4px 2px 0px #00000040 inset, 0px 0px 1px 4px #FFFFFF1A",
-              }}
-            >
-              Explore More <ExploreArrow />
-            </button>
-          </Link>
+        
         </div>
 
         {/* Carousel with Navigation Buttons */}

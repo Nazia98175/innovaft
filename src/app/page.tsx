@@ -10,7 +10,7 @@ import TechSection from '@/components/marketing/TechSection'
 import ProjectsCarousel from '@/components/common/ProjectsCarousel'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
-import EnrollWhatWeOffer from '@/components/enroll/EnrollWhatWeOffer/EnrollWhatWeOffer'
+import WhatWeOffer from "@/components/marketing/WhatWeOffer"
 
 const HomePage = () => {
   const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
@@ -19,7 +19,7 @@ const HomePage = () => {
     <>
       <TechSection />
       <ProjectsCarousel />
-      <EnrollWhatWeOffer />
+      <WhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />

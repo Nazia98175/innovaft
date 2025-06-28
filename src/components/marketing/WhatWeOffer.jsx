@@ -86,9 +86,8 @@ const WhatWeOffer = () => {
         ref={(el) => (cardsRef.current[idx] = el)}
         onMouseEnter={() => handleMouseEnter(idx)}
         onMouseLeave={() => handleMouseLeave(idx)}
-        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
-          isLastOddItem ? "md:col-span-2 lg:max-w-[564px] md:mx-auto" : ""
-        }`}
+        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${isLastOddItem ? "md:col-span-2 lg:max-w-[564px] md:mx-auto" : ""
+          }`}
         style={{
           background:
             "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
@@ -130,7 +129,7 @@ const WhatWeOffer = () => {
         </div>
 
         <a
-          href="#"
+          href="/request-a-call"
           className="text-sm font-bold text-white mt-6 flex gap-3 items-center"
         >
           Know More
@@ -147,7 +146,11 @@ const WhatWeOffer = () => {
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto ">
           <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
-            <span className="font-medium text-lg ">Our Service</span>
+            <div className="inline-block p-[1px] rounded-[4px] bg-gradient-to-r from-[#181819] to-white/90 mb-4">
+              <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-[4px]">
+                Our Services
+              </span>
+            </div>
             <h2 className="heading-title mb-3 mt-2">What we offer</h2>
             <p className="text-light-slate font-normal text-base">
               Expert IT solutions to elevate your business and digital presence.
@@ -179,7 +182,7 @@ const WhatWeOffer = () => {
           )}
 
           <div className="flex justify-center">
-            <Link href="/book-a-free-demo" passHref>
+            <Link href="/request-a-call">
               <CommonButton
                 text="Join Now"
                 className="text-white border-white hover:bg-white/10 mt-6 md:mt-12 text-sm"
