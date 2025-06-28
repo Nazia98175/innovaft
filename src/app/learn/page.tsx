@@ -1,6 +1,4 @@
-import Footer from "@/components/common/Footer";
-import NavbarPage from "@/components/common/Navbar";
-import EnrollWhatWeOffer from "@/components/enroll/EnrollWhatWeOffer";
+
 import Hero from "@/components/enroll/Hero";
 import StatsSection from "@/components/enroll/StatsSection";
 import WhyInnovaft from "@/components/enroll/WhyInnovaft";
@@ -10,6 +8,7 @@ import FAQSection from "@/components/marketing/FAQSection";
 import SkillsSection from "@/components/enroll/SkillsSection";
 import { Metadata } from "next";
 import TestimonialsLists from "@/components/enroll/TestimonialsLists";
+import EnrollWhatWeOffer from "@/components/enroll/EnrollWhatWeOffer/EnrollWhatWeOffer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://innovaft.com"),

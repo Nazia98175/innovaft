@@ -2,7 +2,6 @@
 import FindUs from '@/components/marketing/FindUs'
 import GetStarted from '@/components/marketing/GetStarted'
 import InterestedLearning from '@/components/marketing/InterestedLearning'
-import WhatWeOffer from '@/components/marketing/WhatWeOffer'
 import WhyChooseUs from '@/components/marketing/WhyChooseUs'
 import FAQSection from '@/components/marketing/FAQSection'
 import Feedback from '@/components/marketing/Feedback'
@@ -11,6 +10,7 @@ import TechSection from '@/components/marketing/TechSection'
 import ProjectsCarousel from '@/components/common/ProjectsCarousel'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import EnrollWhatWeOffer from '@/components/enroll/EnrollWhatWeOffer/EnrollWhatWeOffer'
 
 const HomePage = () => {
   const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
@@ -19,7 +19,7 @@ const HomePage = () => {
     <>
       <TechSection />
       <ProjectsCarousel />
-      <WhatWeOffer />
+      <EnrollWhatWeOffer />
       <Feedback />
       <ProjectCarousel />
       <InterestedLearning />
