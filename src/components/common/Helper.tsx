@@ -514,7 +514,7 @@ export const WeOffer = [
     title: "Frontend Development",
     description:
       "Build fast, responsive UIs optimized for all devices and browsers. We follow clean coding practices and scalable design systems.",
-    tools: ["React.Js", "Next.js", "Tailwind CSS", "HTML", "CSS", "JavaScript"],
+    tools: ["React.Js", "Next.js", "HTML", "CSS", "JavaScript"],
     icon: DevelopmentIcon,
   },
   {
