@@ -8,6 +8,44 @@ import "swiper/css";
 import { HandIcon, PlusWhiteIcon, SaveIcon } from "../common/Icons";
 import CommonButton from "../common/CommonButton";
 import { WeOffer } from "../common/Helper";
+import {
+  HtmlIcon,
+  CssIcon,
+  JsIcon,
+  NextIcon,
+  TsIcon,
+  TailwindIcon,
+  NodeIcon,
+  MongoDbIcon,
+  PostGresSql,
+  UiFigmaIcon,
+  AdobeIcon,
+  AdobePsIcon,
+  AbobeiIcon,
+  FlutterIcon,
+  DartIcon,
+  ReactNativeIcon,
+  FirebaseIcon,
+  WordPressIcon,
+  ElementorIcon
+} from "../common/AppIcons";
+
+const toolIconMap = {
+  HTML: <HtmlIcon />,
+  CSS: <CssIcon />,
+  JavaScript: <JsIcon />,
+  "Next.js": <NextIcon />,
+  TypeScript: <TsIcon />,
+  "Tailwind CSS": <TailwindIcon />,
+  "Express.Js": <JsIcon />,
+  "Node.js": <NodeIcon />,
+  MongoDB: <MongoDbIcon />,
+  Figma: <UiFigmaIcon />,
+  "Adobe XD": <AdobeIcon />,
+  Photoshop: <AdobePsIcon />,
+  Firebase: <FirebaseIcon />,
+  "React.Js": <ReactNativeIcon />
+};
 
 const WhatWeOffer = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -15,7 +53,7 @@ const WhatWeOffer = () => {
   // Detect mobile vs desktop based on window width
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768); // breakpoint can be adjusted
+      setIsMobile(window.innerWidth < 768);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -41,7 +79,7 @@ const WhatWeOffer = () => {
         ease: "power3.out",
       });
     });
-  }, [isMobile]); // re-run animations if mobile changes
+  }, [isMobile]);
 
   const handleMouseEnter = (index) => {
     if (!cardsRef.current[index]) return;
@@ -61,7 +99,6 @@ const WhatWeOffer = () => {
     });
   };
 
-  // PDF Download handler
   const handleDownloadPDF = () => {
     const link = document.createElement("a");
     link.href = "/pdf/brochure.pdf";
@@ -69,16 +106,11 @@ const WhatWeOffer = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-    // Uncomment if you use react-toastify or similar
-    // toast.success("PDF downloaded", { position: "top-center", autoClose: 4000 });
   };
 
-  // Card renderer to avoid duplication
   const renderCard = (offer, idx) => {
     const Icon = offer.icon;
-    const isLastOddItem =
-      WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
+    const isLastOddItem = WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
 
     return (
       <div
@@ -95,7 +127,7 @@ const WhatWeOffer = () => {
             "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
         }}
       >
-        <div className="flex items-start justify-between mb-4 ">
+        <div className="flex items-start justify-between mb-4">
           <div className="text-white bg-white p-2 rounded-full">
             <Icon />
           </div>
@@ -119,13 +151,22 @@ const WhatWeOffer = () => {
         <p className="text-light-slate text-sm font-normal">
           {offer.description}
         </p>
-        <div className="flex gap-2 items-center mt-4">
+        <div className="flex flex-wrap items-center gap-2 mt-4">
           <span>
             <HandIcon />
           </span>
-          <p className="text-medium-slate text-sm font-semibold">
-            {offer.tools.join(", ")}
-          </p>
+          {offer.tools.map((tool, index) => (
+            <div key={index} className="flex items-center gap-1">
+              <span className="text-xl">
+                {toolIconMap[tool] || (
+                  <span className="w-5 h-5 flex items-center justify-center bg-white/10 rounded-full text-white text-xs font-bold">
+                    {tool[0]}
+                  </span>
+                )}
+              </span>
+              <span className="text-white text-xs">{tool}</span>
+            </div>
+          ))}
         </div>
 
         <a
@@ -144,7 +185,7 @@ const WhatWeOffer = () => {
   return (
     <section id="services" className="h-full w-full">
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
-        <div className="max-w-6xl mx-auto ">
+        <div className="max-w-6xl mx-auto">
           <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
             <div className="inline-block p-[1px] rounded-[4px] bg-gradient-to-r from-[#181819] to-white/90 mb-4">
               <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-[4px]">

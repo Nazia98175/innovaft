@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion"; // Import Framer Motion
 
 // Import icon components
 import {
@@ -73,6 +74,44 @@ export default function SkillsSection() {
   const scaleFactor = calculateScaleFactor();
   const iconSize = containerSize.width < 768 ? 30 : 80;
 
+  // Animation variants for floating effect
+  const floatingAnimation = {
+    float: {
+      y: [0, -15, 0],
+      rotate: [0, 5, -5, 0],
+      transition: {
+        duration: 3 + Math.random() * 2, // Random duration between 3-5 seconds
+        repeat: Infinity,
+        ease: "easeInOut",
+      },
+    },
+  };
+
+  // Animation variants for entry animation
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, scale: 0.5 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        type: "spring",
+        damping: 10,
+        stiffness: 100,
+      },
+    },
+  };
+
   return (
     <section
       style={{
@@ -97,17 +136,25 @@ export default function SkillsSection() {
 
         {/* Render visual part only on client to avoid hydration mismatch */}
         {isClient && (
-          <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] mx-auto overflow-hidden">
+          <motion.div
+            className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] mx-auto overflow-hidden"
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+          >
             {/* Center Fixed Logo */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center z-10">
+            <motion.div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[142px] h-[142px] rounded-full flex items-center justify-center z-10"
+              variants={itemVariants}
+            >
               <Image
-                src="/images/svg/innovaft-skill-logo.svg"
+                src="/images/innovaft-circle-logo.png"
                 alt="Center Logo"
                 width={142}
                 height={142}
                 className="w-[80px] md:w-[142px] h-[80px] md:h-[142px]"
               />
-            </div>
+            </motion.div>
 
             {/* Positioned Skill Icons */}
             {skills.map((skill, idx) => {
@@ -125,7 +172,7 @@ export default function SkillsSection() {
               );
 
               return (
-                <div
+                <motion.div
                   key={idx}
                   className="absolute"
                   style={{
@@ -135,6 +182,9 @@ export default function SkillsSection() {
                     width: `${iconSize}px`,
                     height: `${iconSize}px`,
                   }}
+                  variants={itemVariants}
+                  animate="float"
+                  variants={floatingAnimation}
                 >
                   <div className="relative w-8 h-8 lg:w-[64.39px] lg:h-[64.39px] flex items-center justify-center rounded-full">
                     {/* Outer ring */}
@@ -164,10 +214,10 @@ export default function SkillsSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

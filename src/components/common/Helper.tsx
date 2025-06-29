@@ -10,6 +10,7 @@ import {
   SupportIcon,
   TwitterIcon,
   WhatsappIcon,
+  WordPressIcon,
   YoutubeIcon,
 } from "./AppIcons";
 import { SpecializedIcon } from "./MainIcons";
@@ -23,13 +24,17 @@ import quick from "/public/images/webp/quick.webp";
 import snap from "/public/images/webp/snap.webp";
 import trend from "/public/images/webp/trend.webp";
 import {
+  BackendIcon,
+  CmsIcon,
   CSSIcon,
   DevelopmentIcon,
   FigmaIcon,
   HostingIcon,
   HTMLIcon,
   LaunchIcon,
+  MobileIcon,
   UIIcon,
+  UiUxIcon,
 } from "./Icons";
 
 export const policyDataList = [
@@ -509,7 +514,7 @@ export const WeOffer = [
     title: "Frontend Development",
     description:
       "Build fast, responsive UIs optimized for all devices and browsers. We follow clean coding practices and scalable design systems.",
-    tools: ["React.js", "Next.Js", "Tailwind CSS", "HTML", "CSS", "JavaScript"],
+    tools: ["React.Js", "Next.js", "Tailwind CSS", "HTML", "CSS", "JavaScript"],
     icon: DevelopmentIcon,
   },
   {
@@ -546,7 +551,6 @@ export const EnrollWeOffer = [
       "Tailwind CSS",
       "TypeScript",
       "Next.js",
-      "Bootstrap",
     ],
     duration: "6 Months",
     icon: DevelopmentIcon,
@@ -559,11 +563,11 @@ export const EnrollWeOffer = [
       "Express.js",
       "MongoDB",
       "PostgreSQL",
-      "Nest.js",
+      "Next.js",
       "Postman",
     ],
     duration: "6 Months",
-    icon: DevelopmentIcon,
+    icon: BackendIcon,
   },
   {
     title: "Full Stack Development",
@@ -586,7 +590,7 @@ export const EnrollWeOffer = [
     description: "Turn creativity into career—learn UI/UX the pro way!",
     tools: ["Figma", "Adobe XD", "Adobe Photoshop", "Adobe Illustrator"],
     duration: "6 Months",
-    icon: DevelopmentIcon,
+    icon: UiUxIcon,
   },
   {
     title: "Mobile App Development",
@@ -594,14 +598,14 @@ export const EnrollWeOffer = [
       "From concept to app store—launch mobile apps with confidence!",
     tools: ["Flutter", "Dart", "React Native", "Firebase"],
     duration: "6 Months",
-    icon: DevelopmentIcon,
+    icon: MobileIcon,
   },
   {
     title: "CMS & WordPress",
     description: "Get hands-on with the world’s most popular CMS!",
-    tools: ["HTML", "CSS", "JavaScript", "WordPress", "Elementor", "Webflow"],
+    tools: ["HTML", "CSS", "JavaScript", "WordPress", "Elementor"],
     duration: "6 Months",
-    icon: DevelopmentIcon,
+    icon: CmsIcon,
   },
 ];
 

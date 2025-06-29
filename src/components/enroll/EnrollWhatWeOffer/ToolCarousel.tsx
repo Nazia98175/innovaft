@@ -9,11 +9,11 @@ const toolIconMap: Record<string, React.ReactNode> = {
     JavaScript: <JsIcon />,
     "Next.js": <NextIcon />,
     TypeScript: <TsIcon />,
-    Tailwind: <TailwindIcon />,
+    "Tailwind CSS": <TailwindIcon />,
     "Express.js": <JsIcon />,
     "Node js": <NodeIcon />,
-    MongoDb: <MongoDbIcon />,
-    PostGresSql: <PostGresSql />,
+    MongoDB: <MongoDbIcon />,
+    PostgreSQL: <PostGresSql />,
     Figma: <UiFigmaIcon />,
     "Adobe XD": <AdobeIcon />,
     "Adobe Photoshop": <AdobePsIcon />,
@@ -25,7 +25,6 @@ const toolIconMap: Record<string, React.ReactNode> = {
     WordPress: <WordPressIcon />,
     Elementor: <ElementorIcon />,
     React: <ReactNativeIcon />
-
 };
 
 export const ToolCarousel = ({ tools }: { tools: string[] }) => {

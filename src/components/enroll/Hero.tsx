@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React from "react";
-import arrowVector from "/public/images/arrow vector.png";
 import leftellipse from "/public/images/hero-left-ellipse.png";
 import rightellipse from "/public/images/hero-right-ellipse.png";
 import Link from "next/link";
@@ -12,7 +11,7 @@ import herojs from "/public/images/svg/hero-js.svg";
 
 const Hero = () => {
   return (
-    <section className="relative overflow-visible px-4 sm:px-6 lg:px-8 mt-20">
+    <section className="relative overflow-visible px-4 sm:px-6 lg:px-8 pt-20">
       {/* Background Ellipses */}
       <div className="max-w-[1138px] w-full mx-auto relative">
         <Image
