@@ -26,14 +26,14 @@ export const EnrollWhatWeOffer: React.FC = () => {
                 ref={(el) => { cardsRef.current[idx] = el; }}
                 onMouseEnter={() => handleMouseEnter(idx)}
                 onMouseLeave={() => handleMouseLeave(idx)}
-                className="flex flex-col justify-between h-full min-h-[350px]  rounded-xl cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-300 will-change-transform"
+                className="flex flex-col justify-between h-full  rounded-xl cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-300 will-change-transform"
                 style={{
                     background: "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
                     boxShadow: "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
                 }}
             >
                 <div className="md:px-6 px-3 md:pt-6 pt-3">
-                    <div className="flex items-start justify-between mb-6 ">
+                    <div className="flex items-start justify-between mb-4">
                         <div className="bg-white p-2 rounded-full">
                             <Icon />
                         </div>
@@ -43,14 +43,14 @@ export const EnrollWhatWeOffer: React.FC = () => {
                             </span>
                         </div>
                     </div>
-                    <h3 className="text-white text-lg md:text-xl font-semibold mb-3">
+                    <h3 className="text-white text-lg md:text-xl font-semibold mb-4">
                         {offer.title}
                     </h3>
-                    <p className="text-[#B2B2B2] text-sm md:text-base mb-6 leading-relaxed">
+                    <p className="text-[#B2B2B2] text-sm md:text-base mb-4 leading-relaxed">
                         {offer.description}
                     </p>
                 </div>
-                <div className="mb-6">
+                <div className="mb-4">
                     <ToolCarousel tools={offer.tools} />
                 </div>
 

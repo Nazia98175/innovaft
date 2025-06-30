@@ -17,17 +17,18 @@ import {
   TailwindIcon,
   NodeIcon,
   MongoDbIcon,
-  PostGresSql,
   UiFigmaIcon,
   AdobeIcon,
   AdobePsIcon,
-  AbobeiIcon,
-  FlutterIcon,
-  DartIcon,
   ReactNativeIcon,
   FirebaseIcon,
-  WordPressIcon,
-  ElementorIcon
+  GithubIconWeOffer,
+  WeOfferVercelIcon,
+  WeOfferRailwayIcon,
+  WeOfferAwsIcon,
+  WeOfferCloudIcon,
+  WeOfferNetlifyIcon,
+  WeOfferDockerIcon,
 } from "../common/AppIcons";
 
 const toolIconMap = {
@@ -44,7 +45,15 @@ const toolIconMap = {
   "Adobe XD": <AdobeIcon />,
   Photoshop: <AdobePsIcon />,
   Firebase: <FirebaseIcon />,
-  "React.Js": <ReactNativeIcon />
+  "React.Js": <ReactNativeIcon />,
+  GitHub: <GithubIconWeOffer />,
+  Vercel: <WeOfferVercelIcon />,
+  Docker: <WeOfferDockerIcon />,
+  Railway: <WeOfferRailwayIcon />,
+  AWS: <WeOfferAwsIcon />,
+  Cloudflare: <WeOfferCloudIcon />,
+  Netlify: <WeOfferNetlifyIcon />,
+
 };
 
 const WhatWeOffer = () => {

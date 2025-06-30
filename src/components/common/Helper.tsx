@@ -521,7 +521,7 @@ export const WeOffer = [
     title: "Backend Development",
     description:
       "Create secure APIs and scalable databases for robust functionality. Optimized for performance, flexibility, and data integrity.",
-    tools: ["Node.js", "Express.Js", "MongoDB", "Firebase", "Strapi"],
+    tools: ["Node.js", "Express.Js", "MongoDB", "Firebase"],
     icon: DevelopmentIcon,
   },
   {

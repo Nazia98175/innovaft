@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { AbobeiIcon, AdobeIcon, AdobePsIcon, CssIcon, DartIcon, ElementorIcon, FirebaseIcon, FlutterIcon, HtmlIcon, JsIcon, MongoDbIcon, NextIcon, NodeIcon, PostGresSql, ReactNativeIcon, TailwindIcon, TsIcon, UiFigmaIcon, WordPressIcon } from "@/components/common/AppIcons";
+import { AbobeiIcon, AdobeIcon, AdobePsIcon, CssIcon, DartIcon, ElementorIcon, FirebaseIcon, FlutterIcon, GithubIconWeOffer, HtmlIcon, JsIcon, MongoDbIcon, NextIcon, NodeIcon, PostGresSql, ReactNativeIcon, TailwindIcon, TsIcon, UiFigmaIcon, WeOfferAwsIcon, WeOfferCloudIcon, WeOfferDocekerIcon, WeOfferNetlifyIcon, WeOfferRailwayIcon, WeOfferVercelIcon, WordPressIcon } from "@/components/common/AppIcons";
 
 const toolIconMap: Record<string, React.ReactNode> = {
     HTML: <HtmlIcon />,
@@ -11,7 +11,7 @@ const toolIconMap: Record<string, React.ReactNode> = {
     TypeScript: <TsIcon />,
     "Tailwind CSS": <TailwindIcon />,
     "Express.js": <JsIcon />,
-    "Node js": <NodeIcon />,
+    "Node.js": <NodeIcon />,
     MongoDB: <MongoDbIcon />,
     PostgreSQL: <PostGresSql />,
     Figma: <UiFigmaIcon />,
@@ -24,7 +24,8 @@ const toolIconMap: Record<string, React.ReactNode> = {
     Firebase: <FirebaseIcon />,
     WordPress: <WordPressIcon />,
     Elementor: <ElementorIcon />,
-    React: <ReactNativeIcon />
+    React: <ReactNativeIcon />,
+   
 };
 
 export const ToolCarousel = ({ tools }: { tools: string[] }) => {
