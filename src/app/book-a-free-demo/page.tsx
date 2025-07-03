@@ -1,43 +1,43 @@
-import EnrollForm from "@/components/enroll/EnrollForm";
-import InfoCard from "@/components/enroll/InfoCard";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer } from "react-toastify";
-import { Metadata } from "next";
-import GetStarted from "@/components/marketing/GetStarted";
+import EnrollForm from '@/components/enroll/BookaDemoForm'
+import InfoCard from '@/components/enroll/InfoCard'
+import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from 'react-toastify'
+import { Metadata } from 'next'
+import GetStarted from '@/components/marketing/GetStarted'
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://innovaft.com"),
-  title: "Book a Free Demo | Innovaft – Learn Web, UI/UX & Full Stack in Hisar",
+  metadataBase: new URL('https://innovaft.com'),
+  title: 'Book a Free Demo | Innovaft – Learn Web, UI/UX & Full Stack in Hisar',
   description:
     "Book a free demo at Innovaft's Hisar center and experience expert-led training in Web Development, UI/UX Design, and Full Stack. Start your tech journey today.",
   keywords:
-    "Free demo tech course Hisar, Web development demo, UI UX demo Hisar, Full stack course demo, Innovaft demo session, Hisar IT training demo, coding bootcamp Hisar, Innovaft registration",
+    'Free demo tech course Hisar, Web development demo, UI UX demo Hisar, Full stack course demo, Innovaft demo session, Hisar IT training demo, coding bootcamp Hisar, Innovaft registration',
   icons: {
-    icon: "/images/favicon.ico",
+    icon: '/images/favicon.ico',
   },
   openGraph: {
     title: "Book a Free Demo | Innovaft – Hisar's Best IT Training Institute",
     description:
-      "Join a free demo at Innovaft to explore real-world training in Full Stack, Web Development, and UI/UX. Limited seats available – book now!",
-    url: "https://innovaft.com/book-demo",
-    siteName: "Innovaft",
+      'Join a free demo at Innovaft to explore real-world training in Full Stack, Web Development, and UI/UX. Limited seats available – book now!',
+    url: 'https://innovaft.com/book-demo',
+    siteName: 'Innovaft',
     images: [
       {
-        url: "/images/innovaft-demo-banner.webp",
+        url: '/images/innovaft-demo-banner.webp',
         width: 1200,
         height: 630,
-        alt: "Book a Free Demo – Innovaft",
+        alt: 'Book a Free Demo – Innovaft',
       },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Book a Free Demo | Innovaft – Web, UI/UX & Full Stack Courses",
+    card: 'summary_large_image',
+    title: 'Book a Free Demo | Innovaft – Web, UI/UX & Full Stack Courses',
     description:
-      "Reserve your spot for a free demo at Innovaft. Learn from expert mentors and build real-world projects in Web, UI/UX, and Full Stack.",
-    images: ["/images/innovaft-demo-banner.webp"],
+      'Reserve your spot for a free demo at Innovaft. Learn from expert mentors and build real-world projects in Web, UI/UX, and Full Stack.',
+    images: ['/images/innovaft-demo-banner.webp'],
   },
   robots: {
     index: true,
@@ -45,21 +45,21 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
   },
   alternates: {
-    canonical: "https://innovaft.com/book-demo",
+    canonical: 'https://innovaft.com/book-demo',
   },
-  authors: [{ name: "Innovaft Team" }],
-  category: "Information Technology",
+  authors: [{ name: 'Innovaft Team' }],
+  category: 'Information Technology',
   other: {
-    "geo.region": "IN-HR",
-    "geo.placename": "Hisar",
+    'geo.region': 'IN-HR',
+    'geo.placename': 'Hisar',
   },
-};
+}
 
 const EnrollNow = () => (
   <>
@@ -74,6 +74,6 @@ const EnrollNow = () => (
     <GetStarted />
     <ToastContainer position="top-right" autoClose={3000} />
   </>
-);
+)
 
-export default EnrollNow;
+export default EnrollNow

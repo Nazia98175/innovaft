@@ -21,7 +21,7 @@ type FormData = {
   time: string | null
 }
 
-const EnrollForm: FC = () => {
+const BookaDemoForm: FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     phone: '',
@@ -338,4 +338,4 @@ const EnrollForm: FC = () => {
   )
 }
 
-export default EnrollForm
+export default BookaDemoForm
