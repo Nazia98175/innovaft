@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link as ScrollLink } from 'react-scroll'
 import CommonButton from './CommonButton'
 import { navData } from './Helper'
+import Logo from './Logo'
 
 const Navbar = () => {
   const pathname = usePathname()
@@ -27,11 +28,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between py-3 px-4 md:px-6 xl:px-[150px] relative z-50 bg-transparent max-w-[1440px] w-full mx-auto">
           {/* Logo */}
           <div className="cursor-pointer">
-            <img
-              className="h-auto w-[150px] md:w-[209px]"
-              src={'/images/logo.png'}
-              alt="Company logo"
-            />
+            <Logo />
           </div>
 
           {/* Desktop Navigation */}
