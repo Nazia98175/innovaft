@@ -1,93 +1,173 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import RatingStats from "./RatingStats";
-import CourseSelect from "./CourseSelect";
-import PreferredTimeSlot from "./PreferredTimeSlot";
-import { ContactIcon, EnvelopIcon, NameIcon } from "@/components/common/AppIcons";
-import DemoSuccessPage from "@/components/common/DemoSuccesspage";
+import React, { FC, useEffect, useState } from 'react'
+import RatingStats from './RatingStats'
+import CourseSelect from './CourseSelect'
+import PreferredTimeSlot from './PreferredTimeSlot'
+import {
+  ContactIcon,
+  EnvelopIcon,
+  NameIcon,
+} from '@/components/common/AppIcons'
+import DemoSuccessPage from '@/components/common/DemoSuccesspage'
+import useSubmitDemoForm from '@/hooks/useSubmitDemoForm'
 
 type FormData = {
-  name: string;
-  phone: string;
-  email: string;
-  course: string | null;
-  date: Date | null;
-  time: string | null;
-};
+  name: string
+  phone: string
+  email: string
+  course: string | null
+  date: Date | null
+  time: string | null
+}
 
-const EnrollForm: React.FC = () => {
+const EnrollForm: FC = () => {
   const [formData, setFormData] = useState<FormData>({
-    name: "",
-    phone: "",
-    email: "",
+    name: '',
+    phone: '',
+    email: '',
     course: null,
     date: null,
     time: null,
-  });
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [isLoading, setIsLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(true);
+  })
+  const [errors, setErrors] = useState<{ [key: string]: string }>({})
+  const [showSuccess, setShowSuccess] = useState(false)
   const [submittedData, setSubmittedData] = useState<{
-    course: string;
-    datetime: string;
-  } | null>(null);
+    course: string
+    datetime: string
+  } | null>(null)
+
+  // Use the custom hook for form submission
+  const {
+    submitForm,
+    loading: isLoading,
+    error: apiError,
+    successData,
+    resetState,
+  } = useSubmitDemoForm()
 
   const validate = () => {
-    const newErrors: { [key: string]: string } = {};
+    const newErrors: { [key: string]: string } = {}
 
-    if (!formData.name.trim()) newErrors.name = "Name is required.";
+    if (!formData.name.trim()) newErrors.name = 'Name is required.'
 
-    if (!formData.phone.trim()) newErrors.phone = "Phone number is required.";
+    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required.'
     else if (!/^\d{10}$/.test(formData.phone))
-      newErrors.phone = "Phone number must be 10 digits.";
+      newErrors.phone = 'Phone number must be 10 digits.'
 
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required.";
+      newErrors.email = 'Email is required.'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email (e.g., name@example.com).";
+      newErrors.email = 'Please enter a valid email (e.g., name@example.com).'
     }
 
-    if (!formData.course) newErrors.course = "Please select a course.";
-    if (!formData.date) newErrors.date = "Please select a date.";
-    if (!formData.time) newErrors.time = "Please select a time.";
+    if (!formData.course) newErrors.course = 'Please select a course.'
+    if (!formData.date) newErrors.date = 'Please select a date.'
+    if (!formData.time) newErrors.time = 'Please select a time.'
 
-    return newErrors;
-  };
+    return newErrors
+  }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    setErrors(validationErrors);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const validationErrors = validate()
+    setErrors(validationErrors)
 
-    if (Object.keys(validationErrors).length === 0) {
-      setIsLoading(true);
+    if (
+      Object.keys(validationErrors).length === 0 &&
+      formData.course &&
+      formData.date &&
+      formData.time
+    ) {
+      try {
+        // Format date to YYYY-MM-DD
+        const formattedDate = formData.date.toISOString().split('T')[0]
 
-      setTimeout(() => {
-        setIsLoading(false);
-        setShowSuccess(true);
+        // Map course names to match Strapi enum values
+        const courseMapping: { [key: string]: string } = {
+          'FRONTEND DEVELOPMENT': 'Frontend Development',
+          'BACKEND DEVELOPMENT': 'Backend Development',
+          'FULL STACK DEVELOPMENT': 'Full Stack Development',
+          'MOBILE DEVELOPMENT': 'Mobile Development',
+          'DATA SCIENCE': 'Data Science',
+          'UI/UX DESIGN': 'UI/UX Design',
+        }
 
-        const formattedDate = formData.date?.toLocaleDateString();
-        const datetimeString = `${formattedDate} / ${formData.time}`;
+        const mappedCourse =
+          courseMapping[formData.course.toUpperCase()] || formData.course
 
-        setSubmittedData({
-          course: formData.course!,
-          datetime: datetimeString,
-        });
+        // Prepare data for API
+        const apiData = {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          course: mappedCourse,
+          preferredDate: formattedDate,
+          preferredTime: formData.time,
+        }
 
-        setFormData({
-          name: "",
-          phone: "",
-          email: "",
-          course: null,
-          date: null,
-          time: null,
-        });
+        console.log('Submitting form data:', apiData)
 
-        setErrors({});
-      }, 2000);
+        // Submit to API
+        await submitForm(apiData)
+
+        // Check if submission was successful
+        if (!apiError) {
+          // Prepare success display data
+          const displayDate = formData.date.toLocaleDateString()
+          const datetimeString = `${displayDate} / ${formData.time}`
+
+          setSubmittedData({
+            course: formData.course,
+            datetime: datetimeString,
+          })
+
+          setShowSuccess(true)
+
+          // Reset form
+          setFormData({
+            name: '',
+            phone: '',
+            email: '',
+            course: null,
+            date: null,
+            time: null,
+          })
+          setErrors({})
+        }
+      } catch (error) {
+        console.error('Form submission error:', error)
+      }
     }
-  };
+  }
+
+  const handleCloseSuccess = () => {
+    setShowSuccess(false)
+    setSubmittedData(null)
+    resetState()
+  }
+
+  // Display API error if any
+  useEffect(() => {
+    if (apiError) {
+      alert(`Error: ${apiError}`)
+    }
+  }, [apiError])
+
+  // Show success when we get success data
+  useEffect(() => {
+    if (successData && !showSuccess) {
+      const displayDate =
+        formData.date?.toLocaleDateString() || new Date().toLocaleDateString()
+      const datetimeString = `${displayDate} / ${formData.time || '09:00'}`
+
+      setSubmittedData({
+        course: formData.course || 'Frontend Development',
+        datetime: datetimeString,
+      })
+      setShowSuccess(true)
+    }
+  }, [successData])
 
   return (
     <>
@@ -108,12 +188,15 @@ const EnrollForm: React.FC = () => {
                 placeholder="Enter your Name"
                 value={formData.name}
                 onChange={(e) => {
-                  const value = e.target.value;
-                  setFormData((prev) => ({ ...prev, name: value }));
+                  const value = e.target.value
+                  setFormData((prev) => ({ ...prev, name: value }))
                   if (value.trim()) {
-                    setErrors((prev) => ({ ...prev, name: "" }));
+                    setErrors((prev) => ({ ...prev, name: '' }))
                   } else {
-                    setErrors((prev) => ({ ...prev, name: "Name is required." }));
+                    setErrors((prev) => ({
+                      ...prev,
+                      name: 'Name is required.',
+                    }))
                   }
                 }}
               />
@@ -127,7 +210,6 @@ const EnrollForm: React.FC = () => {
           {/* Phone */}
           <div className="max-xs:col-span-1">
             <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-2 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between h-14">
-
               <input
                 className="bg-transparent outline-none border-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
                 placeholder="Enter your Phone No."
@@ -135,20 +217,20 @@ const EnrollForm: React.FC = () => {
                 min={0}
                 value={formData.phone}
                 onChange={(e) => {
-                  const value = e.target.value.replace(/\D/g, "").slice(0, 10);
-                  setFormData((prev) => ({ ...prev, phone: value }));
+                  const value = e.target.value.replace(/\D/g, '').slice(0, 10)
+                  setFormData((prev) => ({ ...prev, phone: value }))
                   if (!value) {
                     setErrors((prev) => ({
                       ...prev,
-                      phone: "Phone number is required.",
-                    }));
+                      phone: 'Phone number is required.',
+                    }))
                   } else if (!/^\d{10}$/.test(value)) {
                     setErrors((prev) => ({
                       ...prev,
-                      phone: "Phone number must be 10 digits.",
-                    }));
+                      phone: 'Phone number must be 10 digits.',
+                    }))
                   } else {
-                    setErrors((prev) => ({ ...prev, phone: "" }));
+                    setErrors((prev) => ({ ...prev, phone: '' }))
                   }
                 }}
               />
@@ -161,29 +243,28 @@ const EnrollForm: React.FC = () => {
 
           {/* Email */}
           <div className="max-xs:col-span-1 col-span-2 w-full">
-            <div className="flex items-center max-w-full w-full  gap-2 bg-white rounded-[50px] px-2 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between md:h-14">
-
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-2 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between md:h-14">
               <input
                 className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] w-full tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
                 placeholder="Enter your Email"
                 type="email"
                 value={formData.email}
                 onChange={(e) => {
-                  const value = e.target.value;
-                  setFormData((prev) => ({ ...prev, email: value }));
+                  const value = e.target.value
+                  setFormData((prev) => ({ ...prev, email: value }))
                   if (!value.trim()) {
                     setErrors((prev) => ({
                       ...prev,
-                      email: "Email is required.",
-                    }));
+                      email: 'Email is required.',
+                    }))
                   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
                     setErrors((prev) => ({
                       ...prev,
                       email:
-                        "Please enter a valid email (e.g., name@example.com).",
-                    }));
+                        'Please enter a valid email (e.g., name@example.com).',
+                    }))
                   } else {
-                    setErrors((prev) => ({ ...prev, email: "" }));
+                    setErrors((prev) => ({ ...prev, email: '' }))
                   }
                 }}
               />
@@ -199,13 +280,13 @@ const EnrollForm: React.FC = () => {
         <CourseSelect
           selected={formData.course}
           onSelect={(c) => {
-            setFormData((prev) => ({ ...prev, course: c }));
-            if (c) setErrors((prev) => ({ ...prev, course: "" }));
+            setFormData((prev) => ({ ...prev, course: c }))
+            if (c) setErrors((prev) => ({ ...prev, course: '' }))
             else
               setErrors((prev) => ({
                 ...prev,
-                course: "Please select a course.",
-              }));
+                course: 'Please select a course.',
+              }))
           }}
           error={errors.course}
         />
@@ -214,29 +295,31 @@ const EnrollForm: React.FC = () => {
         <PreferredTimeSlot
           date={formData.date}
           setDate={(d) => {
-            setFormData((prev) => ({ ...prev, date: d }));
-            if (d) setErrors((prev) => ({ ...prev, date: "" }));
+            setFormData((prev) => ({ ...prev, date: d }))
+            if (d) setErrors((prev) => ({ ...prev, date: '' }))
             else
-              setErrors((prev) => ({ ...prev, date: "Please select a date." }));
+              setErrors((prev) => ({ ...prev, date: 'Please select a date.' }))
           }}
           time={formData.time}
           setTime={(t) => {
-            setFormData((prev) => ({ ...prev, time: t }));
-            if (t) setErrors((prev) => ({ ...prev, time: "" }));
+            setFormData((prev) => ({ ...prev, time: t }))
+            if (t) setErrors((prev) => ({ ...prev, time: '' }))
             else
-              setErrors((prev) => ({ ...prev, time: "Please select a time." }));
+              setErrors((prev) => ({ ...prev, time: 'Please select a time.' }))
           }}
           errorDate={errors.date}
           errorTime={errors.time}
         />
+
         <button
           type="submit"
-          className="bg-gradient-blue-button mt-4 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 flex justify-center items-center "
+          className="bg-gradient-blue-button mt-4 xs:mt-[30px] px-4 py-2.5 xs:py-3 md:py-4 hover:scale-95 flex justify-center items-center"
+          disabled={isLoading}
         >
           {isLoading ? (
             <div className="w-6 h-6 border-[3.5px] border-t-transparent border-white rounded-full animate-spin"></div>
           ) : (
-            "Submit"
+            'Submit'
           )}
         </button>
       </form>
@@ -244,13 +327,15 @@ const EnrollForm: React.FC = () => {
       {/* Success Popup */}
       {showSuccess && submittedData && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4 animate-fade-in">
-          <DemoSuccessPage onClose={() => setShowSuccess(false)}
+          <DemoSuccessPage
+            onClose={handleCloseSuccess}
             selectedCourse={submittedData.course}
-            selectedDateTime={submittedData.datetime} />
+            selectedDateTime={submittedData.datetime}
+          />
         </div>
       )}
     </>
-  );
-};
+  )
+}
 
-export default EnrollForm;
+export default EnrollForm
