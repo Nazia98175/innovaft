@@ -1,10 +1,10 @@
 import GetStarted from "@/components/marketing/GetStarted";
-import ProjectQuoteForm from "@/components/common/ProjectQuoteForm/index";
+import RequestaCallForm from "@/components/request-a-call/RequestaCallForm";
 
 function RequestACallPage() {
   return (
     <>
-      <ProjectQuoteForm />
+      <RequestaCallForm />
       <GetStarted />
     </>
   );

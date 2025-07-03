@@ -1,16 +1,16 @@
 'use client'
+import Confirmation from '@/components/request-a-call/Confirmation'
+import ContactDetails from '@/components/request-a-call/ContactDetails'
+import ProjectInfo from '@/components/request-a-call/ProjectInfo'
+import Services from '@/components/request-a-call/Services'
 import { useRequestCall } from '@/hooks/useRequestCall'
+import { AnimatePresence, motion } from 'framer-motion'
 import React from 'react'
 import Confetti from 'react-confetti'
 import { ToastContainer } from 'react-toastify'
-import ProgressIndicator from '@/components/common/ProjectQuoteForm/progressIndicator'
-import ContactDetails from '@/components/common/ProjectQuoteForm/Steps/ContactDetails'
-import Services from '@/components/common/ProjectQuoteForm/Steps/Services'
-import ProjectInfo from '@/components/common/ProjectQuoteForm/Steps/ProjectInfo'
-import Confirmation from '@/components/common/ProjectQuoteForm/Steps/Confirmation'
-import { motion, AnimatePresence } from 'framer-motion'
+import ProgressIndicator from './ProgressIndicator'
 
-const ProjectQuoteForm: React.FC = () => {
+const RequestaCallForm: React.FC = () => {
   const {
     formData,
     errors,
@@ -27,31 +27,36 @@ const ProjectQuoteForm: React.FC = () => {
     windowSize,
   } = useRequestCall()
 
-  const steps = ['contact-details', 'services', 'project-info', 'confirmation'] as const
+  const steps = [
+    'contact-details',
+    'services',
+    'project-info',
+    'confirmation',
+  ] as const
   const currentStepIndex = steps.indexOf(currentStep)
 
   // Animation variants
   const stepVariants = {
     enter: (direction: number) => ({
       x: direction > 0 ? 1000 : -1000,
-      opacity: 0
+      opacity: 0,
     }),
     center: {
       x: 0,
       opacity: 1,
       transition: {
         duration: 0.3,
-        ease: "easeOut"
-      }
+        ease: 'easeOut',
+      },
     },
     exit: (direction: number) => ({
       x: direction > 0 ? -1000 : 1000,
       opacity: 0,
       transition: {
         duration: 0.3,
-        ease: "easeIn"
-      }
-    })
+        ease: 'easeIn',
+      },
+    }),
   }
 
   // Track direction for animation
@@ -152,16 +157,19 @@ const ProjectQuoteForm: React.FC = () => {
               className="relative w-[189px] h-14 rounded-full bg-gradient-to-r from-[#0923AD] to-[#3A5AFF] border border-transparent cursor-pointer"
             >
               <span className="flex items-center justify-center w-full h-full bg-white rounded-full">
-                <p className="gradient-text font-medium text-sm md:text-base">Previous</p>
+                <p className="gradient-text font-medium text-sm md:text-base">
+                  Previous
+                </p>
               </span>
             </motion.button>
-
           )}
 
           {currentStepIndex < 3 && (
             <motion.button
               type="button"
-              onClick={currentStep === 'project-info' ? handleSubmit : handleNext}
+              onClick={
+                currentStep === 'project-info' ? handleSubmit : handleNext
+              }
               className="button text-white rounded-full ml-auto cursor-pointer text-sm md:text-base leading-[100%] w-[189px] h-14"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -175,4 +183,4 @@ const ProjectQuoteForm: React.FC = () => {
   )
 }
 
-export default ProjectQuoteForm
+export default RequestaCallForm
