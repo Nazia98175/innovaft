@@ -79,18 +79,62 @@ export const useRequestCall = () => {
     height: typeof window !== 'undefined' ? window.innerHeight : 0,
   })
 
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    service: [],
-    description: '',
-    referral: [],
-    customService: '',
+  // Initialize form data from sessionStorage if available
+  const [formData, setFormData] = useState<FormData>(() => {
+    if (typeof window !== 'undefined') {
+      const savedData = sessionStorage.getItem('requestCallFormData')
+      if (savedData) {
+        try {
+          const parsed = JSON.parse(savedData)
+          // Don't restore file data
+          delete parsed.fileData
+          return {
+            name: parsed.name || '',
+            email: parsed.email || '',
+            phone: parsed.phone || '',
+            company: parsed.company || '',
+            service: parsed.service || [],
+            description: parsed.description || '',
+            referral: parsed.referral || [],
+            customService: parsed.customService || '',
+            fileName: parsed.fileName || undefined,
+          }
+        } catch (e) {
+          console.error('Error parsing saved form data:', e)
+        }
+      }
+    }
+
+    return {
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      service: [],
+      description: '',
+      referral: [],
+      customService: '',
+    }
   })
 
   const [errors, setErrors] = useState<Errors>({})
+
+  // Save form data to sessionStorage whenever it changes
+  useEffect(() => {
+    if (typeof window !== 'undefined' && currentStep !== 'confirmation') {
+      // Create a copy without file data
+      const dataToSave = { ...formData }
+      delete dataToSave.fileData
+      sessionStorage.setItem('requestCallFormData', JSON.stringify(dataToSave))
+    }
+  }, [formData, currentStep])
+
+  // Clear sessionStorage
+  const clearSavedData = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('requestCallFormData')
+    }
+  }
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -149,7 +193,7 @@ export const useRequestCall = () => {
     }
 
     if (currentStep === 'project-info') {
-      if (!formData.fileName) {
+      if (!formData.fileName && !formData.fileData) {
         toast.error('Please upload a file')
         isValid = false
       }
@@ -218,11 +262,10 @@ export const useRequestCall = () => {
   }
 
   const handleServiceSelect = (service: string) => {
+    // Only allow one service selection since Strapi expects a single string
     setFormData((prev) => ({
       ...prev,
-      service: prev.service.includes(service)
-        ? prev.service.filter((s) => s !== service)
-        : [...prev.service, service],
+      service: prev.service.includes(service) ? [] : [service],
     }))
 
     if (errors.service) {
@@ -234,13 +277,10 @@ export const useRequestCall = () => {
   }
 
   const handleReferralChange = (source: string) => {
-    const updatedReferral = formData.referral.includes(source)
-      ? formData.referral.filter((item) => item !== source)
-      : [...formData.referral, source]
-
+    // Only allow one referral source since Strapi expects a single string
     setFormData({
       ...formData,
-      referral: updatedReferral,
+      referral: formData.referral.includes(source) ? [] : [source],
     })
   }
 
@@ -385,6 +425,9 @@ export const useRequestCall = () => {
       setShowConfetti(true)
       setCurrentStep('confirmation')
 
+      // Clear saved form data on successful submission
+      clearSavedData()
+
       // Show confetti for 3 seconds
       await new Promise((resolve) => setTimeout(resolve, 3000))
 
@@ -418,6 +461,9 @@ export const useRequestCall = () => {
   const handleGoToHome = async () => {
     setIsNavigating(true)
     setShowConfetti(false)
+
+    // Clear saved data when going home from confirmation
+    clearSavedData()
 
     await new Promise((resolve) => setTimeout(resolve, 300))
 
