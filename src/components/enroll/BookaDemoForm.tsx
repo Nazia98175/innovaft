@@ -1,6 +1,6 @@
 'use client'
 
-import React, { FC, useEffect, useState } from 'react'
+import React, { FC } from 'react'
 import RatingStats from './RatingStats'
 import CourseSelect from './CourseSelect'
 import PreferredTimeSlot from './PreferredTimeSlot'
@@ -12,162 +12,22 @@ import {
 import DemoSuccessPage from '@/components/common/DemoSuccesspage'
 import useSubmitDemoForm from '@/hooks/useSubmitDemoForm'
 
-type FormData = {
-  name: string
-  phone: string
-  email: string
-  course: string | null
-  date: Date | null
-  time: string | null
-}
-
 const BookaDemoForm: FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    phone: '',
-    email: '',
-    course: null,
-    date: null,
-    time: null,
-  })
-  const [errors, setErrors] = useState<{ [key: string]: string }>({})
-  const [showSuccess, setShowSuccess] = useState(false)
-  const [submittedData, setSubmittedData] = useState<{
-    course: string
-    datetime: string
-  } | null>(null)
-
-  // Use the custom hook for form submission
   const {
-    submitForm,
+    // Form state
+    formData,
+    errors,
+    showSuccess,
+    submittedData,
+
+    // Form actions
+    updateField,
+    handleSubmit,
+    handleCloseSuccess,
+
+    // API state
     loading: isLoading,
-    error: apiError,
-    successData,
-    resetState,
   } = useSubmitDemoForm()
-
-  const validate = () => {
-    const newErrors: { [key: string]: string } = {}
-
-    if (!formData.name.trim()) newErrors.name = 'Name is required.'
-
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required.'
-    else if (!/^\d{10}$/.test(formData.phone))
-      newErrors.phone = 'Phone number must be 10 digits.'
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required.'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email (e.g., name@example.com).'
-    }
-
-    if (!formData.course) newErrors.course = 'Please select a course.'
-    if (!formData.date) newErrors.date = 'Please select a date.'
-    if (!formData.time) newErrors.time = 'Please select a time.'
-
-    return newErrors
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    const validationErrors = validate()
-    setErrors(validationErrors)
-
-    if (
-      Object.keys(validationErrors).length === 0 &&
-      formData.course &&
-      formData.date &&
-      formData.time
-    ) {
-      try {
-        // Format date to YYYY-MM-DD
-        const formattedDate = formData.date.toISOString().split('T')[0]
-
-        // Map course names to match Strapi enum values
-        const courseMapping: { [key: string]: string } = {
-          'FRONTEND DEVELOPMENT': 'Frontend Development',
-          'BACKEND DEVELOPMENT': 'Backend Development',
-          'FULL STACK DEVELOPMENT': 'Full Stack Development',
-          'MOBILE DEVELOPMENT': 'Mobile Development',
-          'DATA SCIENCE': 'Data Science',
-          'UI/UX DESIGN': 'UI/UX Design',
-        }
-
-        const mappedCourse =
-          courseMapping[formData.course.toUpperCase()] || formData.course
-
-        // Prepare data for API
-        const apiData = {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          course: mappedCourse,
-          preferredDate: formattedDate,
-          preferredTime: formData.time,
-        }
-
-        console.log('Submitting form data:', apiData)
-
-        // Submit to API
-        await submitForm(apiData)
-
-        // Check if submission was successful
-        if (!apiError) {
-          // Prepare success display data
-          const displayDate = formData.date.toLocaleDateString()
-          const datetimeString = `${displayDate} / ${formData.time}`
-
-          setSubmittedData({
-            course: formData.course,
-            datetime: datetimeString,
-          })
-
-          setShowSuccess(true)
-
-          // Reset form
-          setFormData({
-            name: '',
-            phone: '',
-            email: '',
-            course: null,
-            date: null,
-            time: null,
-          })
-          setErrors({})
-        }
-      } catch (error) {
-        console.error('Form submission error:', error)
-      }
-    }
-  }
-
-  const handleCloseSuccess = () => {
-    setShowSuccess(false)
-    setSubmittedData(null)
-    resetState()
-  }
-
-  // Display API error if any
-  useEffect(() => {
-    if (apiError) {
-      alert(`Error: ${apiError}`)
-    }
-  }, [apiError])
-
-  // Show success when we get success data
-  useEffect(() => {
-    if (successData && !showSuccess) {
-      const displayDate =
-        formData.date?.toLocaleDateString() || new Date().toLocaleDateString()
-      const datetimeString = `${displayDate} / ${formData.time || '09:00'}`
-
-      setSubmittedData({
-        course: formData.course || 'Frontend Development',
-        datetime: datetimeString,
-      })
-      setShowSuccess(true)
-    }
-  }, [successData])
 
   return (
     <>
@@ -187,18 +47,7 @@ const BookaDemoForm: FC = () => {
                 type="text"
                 placeholder="Enter your Name"
                 value={formData.name}
-                onChange={(e) => {
-                  const value = e.target.value
-                  setFormData((prev) => ({ ...prev, name: value }))
-                  if (value.trim()) {
-                    setErrors((prev) => ({ ...prev, name: '' }))
-                  } else {
-                    setErrors((prev) => ({
-                      ...prev,
-                      name: 'Name is required.',
-                    }))
-                  }
-                }}
+                onChange={(e) => updateField('name', e.target.value)}
               />
               <NameIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
             </div>
@@ -218,20 +67,7 @@ const BookaDemoForm: FC = () => {
                 value={formData.phone}
                 onChange={(e) => {
                   const value = e.target.value.replace(/\D/g, '').slice(0, 10)
-                  setFormData((prev) => ({ ...prev, phone: value }))
-                  if (!value) {
-                    setErrors((prev) => ({
-                      ...prev,
-                      phone: 'Phone number is required.',
-                    }))
-                  } else if (!/^\d{10}$/.test(value)) {
-                    setErrors((prev) => ({
-                      ...prev,
-                      phone: 'Phone number must be 10 digits.',
-                    }))
-                  } else {
-                    setErrors((prev) => ({ ...prev, phone: '' }))
-                  }
+                  updateField('phone', value)
                 }}
               />
               <ContactIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
@@ -249,24 +85,7 @@ const BookaDemoForm: FC = () => {
                 placeholder="Enter your Email"
                 type="email"
                 value={formData.email}
-                onChange={(e) => {
-                  const value = e.target.value
-                  setFormData((prev) => ({ ...prev, email: value }))
-                  if (!value.trim()) {
-                    setErrors((prev) => ({
-                      ...prev,
-                      email: 'Email is required.',
-                    }))
-                  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-                    setErrors((prev) => ({
-                      ...prev,
-                      email:
-                        'Please enter a valid email (e.g., name@example.com).',
-                    }))
-                  } else {
-                    setErrors((prev) => ({ ...prev, email: '' }))
-                  }
-                }}
+                onChange={(e) => updateField('email', e.target.value)}
               />
               <EnvelopIcon className="max-xs:min-h-8 max-xs:min-w-8 max-xs:max-w-8 max-xs:max-h-8 xs:w-9 xs:h-9 lg:w-10 lg:h-10 xl:h-11" />
             </div>
@@ -279,34 +98,16 @@ const BookaDemoForm: FC = () => {
         {/* Course Select */}
         <CourseSelect
           selected={formData.course}
-          onSelect={(c) => {
-            setFormData((prev) => ({ ...prev, course: c }))
-            if (c) setErrors((prev) => ({ ...prev, course: '' }))
-            else
-              setErrors((prev) => ({
-                ...prev,
-                course: 'Please select a course.',
-              }))
-          }}
+          onSelect={(c) => updateField('course', c)}
           error={errors.course}
         />
 
         {/* Preferred Time Slot */}
         <PreferredTimeSlot
           date={formData.date}
-          setDate={(d) => {
-            setFormData((prev) => ({ ...prev, date: d }))
-            if (d) setErrors((prev) => ({ ...prev, date: '' }))
-            else
-              setErrors((prev) => ({ ...prev, date: 'Please select a date.' }))
-          }}
+          setDate={(d) => updateField('date', d)}
           time={formData.time}
-          setTime={(t) => {
-            setFormData((prev) => ({ ...prev, time: t }))
-            if (t) setErrors((prev) => ({ ...prev, time: '' }))
-            else
-              setErrors((prev) => ({ ...prev, time: 'Please select a time.' }))
-          }}
+          setTime={(t) => updateField('time', t)}
           errorDate={errors.date}
           errorTime={errors.time}
         />
