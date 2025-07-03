@@ -24,7 +24,7 @@ const Services: React.FC<ServicesProps> = ({
         Our Services
       </h3>
       <p className="text-base md:text-lg text-[#6F6C90] mt-2">
-        Please select which services you are interested in (select multiple).
+        Please select which service you are interested in.
       </p>
 
       {errors.service && (

@@ -15,6 +15,7 @@ const RequestaCallForm: React.FC = () => {
     formData,
     errors,
     currentStep,
+    isSubmitting,
     handleGoToHome,
     handleSubmit,
     handleReferralChange,
@@ -170,11 +171,18 @@ const RequestaCallForm: React.FC = () => {
               onClick={
                 currentStep === 'project-info' ? handleSubmit : handleNext
               }
-              className="button text-white rounded-full ml-auto cursor-pointer text-sm md:text-base leading-[100%] w-[189px] h-14"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              disabled={isSubmitting}
+              className={`button text-white rounded-full ml-auto cursor-pointer text-sm md:text-base leading-[100%] w-[189px] h-14 ${
+                isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
+              }`}
+              whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
+              whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
             >
-              {currentStep === 'project-info' ? 'Submit' : 'Next'}
+              {currentStep === 'project-info'
+                ? isSubmitting
+                  ? 'Submitting...'
+                  : 'Submit'
+                : 'Next'}
             </motion.button>
           )}
         </div>
