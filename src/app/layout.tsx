@@ -6,6 +6,7 @@ import Navbar from '@/components/common/Navbar'
 import Footer from '@/components/common/Footer'
 import { ToastContainer } from 'react-toastify'
 import { Metadata } from 'next'
+import BackToTop from '@/components/common/BackToTop'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
@@ -88,6 +89,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <BackToTop />
 
         <ToastContainer />
 
