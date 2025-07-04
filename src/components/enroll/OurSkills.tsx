@@ -125,7 +125,12 @@ export default function OurSkills() {
           <p className="text-white text-sm md:text-base lg:text-lg mb-2">
             Our Skills
           </p>
-          <h2 className="heading-title text-white mb-2">Our Skills & Tools</h2>
+          <h2 className="heading-title text-white mb-2">
+            Our Skills &{' '}
+            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+              Tools
+            </span>
+          </h2>
           <p className="text-white mb-4 text-xs md:text-sm max-w-[320px] md:max-w-[400px] w-full mx-auto">
             We empower our students with the most in-demand design and
             development tools used by top tech companies worldwide.

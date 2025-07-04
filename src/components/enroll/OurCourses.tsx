@@ -4,7 +4,7 @@ import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
-import { EnrollWeOffer } from '@/components/common/Helper'
+import { ourcourseslist } from '@/components/common/Helper'
 import { ToolCarousel } from './ToolCarousel'
 import CommonButton from '@/components/common/CommonButton'
 import { useEnrollWhatWeOffer } from '@/hooks/useEnrollWhatWeOffer'
@@ -46,14 +46,14 @@ export const OurCourses: React.FC = () => {
               </span>
             </div>
           </div>
-          <h3 className="text-white text-lg md:text-xl font-semibold mb-4">
+          <h3 className="text-white text-lg md:text-xl font-semibold mb-2">
             {offer.title}
           </h3>
-          <p className="text-[#B2B2B2] text-sm md:text-base mb-4 leading-relaxed">
+          <p className="text-[#B2B2B2] text-sm md:text-base mb-2 leading-relaxed">
             {offer.description}
           </p>
         </div>
-        <div className="mb-4">
+        <div className="mb-2">
           <ToolCarousel tools={offer.tools} />
         </div>
 
@@ -109,13 +109,13 @@ export const OurCourses: React.FC = () => {
                   },
                 }}
               >
-                {EnrollWeOffer.map((offer, idx) => (
+                {ourcourseslist.map((offer, idx) => (
                   <SwiperSlide key={idx}>{renderCard(offer, idx)}</SwiperSlide>
                 ))}
               </Swiper>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {EnrollWeOffer.map((offer, idx) => renderCard(offer, idx))}
+                {ourcourseslist.map((offer, idx) => renderCard(offer, idx))}
               </div>
             )}
 

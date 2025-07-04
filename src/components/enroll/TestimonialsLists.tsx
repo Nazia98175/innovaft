@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { NextChevron, PrevChevron, SmileIcon } from '../common/Icons'
 import testimonialbg from '/public/images/svg/testimonial-bg.svg'
 import { QuoteIcon, StarIcon } from '../common/AppIcons'
-import VideoCarousel from './VideoCarousel'
+// import VideoCarousel from './VideoCarousel'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import SwiperCore from 'swiper'
 import 'swiper/css'
@@ -39,7 +39,10 @@ const TestimonialsLists: React.FC = () => {
             Testimonials
           </p>
           <h2 className="text-4xl md:text-[40px] lg:text-5xl leading-[120%] font-semibold mb-4 text-mattBlack">
-            What Our <span className="text-primary">Students Say</span>
+            What Our{' '}
+            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+              Students Say
+            </span>
           </h2>
         </div>
 
@@ -121,7 +124,7 @@ const TestimonialsLists: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <p className="font-medium text-primary text-base md:text-lg lg:text-[22px]">
+                          <p className="font-medium bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent text-base md:text-lg lg:text-[22px]">
                             {item.name}
                           </p>
                           <p className="text-xs md:text-sm text-[#4F4F4F]">

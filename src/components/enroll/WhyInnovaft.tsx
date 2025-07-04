@@ -1,11 +1,11 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import React from "react";
-import studentimg from "/public/images/why-innovaft-1.png";
-import readyflex from "/public/images/why-innovaft-2.png";
-import CommonButton from "../common/CommonButton";
-import Link from "next/link";
+import Image from 'next/image'
+import React from 'react'
+import studentimg from '/public/images/why-innovaft-1.png'
+import readyflex from '/public/images/why-innovaft-2.png'
+import CommonButton from '../common/CommonButton'
+import Link from 'next/link'
 
 const WhyInnovaft: React.FC = () => {
   return (
@@ -13,11 +13,14 @@ const WhyInnovaft: React.FC = () => {
       <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">
-          <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
+          <p className="text-sm md:text-base lg:text-lg bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent font-semibold mb-2">
             Why Choose Us
           </p>
           <h2 className="heading-title mb-4 text-mattBlack">
-            Why Choose <span className="text-primary">Innovaft?</span>
+            Why Choose{' '}
+            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+              Innovaft?
+            </span>
           </h2>
           <p className="text-[#4F4F4F] mb-6 max-w-[611px] w-full text-base font-normal">
             Empowering students to become confident tech professionals—ready for
@@ -25,7 +28,7 @@ const WhyInnovaft: React.FC = () => {
             don’t just learn, you build, grow, and thrive.
           </p>
 
-          <ul className="space-y-4 mb-6 text-mattBlack ml-4 md:ml-8 font-medium text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
+          <ul className="space-y-5 mb-6 text-mattBlack ml-4 md:ml-8 font-medium text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
             <li className="flex flex-col items-start">
               <div className="flex items-start">
                 <span className="mr-2 font-medium">1.</span> Explore Your
@@ -88,7 +91,7 @@ const WhyInnovaft: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default WhyInnovaft;
+export default WhyInnovaft

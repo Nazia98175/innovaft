@@ -8,7 +8,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import { HandIcon, PlusWhiteIcon, SaveIcon } from "../common/Icons";
 import CommonButton from "../common/CommonButton";
-import { WeOffer } from "../common/Helper";
+import { ourserviceslist } from "../common/Helper";
 import {
   HtmlIcon,
   CssIcon,
@@ -171,7 +171,7 @@ const WhatWeOffer = () => {
   const renderCard = (offer, idx) => {
     const Icon = offer.icon;
     const isLastOddItem =
-      WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
+      ourserviceslist.length % 2 === 1 && idx === ourserviceslist.length - 1;
 
     return (
       <div
@@ -193,7 +193,7 @@ const WhatWeOffer = () => {
           <div className="text-white bg-white p-2 rounded-full">
             <Icon />
           </div>
-          <div
+          {/* <div
             className="group px-[16px] py-2 rounded-[16px] border-[1.17px] border-rich-slate text-light-slate fill-[#B2B2B2] flex items-center gap-[22px] cursor-pointer transition-all duration-200 hover:border-white/70 hover:text-white hover:fill-white"
             onClick={handleDownloadPDF}
           >
@@ -206,7 +206,7 @@ const WhatWeOffer = () => {
             <span>
               <SaveIcon />
             </span>
-          </div>
+          </div> */}
         </div>
 
         <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
@@ -242,15 +242,15 @@ const WhatWeOffer = () => {
     <section ref={sectionRef} id="services" className="h-full w-full">
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto">
-          <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
+          <div className="mx-auto text-center max-w-[570px] max-xs:px-4">
             <div className="inline-block p-[1px] rounded-[4px] bg-gradient-to-r from-[#181819] to-white/90 mb-4">
               <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-[4px]">
                 Our Services
               </span>
             </div>
-            <h2 className="heading-title mb-3 mt-2">What we offer</h2>
+            <h2 className="heading-title mb-3 mt-2">How We Help You Grow</h2>
             <p className="text-light-slate font-normal text-base">
-              Expert IT solutions to elevate your business and digital presence.
+              We build custom solutions that drive your business forward
             </p>
           </div>
 
@@ -268,20 +268,20 @@ const WhatWeOffer = () => {
               className="pb-10 mt-6 md:mt-12"
               modules={[Autoplay]}
             >
-              {WeOffer.map((offer, idx) => (
+              {ourserviceslist.map((offer, idx) => (
                 <SwiperSlide key={idx}>{renderCard(offer, idx)}</SwiperSlide>
               ))}
             </Swiper>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
-              {WeOffer.map((offer, idx) => renderCard(offer, idx))}
+              {ourserviceslist.map((offer, idx) => renderCard(offer, idx))}
             </div>
           )}
 
           <div className="flex justify-center">
             <Link href="/request-a-call">
               <CommonButton
-                text="Call us now"
+                text="Start Your Project"
                 className="text-white border-white hover:bg-white/10 mt-6 md:mt-12 text-sm"
                 noShadow
               />
