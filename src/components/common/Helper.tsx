@@ -650,64 +650,106 @@ export const questions = [
   },
 ]
 
-export const testimonials = [
+export const clienttestimonials = [
   {
-    name: 'Sarah L',
-    avatar: '/images/svg/testimonial-avatar.svg',
+    name: 'Mohamed El Tahawy',
+    avatar: 'ME',
     quote:
-      'ORGANIC GROWTH transformed our social media presence! Engagement is up, and we’re seeing real results—no bots.',
+      'The experience from start to finish with Innovaft was exceptional, they delivered clean code exceeding all expectations! We will definitely delegate some of our future projects to them.',
     rating: 5,
   },
   {
-    name: 'James K',
-    avatar:
-      'https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Maxguillabert',
+    avatar: 'MG',
     quote:
-      'Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!',
+      'The code quality exceeded our expectations, the final result was spot-on, and the development turnaround was remarkably fast. We highly recommend Innovaft for anyone needing top-notch front-end development.',
     rating: 5,
   },
   {
-    name: 'Amira D',
-    avatar:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Martin Gabin',
+    avatar: 'MG',
     quote:
-      'I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!',
+      'Innovaft was always super kind and professional with the project. Super open to explain and think about new solutions over the developing process. I 100% recommend them!',
     rating: 5,
   },
   {
-    name: 'Carlos T',
-    avatar:
-      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Calimeraapparel',
+    avatar: 'CA',
     quote:
-      'Professional and timely. The results speak for themselves. My listings are getting traction like never before.',
+      "Great communication, and delivered before the deadline. I'm a developer myself, and the code is of high quality. Really recommend them. 10/10",
     rating: 5,
   },
   {
-    name: 'James K',
-    avatar:
-      'https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Saurshir',
+    avatar: 'SR',
     quote:
-      'Their team helped us boost conversion with a fresh content strategy. Absolutely worth the investment!',
+      'The end result matched the design very well. The design was fairly complex, but they handled it professionally. Looking forward to continued great quality delivery from this talented team.',
     rating: 5,
   },
   {
-    name: 'Amira D',
-    avatar:
-      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Felix',
+    avatar: 'FX',
     quote:
-      'I was hesitant at first, but within weeks my engagement doubled. Super authentic approach!',
+      'Working with Innovaft was an absolute pleasure! As highly skilled and communicative developers, they ensured that all of my needs were met and exceeded my expectations.',
     rating: 5,
   },
   {
-    name: 'Carlos T',
-    avatar:
-      'https://images.unsplash.com/photo-1586297135537-94bc9ba060aa?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    name: 'Ashara Taylor',
+    avatar: 'AT',
     quote:
-      'Professional and timely. The results speak for themselves. My listings are getting traction like never before. Professional and timely. The results speak for themselves. My listings are getting traction like never before.Professional and timely.',
+      "Innovaft works quickly and professionally. They ask about anything they don't understand, are quick to respond to any changes required, and communicate in a friendly, professional way.",
+    rating: 5,
+  },
+  {
+    name: 'Kyle Austin',
+    avatar: 'KA',
+    quote:
+      'Highly recommend their work. Very happy to do all required changes to get things 100% sorted and also to try new tasks and learn. Very responsive and quick to deliver work.',
+    rating: 5,
+  },
+  {
+    name: 'Richard',
+    avatar: 'RD',
+    quote:
+      'Fast delivery and gave me a heads up with good communication. I liked the option/suggestion to use other tooling/framework. Got exactly what I wanted!',
+    rating: 5,
+  },
+  {
+    name: 'Mohammad Al amin',
+    avatar: 'MA',
+    quote:
+      'I highly recommend Innovaft as skilled developers. They were very polite and patient. It was a pleasure working with them. Thank you!',
+    rating: 5,
+  },
+  {
+    name: 'Yoshiaki Hayashi',
+    avatar: 'YH',
+    quote:
+      'Very good professionals with excellent communication and coding skills. Very quick and responsible with the project. A top team to recommend!',
+    rating: 5,
+  },
+  {
+    name: 'Andres Franco',
+    avatar: 'AF',
+    quote:
+      'AMAZING experience working with them. Seriously blew away my expectations. They are so good, I highly recommend them. I will for sure keep working with them.',
+    rating: 5,
+  },
+  {
+    name: 'Saad Tanvir',
+    avatar: 'ST',
+    quote:
+      'Very fast turnaround time with best communication skills. They spend time to understand your requirements initially and are very cooperative. HIGHLY RECOMMENDED.',
+    rating: 5,
+  },
+  {
+    name: 'Adulawrence',
+    avatar: 'AL',
+    quote:
+      "They are just excellent. The communication is good and product was nicely done. I'm very satisfied with the results.",
     rating: 5,
   },
 ]
-
 export const carouselprojects = [
   {
     id: 1,
