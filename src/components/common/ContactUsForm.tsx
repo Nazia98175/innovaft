@@ -1,5 +1,5 @@
 'use client'
-import useContactUsForm from '@/hooks/useContactUsForm'
+import useContactUsForm from '@/hooks/UseContactUsForm'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const ContactUsForm = () => {
