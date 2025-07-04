@@ -3124,11 +3124,11 @@ export const NodeIcon = () => {
           y2="20.9083"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3F873F" />
-          <stop offset="0.33" stop-color="#3F8B3D" />
-          <stop offset="0.637" stop-color="#3E9638" />
-          <stop offset="0.934" stop-color="#3DA92E" />
-          <stop offset="1" stop-color="#3DAE2B" />
+          <stop stopColor="#3F873F" />
+          <stop offset="0.33" stopColor="#3F8B3D" />
+          <stop offset="0.637" stopColor="#3E9638" />
+          <stop offset="0.934" stopColor="#3DA92E" />
+          <stop offset="1" stopColor="#3DAE2B" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_853_1540"
@@ -3138,10 +3138,10 @@ export const NodeIcon = () => {
           y2="-0.508145"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0.138" stop-color="#3F873F" />
-          <stop offset="0.402" stop-color="#52A044" />
-          <stop offset="0.713" stop-color="#64B749" />
-          <stop offset="0.908" stop-color="#6ABF4B" />
+          <stop offset="0.138" stopColor="#3F873F" />
+          <stop offset="0.402" stopColor="#52A044" />
+          <stop offset="0.713" stopColor="#64B749" />
+          <stop offset="0.908" stopColor="#6ABF4B" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_853_1540"
@@ -3151,10 +3151,10 @@ export const NodeIcon = () => {
           y2="12.996"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0.092" stop-color="#6ABF4B" />
-          <stop offset="0.287" stop-color="#64B749" />
-          <stop offset="0.598" stop-color="#52A044" />
-          <stop offset="0.862" stop-color="#3F873F" />
+          <stop offset="0.092" stopColor="#6ABF4B" />
+          <stop offset="0.287" stopColor="#64B749" />
+          <stop offset="0.598" stopColor="#52A044" />
+          <stop offset="0.862" stopColor="#3F873F" />
         </linearGradient>
       </defs>
     </svg>
@@ -3270,14 +3270,14 @@ export const WeOfferAwsIcon = () => {
         fill="#252F3E"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M16.2373 12.7204C14.5463 13.9694 12.0895 14.6325 9.97699 14.6325C7.01652 14.6325 4.34887 13.5376 2.3341 11.7182C2.17473 11.5743 2.31871 11.379 2.50887 11.492C4.68816 12.7564 7.37629 13.5222 10.1569 13.5222C12.0329 13.5222 14.094 13.1316 15.9906 12.3298C16.2732 12.2013 16.5148 12.5148 16.2373 12.7204Z"
         fill="#FF9900"
       />
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M16.9415 11.9183C16.7257 11.6408 15.5127 11.7847 14.9627 11.8515C14.7982 11.8721 14.7725 11.7281 14.9216 11.6202C15.8878 10.9418 17.476 11.1371 17.6611 11.3632C17.8461 11.5945 17.6097 13.1827 16.7051 13.9434C16.5663 14.0616 16.4327 13.9999 16.4943 13.8458C16.7 13.3369 17.1574 12.1907 16.9415 11.9183Z"
         fill="#FF9900"
       />

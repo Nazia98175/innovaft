@@ -362,7 +362,7 @@ export const navData = [
   { title: 'Home', link: '/', type: 'page' },
   { title: 'Services', link: 'services', type: 'section' },
   { title: 'Portfolio', link: 'portfolio', type: 'section' },
-  { title: 'FAQ', link: 'faq', type: 'section' },
+  { title: 'FAQ', link: 'faqs', type: 'section' },
   { title: 'Learn', link: '/learn', type: 'page' },
   { title: 'Contact', link: '/contact', type: 'page' },
 ]

@@ -111,11 +111,11 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
     <div ref={containerRef}>
       <section className="relative overflow-visible px-4 sm:px-6 lg:px-8">
         <div className="relative max-lg:max-w-[640px] mx-auto">
-          <div className="absolute z-10 bg-white-fade left-1/2 translate-x-[-50%] top-[-100px] h-[170px] w-screen"></div>
-          <div className="max-w-[866px] relative z-0 translate-y-[-100px] mx-auto hidden sm:flex justify-center">
+          <div className="absolute z-10 bg-white-fade left-1/2 translate-x-[-50%] top-[-50px] sm:top-[-100px] h-[100px] sm:h-[170px] w-screen"></div>
+          <div className="max-w-[866px] relative z-0 translate-y-[-50px] sm:translate-y-[-100px] mx-auto justify-center">
             <svg
               ref={svgRef}
-              className="md:w-[700px] lg:w-full"
+              className="w-full max-w-[350px] sm:max-w-[500px] md:max-w-[700px] lg:max-w-full mx-auto"
               viewBox="0 0 863 204"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -131,34 +131,37 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
               <path d="M534 1.5C757 220 749.5 73.5 862 198.5" stroke="black" />
             </svg>
 
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 lg:bottom-[-30px] bottom-[-30px] md:bottom-[-40px] -left-2.5 md:-left-5 lg:left-[-20px]">
-              <FigmaIcon />
+            {/* Mobile-optimized icon positions */}
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] -left-1 sm:-left-2.5 md:-left-5 lg:left-[-20px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
+              <FigmaIcon className="w-full h-full" />
             </div>
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[150px] md:left-[160px] lg:left-[230px]">
-              <CssIcon />
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[65px] sm:left-[150px] md:left-[160px] lg:left-[230px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
+              <CssIcon className="w-full h-full" />
             </div>
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[43%] md:left-[370px]">
-              <HtmlIcon />
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[130px] sm:left-[43%] md:left-[370px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
+              <HtmlIcon className="w-full h-full" />
             </div>
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[56%] md:left-[490px]">
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[195px] sm:left-[56%] md:left-[490px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
               <Image
                 height={52}
                 width={52}
                 src={'/images/svg/js-icon.svg'}
                 alt="js-icon"
                 unoptimized
+                className="w-full h-full"
               />
             </div>
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[600px] lg:left-[660px]">
-              <NextJsIcon />
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] right-[65px] sm:left-[600px] lg:left-[660px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
+              <NextJsIcon className="w-full h-full" />
             </div>
-            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] left-[74%] md:left-[40%] lg:left-[830px] size-[52px]">
+            <div className="skills-icons absolute rounded-full overflow-hidden shadow-c1 z-30 bottom-[-15px] sm:bottom-[-30px] md:bottom-[-40px] lg:bottom-[-30px] right-0 sm:left-[74%] md:left-[40%] lg:left-[830px] w-[35px] h-[35px] sm:w-[52px] sm:h-[52px]">
               <Image
                 height={52}
                 width={52}
                 src={'/images/svg/tailwind-css.svg'}
-                alt="js-icon"
+                alt="tailwind-icon"
                 unoptimized
+                className="w-full h-full"
               />
             </div>
           </div>
@@ -175,15 +178,15 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
           alt="right ellipse"
         />
 
-        <div className="middle-content max-w-[751px] pb-16 md:pb-[100px] mx-auto text-center z-10 relative max-sm:py-12">
-          <h1 className="text-4xl tracking-tight leading-[1] sm:text-5xl md:text-6xl font-semibold text-[#151515]">
+        <div className="middle-content max-w-[751px] pb-12 sm:pb-16 md:pb-[100px] mx-auto text-center z-10 relative pt-4 sm:pt-8 md:pt-12">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#151515] tracking-tight leading-[1.1] sm:leading-[1]">
             Learn. Build. Launch <br />
             <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
               with Innovaft
             </span>
           </h1>
 
-          <p className="text-[#4F4F4F] text-base sm:text-lg md:text-lg mt-4 sm:mt-5 max-w-[599px] mx-auto leading-[1.3]">
+          <p className="text-[#4F4F4F] text-sm sm:text-base md:text-lg mt-3 sm:mt-4 md:mt-5 max-w-[90%] sm:max-w-[599px] mx-auto leading-[1.4] sm:leading-[1.3]">
             From creating standout websites to empowering future tech talent —
             Innovaft blends expertise, innovation, and mentorship to deliver
             real results.
@@ -192,11 +195,11 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
           <Link href="/request-a-call">
             <CommonButton
               text="Request a Call"
-              className="mx-auto mt-6 sm:mt-8 font-semibold text-[14px] md:text-base lg:text-lg"
+              className="mx-auto mt-4 sm:mt-6 md:mt-8 font-semibold text-[12px] sm:text-[14px] md:text-base lg:text-lg px-4 py-2 sm:px-6 sm:py-3"
             />
           </Link>
 
-          <p className="mt-2.5 text-[#4F4F4F] text-sm sm:text-base font-normal">
+          <p className="mt-2 sm:mt-2.5 text-[#4F4F4F] text-xs sm:text-sm md:text-base font-normal">
             No consultation fee. Talk to our experts today.
           </p>
         </div>

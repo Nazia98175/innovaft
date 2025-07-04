@@ -1,7 +1,10 @@
-export const FigmaIcon = () => (
+type IconProps = {
+  className?: string
+}
+
+export const FigmaIcon = ({ className }: IconProps) => (
   <svg
-    width="52"
-    height="52"
+    className={className}
     viewBox="0 0 52 52"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -40,10 +43,11 @@ export const FigmaIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
-export const CssIcon = () => (
+export const CssIcon = ({ className }: IconProps) => (
   <svg
+    className={className}
     width="52"
     height="52"
     viewBox="0 0 52 52"
@@ -88,10 +92,11 @@ export const CssIcon = () => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
-export const HtmlIcon = () => (
+export const HtmlIcon = ({ className }: IconProps) => (
   <svg
+    className={className}
     width="52"
     height="52"
     viewBox="0 0 52 52"
@@ -104,10 +109,11 @@ export const HtmlIcon = () => (
       fill="#F25726"
     />
   </svg>
-);
+)
 
-export const NextJsIcon = () => (
+export const NextJsIcon = ({ className }: IconProps) => (
   <svg
+    className={className}
     width="52"
     height="52"
     viewBox="0 0 52 52"
@@ -119,7 +125,7 @@ export const NextJsIcon = () => (
       fill="#151515"
     />
   </svg>
-);
+)
 
 export const SpecializedIcon = () => (
   <svg
@@ -154,4 +160,4 @@ export const SpecializedIcon = () => (
       fill="white"
     />
   </svg>
-);
+)

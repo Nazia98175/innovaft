@@ -21,6 +21,91 @@ const Navbar = () => {
     }
   }, [isOpen])
 
+  // Function to render navigation items with conditional portfolio/our-skills logic
+  interface NavItem {
+    link: string
+    title: string
+    type?: 'section' | string
+  }
+
+  interface RenderNavItemProps {
+    obj: NavItem
+    idx: number
+  }
+
+  const renderNavItem = (obj: NavItem, idx: number): React.ReactNode => {
+    // Check if this is the portfolio item and we're on learn page
+    if (obj.link === 'portfolio' && isLearnPage) {
+      return (
+        <ScrollLink
+          key={idx}
+          to="our-skills"
+          smooth={true}
+          duration={500}
+          offset={300}
+          className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
+          activeClass="text-primary"
+          spy={true}
+        >
+          Our Skills
+        </ScrollLink>
+      )
+    }
+
+    // For mobile menu version
+    if (obj.link === 'portfolio' && isLearnPage && isOpen) {
+      return (
+        <ScrollLink
+          key={idx}
+          to="our-skills"
+          smooth={true}
+          duration={10000}
+          offset={-80}
+          onClick={() => setIsOpen(false)}
+          className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200 cursor-pointer"
+          activeClass="text-primary"
+          spy={true}
+        >
+          Our Skills
+        </ScrollLink>
+      )
+    }
+
+    // Original logic for other items
+    if (obj.type === 'section') {
+      return (
+        <ScrollLink
+          key={idx}
+          to={obj.link}
+          smooth={true}
+          duration={isOpen ? 10000 : 500}
+          offset={isOpen ? -80 : 300}
+          onClick={isOpen ? () => setIsOpen(false) : undefined}
+          className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer ${
+            isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+          }`}
+          activeClass="text-primary"
+          spy={true}
+        >
+          {obj.title}
+        </ScrollLink>
+      )
+    } else {
+      return (
+        <Link
+          key={idx}
+          href={obj.link}
+          onClick={isOpen ? () => setIsOpen(false) : undefined}
+          className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 ${
+            isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+          }`}
+        >
+          {obj.title}
+        </Link>
+      )
+    }
+  }
+
   return (
     <>
       <nav className={isLearnPage ? 'bg-[#F2F4FF]' : ''}>
@@ -33,30 +118,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="gap-7 items-center hidden lg:flex">
-            {navData.map((obj, idx) =>
-              obj.type === 'section' ? (
-                <ScrollLink
-                  key={idx}
-                  to={obj.link}
-                  smooth={true}
-                  duration={500}
-                  offset={300} // Adjust offset for your navbar height
-                  className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
-                  activeClass="text-primary"
-                  spy={true}
-                >
-                  {obj.title}
-                </ScrollLink>
-              ) : (
-                <Link
-                  key={idx}
-                  href={obj.link}
-                  className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200"
-                >
-                  {obj.title}
-                </Link>
-              ),
-            )}
+            {navData.map((obj, idx) => renderNavItem(obj, idx))}
           </div>
 
           {/* Join Now Button (Desktop Only) */}
@@ -104,32 +166,7 @@ const Navbar = () => {
           }`}
         >
           <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
-            {navData.map((obj, idx) =>
-              obj.type === 'section' ? (
-                <ScrollLink
-                  key={idx}
-                  to={obj.link}
-                  smooth={true}
-                  duration={10000}
-                  offset={-80}
-                  onClick={() => setIsOpen(false)}
-                  className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200 cursor-pointer "
-                  activeClass="text-primary"
-                  spy={true}
-                >
-                  {obj.title}
-                </ScrollLink>
-              ) : (
-                <Link
-                  key={idx}
-                  href={obj.link}
-                  onClick={() => setIsOpen(false)}
-                  className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200"
-                >
-                  {obj.title}
-                </Link>
-              ),
-            )}
+            {navData.map((obj, idx) => renderNavItem(obj, idx))}
           </div>
         </div>
       </nav>
