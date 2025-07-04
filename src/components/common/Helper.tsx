@@ -542,7 +542,7 @@ export const ourserviceslist = [
   {
     title: 'Hosting & Maintenance',
     description:
-      'eliver fast, secure, and scalable hosting with active monitoring. Includes regular updates, security patches, and uptime checks.',
+      'Deliver fast, secure, and scalable hosting with active monitoring. Includes regular updates, security patches, and uptime checks.', // Fixed: "eliver" to "Deliver"
     tools: ['AWS', 'Vercel', 'Cloudflare', 'Netlify'],
     icon: HostingIcon,
   },
