@@ -14,6 +14,7 @@ import {
   NextIcon,
   NodeIcon,
   PostGresSql,
+  PostmanIcon,
   ReactNativeIcon,
   TailwindIcon,
   TsIcon,
@@ -45,6 +46,7 @@ const toolIconMap: Record<string, React.ReactNode> = {
   WordPress: <WordPressIcon />,
   Elementor: <ElementorIcon />,
   React: <ReactNativeIcon />,
+  Postman: <PostmanIcon />,
 }
 
 export const ToolCarousel = ({ tools }: { tools: string[] }) => {
