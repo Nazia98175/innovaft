@@ -1,35 +1,35 @@
-"use client";
+'use client'
 
-import React, { useRef, useState } from "react";
-import Image from "next/image";
-import { NextChevron, PrevChevron, SmileIcon } from "../common/Icons";
-import testimonialbg from "/public/images/svg/testimonial-bg.svg";
-import { QuoteIcon, StarIcon } from "../common/AppIcons";
-import VideoCarousel from "./VideoCarousel";
-import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore from "swiper";
-import "swiper/css";
-import { testimonialslists } from "../common/Helper";
+import React, { useRef, useState } from 'react'
+import Image from 'next/image'
+import { NextChevron, PrevChevron, SmileIcon } from '../common/Icons'
+import testimonialbg from '/public/images/svg/testimonial-bg.svg'
+import { QuoteIcon, StarIcon } from '../common/AppIcons'
+import VideoCarousel from './VideoCarousel'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import SwiperCore from 'swiper'
+import 'swiper/css'
+import { testimonialslists } from '../common/Helper'
 
 const TestimonialsLists: React.FC = () => {
-  const swiperRef = useRef<SwiperCore | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const swiperRef = useRef<SwiperCore | null>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
 
   const goPrev = () => {
-    if (swiperRef.current) swiperRef.current.slidePrev();
-  };
+    if (swiperRef.current) swiperRef.current.slidePrev()
+  }
 
   const goNext = () => {
-    if (swiperRef.current) swiperRef.current.slideNext();
-  };
+    if (swiperRef.current) swiperRef.current.slideNext()
+  }
 
   const onSlideChange = (swiper: SwiperCore) => {
-    setActiveIndex(swiper.activeIndex);
-  };
+    setActiveIndex(swiper.activeIndex)
+  }
 
   return (
     <section
-      id="portfolio"
+      id="testimonials"
       className="w-full flex justify-center py-8 md:py-16 bg-white overflow-hidden font-poppins"
     >
       <div className="max-w-[1140px] w-full px-4 xl:px-0 overflow-hidden">
@@ -52,7 +52,7 @@ const TestimonialsLists: React.FC = () => {
         <div className="bg-white rounded-[20px] md:rounded-[40px] p-5 md:p-6 lg:p-8 h-auto lg:h-[380px] border border-primary/40 shadow flex flex-col md:flex-row items-center justify-between gap-4 lg:gap-0 relative overflow-hidden">
           <Image
             src={testimonialbg}
-            alt=""
+            alt="testimonial"
             className="absolute right-0 bottom-0"
           />
 
@@ -100,7 +100,7 @@ const TestimonialsLists: React.FC = () => {
           <div className="max-w-[338px] lg:max-w-[448px] w-full">
             <Swiper
               onSwiper={(swiper) => {
-                swiperRef.current = swiper;
+                swiperRef.current = swiper
               }}
               onSlideChange={onSlideChange}
               spaceBetween={24}
@@ -148,8 +148,8 @@ const TestimonialsLists: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     activeIndex === 0
-                      ? "bg-white border-primary text-primary"
-                      : "bg-[#3A5AFF] text-white border-transparent"
+                      ? 'bg-white border-primary text-primary'
+                      : 'bg-[#3A5AFF] text-white border-transparent'
                   }
                 `}
               >
@@ -160,8 +160,8 @@ const TestimonialsLists: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     activeIndex === testimonialslists.length - 1
-                      ? "bg-white border-primary text-primary"
-                      : "bg-primary text-white border-transparent"
+                      ? 'bg-white border-primary text-primary'
+                      : 'bg-primary text-white border-transparent'
                   }
                 `}
               >
@@ -174,7 +174,7 @@ const TestimonialsLists: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default TestimonialsLists;
+export default TestimonialsLists

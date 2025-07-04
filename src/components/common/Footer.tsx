@@ -1,5 +1,5 @@
-import Link from "next/link";
-import React from "react";
+import Link from 'next/link'
+import React from 'react'
 import {
   FacebookFooterIcon,
   FooterDividerIcon,
@@ -9,7 +9,7 @@ import {
   YouTubeFooterIcon,
   LinkedInFooterIcon,
   WhatsAppFooterIcon,
-} from "./Icons";
+} from './Icons'
 
 const Footer = () => {
   return (
@@ -117,22 +117,31 @@ const Footer = () => {
         </div>
         {/* Navigation Links */}
         <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[250px] sm:max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
-          {[
-            "Home",
-            "Portfolio",
-            "Services",
-            "Gallery",
-            "Testimonials",
-            "FAQs",
-          ].map((item, index) => (
-            <Link
-              key={index}
-              href={`#${item.toLowerCase()}`}
-              className="hover:text-gray-300 transition"
-            >
-              {item}
-            </Link>
-          ))}
+          <Link href={`#home`} className="hover:text-gray-300 transition">
+            Home
+          </Link>
+
+          <Link href={`#portfolio`} className="hover:text-gray-300 transition">
+            Portfolio
+          </Link>
+
+          <Link href={`#services`} className="hover:text-gray-300 transition">
+            Services
+          </Link>
+
+          <Link href={`/learn`} className="hover:text-gray-300 transition">
+            Learn
+          </Link>
+
+          <Link
+            href={`#testimonials`}
+            className="hover:text-gray-300 transition"
+          >
+            Testimonials
+          </Link>
+          <Link href={`#faqs`} className="hover:text-gray-300 transition">
+            FAQs
+          </Link>
         </div>
 
         {/* Logo */}
@@ -185,7 +194,7 @@ const Footer = () => {
         </h3>
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

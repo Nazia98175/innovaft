@@ -197,7 +197,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
           </Link>
 
           <p className="mt-2.5 text-[#4F4F4F] text-sm sm:text-base font-normal">
-            No consultation fee. Talk to experts today.
+            No consultation fee. Talk to our experts today.
           </p>
         </div>
       </section>

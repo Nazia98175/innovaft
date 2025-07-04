@@ -1,5 +1,6 @@
 "use client";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -31,6 +32,9 @@ import {
   WeOfferDockerIcon,
 } from "../common/AppIcons";
 
+// Register ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
+
 const toolIconMap = {
   HTML: <HtmlIcon />,
   CSS: <CssIcon />,
@@ -53,11 +57,13 @@ const toolIconMap = {
   AWS: <WeOfferAwsIcon />,
   Cloudflare: <WeOfferCloudIcon />,
   Netlify: <WeOfferNetlifyIcon />,
-
 };
 
 const WhatWeOffer = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const cardsRef = useRef([]);
+  const sectionRef = useRef(null);
+  const animationsInitialized = useRef(false);
 
   // Detect mobile vs desktop based on window width
   useEffect(() => {
@@ -69,42 +75,87 @@ const WhatWeOffer = () => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Ref array for animation on each card
-  const cardsRef = useRef([]);
-
   useEffect(() => {
-    cardsRef.current.forEach((card, i) => {
-      if (!card) return;
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        delay: i * 0.2,
-        ease: "power3.out",
-      });
+    // Prevent multiple initializations
+    if (animationsInitialized.current) return;
+
+    // Ensure cards are visible initially
+    cardsRef.current.forEach((card) => {
+      if (card) {
+        gsap.set(card, {
+          opacity: 1,
+          y: 0,
+        });
+      }
     });
+
+    // Small delay to ensure DOM is ready
+    const timer = setTimeout(() => {
+      if (!isMobile && cardsRef.current.length > 0) {
+        cardsRef.current.forEach((card, i) => {
+          if (!card) return;
+
+          // Set initial state
+          gsap.set(card, {
+            opacity: 0,
+            y: 30,
+          });
+
+          // Create animation
+          gsap.to(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              end: "bottom 20%",
+              toggleActions: "play none none reverse",
+              once: false, // Allow re-triggering
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            delay: i * 0.15,
+            ease: "power3.out",
+          });
+        });
+
+        animationsInitialized.current = true;
+      }
+    }, 100);
+
+    // Cleanup
+    return () => {
+      clearTimeout(timer);
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
   }, [isMobile]);
 
+  // Refresh ScrollTrigger on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const handleMouseEnter = (index) => {
-    if (!cardsRef.current[index]) return;
+    if (!cardsRef.current[index] || isMobile) return;
     gsap.to(cardsRef.current[index], {
-      scale: 1.01,
+      scale: 1.02,
       boxShadow: "0px 4px 20px rgba(255,255,255,0.15)",
       duration: 0.3,
+      ease: "power2.out",
     });
   };
 
   const handleMouseLeave = (index) => {
-    if (!cardsRef.current[index]) return;
+    if (!cardsRef.current[index] || isMobile) return;
     gsap.to(cardsRef.current[index], {
       scale: 1,
       boxShadow: "none",
       duration: 0.3,
+      ease: "power2.out",
     });
   };
 
@@ -119,7 +170,8 @@ const WhatWeOffer = () => {
 
   const renderCard = (offer, idx) => {
     const Icon = offer.icon;
-    const isLastOddItem = WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
+    const isLastOddItem =
+      WeOffer.length % 2 === 1 && idx === WeOffer.length - 1;
 
     return (
       <div
@@ -127,8 +179,9 @@ const WhatWeOffer = () => {
         ref={(el) => (cardsRef.current[idx] = el)}
         onMouseEnter={() => handleMouseEnter(idx)}
         onMouseLeave={() => handleMouseLeave(idx)}
-        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${isLastOddItem ? "md:col-span-2 lg:max-w-[564px] md:mx-auto" : ""
-          }`}
+        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
+          isLastOddItem ? "md:col-span-2 lg:max-w-[564px] md:mx-auto" : ""
+        } ${isMobile ? "" : "opacity-100"}`} // Ensure opacity for mobile
         style={{
           background:
             "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
@@ -160,10 +213,7 @@ const WhatWeOffer = () => {
         <p className="text-light-slate text-sm font-normal">
           {offer.description}
         </p>
-        <div className="flex flex-wrap items-center gap-2 mt-4">
-          <span>
-            <HandIcon />
-          </span>
+        <div className="flex flex-wrap items-center gap-2 my-4">
           {offer.tools.map((tool, index) => (
             <div key={index} className="flex items-center gap-1">
               <span className="text-xl">
@@ -178,21 +228,18 @@ const WhatWeOffer = () => {
           ))}
         </div>
 
-        <a
+        <Link
+          className="inline-block px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition-colors duration-300"
           href="/request-a-call"
-          className="text-sm font-bold text-white mt-6 flex gap-3 items-center"
         >
-          Know More
-          <span>
-            <PlusWhiteIcon />
-          </span>
-        </a>
+          Reques a Call
+        </Link>
       </div>
     );
   };
 
   return (
-    <section id="services" className="h-full w-full">
+    <section ref={sectionRef} id="services" className="h-full w-full">
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-6xl mx-auto">
           <div className="mx-auto text-center max-w-[342px] max-xs:px-4">
@@ -234,7 +281,7 @@ const WhatWeOffer = () => {
           <div className="flex justify-center">
             <Link href="/request-a-call">
               <CommonButton
-                text="Join Now"
+                text="Call us now"
                 className="text-white border-white hover:bg-white/10 mt-6 md:mt-12 text-sm"
                 noShadow
               />

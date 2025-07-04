@@ -1,4 +1,4 @@
-import EnrollWhatWeOffer from '@/components/enroll/EnrollWhatWeOffer'
+import OurCourses from '@/components/enroll/OurCourses'
 import Hero from '@/components/enroll/Hero'
 import SkillsSection from '@/components/enroll/SkillsSection'
 import StatsSection from '@/components/enroll/StatsSection'
@@ -75,7 +75,7 @@ const LearnPage = () => {
         <Hero />
         <StatsSection />
       </div>
-      <EnrollWhatWeOffer />
+      <OurCourses />
       <WhyInnovaft />
       <TestimonialsLists />
       <SkillsSection />
