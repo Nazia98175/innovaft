@@ -32,8 +32,8 @@ export const LogoIcon = () => (
         y2="133.561"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#3A5AFF" />
-        <stop offset="1" stop-color="#233699" />
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
       </linearGradient>
       <linearGradient
         id="paint1_linear_8064_8800"
@@ -43,8 +43,8 @@ export const LogoIcon = () => (
         y2="133.561"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#3A5AFF" />
-        <stop offset="1" stop-color="#233699" />
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
       </linearGradient>
       <linearGradient
         id="paint2_linear_8064_8800"
@@ -55,7 +55,7 @@ export const LogoIcon = () => (
         gradientUnits="userSpaceOnUse"
       >
         <stop stopColor="#3A5AFF" />
-        <stop offset="1" stop-color="#233699" />
+        <stop offset="1" stopColor="#233699" />
       </linearGradient>
     </defs>
   </svg>
