@@ -1,5 +1,8 @@
+'use client'
+
 import Link from 'next/link'
 import React from 'react'
+import { usePathname } from 'next/navigation'
 import {
   FacebookFooterIcon,
   FooterDividerIcon,
@@ -12,6 +15,9 @@ import {
 } from './Icons'
 
 const Footer = () => {
+  const pathname = usePathname()
+  const isLearnPage = pathname === '/learn'
+
   return (
     <footer className="relative pt-10 md:pt-24 lg:pt-10">
       <img
@@ -74,15 +80,16 @@ const Footer = () => {
         <div className="flex sm:hidden gap-2 max-w-[90%] mx-auto justify-between items-center">
           <Link
             className="hover:-translate-y-1 duration-300 ease-in-out"
-            href="#"
+            href="https://www.linkedin.com/company/innovaft/posts/?feedView=all"
             target="_blank"
           >
             <LinkedInFooterIcon />
           </Link>
           <Link
             className="hover:-translate-y-1 duration-300 ease-in-out"
-            href="#"
+            href="https://wa.me/919114244000"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <WhatsAppFooterIcon />
           </Link>
@@ -117,15 +124,27 @@ const Footer = () => {
         </div>
         {/* Navigation Links */}
         <div className="flex justify-center md:justify-between gap-4 md:gap-0 flex-wrap flex-row max-w-[250px] sm:max-w-[756px] w-full text-white text-sm md:text-base lg:text-lg font-normal pt-10 md:pt-20 pb-5 md:pb-10 mx-auto">
-          <Link href={`#home`} className="hover:text-gray-300 transition">
+          <Link
+            href={`${isLearnPage ? '/' : ''}#home`}
+            className="hover:text-gray-300 transition"
+          >
             Home
           </Link>
 
-          <Link href={`#portfolio`} className="hover:text-gray-300 transition">
-            Portfolio
-          </Link>
+          {isLearnPage ? (
+            <Link href="#our-skills" className="hover:text-gray-300 transition">
+              Our Skills
+            </Link>
+          ) : (
+            <Link href="#portfolio" className="hover:text-gray-300 transition">
+              Portfolio
+            </Link>
+          )}
 
-          <Link href={`#services`} className="hover:text-gray-300 transition">
+          <Link
+            href={`${isLearnPage ? '/' : ''}#services`}
+            className="hover:text-gray-300 transition"
+          >
             Services
           </Link>
 
@@ -134,12 +153,15 @@ const Footer = () => {
           </Link>
 
           <Link
-            href={`#testimonials`}
+            href={`${isLearnPage ? '/' : ''}#testimonials`}
             className="hover:text-gray-300 transition"
           >
             Testimonials
           </Link>
-          <Link href={`#faqs`} className="hover:text-gray-300 transition">
+          <Link
+            href={`${isLearnPage ? '/' : ''}#faqs`}
+            className="hover:text-gray-300 transition"
+          >
             FAQs
           </Link>
         </div>

@@ -1,10 +1,9 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion"; // Import Framer Motion
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
 
-// Import icon components
 import {
   SkillCss,
   SkillHtml,
@@ -14,9 +13,8 @@ import {
   SkillReact,
   SkillTailwind,
   SkillWordpress,
-} from "../common/AppIcons";
+} from '../common/AppIcons'
 
-// Skills with raw x/y positions
 const skills = [
   { Component: SkillHtml, x: 150, y: -120 },
   { Component: SkillCss, x: 500, y: 0 },
@@ -26,55 +24,54 @@ const skills = [
   { Component: SkillPhotoshop, x: 100, y: 150 },
   { Component: SkillWordpress, x: -150, y: 150 },
   { Component: SkillNextjs, x: -450, y: -150 },
-];
+]
 
-export default function SkillsSection() {
+export default function OurSkills() {
   const [containerSize, setContainerSize] = useState({
     width: 1140,
     height: 500,
-  });
+  })
 
-  const [isClient, setIsClient] = useState(false);
+  const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
-    setIsClient(true);
+    setIsClient(true)
 
     const handleResize = () => {
-      const width = window.innerWidth > 1140 ? 1140 : window.innerWidth;
+      const width = window.innerWidth > 1140 ? 1140 : window.innerWidth
       setContainerSize({
         width,
         height: 500,
-      });
-    };
+      })
+    }
 
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   const clamp = (value: number, min: number, max: number) =>
-    Math.max(min, Math.min(value, max));
+    Math.max(min, Math.min(value, max))
 
   const calculateScaleFactor = () => {
-    const iconSize = containerSize.width < 768 ? -40 : 80;
-    const padding = -40;
+    const iconSize = containerSize.width < 768 ? -40 : 80
+    const padding = -40
 
-    const maxX = Math.max(...skills.map((s) => Math.abs(s.x)));
-    const maxY = Math.max(...skills.map((s) => Math.abs(s.y)));
+    const maxX = Math.max(...skills.map((s) => Math.abs(s.x)))
+    const maxY = Math.max(...skills.map((s) => Math.abs(s.y)))
 
-    const availableX = containerSize.width / 2 - iconSize / 40 - padding;
-    const availableY = containerSize.height / 2 - iconSize / 40 - padding;
+    const availableX = containerSize.width / 2 - iconSize / 40 - padding
+    const availableY = containerSize.height / 2 - iconSize / 40 - padding
 
-    const scaleX = availableX / maxX;
-    const scaleY = availableY / maxY;
+    const scaleX = availableX / maxX
+    const scaleY = availableY / maxY
 
-    return Math.min(scaleX, scaleY, 1); // never upscale
-  };
+    return Math.min(scaleX, scaleY, 1)
+  }
 
-  const scaleFactor = calculateScaleFactor();
-  const iconSize = containerSize.width < 768 ? 30 : 80;
+  const scaleFactor = calculateScaleFactor()
+  const iconSize = containerSize.width < 768 ? 30 : 80
 
-  // Animation variants for floating effect
   const floatingAnimation = {
     float: {
       y: [0, -15, 0],
@@ -82,10 +79,10 @@ export default function SkillsSection() {
       transition: {
         duration: 3 + Math.random() * 2, // Random duration between 3-5 seconds
         repeat: Infinity,
-        ease: "easeInOut",
+        ease: 'easeInOut',
       },
     },
-  };
+  }
 
   // Animation variants for entry animation
   const containerVariants = {
@@ -97,7 +94,7 @@ export default function SkillsSection() {
         delayChildren: 0.3,
       },
     },
-  };
+  }
 
   const itemVariants = {
     hidden: { opacity: 0, scale: 0.5 },
@@ -105,20 +102,21 @@ export default function SkillsSection() {
       opacity: 1,
       scale: 1,
       transition: {
-        type: "spring",
+        type: 'spring',
         damping: 10,
         stiffness: 100,
       },
     },
-  };
+  }
 
   return (
     <section
+      id="our-skills"
       style={{
         backgroundImage: `url("/images/section-bg.png")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
       }}
       className="w-full font-poppins flex justify-center items-center overflow-hidden"
     >
@@ -158,18 +156,18 @@ export default function SkillsSection() {
 
             {/* Positioned Skill Icons */}
             {skills.map((skill, idx) => {
-              const IconComponent = skill.Component;
+              const IconComponent = skill.Component
 
               const offsetX = clamp(
                 skill.x * scaleFactor,
                 -containerSize.width / 1 + iconSize,
-                containerSize.width / 1 - iconSize
-              );
+                containerSize.width / 1 - iconSize,
+              )
               const offsetY = clamp(
                 skill.y * scaleFactor,
                 -containerSize.height / 2 + iconSize,
-                containerSize.height / 2 - iconSize
-              );
+                containerSize.height / 2 - iconSize,
+              )
 
               return (
                 <motion.div
@@ -178,13 +176,12 @@ export default function SkillsSection() {
                   style={{
                     top: `calc(50% + ${offsetY}px)`,
                     left: `calc(50% + ${offsetX}px)`,
-                    transform: "translate(-50%, -50%)",
+                    transform: 'translate(-50%, -50%)',
                     width: `${iconSize}px`,
                     height: `${iconSize}px`,
                   }}
-                  variants={itemVariants}
-                  animate="float"
                   variants={floatingAnimation}
+                  animate="float"
                 >
                   <div className="relative w-8 h-8 lg:w-[64.39px] lg:h-[64.39px] flex items-center justify-center rounded-full">
                     {/* Outer ring */}
@@ -197,17 +194,17 @@ export default function SkillsSection() {
                     <div
                       className="relative z-10 w-full h-full rounded-full flex justify-center items-center"
                       style={{
-                        background: "rgba(255, 255, 255, 0.03)",
-                        boxShadow: "0 0 20px rgba(255, 255, 255, 0.1)",
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        boxShadow: '0 0 20px rgba(255, 255, 255, 0.1)',
                       }}
                     >
                       <div
                         className="rounded-full flex justify-center items-center"
                         style={{
-                          width: "94%",
-                          height: "95%",
+                          width: '94%',
+                          height: '95%',
                           background:
-                            "linear-gradient(315deg, rgba(255, 255, 255, 0.05))",
+                            'linear-gradient(315deg, rgba(255, 255, 255, 0.05))',
                         }}
                       >
                         <IconComponent />
@@ -215,11 +212,11 @@ export default function SkillsSection() {
                     </div>
                   </div>
                 </motion.div>
-              );
+              )
             })}
           </motion.div>
         )}
       </div>
     </section>
-  );
+  )
 }
