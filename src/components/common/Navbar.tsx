@@ -10,6 +10,11 @@ import Logo from './Logo'
 const Navbar = () => {
   const pathname = usePathname()
   const isLearnPage = pathname === '/learn'
+  const isHomePage = pathname === '/'
+
+  // Pages that have sections available for scrolling
+  const pagesWithSections = ['/', '/learn']
+  const canScrollToSections = pagesWithSections.includes(pathname)
 
   const [isOpen, setIsOpen] = useState(false)
 
@@ -52,7 +57,7 @@ const Navbar = () => {
       )
     }
 
-    // For mobile menu version
+    // For mobile menu version on learn page
     if (obj.link === 'portfolio' && isLearnPage && isOpen) {
       return (
         <ScrollLink
@@ -71,26 +76,44 @@ const Navbar = () => {
       )
     }
 
-    // Original logic for other items
+    // Handle section-based navigation
     if (obj.type === 'section') {
-      return (
-        <ScrollLink
-          key={idx}
-          to={obj.link}
-          smooth={true}
-          duration={isOpen ? 10000 : 500}
-          offset={isOpen ? -80 : 300}
-          onClick={isOpen ? () => setIsOpen(false) : undefined}
-          className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer ${
-            isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
-          }`}
-          activeClass="text-primary"
-          spy={true}
-        >
-          {obj.title}
-        </ScrollLink>
-      )
+      // If we're on a page that has sections (home or learn), use ScrollLink for smooth scrolling
+      if (canScrollToSections) {
+        return (
+          <ScrollLink
+            key={idx}
+            to={obj.link}
+            smooth={true}
+            duration={isOpen ? 10000 : 500}
+            offset={isOpen ? -80 : 300}
+            onClick={isOpen ? () => setIsOpen(false) : undefined}
+            className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer ${
+              isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+            }`}
+            activeClass="text-primary"
+            spy={true}
+          >
+            {obj.title}
+          </ScrollLink>
+        )
+      } else {
+        // If we're on pages like /contact, /request-a-call, /book-a-free-demo, redirect to home page with hash
+        return (
+          <Link
+            key={idx}
+            href={`/#${obj.link}`}
+            onClick={isOpen ? () => setIsOpen(false) : undefined}
+            className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 ${
+              isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+            }`}
+          >
+            {obj.title}
+          </Link>
+        )
+      }
     } else {
+      // Regular page navigation
       return (
         <Link
           key={idx}
