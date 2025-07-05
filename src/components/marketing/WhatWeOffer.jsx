@@ -3,61 +3,15 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import { HandIcon, PlusWhiteIcon, SaveIcon } from "../common/Icons";
+import { Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import CommonButton from "../common/CommonButton";
 import { ourserviceslist } from "../common/Helper";
-import {
-  HtmlIcon,
-  CssIcon,
-  JsIcon,
-  NextIcon,
-  TsIcon,
-  TailwindIcon,
-  NodeIcon,
-  MongoDbIcon,
-  UiFigmaIcon,
-  AdobeIcon,
-  AdobePsIcon,
-  ReactNativeIcon,
-  FirebaseIcon,
-  GithubIconWeOffer,
-  WeOfferVercelIcon,
-  WeOfferRailwayIcon,
-  WeOfferAwsIcon,
-  WeOfferCloudIcon,
-  WeOfferNetlifyIcon,
-  WeOfferDockerIcon,
-} from "../common/AppIcons";
+import { getTechIcon } from "@/lib/techIconHelper";
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
-
-const toolIconMap = {
-  HTML: <HtmlIcon />,
-  CSS: <CssIcon />,
-  JavaScript: <JsIcon />,
-  "Next.js": <NextIcon />,
-  TypeScript: <TsIcon />,
-  "Tailwind CSS": <TailwindIcon />,
-  "Express.Js": <JsIcon />,
-  "Node.js": <NodeIcon />,
-  MongoDB: <MongoDbIcon />,
-  Figma: <UiFigmaIcon />,
-  "Adobe XD": <AdobeIcon />,
-  Photoshop: <AdobePsIcon />,
-  Firebase: <FirebaseIcon />,
-  "React.Js": <ReactNativeIcon />,
-  GitHub: <GithubIconWeOffer />,
-  Vercel: <WeOfferVercelIcon />,
-  Docker: <WeOfferDockerIcon />,
-  Railway: <WeOfferRailwayIcon />,
-  AWS: <WeOfferAwsIcon />,
-  Cloudflare: <WeOfferCloudIcon />,
-  Netlify: <WeOfferNetlifyIcon />,
-};
 
 const WhatWeOffer = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -191,7 +145,7 @@ const WhatWeOffer = () => {
           {offer.description}
         </p>
 
-        {/* Technologies Section with Border */}
+        {/* Technologies Section with Border - Using centralized helper */}
         <div className="p-3 mb-4 rounded-lg border border-white/10 bg-white/5">
           <p className="text-xs font-medium text-white/70 mb-2">
             Technologies we use:
@@ -200,7 +154,8 @@ const WhatWeOffer = () => {
             {offer.tools.map((tool, index) => (
               <div key={index} className="flex items-center gap-1">
                 <span className="text-lg">
-                  {toolIconMap[tool] || (
+                  {getTechIcon(
+                    tool,
                     <span className="w-4 h-4 flex items-center justify-center bg-white/10 rounded-full text-white text-xs font-bold">
                       {tool[0]}
                     </span>
