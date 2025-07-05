@@ -1,73 +1,4 @@
-// lib/api.ts - Updated for new JSON structure
-interface ImageFormat {
-  ext: string;
-  url: string;
-  hash: string;
-  mime: string;
-  name: string;
-  path: string | null;
-  size: number;
-  width: number;
-  height: number;
-  sizeInBytes: number;
-}
-
-interface ProjectImage {
-  id: number;
-  documentId: string;
-  name: string;
-  alternativeText: string | null;
-  caption: string | null;
-  width: number;
-  height: number;
-  formats: {
-    large?: ImageFormat;
-    medium?: ImageFormat;
-    small?: ImageFormat;
-    thumbnail?: ImageFormat;
-  };
-  hash: string;
-  ext: string;
-  mime: string;
-  size: number;
-  url: string;
-  previewUrl: string | null;
-  provider: string;
-  provider_metadata: any;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-}
-
-interface Project {
-  id: number;
-  documentId: string;
-  title: string;
-  description: string;
-  technologies: string[];
-  deliveryTime: string;
-  category: string;
-  isFeatured: boolean;
-  slug: string;
-  projectUrl?: string;
-  sortOrder: number;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-  image: ProjectImage;
-}
-
-interface StrapiResponse<T> {
-  data: T;
-  meta: {
-    pagination: {
-      page: number;
-      pageSize: number;
-      pageCount: number;
-      total: number;
-    };
-  };
-}
+import { Project, StrapiResponse } from "@/components/common/types";
 
 const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
@@ -155,5 +86,3 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
     return null;
   }
 }
-
-export type { Project, ProjectImage };

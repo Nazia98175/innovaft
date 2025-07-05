@@ -6,128 +6,9 @@ import { Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { NextChevron, PrevChevron } from '../common/Icons'
 import ProjectCard from './ProjectCard'
+import { ProjectCarouselProps } from '../common/types'
 
-// Types based on your actual JSON structure
-interface ImageFormat {
-  ext: string
-  url: string
-  hash: string
-  mime: string
-  name: string
-  path: string | null
-  size: number
-  width: number
-  height: number
-  sizeInBytes: number
-}
-
-interface ProjectImage {
-  id: number
-  documentId: string
-  name: string
-  alternativeText: string | null
-  caption: string | null
-  width: number
-  height: number
-  formats: {
-    large?: ImageFormat
-    medium?: ImageFormat
-    small?: ImageFormat
-    thumbnail?: ImageFormat
-  }
-  hash: string
-  ext: string
-  mime: string
-  size: number
-  url: string
-  previewUrl: string | null
-  provider: string
-  provider_metadata: any
-  createdAt: string
-  updatedAt: string
-  publishedAt: string
-}
-
-interface Project {
-  id: number
-  documentId: string
-  title: string
-  description: string
-  technologies: string[]
-  deliveryTime: string
-  category: string
-  isFeatured: boolean
-  slug: string
-  projectUrl?: string
-  sortOrder: number
-  createdAt: string
-  updatedAt: string
-  publishedAt: string
-  image: ProjectImage
-}
-
-interface ProjectCarouselProps {
-  projects: Project[]
-}
-
-// Tech icon mapping with better visual icons
-const techIconMap: { [key: string]: React.ElementType } = {
-  figma: () => (
-    <div className="text-purple-500 font-bold text-sm">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 2C6.9 2 6 2.9 6 4C6 5.1 6.9 6 8 6H10V2H8Z" />
-        <path d="M10 6H12C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2H10V6Z" />
-        <path d="M10 6V10H8C6.9 10 6 9.1 6 8C6 6.9 6.9 6 8 6H10Z" />
-        <path d="M6 12C6 13.1 6.9 14 8 14H10V10H8C6.9 10 6 10.9 6 12Z" />
-        <path d="M10 14V18C10 19.1 10.9 20 12 20C13.1 20 14 19.1 14 18V14H10Z" />
-        <circle cx="16" cy="8" r="2" />
-      </svg>
-    </div>
-  ),
-  css: () => (
-    <div className="text-blue-500 font-bold text-sm">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M5 3L6 21L12 22L18 21L19 3H5Z" />
-        <path d="M12 4V21L17 20L18 4H12Z" />
-      </svg>
-    </div>
-  ),
-  html: () => (
-    <div className="text-orange-500 font-bold text-sm">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M5 3L6 21L12 22L18 21L19 3H5Z" />
-        <path d="M12 4V21L17 20L18 4H12Z" />
-      </svg>
-    </div>
-  ),
-  react: () => (
-    <div className="text-blue-400 font-bold text-sm">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <circle cx="12" cy="12" r="2" />
-        <path
-          d="M12 8C15.866 8 19 9.79 19 12C19 14.21 15.866 16 12 16C8.134 16 5 14.21 5 12C5 9.79 8.134 8 12 8Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M8 12C8 15.866 9.79 19 12 19C14.21 19 16 15.866 16 12C16 8.134 14.21 5 12 5C9.79 5 8 8.134 8 12Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M16 12C16 8.134 14.21 5 12 5C9.79 5 8 8.134 8 12C8 15.866 9.79 19 12 19C14.21 19 16 15.866 16 12Z"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-        />
-      </svg>
-    </div>
-  ),
-  javascript: () => <div className="text-yellow-500 font-bold text-sm">JS</div>,
-  typescript: () => <div className="text-blue-600 font-bold text-sm">TS</div>,
-}
+// Tech icon mapping is now handled in ProjectCard component
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
   const swiperRef = useRef<any>(null)
@@ -254,7 +135,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
                   key={project.id}
                   className="w-full !overflow-visible"
                 >
-                  <ProjectCard project={project} techIconMap={techIconMap} />
+                  <ProjectCard project={project} />
                 </SwiperSlide>
               )
             })}

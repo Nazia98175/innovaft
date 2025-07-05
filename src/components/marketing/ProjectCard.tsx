@@ -1,86 +1,13 @@
 'use client'
 import Image from 'next/image'
-
-// Types based on your actual JSON structure
-interface ImageFormat {
-  ext: string
-  url: string
-  hash: string
-  mime: string
-  name: string
-  path: string | null
-  size: number
-  width: number
-  height: number
-  sizeInBytes: number
-}
-
-interface ProjectImage {
-  id: number
-  documentId: string
-  name: string
-  alternativeText: string | null
-  caption: string | null
-  width: number
-  height: number
-  formats: {
-    large?: ImageFormat
-    medium?: ImageFormat
-    small?: ImageFormat
-    thumbnail?: ImageFormat
-  }
-  hash: string
-  ext: string
-  mime: string
-  size: number
-  url: string
-  previewUrl: string | null
-  provider: string
-  provider_metadata: any
-  createdAt: string
-  updatedAt: string
-  publishedAt: string
-}
-
-interface Project {
-  id: number
-  documentId: string
-  title: string
-  description: string
-  technologies: string[]
-  deliveryTime: string
-  category: string
-  isFeatured: boolean
-  slug: string
-  projectUrl?: string
-  sortOrder: number
-  createdAt: string
-  updatedAt: string
-  publishedAt: string
-  image: ProjectImage
-}
+import { Project } from '../common/types'
+import TechIcon from '../common/TechIcon'
 
 interface ProjectCardProps {
   project: Project
-  techIconMap: { [key: string]: React.ElementType }
 }
 
-const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
-  <div
-    className="w-[32px] md:w-[48px] h-[32px] md:h-[48px] rounded-full flex items-center justify-center shadow-[0_6px_12px_rgba(0,0,0,0.06)] relative"
-    style={{
-      background:
-        'linear-gradient(315deg, #FEFEFE 13.29%, #FBFBFB 45.11%, #F2F2F2 69.15%, #E7E7E7 84%)',
-    }}
-  >
-    <div className="absolute inset-0 rounded-full border-[6px] border-white z-0" />
-    <div className="relative z-10 flex items-center justify-center">
-      <Icon />
-    </div>
-  </div>
-)
-
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, techIconMap }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   // Early return if project is missing
   if (!project) {
     return (
@@ -146,12 +73,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, techIconMap }) => {
           {project.title || 'Untitled Project'}
         </h3>
         <div className="flex gap-2 md:gap-4">
-          {technologies.map((tech, i) => {
-            const IconComponent = techIconMap[tech?.toLowerCase()]
-            return IconComponent ? (
-              <TechIcon key={i} Icon={IconComponent} />
-            ) : null
-          })}
+          {technologies.map((tech, i) => (
+            <TechIcon key={i} tech={tech} />
+          ))}
         </div>
       </div>
 
