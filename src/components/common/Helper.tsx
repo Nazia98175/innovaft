@@ -367,7 +367,7 @@ export const navData = [
   { title: 'Contact', link: '/contact', type: 'page' },
 ]
 
-export const projects = [
+export const marketingshowcaseprojects = [
   {
     id: 1,
     status: 'COMPLETED',

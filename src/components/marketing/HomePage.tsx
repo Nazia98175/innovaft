@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
-import ProjectsCarousel from '@/components/common/ProjectsCarousel'
+import MarketingShowcases from '@/components/common/MarketingShowcases'
 import FAQSection from '@/components/marketing/FAQSection'
 import Feedback from '@/components/marketing/Feedback'
 import FindUs from '@/components/marketing/FindUs'
@@ -13,14 +13,21 @@ import WhyChooseUs from '@/components/marketing/WhyChooseUs'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import PageLoader from '@/components/common/PageLoader'
-import { Project } from '@/components/common/types'
+import { Project, MarketingProject } from '@/components/common/types'
 
 interface HomePageProps {
   projects: Project[]
   projectsError: string | null
+  marketingProjects: MarketingProject[]
+  marketingProjectsError: string | null
 }
 
-const HomePage = ({ projects, projectsError }: HomePageProps) => {
+const HomePage = ({
+  projects,
+  projectsError,
+  marketingProjects,
+  marketingProjectsError,
+}: HomePageProps) => {
   const [isLoading, setIsLoading] = useState(true)
   const [isLoaderComplete, setIsLoaderComplete] = useState(false)
 
@@ -59,7 +66,22 @@ const HomePage = ({ projects, projectsError }: HomePageProps) => {
         }}
       >
         <TechSection isLoaderComplete={isLoaderComplete} />
-        <ProjectsCarousel />
+
+        {/* Marketing Showcases with Strapi data */}
+        {marketingProjectsError ? (
+          <div className="relative overflow-visible">
+            <section className="py-12 md:py-16 px-4 max-w-[1184px] mx-auto z-10 font-poppins relative overflow-visible">
+              <div className="flex justify-center items-center h-64">
+                <p className="text-red-500">
+                  Error loading marketing projects: {marketingProjectsError}
+                </p>
+              </div>
+            </section>
+          </div>
+        ) : (
+          <MarketingShowcases projects={marketingProjects} />
+        )}
+
         <WhatWeOffer />
         <Feedback />
 
