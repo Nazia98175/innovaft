@@ -89,12 +89,11 @@ const RequestaCallForm: React.FC = () => {
         <ToastContainer position="top-right" autoClose={3000} />
 
         <h2 className="text-2xl md:text-[34px] font-bold text-center text-black mb-2">
-          Get a project quote
+          Start Your Project
         </h2>
-        <p className="text-center text-[#6F6C90] mt-3 text-base md:text-lg">
-          Please fill the form below to receive a quote for your project.
-          <br className="hidden md:block" />
-          Feel free to add as much detail as needed.
+        <p className="text-center text-[#6F6C90] mt-3 text-base md:text-lg max-w-xl mx-auto">
+          Ready to bring your ideas to life? Tell us about your project and
+          we'll connect you with the right experts to make it happen.
         </p>
 
         <div
