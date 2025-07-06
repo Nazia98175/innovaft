@@ -40,7 +40,7 @@ const BackToTop: React.FC = () => {
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
-          className="cursor-pointer fixed bottom-8 right-8 z-50 p-3 md:p-4 bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] text-white rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 group"
+          className="cursor-pointer fixed bottom-8 right-8 z-50 p-3 md:p-4 bg-gradient-to-t from-darkprimary to-[#3A5AFF] text-white rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 group"
           aria-label="Back to top"
         >
           <svg

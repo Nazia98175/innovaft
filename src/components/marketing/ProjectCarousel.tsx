@@ -29,7 +29,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           <div className="text-center">
             <h2 className="flex flex-col font-semibold text-mattBlack leading-[120%] heading-title mb-4">
               Recent Work
-              <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
                 We're Proud Of
               </span>
             </h2>
@@ -61,7 +61,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           <div>
             <h2 className="flex flex-col font-semibold text-mattBlack leading-[120%] heading-title">
               Recent Work
-              <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
                 We're Proud Of
               </span>
             </h2>

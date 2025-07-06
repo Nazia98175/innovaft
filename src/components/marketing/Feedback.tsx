@@ -155,7 +155,7 @@ const Feedback = () => {
                   className="flex justify-center items-center"
                 >
                   {/* Initial Avatar with Theme Gradient */}
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0923AD] to-[#3A5AFF] flex items-center justify-center text-white font-semibold text-lg">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-darkprimary to-[#3A5AFF] flex items-center justify-center text-white font-semibold text-lg">
                     {getInitials(clienttestimonials[currentIndex].name)}
                   </div>
                 </div>

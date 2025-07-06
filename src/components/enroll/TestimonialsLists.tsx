@@ -38,7 +38,7 @@ const TestimonialsLists: React.FC = () => {
           </p>
           <h2 className="text-4xl md:text-[40px] lg:text-5xl leading-[120%] font-semibold mb-4 text-mattBlack">
             What Our{' '}
-            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               Students Say
             </span>
           </h2>
@@ -122,7 +122,7 @@ const TestimonialsLists: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <p className="font-medium bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent text-base md:text-lg lg:text-[22px]">
+                          <p className="font-medium bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent text-base md:text-lg lg:text-[22px]">
                             {item.name}
                           </p>
                           <p className="text-xs md:text-sm text-[#4F4F4F]">

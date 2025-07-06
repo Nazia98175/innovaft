@@ -154,7 +154,7 @@ const RequestaCallForm: React.FC = () => {
               onClick={handlePrevious}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="relative w-[189px] h-14 rounded-full bg-gradient-to-r from-[#0923AD] to-[#3A5AFF] border border-transparent cursor-pointer"
+              className="relative w-[189px] h-14 rounded-full bg-gradient-to-r from-darkprimary to-[#3A5AFF] border border-transparent cursor-pointer"
             >
               <span className="flex items-center justify-center w-full h-full bg-white rounded-full">
                 <p className="gradient-text font-medium text-sm md:text-base">

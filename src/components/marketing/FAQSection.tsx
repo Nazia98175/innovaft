@@ -18,7 +18,7 @@ export default function FAQSection() {
           <p className="text-center text-primary text-lg font-medium">FAQ's</p>
           <h2 className="heading-title text-mattBlack">
             Frequently{' '}
-            <span className="bg-gradient-to-t from-[#0923AD] to-primary bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent">
               Asked
             </span>{' '}
             Questions

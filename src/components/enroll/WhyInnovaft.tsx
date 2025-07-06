@@ -13,12 +13,12 @@ const WhyInnovaft: React.FC = () => {
       <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
         {/* Left content */}
         <div className="flex flex-col max-w-[611px] w-full">
-          <p className="text-sm md:text-base lg:text-lg bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent font-semibold mb-2">
+          <p className="text-sm md:text-base lg:text-lg bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent font-semibold mb-2">
             Why Choose Us
           </p>
           <h2 className="heading-title mb-4 text-mattBlack">
             Why Choose{' '}
-            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               Innovaft?
             </span>
           </h2>

@@ -181,7 +181,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
         <div className="middle-content max-w-[751px] pb-12 sm:pb-16 md:pb-[100px] mx-auto text-center z-10 relative pt-4 sm:pt-8 md:pt-12">
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#151515] tracking-tight leading-[1.1] sm:leading-[1]">
             Learn. Build. Launch <br />
-            <span className="bg-gradient-to-t from-[#0923AD] to-[#3A5AFF] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               with Innovaft
             </span>
           </h1>
