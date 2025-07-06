@@ -1,14 +1,14 @@
 import React from 'react'
 import GetStarted from '@/components/marketing/GetStarted'
-import ContactUsPage from "@/components/common/ContactUs"
+import ContactUs from '@/components/common/ContactUs'
 
-const ContactPage = () => {
+const ContactUsPage = () => {
   return (
     <>
-      <ContactUsPage />
+      <ContactUs />
       <GetStarted />
     </>
   )
 }
 
-export default ContactPage
+export default ContactUsPage

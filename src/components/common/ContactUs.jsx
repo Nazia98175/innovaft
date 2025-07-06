@@ -60,7 +60,7 @@ function ContactUsPage() {
               </div>
               <a
                 href="mailto:contact@innovaft.com"
-                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4 hover:text-blue-600 transition-colors"
+                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black md:break-words xl:whitespace-nowrap mt-4 hover:text-primary transition-colors"
               >
                 contact@innovaft.com
               </a>
@@ -77,7 +77,7 @@ function ContactUsPage() {
               </div>
               <a
                 href="tel:9114244000"
-                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black mt-4 hover:text-blue-600 transition-colors"
+                className="block text-lg md:text-[20px] lg:text-[22px] font-semibold text-black mt-4 hover:text-primary transition-colors"
               >
                 +91 91142 44000
               </a>
