@@ -10,19 +10,8 @@ import {
   SupportIcon,
   TwitterIcon,
   WhatsappIcon,
-  WordPressIcon,
   YoutubeIcon,
 } from './AppIcons'
-import { SpecializedIcon } from './MainIcons'
-import bot from '/public/images/webp/bot.webp'
-import pixel from '/public/images/webp/pixel.webp'
-import projectMember1 from '/public/images/webp/project-member-1.webp'
-import projectMember2 from '/public/images/webp/project-member-2.webp'
-import projectMember3 from '/public/images/webp/project-member-3.webp'
-import projectMember4 from '/public/images/webp/project-member-4.webp'
-import quick from '/public/images/webp/quick.webp'
-import snap from '/public/images/webp/snap.webp'
-import trend from '/public/images/webp/trend.webp'
 import {
   BackendIcon,
   CmsIcon,
@@ -36,6 +25,15 @@ import {
   UIIcon,
   UiUxIcon,
 } from './Icons'
+import bot from '/public/images/webp/bot.webp'
+import pixel from '/public/images/webp/pixel.webp'
+import projectMember1 from '/public/images/webp/project-member-1.webp'
+import projectMember2 from '/public/images/webp/project-member-2.webp'
+import projectMember3 from '/public/images/webp/project-member-3.webp'
+import projectMember4 from '/public/images/webp/project-member-4.webp'
+import quick from '/public/images/webp/quick.webp'
+import snap from '/public/images/webp/snap.webp'
+import trend from '/public/images/webp/trend.webp'
 
 export const policyDataList = [
   {

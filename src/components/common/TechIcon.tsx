@@ -1,27 +1,10 @@
-// components/ui/TechIcon.tsx
-
 import { getTechIcon } from '@/lib/techIconHelper'
 
 interface TechIconProps {
-  /**
-   * Technology name
-   */
   tech: string
-  /**
-   * Size variant
-   */
   size?: 'sm' | 'md' | 'lg'
-  /**
-   * Custom className
-   */
   className?: string
-  /**
-   * Custom style
-   */
   style?: React.CSSProperties
-  /**
-   * Custom fallback component
-   */
   fallback?: React.ReactNode
 }
 
