@@ -12,8 +12,6 @@ const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'
 function transformStrapiMarketingProject(
   strapiProject: StrapiMarketingProject,
 ): MarketingProject {
-  console.log('Transforming project:', strapiProject) // Debug log
-
   return {
     id: strapiProject.id,
     title: strapiProject.title || 'Untitled Project',
@@ -71,7 +69,6 @@ async function fetchMarketingProjects(): Promise<{
   try {
     // Updated API call with proper populate syntax
     const apiUrl = `${STRAPI_URL}/api/marketing-projects?sort=sortOrder:asc&populate=*`
-    console.log('Fetching from:', apiUrl) // Debug log
 
     const response = await fetch(apiUrl, {
       next: { revalidate: 300 }, // Revalidate every 5 minutes
@@ -85,10 +82,8 @@ async function fetchMarketingProjects(): Promise<{
     }
 
     const data: StrapiResponse<StrapiMarketingProject[]> = await response.json()
-    console.log('Raw API response:', JSON.stringify(data, null, 2)) // Debug log
 
     if (!data.data || data.data.length === 0) {
-      console.log('No marketing projects found')
       return {
         marketingProjects: [],
         error: null,
@@ -96,7 +91,6 @@ async function fetchMarketingProjects(): Promise<{
     }
 
     const transformedProjects = data.data.map(transformStrapiMarketingProject)
-    console.log('Transformed projects:', transformedProjects) // Debug log
 
     return {
       marketingProjects: transformedProjects,
@@ -114,16 +108,12 @@ async function fetchMarketingProjects(): Promise<{
   }
 }
 
-// Server Component (default export)
 export default async function Page() {
   // Fetch both regular projects and marketing projects in parallel
   const [
     { projects, error: projectsError },
     { marketingProjects, error: marketingProjectsError },
   ] = await Promise.all([fetchProjects(), fetchMarketingProjects()])
-
-  console.log('Marketing projects in page:', marketingProjects) // Debug log
-  console.log('Marketing projects error:', marketingProjectsError) // Debug log
 
   return (
     <HomePage

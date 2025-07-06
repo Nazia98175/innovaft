@@ -1,7 +1,7 @@
-import Image from "next/image";
+import Image from 'next/image'
 
-import Link from "next/link";
-import desktop from "/public/images/display-mockup.png";
+import Link from 'next/link'
+import desktop from '/public/images/display-mockup.png'
 
 const InterestedLearning = () => {
   return (
@@ -36,7 +36,7 @@ const InterestedLearning = () => {
           </li>
         </ul>
         <Link
-          href={"/book-a-free-demo"}
+          href={'/book-a-free-demo'}
           className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-10 lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit"
         >
           Book A Demo
@@ -55,7 +55,7 @@ const InterestedLearning = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default InterestedLearning;
+export default InterestedLearning

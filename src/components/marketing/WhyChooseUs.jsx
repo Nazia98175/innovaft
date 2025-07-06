@@ -2,11 +2,10 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useState } from "react";
-import ChooseBox from "./ChooseBox";
-import { trustedSolutionsDataList } from "../common/Helper";
-import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-import "swiper/css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { trustedSolutionsDataList } from "../common/Helper";
+import ChooseBox from "./ChooseBox";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +15,7 @@ export default function WhyChooseUs() {
   // Check screen width on mount and resize
   useEffect(() => {
     const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 768); // Tailwind's `md` breakpoint
+      setIsMobile(window.innerWidth < 768);
     };
     checkIsMobile(); // Initial check
     window.addEventListener("resize", checkIsMobile);

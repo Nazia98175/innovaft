@@ -7,6 +7,8 @@ import Footer from '@/components/common/Footer'
 import { ToastContainer } from 'react-toastify'
 import { Metadata } from 'next'
 import BackToTop from '@/components/common/BackToTop'
+import 'swiper/css'
+import 'swiper/css/navigation'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),

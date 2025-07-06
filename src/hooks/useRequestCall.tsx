@@ -368,8 +368,6 @@ export const useRequestCall = () => {
         },
       }
 
-      console.log('Submitting to Strapi:', payload)
-
       const response = await axios.post<StrapiResponse>(
         `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/request-a-calls`,
         payload,
@@ -380,7 +378,6 @@ export const useRequestCall = () => {
         },
       )
 
-      console.log('Success response:', response.data)
       return response.data
     } catch (err) {
       const axiosError = err as AxiosError<StrapiError>

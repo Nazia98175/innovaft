@@ -1,15 +1,13 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
 import Image from 'next/image'
+import React, { useRef, useState } from 'react'
+import SwiperCore from 'swiper'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { QuoteIcon, StarIcon } from '../common/AppIcons'
+import { testimonialslists } from '../common/Helper'
 import { NextChevron, PrevChevron, SmileIcon } from '../common/Icons'
 import testimonialbg from '/public/images/svg/testimonial-bg.svg'
-import { QuoteIcon, StarIcon } from '../common/AppIcons'
-// import VideoCarousel from './VideoCarousel'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import SwiperCore from 'swiper'
-import 'swiper/css'
-import { testimonialslists } from '../common/Helper'
 
 const TestimonialsLists: React.FC = () => {
   const swiperRef = useRef<SwiperCore | null>(null)

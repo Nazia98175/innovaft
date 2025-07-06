@@ -132,8 +132,6 @@ const useContactUsForm = () => {
         },
       }
 
-      console.log('Submitting to Strapi:', payload)
-
       const response = await axios.post<StrapiResponse>(
         `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/contact-uses`, // Note: plural form for Strapi
         payload,
@@ -144,7 +142,6 @@ const useContactUsForm = () => {
         },
       )
 
-      console.log('Success response:', response.data)
       return response.data
     } catch (err) {
       const axiosError = err as AxiosError<StrapiError>

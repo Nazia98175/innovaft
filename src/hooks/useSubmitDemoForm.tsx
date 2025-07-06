@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect } from 'react'
 import axios, { AxiosError } from 'axios'
 
-// Types
 export interface FormData {
   name: string
   phone: string
@@ -208,8 +207,6 @@ const useSubmitDemoForm = (): UseSubmitDemoFormReturn => {
         },
       }
 
-      console.log('Sending payload to Strapi:', payload)
-
       const response = await axios.post<StrapiResponse>(
         `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/demo-requests`,
         payload,
@@ -220,7 +217,6 @@ const useSubmitDemoForm = (): UseSubmitDemoFormReturn => {
         },
       )
 
-      console.log('Success response:', response.data)
       setSuccessData(response.data)
     } catch (err) {
       const axiosError = err as AxiosError<StrapiError>
@@ -280,8 +276,6 @@ const useSubmitDemoForm = (): UseSubmitDemoFormReturn => {
           preferredDate: formattedDate,
           preferredTime: formData.time,
         }
-
-        console.log('Submitting form data:', apiData)
 
         // Submit to API
         await submitToAPI(apiData)

@@ -1,20 +1,15 @@
 'use client'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
-import 'swiper/css'
 import { Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { NextChevron, PrevChevron } from '../common/Icons'
-import ProjectCard from './ProjectCard'
 import { ProjectCarouselProps } from '../common/types'
-
-// Tech icon mapping is now handled in ProjectCard component
+import ProjectCard from './ProjectCard'
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
   const swiperRef = useRef<any>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
-
-  console.log('ProjectCarousel received projects:', projects)
 
   // Filter out any invalid projects
   const validProjects =
@@ -25,8 +20,6 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
       }
       return true
     }) || []
-
-  console.log('Valid projects:', validProjects)
 
   // If no projects, show empty state
   if (validProjects.length === 0) {
@@ -129,7 +122,6 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
             className="w-full"
           >
             {validProjects.map((project, index) => {
-              console.log(`Rendering project ${index}:`, project)
               return (
                 <SwiperSlide
                   key={project.id}

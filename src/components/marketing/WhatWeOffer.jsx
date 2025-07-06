@@ -1,14 +1,13 @@
 "use client";
+import { getTechIcon } from "@/lib/techIconHelper";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import "swiper/css";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import CommonButton from "../common/CommonButton";
 import { ourserviceslist } from "../common/Helper";
-import { getTechIcon } from "@/lib/techIconHelper";
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);

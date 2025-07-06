@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from "react";
-import ReactPlayer from "react-player";
-import Image from "next/image";
-import { useMediaQuery } from "react-responsive";
-import "swiper/css";
-import "swiper/css/navigation";
-import { Video, videoData } from "../common/Helper";
+import React, { useEffect, useState } from 'react'
+import ReactPlayer from 'react-player'
+import Image from 'next/image'
+import { useMediaQuery } from 'react-responsive'
+import { Video, videoData } from '../common/Helper'
 
 type VideoCardProps = {
-  video: Video;
-  isPlaying: boolean;
-  onPlay: () => void;
-  cardWidth: number; // added prop for dynamic width
-};
+  video: Video
+  isPlaying: boolean
+  onPlay: () => void
+  cardWidth: number // added prop for dynamic width
+}
 
 const VideoCard: React.FC<VideoCardProps> = ({
   video,
@@ -45,9 +43,9 @@ const VideoCard: React.FC<VideoCardProps> = ({
           <div
             className="w-18 h-18 rounded-full flex items-center justify-center shadow-xl shadow-white/40"
             style={{
-              background: "#1515151A",
-              backdropFilter: "blur(22.1px)",
-              WebkitBackdropFilter: "blur(22.1px)",
+              background: '#1515151A',
+              backdropFilter: 'blur(22.1px)',
+              WebkitBackdropFilter: 'blur(22.1px)',
             }}
           >
             <svg width="23" height="26" viewBox="0 0 23 26" fill="none">
@@ -61,12 +59,12 @@ const VideoCard: React.FC<VideoCardProps> = ({
       </div>
     )}
   </div>
-);
+)
 
 interface ChevronProps {
-  onClick: () => void;
-  disabled: boolean;
-  isWhite: boolean;
+  onClick: () => void
+  disabled: boolean
+  isWhite: boolean
 }
 
 const NextChevron: React.FC<ChevronProps> = ({
@@ -81,8 +79,8 @@ const NextChevron: React.FC<ChevronProps> = ({
     className={`absolute top-1/2 -translate-y-1/2 right-0 md:-right-2 p-3 rounded-full border z-10 cursor-pointer transition hover:scale-105
       ${
         disabled
-          ? "bg-white border-primary text-primary cursor-not-allowed"
-          : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+          ? 'bg-white border-primary text-primary cursor-not-allowed'
+          : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
       }
     `}
     type="button"
@@ -96,14 +94,14 @@ const NextChevron: React.FC<ChevronProps> = ({
     >
       <path
         d="M9 6l6 6-6 6"
-        stroke={disabled ? "#0923AD" : "#fff"}
+        stroke={disabled ? '#0923AD' : '#fff'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
     </svg>
   </button>
-);
+)
 
 const PrevChevron: React.FC<ChevronProps> = ({
   onClick,
@@ -117,8 +115,8 @@ const PrevChevron: React.FC<ChevronProps> = ({
     className={`absolute top-1/2 -translate-y-1/2 left-0 md:-left-2 p-3 rounded-full border z-10 cursor-pointer transition hover:scale-105
       ${
         disabled
-          ? "bg-white border-primary text-primary cursor-not-allowed"
-          : "bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent"
+          ? 'bg-white border-primary text-primary cursor-not-allowed'
+          : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
       }
     `}
     type="button"
@@ -132,48 +130,48 @@ const PrevChevron: React.FC<ChevronProps> = ({
     >
       <path
         d="M15 18l-6-6 6-6"
-        stroke={disabled ? "#0923AD" : "#fff"}
+        stroke={disabled ? '#0923AD' : '#fff'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
     </svg>
   </button>
-);
+)
 
 const VideoCarousel: React.FC = () => {
-  const [mounted, setMounted] = useState(false);
-  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-  const [tabletIndex, setTabletIndex] = useState(0);
+  const [mounted, setMounted] = useState(false)
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null)
+  const [tabletIndex, setTabletIndex] = useState(0)
 
-  const isLargeDesktop = useMediaQuery({ minWidth: 1100 });
-  const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1099 });
-  const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1023 });
+  const isLargeDesktop = useMediaQuery({ minWidth: 1100 })
+  const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1099 })
+  const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1023 })
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    setMounted(true)
+  }, [])
 
   // Decide card width based on screen
-  const cardWidth = isLargeDesktop ? 267 : isDesktop ? 220 : 267;
+  const cardWidth = isLargeDesktop ? 267 : isDesktop ? 220 : 267
 
-  const visibleCount = isTablet ? 2 : 1;
+  const visibleCount = isTablet ? 2 : 1
 
-  const canPrev = tabletIndex > 0;
-  const canNext = tabletIndex < videoData.length - visibleCount;
+  const canPrev = tabletIndex > 0
+  const canNext = tabletIndex < videoData.length - visibleCount
 
   useEffect(() => {
-    setPlayingIndex(null);
-  }, [tabletIndex]);
+    setPlayingIndex(null)
+  }, [tabletIndex])
 
-  if (!mounted) return null;
+  if (!mounted) return null
 
   // Desktop view (large and small)
   if (isLargeDesktop || isDesktop) {
     return (
       <div
         className="flex justify-center gap-6 py-4 max-w-[1440px] mx-auto px-4"
-        style={{ overflowX: "hidden" }}
+        style={{ overflowX: 'hidden' }}
       >
         {videoData.map((video, idx) => (
           <VideoCard
@@ -185,7 +183,7 @@ const VideoCarousel: React.FC = () => {
           />
         ))}
       </div>
-    );
+    )
   }
 
   // Tablet or mobile: scroll with transition & manual next/prev buttons
@@ -227,7 +225,7 @@ const VideoCarousel: React.FC = () => {
         isWhite={canNext}
       />
     </div>
-  );
-};
+  )
+}
 
-export default VideoCarousel;
+export default VideoCarousel
