@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import "react-toastify/dist/ReactToastify.css";
-import { EmailIcn, PhoneIcn } from "./Icons";
+import { Email, PhoneIcn } from "./Icons";
 import ContactUsForm from "./ContactUsForm";
 
 function ContactUsPage() {
@@ -54,9 +54,9 @@ function ContactUsPage() {
 
           <div className="w-full lg:w-7/12 flex flex-col sm:flex-row md:gap-15">
             {/* Email Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto ">
+            <div className="bg-white rounded-[12px] py-6 sm:p-8 w-full sm:w-[48%] h-auto ">
               <div className="h-12 w-12 rounded-full button">
-                <EmailIcn />
+                <Email />
               </div>
               <a
                 href="mailto:contact@innovaft.com"
@@ -64,14 +64,16 @@ function ContactUsPage() {
               >
                 contact@innovaft.com
               </a>
-              <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
-                Assistance hours: <br />
-                Monday - Friday 9 am to 6 pm EST
+              <p className="text-base sm:text-[18px] text-black font-normal mt-5">
+                Assistance hours:
+              </p>
+              <p className="text-base text-black font-normal">
+                Monday - Saturday 9 AM to 6 PM IST
               </p>
             </div>
 
             {/* Phone Card */}
-            <div className="bg-white rounded-[12px] p-6 sm:p-8 w-full sm:w-[48%] h-auto mt-4 sm:mt-0">
+            <div className="bg-white rounded-[12px] py-6 sm:p-8 w-full sm:w-[48%] h-auto mt-4 sm:mt-0">
               <div className="h-12 w-12 rounded-full button">
                 <PhoneIcn />
               </div>
@@ -81,9 +83,11 @@ function ContactUsPage() {
               >
                 +91 91142 44000
               </a>
-              <p className="text-base sm:text-[18px] md:text-[20px] text-black font-normal mt-5">
-                Assistance hours: <br />
-                Monday - Friday 9 am to 6 pm EST
+              <p className="text-base sm:text-[18px] text-black font-normal mt-5">
+                Assistance hours:
+              </p>
+              <p className="text-base text-black font-normal">
+                Monday - Saturday 9 AM to 6 PM IST
               </p>
             </div>
           </div>

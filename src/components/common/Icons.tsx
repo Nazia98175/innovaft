@@ -2054,11 +2054,10 @@ export const UploadIcon = () => {
     </svg>
   )
 }
-export const EmailIcn = () => {
+export const Email = () => {
   return (
     <svg
-      width="36"
-      height="33"
+      className="w-7 h-7 sm:w-8 sm:h-8"
       viewBox="0 0 36 33"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -2077,8 +2076,7 @@ export const EmailIcn = () => {
 export const PhoneIcn = () => {
   return (
     <svg
-      width="36"
-      height="33"
+      className="w-7 h-7 sm:w-8 sm:h-8"
       viewBox="0 0 36 33"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
