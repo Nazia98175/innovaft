@@ -77,7 +77,7 @@ function RequestCallFormLoading() {
           className="bg-white rounded-[34px] p-6 md:p-10 mt-10 h-[400px] flex items-center justify-center"
         >
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#3A5AFF]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             <p className="mt-4 text-[#6F6C90]">Loading form...</p>
           </div>
         </div>
@@ -98,26 +98,3 @@ function RequestACallPage() {
 }
 
 export default RequestACallPage
-
-// export const metadata = {
-//   title: "Request a Call - Get Your Project Quote | Innovaft",
-//   description:
-//     "Fill out our form to receive a custom quote for your project. Get in touch with our team for web development, UI/UX design, and more.",
-//   keywords:
-//     "request quote, project quote, web development quote, UI/UX design quote, Innovaft",
-//   openGraph: {
-//     title: "Request a Call - Innovaft",
-//     description: "Get a custom quote for your next project",
-//     url: "https://innovaft.com/request-a-call",
-//     siteName: "Innovaft",
-//     images: [
-//       {
-//         url: "https://innovaft.com/images/og-image.png",
-//         width: 1200,
-//         height: 630,
-//       },
-//     ],
-//     locale: "en_US",
-//     type: "website",
-//   },
-// };

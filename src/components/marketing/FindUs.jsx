@@ -12,11 +12,11 @@ export default function FindUs() {
       <div className=" flex flex-col lg:flex-row gap-6 mx-auto items-center">
         {/* Left Content */}
         <div className="w-full lg:w-1/2">
-          <div className="text-[#3A5AFF] font-medium text-base sm:text-lg leading-[100%]">
+          <div className="text-primary font-medium text-base sm:text-lg leading-[100%]">
             Our Office
           </div>
           <h2 className="mt-2.5 font-semibold heading-title leading-tight">
-            Find Us <span className="text-[#3A5AFF]">Easily</span>
+            Find Us <span className="text-primary">Easily</span>
           </h2>
           <p className="mt-3 md:mt-4 font-normal text-sm sm:text-base text-[#4F4F4F] leading-[150%] max-w-[437px]">
             We’re located in the heart of innovation. Whether you're visiting
