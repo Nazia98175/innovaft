@@ -869,7 +869,7 @@ export const HeroFigma = () => (
         y2="76.6108"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="white" stop-opacity="0.8" />
+        <stop stopColor="white" stopOpacity="0.8" />
         <stop offset="1" stopColor="#615F5F" />
       </linearGradient>
       <clipPath id="clip0_8020_11305">
@@ -940,7 +940,7 @@ export const HeroCss = () => (
         y2="81.1147"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="white" stop-opacity="0.8" />
+        <stop stopColor="white" stopOpacity="0.8" />
         <stop offset="1" stopColor="#615F5F" />
       </linearGradient>
       <clipPath id="clip0_8020_11312">
@@ -3100,14 +3100,14 @@ export const Supabase = () => {
     >
       <g fill="none">
         <rect width="256" height="256" fill="#242938" rx="60" />
-        <g clip-path="url(#skillIconsSupabaseDark2)">
+        <g clipPath="url(#skillIconsSupabaseDark2)">
           <path
             fill="url(#skillIconsSupabaseDark0)"
             d="M144.757 223.193c-5.061 6.373-15.323 2.881-15.445-5.257l-1.783-119.029h80.035c14.496 0 22.581 16.744 13.567 28.097z"
           />
           <path
             fill="url(#skillIconsSupabaseDark1)"
-            fill-opacity="0.2"
+            fillOpacity="0.2"
             d="M144.757 223.193c-5.061 6.373-15.323 2.881-15.445-5.257l-1.783-119.029h80.035c14.496 0 22.581 16.744 13.567 28.097z"
           />
           <path
@@ -3124,8 +3124,8 @@ export const Supabase = () => {
             y2="155.132"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#249361" />
-            <stop offset="1" stop-color="#3ecf8e" />
+            <stop stopColor="#249361" />
+            <stop offset="1" stopColor="#3ecf8e" />
           </linearGradient>
           <linearGradient
             id="skillIconsSupabaseDark1"
@@ -3136,7 +3136,7 @@ export const Supabase = () => {
             gradientUnits="userSpaceOnUse"
           >
             <stop />
-            <stop offset="1" stop-opacity="0" />
+            <stop offset="1" stopOpacity="0" />
           </linearGradient>
           <clipPath id="skillIconsSupabaseDark2">
             <path fill="#fff" d="M32 28h192.92v200H32z" />

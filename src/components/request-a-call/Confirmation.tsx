@@ -106,8 +106,8 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
               y2="138.375"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#3A5AFF" />
-              <stop offset="1" stop-color="#233699" />
+              <stop stopColor="#3A5AFF" />
+              <stop offset="1" stopColor="#233699" />
             </linearGradient>
           </defs>
         </svg>
