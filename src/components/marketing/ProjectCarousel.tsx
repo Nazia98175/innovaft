@@ -33,9 +33,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
                 We're Proud Of
               </span>
             </h2>
-            <p className="text-gray-500">
-              No featured projects found. Please add some projects in Strapi.
-            </p>
+            <p className="text-gray-500">No featured projects found!</p>
           </div>
         </section>
       </div>
@@ -121,7 +119,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
             }}
             className="w-full"
           >
-            {validProjects.map((project, index) => {
+            {validProjects.map((project, _) => {
               return (
                 <SwiperSlide
                   key={project.id}

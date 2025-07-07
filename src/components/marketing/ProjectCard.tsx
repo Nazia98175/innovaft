@@ -1,8 +1,8 @@
 'use client'
-import Image from 'next/image'
-import { Project } from '../common/types'
-import TechIcon from '../common/TechIcon'
 import { cleanImageUrl } from '@/lib/utils'
+import Image from 'next/image'
+import TechIcon from '../common/TechIcon'
+import { Project } from '../common/types'
 
 interface ProjectCardProps {
   project: Project
@@ -26,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
   // Get the best image format (use large if available, fallback to medium, then small, then original)
   const getBestImageUrl = () => {
-    if (!project.image) return '/images/placeholder-project.jpg'
+    if (!project.image) return '/images/project-placeholder.png'
 
     const { formats, url } = project.image
 
