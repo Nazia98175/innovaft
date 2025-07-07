@@ -27,10 +27,10 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
       hasAnimatedRef.current = true
 
       // Set initial states
-      gsap.set('.navbar', {
-        y: -50,
-        opacity: 0,
-      })
+      // gsap.set('.navbar', {
+      //   y: -50,
+      //   opacity: 0,
+      // })
 
       gsap.set('.skills-icons', {
         scale: 0,
@@ -58,12 +58,12 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
       const masterTL = gsap.timeline()
 
       // 1. Animate Navbar first
-      masterTL.to('.navbar', {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        ease: 'power3.out',
-      })
+      // masterTL.to('.navbar', {
+      //   y: 0,
+      //   opacity: 1,
+      //   duration: 0.7,
+      //   ease: 'power3.out',
+      // })
 
       // 2. Animate SVG paths - longer and smoother
       if (svgRef.current) {
