@@ -27,6 +27,9 @@ import {
   VercelIcon,
   Cloudflare,
   WordPressIcon,
+  Supabase,
+  Webflow,
+  GSAPIcon,
 } from '@/components/common/AppIcons'
 
 export const techIconMap: Record<string, React.ReactNode> = {
@@ -34,7 +37,7 @@ export const techIconMap: Record<string, React.ReactNode> = {
   HTML: <HtmlIcon />,
   CSS: <CssIcon />,
   JavaScript: <JsIcon />,
-  'Next.js': <NextIcon />,
+  Nextjs: <NextIcon />,
   TypeScript: <TsIcon />,
   'Tailwind CSS': <TailwindIcon />,
   'Express.js': <JsIcon />,
@@ -61,13 +64,15 @@ export const techIconMap: Record<string, React.ReactNode> = {
   Railway: <RailwayIcon />,
   AWS: <AwsIcon />,
   Cloudflare: <Cloudflare />,
+  Supabase: <Supabase />,
+  Webflow: <Webflow />,
+  GSAP: <GSAPIcon />,
 
   // Lowercase versions for flexibility
   html: <HtmlIcon />,
   css: <CssIcon />,
   javascript: <JsIcon />,
   js: <JsIcon />,
-  'next.js': <NextIcon />,
   nextjs: <NextIcon />,
   typescript: <TsIcon />,
   ts: <TsIcon />,
@@ -106,6 +111,9 @@ export const techIconMap: Record<string, React.ReactNode> = {
   railway: <RailwayIcon />,
   aws: <AwsIcon />,
   cloudflare: <Cloudflare />,
+  supabase: <Supabase />,
+  webflow: <Webflow />,
+  gsap: <GSAPIcon />,
 }
 
 /**
