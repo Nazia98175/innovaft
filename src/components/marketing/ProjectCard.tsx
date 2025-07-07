@@ -51,8 +51,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     ? project.technologies
     : []
 
-  console.log(technologies, 'technologies in ProjectCard')
-
   return (
     <div
       className="bg-white rounded-2xl w-full h-auto md:h-[511px] shadow-[0_6px_20px_rgba(0,0,0,0.06)] px-4 py-4 transition cursor-pointer transform hover:scale-102 mt-5 mb-5"
