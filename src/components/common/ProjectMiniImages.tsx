@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import { cleanImageUrl } from '@/lib/utils'
 
 interface ProjectMiniImagesProps {
   miniImages: string[]
@@ -23,7 +24,7 @@ export const ProjectMiniImages: React.FC<ProjectMiniImagesProps> = ({
           key={idx}
           width={27}
           height={27}
-          src={img}
+          src={cleanImageUrl(img)}
           alt="mini-image"
           className={`rounded-full border-2 border-solid border-darkGrey object-cover min-w-[27px] min-h-[27px] ${
             translateClasses[idx] || ''

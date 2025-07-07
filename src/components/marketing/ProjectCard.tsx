@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import { Project } from '../common/types'
 import TechIcon from '../common/TechIcon'
+import { cleanImageUrl } from '@/lib/utils'
 
 interface ProjectCardProps {
   project: Project
@@ -58,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       {/* Image Section */}
       <div className="w-full sm:h-[361px] bg-gray-100 rounded-[8px] overflow-hidden">
         <Image
-          src={imageUrl}
+          src={cleanImageUrl(imageUrl)}
           alt={imageAlt}
           width={800}
           height={600}
