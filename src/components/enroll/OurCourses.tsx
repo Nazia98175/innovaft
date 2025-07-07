@@ -1,12 +1,12 @@
 'use client'
+import CommonButton from '@/components/common/CommonButton'
+import { ourcourseslist } from '@/components/common/Helper'
+import { useEnrollWhatWeOffer } from '@/hooks/useEnrollWhatWeOffer'
 import Link from 'next/link'
 import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay } from 'swiper/modules'
-import { ourcourseslist } from '@/components/common/Helper'
+import { Swiper, SwiperSlide } from 'swiper/react'
 import { ToolCarousel } from './ToolCarousel'
-import CommonButton from '@/components/common/CommonButton'
-import { useEnrollWhatWeOffer } from '@/hooks/useEnrollWhatWeOffer'
 
 export const OurCourses: React.FC = () => {
   const {

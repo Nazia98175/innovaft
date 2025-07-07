@@ -126,10 +126,7 @@ export default function OurSkills() {
             Our Skills
           </p>
           <h2 className="heading-title text-white mb-2">
-            Our Skills &{' '}
-            <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
-              Tools
-            </span>
+            Our Skills & <span>Tools</span>
           </h2>
           <p className="text-white mb-4 text-xs md:text-sm max-w-[320px] md:max-w-[400px] w-full mx-auto">
             We empower our students with the most in-demand design and

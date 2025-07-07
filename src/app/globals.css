@@ -142,9 +142,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #3a5aff, #233699);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  @apply bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent;
 }
 
 @keyframes fillFromLeft {

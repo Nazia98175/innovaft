@@ -1,7 +1,7 @@
-import Image from "next/image";
-import businessimg from "/public/images/svg/business-icon.svg";
-import { EmailIcon, LocationIcon, PhoneIcon } from "../common/AppIcons";
-import Link from "next/link";
+import Image from 'next/image'
+import businessimg from '/public/images/svg/business-icon.svg'
+import { EmailIcon, LocationIcon, PhoneIcon } from '../common/AppIcons'
+import Link from 'next/link'
 const InfoCard = () => (
   <div className="flex max-xs:order-2 flex-col items-center w-full max-w-full xl:max-w-[608px] relative ">
     <Image
@@ -34,14 +34,14 @@ const InfoCard = () => (
             alt="clock"
           />
         </div>
-      </div>{" "}
+      </div>{' '}
       <div className="max-w-full bg-white rounded-b-[20px] xl:rounded-br-[20px] py-4 xs:py-6 md:py-8 px-3 xs:px-4 md:px-6 xl:pt-[50px] xl:pb-[35px] xl:pr-[35px] flex justify-end items-center">
         <div className="max-w-full flex-wrap xl:max-w-[530px] w-full flex flex-col md:flex-row gap-2 md:gap-4 text-sm text-mattBlack">
           <div className="flex items-center gap-1">
             <PhoneIcon className="min-w-6 min-h-6 max-w-6 max-h-6" />
             <Link
               className="font-normal text-sm xs:text-base !leading-[150%] tracking-normal text-mattBlack"
-              href="tel:+91 95128 44000"
+              href="tel:+91 91142 44000"
             >
               +91 91142 44000
             </Link>
@@ -65,6 +65,6 @@ const InfoCard = () => (
       </div>
     </div>
   </div>
-);
+)
 
-export default InfoCard;
+export default InfoCard

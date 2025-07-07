@@ -15,13 +15,9 @@ export default function FAQSection() {
     <section id="faqs">
       <div className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent relative z-10 font-poppins max-md:py-12">
         <div className="text-center max-w-[534px] w-full mx-auto">
-          <p className="text-center text-primary text-lg font-medium">FAQ's</p>
+          <p className="text-center gradient-text text-lg font-medium">FAQ's</p>
           <h2 className="heading-title text-mattBlack">
-            Frequently{' '}
-            <span className="bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent">
-              Asked
-            </span>{' '}
-            Questions
+            Frequently <span className="gradient-text ">Asked</span> Questions
           </h2>
         </div>
 

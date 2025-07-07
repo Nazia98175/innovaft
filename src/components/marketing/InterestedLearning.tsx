@@ -7,12 +7,12 @@ const InterestedLearning = () => {
   return (
     <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 py-10 max-w-[1184px] mx-auto px-4 max-md:py-4">
       <div className="w-full md:max-w-[527px]">
-        <p className="text-lg font-poppins text-primary font-medium">
+        <p className="text-lg font-poppins gradient-text font-medium">
           interested in learning
         </p>
 
         <h1 className="title-heading text-black pt-4 md:pt-6">
-          Want to <span className="text-primary">Build Websites</span> Like
+          Want to <span className="gradient-text">Build Websites</span> Like
           These?
         </h1>
 
