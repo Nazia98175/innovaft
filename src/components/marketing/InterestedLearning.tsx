@@ -28,7 +28,7 @@ const InterestedLearning = () => {
           </li>
           <li className="flex items-start">
             <span className=" mr-2">•</span>
-            <span>Work on real client projects</span>
+            <span>Work on real world projects</span>
           </li>
           <li className="flex items-start">
             <span className=" mr-2">•</span>
