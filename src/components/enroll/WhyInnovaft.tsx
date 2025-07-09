@@ -44,7 +44,7 @@ const WhyInnovaft: React.FC = () => {
     <section className="w-full flex justify-center pt-12 md:pt-24 pb-12 md:pb-24 bg-white font-poppins">
       <div className="max-w-[1140px] w-full mx-auto px-4 xl:px-0">
         {/* Right: Text + Feature List */}
-        <div className="max-w-[675px] w-full mx-auto text-center mb-8">
+        <div className="max-w-[675px] w-full mx-auto text-center mb-4 md:mb-14">
           <p className="text-sm md:text-base lg:text-lg bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent font-semibold mb-2">
             Why Choose Us
           </p>
@@ -60,17 +60,13 @@ const WhyInnovaft: React.FC = () => {
             make you 100% job-ready through a holistic, practical approach.
           </p>
         </div>
-        <div className="justify-between flex flex-col gap-2 md:gap-0 lg:flex-row items-center max-w-[1140px] w-full mx-auto">
+        <div className=" flex flex-col gap-2 md:gap-8 lg:flex-row items-center max-w-[1140px] w-full mx-auto">
           {/* Left: Image Section */}
-          <div className="relative w-full">
-            <Image
-              src={studentimg}
-              alt="Innovaft Student"
-              className="flex items-center m-auto w-full justify-center"
-            />
+          <div className="relative w-1/2">
+            <Image src={studentimg} alt="Innovaft Student" className="" />
             {/* Optional badge bubbles can be added with absolute positioning if required */}
           </div>
-          <ul className="space-y-6">
+          <ul className="space-y-1 w-full max-w-[461px]">
             {features.map((feature, index) => (
               <li key={index} className="flex">
                 <div>{feature.icon}</div>

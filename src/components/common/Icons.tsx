@@ -3063,8 +3063,8 @@ export const MobileIcon = () => {
 export const PuzzlePiece = () => {
   return (
     <svg
-      width="118"
-      height="118"
+      width="105"
+      height="105"
       viewBox="0 0 118 118"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -3137,8 +3137,8 @@ export const PuzzlePiece = () => {
 export const BookOpen = () => {
   return (
     <svg
-      width="118"
-      height="118"
+      width="105"
+      height="105"
       viewBox="0 0 118 118"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -3211,8 +3211,8 @@ export const BookOpen = () => {
 export const Comments = () => {
   return (
     <svg
-      width="118"
-      height="118"
+      width="105"
+      height="105"
       viewBox="0 0 118 118"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -3285,8 +3285,8 @@ export const Comments = () => {
 export const BriefCase = () => {
   return (
     <svg
-      width="118"
-      height="118"
+      width="105"
+      height="105"
       viewBox="0 0 118 118"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -3359,8 +3359,8 @@ export const BriefCase = () => {
 export const ClipboardCheck = () => {
   return (
     <svg
-      width="118"
-      height="118"
+      width="105"
+      height="105"
       viewBox="0 0 118 118"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
