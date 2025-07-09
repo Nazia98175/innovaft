@@ -82,10 +82,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
       {/* Delivery Time Section */}
       <div className="mt-3 inline-flex items-center gap-2 bg-[#F4F4F4]  py-1 px-2 rounded-full text-xs md:text-sm lg:text-base text-shadeGrey">
-        {/* <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
-          3
-        </span> */}
-        {project.deliveryTime || "Delivery time not specified"}
+        <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
+          {project.deliveryTime}
+        </span>
+        <span>Weeks</span>
       </div>
     </div>
   );

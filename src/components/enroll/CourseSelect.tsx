@@ -50,12 +50,13 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="w-full appearance-none border border-richGrey rounded-[50px] px-4 py-2 pr-4 text-base text-grey-neutral flex justify-between items-center"
+          className="w-full appearance-none border border-richGrey rounded-[50px] px-4 py-2 pr-4 text-base text-grey-neutral flex justify-between items-center h-11 md:h-14"
         >
           <span>{selected || "Select Course"}</span>
           <span
-            className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-              }`}
+            className={`transition-transform duration-300 ${
+              isOpen ? "rotate-180" : ""
+            }`}
           >
             <DropdownIcon />
           </span>
@@ -89,9 +90,10 @@ const CourseSelect: React.FC<CourseSelectProps> = ({
               type="button"
               onClick={() => onSelect(course)}
               className={`flex items-center gap-3 border rounded-[50px] cursor-pointer transition px-4 py-4 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] md:px-5 max-w-full w-full text-base !leading-[150%] font-normal tracking-normal uppercase justify-between h-14
-                ${isSelected
-                  ? "bg-titanWhite border-richPurple text-primary"
-                  : "bg-white border-richGrey text-grey-neutral"
+                ${
+                  isSelected
+                    ? "bg-titanWhite border-richPurple text-primary"
+                    : "bg-white border-richGrey text-grey-neutral"
                 }
               `}
             >

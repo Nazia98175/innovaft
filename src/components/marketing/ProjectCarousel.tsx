@@ -1,25 +1,25 @@
-'use client'
-import Image from 'next/image'
-import { useRef, useState } from 'react'
-import { Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { NextChevron, PrevChevron } from '../common/Icons'
-import { ProjectCarouselProps } from '../common/types'
-import ProjectCard from './ProjectCard'
+"use client";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { NextChevron, PrevChevron } from "../common/Icons";
+import { ProjectCarouselProps } from "../common/types";
+import ProjectCard from "./ProjectCard";
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
-  const swiperRef = useRef<any>(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const swiperRef = useRef<any>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   // Filter out any invalid projects
   const validProjects =
     projects?.filter((project) => {
       if (!project || !project.id) {
-        console.warn('Invalid project found:', project)
-        return false
+        console.warn("Invalid project found:", project);
+        return false;
       }
-      return true
-    }) || []
+      return true;
+    }) || [];
 
   // If no projects, show empty state
   if (validProjects.length === 0) {
@@ -37,7 +37,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           </div>
         </section>
       </div>
-    )
+    );
   }
 
   return (
@@ -75,42 +75,32 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           {/* Prev Button */}
           <button
             onClick={() => swiperRef.current?.slidePrev()}
-            disabled={currentIndex === 0}
-            className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
-              ${
-                currentIndex === 0
-                  ? 'bg-white border-primary text-primary'
-                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
-              }
-            `}
+            className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 
+    bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent border
+  `}
           >
-            <PrevChevron isWhite={currentIndex !== 0} />
+            <PrevChevron isWhite={true} />
           </button>
 
           {/* Next Button */}
           <button
             onClick={() => swiperRef.current?.slideNext()}
-            disabled={currentIndex >= validProjects.length - 2}
-            className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
-              ${
-                currentIndex >= validProjects.length - 2
-                  ? 'bg-white border-primary text-primary'
-                  : 'bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent'
-              }
-            `}
+            className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 
+    bg-[radial-gradient(circle_at_center,_#0923AD,_#3A5AFF)] text-white border-transparent border
+  `}
           >
-            <NextChevron isWhite={currentIndex < validProjects.length - 2} />
+            <NextChevron isWhite={true} />
           </button>
 
           {/* Swiper Carousel */}
           <Swiper
             onSwiper={(swiper) => {
-              swiperRef.current = swiper
+              swiperRef.current = swiper;
             }}
             onSlideChange={(swiper) => setCurrentIndex(swiper.activeIndex)}
             modules={[Navigation]}
             spaceBetween={24}
-            loop={false}
+            loop={true}
             breakpoints={{
               0: { slidesPerView: 1 },
               640: { slidesPerView: 1 },
@@ -127,13 +117,13 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
                 >
                   <ProjectCard project={project} />
                 </SwiperSlide>
-              )
+              );
             })}
           </Swiper>
         </div>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default ProjectCarousel
+export default ProjectCarousel;

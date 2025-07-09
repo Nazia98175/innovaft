@@ -62,11 +62,11 @@ const WhyInnovaft: React.FC = () => {
         </div>
         <div className=" flex flex-col gap-2 md:gap-8 lg:flex-row items-center max-w-[1140px] w-full mx-auto">
           {/* Left: Image Section */}
-          <div className="relative w-1/2">
+          <div className="relative w-full lg:w-1/2">
             <Image src={studentimg} alt="Innovaft Student" className="" />
             {/* Optional badge bubbles can be added with absolute positioning if required */}
           </div>
-          <ul className="space-y-1 w-full max-w-[461px]">
+          <ul className="space-y-1 w-full max-w-full lg:max-w-[461px]">
             {features.map((feature, index) => (
               <li key={index} className="flex">
                 <div>{feature.icon}</div>

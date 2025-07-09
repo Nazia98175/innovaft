@@ -1,30 +1,30 @@
-'use client'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import Image from 'next/image'
-import { useRef, useEffect } from 'react'
-import leftellipse from '/public/images/left-vector.png'
-import rightellipse from '/public/images/right-vector.png'
-import { CssIcon, FigmaIcon, HtmlIcon, NextJsIcon } from '../common/MainIcons'
-import Link from 'next/link'
-import CommonButton from '../common/CommonButton'
+"use client";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import Image from "next/image";
+import { useRef, useEffect } from "react";
+import leftellipse from "/public/images/left-vector.png";
+import rightellipse from "/public/images/right-vector.png";
+import { CssIcon, FigmaIcon, HtmlIcon, NextJsIcon } from "../common/MainIcons";
+import Link from "next/link";
+import CommonButton from "../common/CommonButton";
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP);
 
 interface TechSectionProps {
-  isLoaderComplete?: boolean
+  isLoaderComplete?: boolean;
 }
 
 const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
-  const containerRef = useRef(null)
-  const svgRef = useRef<SVGSVGElement | null>(null)
-  const hasAnimatedRef = useRef(false)
+  const containerRef = useRef(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const hasAnimatedRef = useRef(false);
 
   useGSAP(
     () => {
       // Only animate when loader is complete
-      if (!isLoaderComplete || hasAnimatedRef.current) return
-      hasAnimatedRef.current = true
+      if (!isLoaderComplete || hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
 
       // Set initial states
       // gsap.set('.navbar', {
@@ -32,30 +32,30 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
       //   opacity: 0,
       // })
 
-      gsap.set('.skills-icons', {
+      gsap.set(".skills-icons", {
         scale: 0,
         opacity: 0,
-      })
+      });
 
-      gsap.set('.middle-content > *', {
+      gsap.set(".middle-content > *", {
         y: 20,
         opacity: 0,
-      })
+      });
 
       // Set up SVG paths
       if (svgRef.current) {
-        const paths = svgRef.current.querySelectorAll('path')
+        const paths = svgRef.current.querySelectorAll("path");
         paths.forEach((path) => {
-          const length = (path as SVGPathElement).getTotalLength()
+          const length = (path as SVGPathElement).getTotalLength();
           gsap.set(path, {
             strokeDasharray: length,
             strokeDashoffset: length,
-          })
-        })
+          });
+        });
       }
 
       // Create master timeline with no delay since loader handles timing
-      const masterTL = gsap.timeline()
+      const masterTL = gsap.timeline();
 
       // 1. Animate Navbar first
       // masterTL.to('.navbar', {
@@ -68,44 +68,44 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
       // 2. Animate SVG paths - longer and smoother
       if (svgRef.current) {
         masterTL.to(
-          'path',
+          "path",
           {
             strokeDashoffset: 0,
             duration: 1.4,
-            ease: 'power2.out',
+            ease: "power2.out",
           },
-          '-=0.4', // Start before navbar finishes
-        )
+          "-=0.4" // Start before navbar finishes
+        );
       }
 
       // 3. Animate tech icons - slightly longer with more stagger
       masterTL.to(
-        '.skills-icons',
+        ".skills-icons",
         {
           scale: 1,
           opacity: 1,
           duration: 0.7,
-          ease: 'back.out(1.5)',
+          ease: "back.out(1.5)",
           stagger: 0.08,
         },
-        '-=1.0', // Start earlier but with longer duration
-      )
+        "-=1.0" // Start earlier but with longer duration
+      );
 
       // 4. Animate middle content - smoother with more stagger
       masterTL.to(
-        '.middle-content > *',
+        ".middle-content > *",
         {
           y: 0,
           opacity: 1,
           duration: 0.7,
-          ease: 'power2.out',
+          ease: "power2.out",
           stagger: 0.08,
         },
-        '-=0.9', // Overlap but give more breathing room
-      )
+        "-=0.9" // Overlap but give more breathing room
+      );
     },
-    { scope: containerRef, dependencies: [isLoaderComplete] },
-  )
+    { scope: containerRef, dependencies: [isLoaderComplete] }
+  );
 
   return (
     <div ref={containerRef}>
@@ -145,7 +145,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
               <Image
                 height={52}
                 width={52}
-                src={'/images/svg/js-icon.svg'}
+                src={"/images/svg/js-icon.svg"}
                 alt="js-icon"
                 unoptimized
                 className="w-full h-full"
@@ -158,7 +158,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
               <Image
                 height={52}
                 width={52}
-                src={'/images/svg/tailwind-css.svg'}
+                src={"/images/svg/tailwind-css.svg"}
                 alt="tailwind-icon"
                 unoptimized
                 className="w-full h-full"
@@ -178,7 +178,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
           alt="right ellipse"
         />
 
-        <div className="middle-content max-w-[751px] pb-12 sm:pb-16 md:pb-[100px] mx-auto text-center z-10 relative pt-4 sm:pt-8 md:pt-12">
+        <div className="middle-content max-w-[751px] pb-12 sm:pb-12 mx-auto text-center z-10 relative pt-4 sm:pt-8 md:pt-12">
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#151515] tracking-tight leading-[1.1] sm:leading-[1]">
             Learn. Build. Launch <br />
             <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
@@ -205,7 +205,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
         </div>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default TechSection
+export default TechSection;

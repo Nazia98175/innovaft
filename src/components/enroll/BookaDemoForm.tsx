@@ -41,7 +41,7 @@ const BookaDemoForm: FC = () => {
         <div className="grid xs:grid-cols-2 gap-3 xs:gap-3.5 mt-4 xs:mt-8 lg:mt-10">
           {/* Name */}
           <div className="max-xs:col-span-1">
-            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-4 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between h-14">
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-4 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between h-11 md:h-14">
               <input
                 className="bg-transparent outline-none border-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
                 type="text"
@@ -58,7 +58,7 @@ const BookaDemoForm: FC = () => {
 
           {/* Phone */}
           <div className="max-xs:col-span-1">
-            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-4 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between h-14">
+            <div className="flex items-center max-w-full w-full gap-2 bg-white rounded-[50px] px-4 md:px-5 py-2 xs:py-2.5 md:py-3 shadow-enroll justify-between h-11 md:h-14">
               <input
                 className="bg-transparent outline-none border-none appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none font-normal text-sm sm:text-base !leading-[150%] tracking-normal text-mattBlack/40 placeholder:text-mattBlack/40"
                 placeholder="Enter your Phone No."
