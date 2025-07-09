@@ -1,11 +1,11 @@
-'use client'
-import { cleanImageUrl } from '@/lib/utils'
-import Image from 'next/image'
-import TechIcon from '../common/TechIcon'
-import { Project } from '../common/types'
+"use client";
+import { cleanImageUrl } from "@/lib/utils";
+import Image from "next/image";
+import TechIcon from "../common/TechIcon";
+import { Project } from "../common/types";
 
 interface ProjectCardProps {
-  project: Project
+  project: Project;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
@@ -15,41 +15,41 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       <div className="bg-gray-200 rounded-2xl w-full h-auto md:h-[511px] px-4 py-4 mt-5 mb-5 flex items-center justify-center">
         <p className="text-gray-500">Project data unavailable</p>
       </div>
-    )
+    );
   }
 
   const handleCardClick = () => {
     if (project.projectUrl) {
-      window.open(project.projectUrl, '_blank')
+      window.open(project.projectUrl, "_blank");
     }
-  }
+  };
 
   // Get the best image format (use large if available, fallback to medium, then small, then original)
   const getBestImageUrl = () => {
-    if (!project.image) return '/images/project-placeholder.png'
+    if (!project.image) return "/images/project-placeholder.png";
 
-    const { formats, url } = project.image
+    const { formats, url } = project.image;
 
     // Priority: large -> medium -> small -> original
     if (formats.large)
-      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.large.url}`
+      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.large.url}`;
     if (formats.medium)
-      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.medium.url}`
+      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.medium.url}`;
     if (formats.small)
-      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.small.url}`
-    if (url) return `${process.env.NEXT_PUBLIC_STRAPI_URL}${url}`
+      return `${process.env.NEXT_PUBLIC_STRAPI_URL}${formats.small.url}`;
+    if (url) return `${process.env.NEXT_PUBLIC_STRAPI_URL}${url}`;
 
-    return '/images/placeholder-project.jpg'
-  }
+    return "/images/placeholder-project.jpg";
+  };
 
-  const imageUrl = getBestImageUrl()
+  const imageUrl = getBestImageUrl();
   const imageAlt =
-    project.image?.alternativeText || project.title || 'Project image'
+    project.image?.alternativeText || project.title || "Project image";
 
   // Safe array handling for technologies
   const technologies = Array.isArray(project.technologies)
     ? project.technologies
-    : []
+    : [];
 
   return (
     <div
@@ -71,7 +71,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       {/* Content Section */}
       <div className="flex justify-between mt-4 items-center">
         <h3 className="font-semibold text-base md:text-lg lg:text-[22px] leading-[120%] text-mattBlack">
-          {project.title || 'Untitled Project'}
+          {project.title || "Untitled Project"}
         </h3>
         <div className="flex gap-2 md:gap-4">
           {technologies.map((tech, i) => (
@@ -81,14 +81,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       </div>
 
       {/* Delivery Time Section */}
-      <div className="mt-3 inline-flex items-center gap-2 bg-[#F4F4F4] pl-1 pr-3 py-1 rounded-full text-xs md:text-sm lg:text-base text-shadeGrey">
-        <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
+      <div className="mt-3 inline-flex items-center gap-2 bg-[#F4F4F4]  py-1 px-2 rounded-full text-xs md:text-sm lg:text-base text-shadeGrey">
+        {/* <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
           3
-        </span>
-        {project.deliveryTime || 'Delivery time not specified'}
+        </span> */}
+        {project.deliveryTime || "Delivery time not specified"}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProjectCard
+export default ProjectCard;

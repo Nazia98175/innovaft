@@ -1,7 +1,7 @@
-import Image from 'next/image'
+import Image from "next/image";
 
-import Link from 'next/link'
-import desktop from '/public/images/display-mockup.png'
+import Link from "next/link";
+import desktop from "/public/images/display-mockup.webp";
 
 const InterestedLearning = () => {
   return (
@@ -36,15 +36,15 @@ const InterestedLearning = () => {
           </li>
         </ul>
         <Link
-          href={'/book-a-free-demo'}
+          href={"/book-a-free-demo"}
           className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-10 lg:mt-[52px]  px-6 py-3  font-semibold button inline-block w-fit"
         >
           Book A Demo
         </Link>
       </div>
 
-      <div className="w-full md:w-1/2">
-        <div className="relative w-full h-80 md:h-96 lg:h-[450px]">
+      <div className="w-full md:w-2/3 lg:w-1/2">
+        <div className="relative w-full h-50 md:h-96 lg:h-[450px]">
           <Image
             src={desktop}
             alt="Website mockup on computer screen"
@@ -55,7 +55,7 @@ const InterestedLearning = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default InterestedLearning
+export default InterestedLearning;

@@ -1,12 +1,12 @@
-'use client'
-import React, { useRef, useEffect } from 'react'
-import { BookedDemo, BrochureDownload } from './Icons'
-import gsap from 'gsap'
+"use client";
+import React, { useRef, useEffect } from "react";
+import { BookedDemo, BrochureDownload } from "./Icons";
+import gsap from "gsap";
 
 interface Props {
-  onClose: () => void
-  selectedCourse: string
-  selectedDateTime: string
+  onClose: () => void;
+  selectedCourse: string;
+  selectedDateTime: string;
 }
 
 const DemoSuccessPage: React.FC<Props> = ({
@@ -14,55 +14,55 @@ const DemoSuccessPage: React.FC<Props> = ({
   selectedCourse,
   selectedDateTime,
 }) => {
-  const modalRef = useRef<HTMLDivElement>(null)
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const xIconRef = useRef<SVGSVGElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const xIconRef = useRef<SVGSVGElement>(null);
 
   // GSAP Animation Setup
   useEffect(() => {
-    if (!xIconRef.current) return
+    if (!xIconRef.current) return;
 
-    const tl = gsap.timeline({ paused: true })
+    const tl = gsap.timeline({ paused: true });
 
     // Initial animation setup
     tl.fromTo(
       xIconRef.current,
       { rotation: 0, scale: 1 },
-      { rotation: 180, scale: 1.2, duration: 0.3, ease: 'power2.out' },
+      { rotation: 180, scale: 1.2, duration: 0.3, ease: "power2.out" }
     ).to(
       xIconRef.current,
-      { rotation: 0, scale: 1, duration: 0.2, ease: 'elastic.out(1, 0.5)' },
-      '+=0.1',
-    )
+      { rotation: 0, scale: 1, duration: 0.2, ease: "elastic.out(1, 0.5)" },
+      "+=0.1"
+    );
 
     // Hover animation
-    const button = closeButtonRef.current
-    if (!button) return
+    const button = closeButtonRef.current;
+    if (!button) return;
 
     const handleMouseEnter = () => {
-      tl.restart()
+      tl.restart();
       gsap.to(button, {
-        backgroundColor: 'rgba(0,0,0,0.1)',
+        backgroundColor: "rgba(0,0,0,0.1)",
         duration: 0.3,
-      })
-    }
+      });
+    };
 
     const handleMouseLeave = () => {
       gsap.to(button, {
-        backgroundColor: 'transparent',
+        backgroundColor: "transparent",
         duration: 0.3,
-      })
-    }
+      });
+    };
 
-    button.addEventListener('mouseenter', handleMouseEnter)
-    button.addEventListener('mouseleave', handleMouseLeave)
+    button.addEventListener("mouseenter", handleMouseEnter);
+    button.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      button.removeEventListener('mouseenter', handleMouseEnter)
-      button.removeEventListener('mouseleave', handleMouseLeave)
-      tl.kill()
-    }
-  }, [])
+      button.removeEventListener("mouseenter", handleMouseEnter);
+      button.removeEventListener("mouseleave", handleMouseLeave);
+      tl.kill();
+    };
+  }, []);
 
   // Close on outside click
   useEffect(() => {
@@ -71,13 +71,13 @@ const DemoSuccessPage: React.FC<Props> = ({
         modalRef.current &&
         !modalRef.current.contains(event.target as Node)
       ) {
-        onClose()
+        onClose();
       }
-    }
+    };
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [onClose])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm overflow-y-auto min-h-screen px-2 sm:px-4 py-6">
@@ -147,7 +147,7 @@ const DemoSuccessPage: React.FC<Props> = ({
 
         <div className="flex flex-col sm:flex-row justify-center items-center gap-5 mt-4">
           <a
-            href="/pdf/brochure.pdf"
+            href="/pdf/innovaft-brochure.pdf"
             download
             className="text-sm sm:text-base font-normal gradient-text flex items-center gap-2"
           >
@@ -157,7 +157,7 @@ const DemoSuccessPage: React.FC<Props> = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DemoSuccessPage
+export default DemoSuccessPage;

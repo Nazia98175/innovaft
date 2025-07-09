@@ -1,37 +1,33 @@
-'use client'
-import CommonButton from '@/components/common/CommonButton'
-import { ourcourseslist } from '@/components/common/Helper'
-import { useEnrollWhatWeOffer } from '@/hooks/useEnrollWhatWeOffer'
-import Link from 'next/link'
-import React from 'react'
-import { Autoplay } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { ToolCarousel } from './ToolCarousel'
+"use client";
+import CommonButton from "@/components/common/CommonButton";
+import { ourcourseslist } from "@/components/common/Helper";
+import { useEnrollWhatWeOffer } from "@/hooks/useEnrollWhatWeOffer";
+import Link from "next/link";
+import React from "react";
+import { Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { ToolCarousel } from "./ToolCarousel";
 
 export const OurCourses: React.FC = () => {
-  const {
-    cardsRef,
-    isMobile,
-    handleMouseEnter,
-    handleMouseLeave,
-  } = useEnrollWhatWeOffer()
+  const { cardsRef, isMobile, handleMouseEnter, handleMouseLeave } =
+    useEnrollWhatWeOffer();
 
   const renderCard = (offer: any, idx: number) => {
-    const Icon = offer.icon as React.ElementType
+    const Icon = offer.icon as React.ElementType;
     return (
       <div
         key={idx}
         ref={(el) => {
-          cardsRef.current[idx] = el
+          cardsRef.current[idx] = el;
         }}
         onMouseEnter={() => handleMouseEnter(idx)}
         onMouseLeave={() => handleMouseLeave(idx)}
         className="flex flex-col justify-between h-full  rounded-xl cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-300 will-change-transform"
         style={{
           background:
-            'radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
+            "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
           boxShadow:
-            '0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)',
+            "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
         }}
       >
         <div className="md:px-6 px-3 md:pt-6 pt-3">
@@ -65,8 +61,8 @@ export const OurCourses: React.FC = () => {
           </Link>
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <section id="services" className="w-full font-poppins">
@@ -79,9 +75,7 @@ export const OurCourses: React.FC = () => {
                   Our Courses
                 </span>
               </div>
-              <h2 className="text-2xl md:text-4xl font-bold mb-4">
-                What we offer
-              </h2>
+              <h2 className="heading-title !text-white mb-4">What we offer</h2>
               <p className="text-[#B2B2B2] font-normal text-sm md:text-base">
                 Industry-ready IT training programs to boost your career and
                 skills.
@@ -119,7 +113,11 @@ export const OurCourses: React.FC = () => {
             )}
 
             <div className="flex justify-center mt-10">
-              <a href="/pdf/brochure.pdf" download className="inline-block">
+              <a
+                href="/pdf/innovaft-brochure.pdf"
+                download
+                className="inline-block"
+              >
                 <CommonButton
                   text="Download Brochure"
                   className="text-white border-white hover:bg-white/10"
@@ -131,7 +129,7 @@ export const OurCourses: React.FC = () => {
         </div>
       </section>
     </section>
-  )
-}
+  );
+};
 
-export default OurCourses
+export default OurCourses;

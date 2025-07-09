@@ -1,29 +1,29 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import React, { useRef, useState } from 'react'
-import SwiperCore from 'swiper'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { QuoteIcon, StarIcon } from '../common/AppIcons'
-import { testimonialslists } from '../common/Helper'
-import { NextChevron, PrevChevron, SmileIcon } from '../common/Icons'
-import testimonialbg from '/public/images/svg/testimonial-bg.svg'
+import Image from "next/image";
+import React, { useRef, useState } from "react";
+import SwiperCore from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { QuoteIcon, StarIcon } from "../common/AppIcons";
+import { testimonialslists } from "../common/Helper";
+import { NextChevron, PrevChevron, SmileIcon } from "../common/Icons";
+import testimonialbg from "/public/images/svg/testimonial-bg.svg";
 
 const TestimonialsLists: React.FC = () => {
-  const swiperRef = useRef<SwiperCore | null>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
+  const swiperRef = useRef<SwiperCore | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const goPrev = () => {
-    if (swiperRef.current) swiperRef.current.slidePrev()
-  }
+    if (swiperRef.current) swiperRef.current.slidePrev();
+  };
 
   const goNext = () => {
-    if (swiperRef.current) swiperRef.current.slideNext()
-  }
+    if (swiperRef.current) swiperRef.current.slideNext();
+  };
 
   const onSlideChange = (swiper: SwiperCore) => {
-    setActiveIndex(swiper.activeIndex)
-  }
+    setActiveIndex(swiper.activeIndex);
+  };
 
   return (
     <section
@@ -36,8 +36,8 @@ const TestimonialsLists: React.FC = () => {
           <p className="text-sm md:text-base lg:text-lg text-primary font-semibold mb-2">
             Testimonials
           </p>
-          <h2 className="text-4xl md:text-[40px] lg:text-5xl leading-[120%] font-semibold mb-4 text-mattBlack">
-            What Our{' '}
+          <h2 className="heading-title mb-4 text-mattBlack">
+            What Our{" "}
             <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               Students Say
             </span>
@@ -101,7 +101,7 @@ const TestimonialsLists: React.FC = () => {
           <div className="max-w-[338px] lg:max-w-[448px] w-full">
             <Swiper
               onSwiper={(swiper) => {
-                swiperRef.current = swiper
+                swiperRef.current = swiper;
               }}
               onSlideChange={onSlideChange}
               spaceBetween={24}
@@ -149,8 +149,8 @@ const TestimonialsLists: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     activeIndex === 0
-                      ? 'bg-white border-primary text-primary'
-                      : 'bg-[#3A5AFF] text-white border-transparent'
+                      ? "bg-white border-primary text-primary"
+                      : "bg-gradient-to-t from-darkprimary to-[#3A5AFF] text-white border-transparent"
                   }
                 `}
               >
@@ -161,8 +161,8 @@ const TestimonialsLists: React.FC = () => {
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
                   ${
                     activeIndex === testimonialslists.length - 1
-                      ? 'bg-white border-primary text-primary'
-                      : 'bg-primary text-white border-transparent'
+                      ? "bg-white border-primary text-primary"
+                      : "bg-gradient-to-t from-darkprimary to-[#3A5AFF] text-white border-transparent"
                   }
                 `}
               >
@@ -175,7 +175,7 @@ const TestimonialsLists: React.FC = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default TestimonialsLists
+export default TestimonialsLists;

@@ -1,97 +1,94 @@
-'use client'
+"use client";
 
-import Image from 'next/image'
-import React from 'react'
-import studentimg from '/public/images/why-innovaft-1.png'
-import readyflex from '/public/images/why-innovaft-2.png'
-import CommonButton from '../common/CommonButton'
-import Link from 'next/link'
+import Image from "next/image";
+import React from "react";
+import studentimg from "/public/images/why-us.png"; // Replace with your image path
+import {
+  BookOpen,
+  BriefCase,
+  ClipboardCheck,
+  Comments,
+  PuzzlePiece,
+} from "../common/Icons";
+
+const features = [
+  {
+    icon: <PuzzlePiece />,
+    title: "Master Problem Solving",
+    desc: "Build strong logical thinking and tackle real-world challenges confidently.",
+  },
+  {
+    icon: <BookOpen />,
+    title: "Learn Tech In-Depth",
+    desc: "Go beyond surface knowledge and dive deep into full tech stacks and industry practices.",
+  },
+  {
+    icon: <Comments />,
+    title: "Polish Communication & Soft Skills",
+    desc: "Develop clear communication, teamwork, and presentation skills essential for success.",
+  },
+  {
+    icon: <BriefCase />,
+    title: "Craft a Winning Portfolio",
+    desc: "Create standout projects and upgrade your LinkedIn profile to attract top employers.",
+  },
+  {
+    icon: <ClipboardCheck />,
+    title: "Ace Interviews with Mock Prep",
+    desc: "Get ready for interviews through rigorous mock sessions and personalized feedback.",
+  },
+];
 
 const WhyInnovaft: React.FC = () => {
   return (
-    <section className="w-full flex justify-center pt-8 pb-8 md:pt-24 md:pb-24  bg-white overflow-hidden font-poppins">
-      <div className="max-w-[1175px] w-full px-4 gap-2 md:gap-0 flex flex-col-reverse md:flex-row justify-between">
-        {/* Left content */}
-        <div className="flex flex-col max-w-[611px] w-full">
+    <section className="w-full flex justify-center pt-12 md:pt-24 pb-12 md:pb-24 bg-white font-poppins">
+      <div className="max-w-[1140px] w-full mx-auto px-4 xl:px-0">
+        {/* Right: Text + Feature List */}
+        <div className="max-w-[675px] w-full mx-auto text-center mb-8">
           <p className="text-sm md:text-base lg:text-lg bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent font-semibold mb-2">
             Why Choose Us
           </p>
           <h2 className="heading-title mb-4 text-mattBlack">
-            Why Choose{' '}
+            Why Choose{" "}
             <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               Innovaft?
             </span>
           </h2>
-          <p className="text-[#4F4F4F] mb-6 max-w-[611px] w-full text-base font-normal">
-            Empowering students to become confident tech professionals—ready for
-            the real world. Our practical, industry-driven approach ensures you
-            don’t just learn, you build, grow, and thrive.
+          <p className="text-[#4F4F4F] mb-8 text-base font-normal ">
+            At Innovaft, we don’t just teach tech skills — we shape confident
+            professionals ready to thrive in the real world. Our mission is to
+            make you 100% job-ready through a holistic, practical approach.
           </p>
-
-          <ul className="space-y-5 mb-6 text-mattBlack ml-4 md:ml-8 font-medium text-base md:text-[22px] max-w-[320px] md:max-w-[350px] lg:max-w-[400px] xl:max-w-[480px] w-full">
-            <li className="flex flex-col items-start">
-              <div className="flex items-start">
-                <span className="mr-2 font-medium">1.</span> Explore Your
-                Potential
-              </div>
-              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
-                Discover your strengths with personalized mentorship.
-              </p>
-            </li>
-            <li className="flex flex-col items-start">
-              <div className="flex items-start">
-                <span className="mr-2 font-medium">2.</span> Build to Impress
-              </div>
-              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
-                Work on real-world projects that make your portfolio shine.
-              </p>
-            </li>
-            <li className="flex flex-col items-start">
-              <div className="flex items-start">
-                <span className="mr-2 font-medium">3.</span> Get Pro Feedback
-              </div>
-              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
-                Learn directly from industry experts with actionable feedback.
-              </p>
-            </li>
-            <li className="flex flex-col items-start">
-              <div className="flex items-start">
-                <span className="mr-2 font-medium">4.</span> Launch Your Career
-              </div>
-              <p className="text-sm lg:text-base ml-6 text-[#4F4F4F]">
-                Become job-ready with interview prep, profile building, and
-                career guidance.
-              </p>
-            </li>
-          </ul>
-
-          <div className="flex justify-start">
-            <Link href="/book-a-free-demo">
-              <CommonButton text="Join Our Program" />
-            </Link>
-          </div>
         </div>
-
-        {/* Right content */}
-        <div className="flex justify-start relative overflow-visible">
-          <div className="absolute z-10 max-w-full md:max-w-[427px] hidden md:block w-full h-[283px] translate-0 md:-translate-x-1/5 lg:-translate-x-1/2 -bottom-0 md:bottom-30 translate-y-4 md:translate-y-12">
-            <Image
-              src={readyflex}
-              alt="Ready to Flex"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="max-w-full md:max-w-[437.1px] w-full h-auto md:h-[417.86px] relative z-0 mt-0 md:mt-25 ">
+        <div className="justify-between flex flex-col gap-2 md:gap-0 lg:flex-row items-center max-w-[1140px] w-full mx-auto">
+          {/* Left: Image Section */}
+          <div className="relative w-full">
             <Image
               src={studentimg}
-              alt="Student"
-              className="w-full h-fit md:h-full object-contain"
+              alt="Innovaft Student"
+              className="flex items-center m-auto w-full justify-center"
             />
+            {/* Optional badge bubbles can be added with absolute positioning if required */}
           </div>
+          <ul className="space-y-6">
+            {features.map((feature, index) => (
+              <li key={index} className="flex">
+                <div>{feature.icon}</div>
+                <div>
+                  <h4 className="text-black sm:text-xl text-lg leading-[120%] font-medium font-poppins">
+                    {feature.title}
+                  </h4>
+                  <p className="text-sm md:text-base text-[#4F4F4F] mt-1">
+                    {feature.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default WhyInnovaft
+export default WhyInnovaft;

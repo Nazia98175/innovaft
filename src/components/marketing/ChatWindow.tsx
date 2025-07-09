@@ -1,15 +1,15 @@
 // components/ChatWindow.tsx
-import React, { RefObject } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { CrossWhiteIcon, InnovaftHalfIcon, SendIcon } from '../common/Icons'
-import { ChatMessage } from '../common/Helper'
+import React, { RefObject } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { CrossWhiteIcon, InnovaftHalfIcon, SendIcon } from "../common/Icons";
+import { ChatMessage } from "../common/Helper";
 
 interface ChatWindowProps {
-  messages: ChatMessage[]
-  typing: boolean
-  typingSide: 'user' | 'support'
-  messagesRef: RefObject<HTMLDivElement | null>
+  messages: ChatMessage[];
+  typing: boolean;
+  typingSide: "user" | "support";
+  messagesRef: RefObject<HTMLDivElement | null>;
 }
 
 const ChatWindow: React.FC<ChatWindowProps> = ({
@@ -19,9 +19,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
   messagesRef,
 }) => {
   return (
-    <div className="bg-primary rounded-2xl w-full h-[300px] flex flex-col overflow-hidden">
+    <div className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] rounded-2xl w-full h-[300px] flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="bg-primary text-white p-[14px_10px_7px_9px] flex items-center gap-1 flex-shrink-0">
+      <div className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] text-white p-[14px_10px_7px_9px] flex items-center gap-1 flex-shrink-0">
         <Image
           src="images/rakesh-olla.jpg"
           alt="user image"
@@ -49,17 +49,17 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
             <div
               key={index}
               className={`mb-3 animate-slideInUp ${
-                message.type === 'user' ? 'text-right' : 'text-left'
+                message.type === "user" ? "text-right" : "text-left"
               }`}
             >
               <div className="flex gap-1">
-                {message.type !== 'user' && <InnovaftHalfIcon />}
+                {message.type !== "user" && <InnovaftHalfIcon />}
 
                 <div
                   className={`inline-block max-w-[80%] ${
-                    message.type === 'user'
-                      ? 'rounded-tl-2xl rounded-b-2xl ml-auto bg-titanWhite text-gray-800'
-                      : 'rounded-tr-2xl rounded-b-2xl bg-primary text-white'
+                    message.type === "user"
+                      ? "rounded-tl-2xl rounded-b-2xl ml-auto bg-titanWhite text-gray-800"
+                      : "rounded-tr-2xl rounded-b-2xl bg-gradient-to-t from-darkprimary to-[#3A5AFF] text-white"
                   } px-2.5 pb-2 pt-1`}
                 >
                   <p className="text-sm font-medium tracking-normal">
@@ -71,7 +71,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                   </p>
                 </div>
 
-                {message.type === 'user' && (
+                {message.type === "user" && (
                   <Image
                     src="images/rakesh-olla.jpg"
                     alt="user image"
@@ -103,14 +103,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
           {typing && (
             <div
               className={`mb-3 ${
-                typingSide === 'user' ? 'text-right' : 'text-left'
+                typingSide === "user" ? "text-right" : "text-left"
               }`}
             >
               <div
                 className={`inline-block ${
-                  typingSide === 'user'
-                    ? 'bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl'
-                    : 'bg-primary rounded-tl-2xl rounded-tr-2xl rounded-br-2xl'
+                  typingSide === "user"
+                    ? "bg-gray-100 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl"
+                    : "bg-gradient-to-t from-darkprimary to-[#3A5AFF] rounded-tl-2xl rounded-tr-2xl rounded-br-2xl"
                 } px-4 py-3`}
               >
                 <div className="flex gap-1">
@@ -118,7 +118,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                     <span
                       key={delay}
                       className={`w-2 h-2 ${
-                        typingSide !== 'user' ? 'bg-white/70' : 'bg-gray-400'
+                        typingSide !== "user" ? "bg-white/70" : "bg-gray-400"
                       } rounded-full animate-bounce`}
                       style={{ animationDelay: `${delay}ms` }}
                     ></span>
@@ -143,7 +143,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ChatWindow
+export default ChatWindow;

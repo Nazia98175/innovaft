@@ -1,15 +1,15 @@
-'use client'
-import React, { useState } from 'react'
-import CommonButton from '../common/CommonButton'
-import Link from 'next/link'
-import { questions } from '../common/Helper'
-import FAQItem from './FAQItem'
+"use client";
+import React, { useState } from "react";
+import CommonButton from "../common/CommonButton";
+import Link from "next/link";
+import { questions } from "../common/Helper";
+import FAQItem from "./FAQItem";
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const leftColumn = questions.slice(0, 3)
-  const rightColumn = questions.slice(3)
+  const leftColumn = questions.slice(0, 3);
+  const rightColumn = questions.slice(3);
 
   return (
     <section id="faqs">
@@ -28,7 +28,7 @@ export default function FAQSection() {
               className="flex flex-col gap-3 md:gap-6 w-full md:w-1/2 cursor-pointer"
             >
               {column.map((q, i) => {
-                const actualIndex = colIdx * 3 + i
+                const actualIndex = colIdx * 3 + i;
                 return (
                   <FAQItem
                     key={actualIndex}
@@ -37,11 +37,11 @@ export default function FAQSection() {
                     isOpen={openIndex === actualIndex}
                     onClick={() =>
                       setOpenIndex(
-                        openIndex === actualIndex ? null : actualIndex,
+                        openIndex === actualIndex ? null : actualIndex
                       )
                     }
                   />
-                )
+                );
               })}
             </div>
           ))}
@@ -54,5 +54,5 @@ export default function FAQSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

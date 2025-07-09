@@ -1,5 +1,5 @@
 interface ConfirmationProps {
-  handleGoToHome: () => void
+  handleGoToHome: () => void;
 }
 
 const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
@@ -71,9 +71,9 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
               width="113.432"
               height="100.451"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               <feColorMatrix
                 in="SourceAlpha"
                 type="matrix"
@@ -134,7 +134,7 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
         <p className="">Go to Home</p>
       </button>
     </div>
-  )
-}
+  );
+};
 
-export default Confirmation
+export default Confirmation;
