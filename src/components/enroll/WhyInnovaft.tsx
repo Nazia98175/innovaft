@@ -1,43 +1,48 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import React from "react";
-import studentimg from "/public/images/why-us.png"; // Replace with your image path
+import Image from 'next/image'
+import React from 'react'
+import studentimg from '/public/images/why-us.png' // Replace with your image path
 import {
   BookOpen,
   BriefCase,
   ClipboardCheck,
   Comments,
   PuzzlePiece,
-} from "../common/Icons";
+} from '../common/Icons'
 
 const features = [
   {
     icon: <PuzzlePiece />,
-    title: "Master Problem Solving",
-    desc: "Build strong logical thinking and tackle real-world challenges confidently.",
+    title: 'Master Problem Solving',
+    desc:
+      'Build strong logical thinking and tackle real-world challenges confidently.',
   },
   {
     icon: <BookOpen />,
-    title: "Learn Tech In-Depth",
-    desc: "Go beyond surface knowledge and dive deep into full tech stacks and industry practices.",
+    title: 'Learn Tech In-Depth',
+    desc:
+      'Go beyond surface knowledge and dive deep into full tech stacks and industry practices.',
   },
   {
     icon: <Comments />,
-    title: "Polish Communication & Soft Skills",
-    desc: "Develop clear communication, teamwork, and presentation skills essential for success.",
+    title: 'Polish Communication & Soft Skills',
+    desc:
+      'Develop clear communication, teamwork, and presentation skills essential for success.',
   },
   {
     icon: <BriefCase />,
-    title: "Craft a Winning Portfolio",
-    desc: "Create standout projects and upgrade your LinkedIn profile to attract top employers.",
+    title: 'Craft a Winning Portfolio',
+    desc:
+      'Create standout projects and upgrade your LinkedIn profile to attract top employers.',
   },
   {
     icon: <ClipboardCheck />,
-    title: "Ace Interviews with Mock Prep",
-    desc: "Get ready for interviews through rigorous mock sessions and personalized feedback.",
+    title: 'Ace Interviews with Mock Prep',
+    desc:
+      'Get ready for interviews through rigorous mock sessions and personalized feedback.',
   },
-];
+]
 
 const WhyInnovaft: React.FC = () => {
   return (
@@ -49,7 +54,7 @@ const WhyInnovaft: React.FC = () => {
             Why Choose Us
           </p>
           <h2 className="heading-title mb-4 text-mattBlack">
-            Why Choose{" "}
+            Why Choose{' '}
             <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
               Innovaft?
             </span>
@@ -68,15 +73,13 @@ const WhyInnovaft: React.FC = () => {
           </div>
           <ul className="space-y-1 w-full max-w-full lg:max-w-[461px]">
             {features.map((feature, index) => (
-              <li key={index} className="flex">
+              <li key={index} className="flex items-start">
                 <div>{feature.icon}</div>
-                <div>
+                <div className="mt-3">
                   <h4 className="text-black sm:text-xl text-lg leading-[120%] font-medium font-poppins">
                     {feature.title}
                   </h4>
-                  <p className="text-sm md:text-base text-[#4F4F4F] mt-1">
-                    {feature.desc}
-                  </p>
+                  <p className="text-sm text-[#4F4F4F] mt-1">{feature.desc}</p>
                 </div>
               </li>
             ))}
@@ -84,7 +87,7 @@ const WhyInnovaft: React.FC = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default WhyInnovaft;
+export default WhyInnovaft
