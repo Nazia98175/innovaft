@@ -22,7 +22,7 @@ export const OurCourses: React.FC = () => {
         }}
         onMouseEnter={() => handleMouseEnter(idx)}
         onMouseLeave={() => handleMouseLeave(idx)}
-        className="flex flex-col justify-between h-full  rounded-xl cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-300 will-change-transform"
+        className="flex flex-col justify-between h-full  rounded-xl cursor-pointer backdrop-blur-md border border-white/10 transition-all duration-300 will-change-transform max-sm:min-h-[270px]"
         style={{
           background:
             "radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))",
@@ -47,10 +47,11 @@ export const OurCourses: React.FC = () => {
           <p className="text-[#B2B2B2] text-sm md:text-base mb-2 leading-relaxed">
             {offer.description}
           </p>
-        </div>
-        <div className="mb-2">
+           <div className="mb-2">
           <ToolCarousel tools={offer.tools} />
+          </div>
         </div>
+       
 
         <div className=" md:px-6 px-3 md:pb-6 pb-3">
           <Link
@@ -70,8 +71,8 @@ export const OurCourses: React.FC = () => {
         <div className="w-full text-white px-0 md:px-4">
           <div className="max-w-6xl mx-auto">
             <div className="mx-auto text-center max-w-[400px] mb-12">
-              <div className="inline-block p-[1px] rounded-[4px] bg-gradient-to-r from-[#181819] to-white/90 mb-4">
-                <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-[4px]">
+              <div className="inline-block p-[1px] rounded-xl bg-gradient-to-r from-[#181819] to-white/90 mb-4">
+                <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-xl">
                   Our Courses
                 </span>
               </div>

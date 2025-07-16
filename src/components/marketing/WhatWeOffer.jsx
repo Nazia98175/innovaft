@@ -123,7 +123,7 @@ const WhatWeOffer = () => {
         ref={(el) => (cardsRef.current[idx] = el)}
         onMouseEnter={() => handleMouseEnter(idx)}
         onMouseLeave={() => handleMouseLeave(idx)}
-        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 ${
+        className={`p-4 cursor-pointer rounded-xl shadow-[inset_1px_1px_2px_rgba(255,255,255,0.2)] backdrop-blur-md border border-white/10 flex flex-col justify-between h-full max-sm:min-h-[400px] ${
           isLastOddItem ? "md:col-span-2 lg:max-w-[564px] md:mx-auto" : ""
         } ${isMobile ? "" : "opacity-100"}`} // Ensure opacity for mobile
         style={{
@@ -133,45 +133,49 @@ const WhatWeOffer = () => {
             "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
         }}
       >
-        <div className="flex items-start justify-between mb-4">
-          <div className="text-white bg-white p-2 rounded-full">
-            <Icon />
+        <div>
+          <div className="flex items-start justify-between mb-4">
+            <div className="text-white bg-white p-2 rounded-full">
+              <Icon />
+            </div>
           </div>
-        </div>
 
-        <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
-        <p className="text-light-slate text-sm font-normal mb-4">
-          {offer.description}
-        </p>
-
-        {/* Technologies Section with Border - Using centralized helper */}
-        <div className="p-3 mb-4 rounded-lg border border-white/10 bg-white/5">
-          <p className="text-xs font-medium text-white/70 mb-2">
-            Technologies we use:
+          <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
+          <p className="text-light-slate text-sm font-normal mb-4">
+            {offer.description}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {offer.tools.map((tool, index) => (
-              <div key={index} className="flex items-center gap-1">
-                <span className="text-lg">
-                  {getTechIcon(
-                    tool,
-                    <span className="w-4 h-4 flex items-center justify-center bg-white/10 rounded-full text-white text-xs font-bold">
-                      {tool[0]}
-                    </span>
-                  )}
-                </span>
-                <span className="text-white text-xs">{tool}</span>
-              </div>
-            ))}
+
+          {/* Technologies Section with Border - Using centralized helper */}
+          <div className="p-3 mb-4 rounded-lg border border-white/10 bg-white/5 ">
+            <p className="text-xs font-medium text-white/70 mb-2">
+              Technologies we use:
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {offer.tools.map((tool, index) => (
+                <div key={index} className="flex items-center gap-1">
+                  <span className="text-lg">
+                    {getTechIcon(
+                      tool,
+                      <span className="w-4 h-4 flex items-center justify-center bg-white/10 rounded-full text-white text-xs font-bold">
+                        {tool[0]}
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-white text-xs">{tool}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <Link
-          className="inline-block px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition-colors duration-300"
-          href="/request-a-call"
-        >
-          Get a Quote
-        </Link>
+        <div>
+          <Link
+            className="inline-block px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition-colors duration-300"
+            href="/request-a-call"
+          >
+            Get a Quote
+          </Link>
+        </div>
       </div>
     );
   };
@@ -181,8 +185,8 @@ const WhatWeOffer = () => {
       <div className="w-full text-white xs:px-4 py-12 md:py-20 bg-[url('/images/section-bg.png')] bg-cover bg-no-repeat bg-center">
         <div className="max-w-[950px] mx-auto">
           <div className="mx-auto text-center max-w-[570px] max-xs:px-4">
-            <div className="inline-block p-[1px] rounded-[4px] bg-gradient-to-r from-[#181819] to-white/90 mb-4">
-              <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-[4px]">
+            <div className="inline-block p-[1px] rounded-xl bg-gradient-to-r from-[#181819] to-white/90 mb-4">
+              <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-xl">
                 Our Services
               </span>
             </div>
@@ -211,7 +215,7 @@ const WhatWeOffer = () => {
               ))}
             </Swiper>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 md:mt-12 auto-rows-fr">
               {ourserviceslist.map((offer, idx) => renderCard(offer, idx))}
             </div>
           )}

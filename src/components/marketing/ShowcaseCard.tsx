@@ -1,10 +1,12 @@
+'use client'
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { ProjectsWhiteicon } from "../common/Icons";
 import { MarketingProject } from "../common/types";
 import { ProjectMiniImages } from "../common/ProjectMiniImages";
 import { cleanImageUrl } from "@/lib/utils";
+import { projectTraceSource } from "next/dist/build/swc/generated-native";
 
 interface ShowcaseCardProps {
   project: MarketingProject;
@@ -14,6 +16,7 @@ interface ShowcaseCardProps {
 
 // Category badge component
 const CategoryBadge: React.FC<{ category: MarketingProject["category"] }> = ({
+  
   category,
 }) => {
   const getCategoryColor = (category: MarketingProject["category"]) => {
@@ -36,6 +39,7 @@ const CategoryBadge: React.FC<{ category: MarketingProject["category"] }> = ({
         return "bg-gray-100 text-gray-800";
     }
   };
+ 
 
   return (
     <span
@@ -59,6 +63,7 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
       onWebsiteClick(project);
     }
   };
+   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <article
@@ -75,13 +80,7 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
           />
         </div>
 
-        {/* Overlay with Mini Images and Icon */}
-        {/* <div className="py-1.5 pl-4 pr-6 bg-white/20 backdrop-blur-lg absolute bottom-0 left-0 w-full flex justify-between">
-            {project.miniImages && (
-              <ProjectMiniImages miniImages={project.miniImages} />
-            )}
-            <ProjectsWhiteicon className="w-[27px] h-[27px]" />
-          </div> */}
+       
       </div>
 
       {/* Project Details Section */}
@@ -103,9 +102,16 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
         </div>
 
         {/* Title and Description */}
-        <h3 className="text-xl sm:text-2xl font-semibold text-mattBlack mt-2">
-          {project.title}
-        </h3>
+         <h3
+      className={`text-xl sm:text-2xl font-semibold text-mattBlack mt-2 ${
+        isExpanded ? "whitespace-normal" : "truncate"
+      }`}
+      onClick={() => setIsExpanded(!isExpanded)}
+      style={{ cursor: "pointer" }}
+      title="Click to expand"
+    >
+      {project.title}
+    </h3>
         <p className="text-base font-normal text-shadeGrey mt-2">
           {project.description}
         </p>

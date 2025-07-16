@@ -20,7 +20,7 @@ const Services: React.FC<ServicesProps> = ({
 }) => {
   return (
     <div className="mt-10 md:mt-15">
-      <h3 className="text-[22px] md:text-2xl font-semibold text-[#170F49]">
+      <h3 className="text-[22px] rounded-xl md:text-2xl font-semibold text-[#170F49]">
         Our Services
       </h3>
       <p className="text-base md:text-lg text-[#6F6C90] mt-2">

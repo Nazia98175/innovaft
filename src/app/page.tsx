@@ -70,6 +70,8 @@ async function fetchMarketingProjects(): Promise<{
     // Updated API call with proper populate syntax
     const apiUrl = `${STRAPI_URL}/api/marketing-projects?sort=sortOrder:asc&populate=*`
 
+    console.log(apiUrl,"message")
+
     const response = await fetch(apiUrl, {
       next: { revalidate: 300 }, // Revalidate every 5 minutes
       headers: {
