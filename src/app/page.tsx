@@ -8,6 +8,7 @@ import HomePage from '@/components/marketing/HomePage'
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'
 
+<<<<<<< HEAD
 // Transform Strapi marketing project data to frontend format with better error handling
 function transformStrapiMarketingProject(
   strapiProject: StrapiMarketingProject,
@@ -25,6 +26,39 @@ function transformStrapiMarketingProject(
     sortOrder: strapiProject.sortOrder || 0,
     category: strapiProject.category || 'Frontend Development', // Updated from status
   }
+=======
+  return (
+    <>
+      <ComingSoon />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Innovaft',
+            url: 'https://innovaft.com',
+            logo: logoUrl,
+            description:
+              'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Hisar',
+              addressRegion: 'Haryana',
+              addressCountry: 'India',
+            },
+            sameAs: [
+              'https://x.com/InnovaftCo',
+              'https://www.facebook.com/profile.php?id=61572956934556',
+              'https://www.linkedin.com/company/innovaft',
+            ],
+          }),
+        }}
+      />
+    </>
+  )
+>>>>>>> 2aea82b45835bc64348b1f8b4517730a3320670c
 }
 
 // Server-side data fetching function for regular projects

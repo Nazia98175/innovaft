@@ -6,24 +6,36 @@ import Navbar from '@/components/common/Navbar'
 import Footer from '@/components/common/Footer'
 import { ToastContainer } from 'react-toastify'
 import { Metadata } from 'next'
+<<<<<<< HEAD
 import BackToTop from '@/components/common/BackToTop'
 import 'swiper/css'
 import 'swiper/css/navigation'
+=======
+import { Poppins } from 'next/font/google'
+>>>>>>> 2aea82b45835bc64348b1f8b4517730a3320670c
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
   title:
+<<<<<<< HEAD
     'Innovaft - Learn. Build. Launch with Innovaft! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+=======
+    'Innovaft - Where innovation meets learning! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+>>>>>>> 2aea82b45835bc64348b1f8b4517730a3320670c
   description:
     'From creating standout websites to empowering future tech talent — Innovaft blends expertise, innovation, and mentorship to deliver real results.',
   keywords:
-    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design',
+    'IT company in Hisar, Full Stack Development Hisar, UI UX Design Hisar, Web development Hisar, software development Hisar, IT training Hisar, best IT company in Hisar, coding courses Hisar, computer institute Hisar, digital skills training Hisar, Innovaft launch, innovaft, innovaft.com ,innovaft hisar, innovaft training, innovaft web development, innovaft full stack development, innovaft ui ux design, best it company in hisar, top it company in hisar, innovaft courses, innovaft training institute,  best coding institute in hisar, innovaft software development, innovaft it solutions, innovaft tech solutions, innovaft web design, innovaft digital marketing, innovaft seo services',
   icons: {
     icon: '/images/favicon.ico',
   },
   openGraph: {
     title:
+<<<<<<< HEAD
       'Innovaft - Learn. Build. Launch with Innovaft! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+=======
+      'Innovaft - Where innovation meets learning! | Top IT Company in Hisar | Web Development, Full Stack & UI/UX Training',
+>>>>>>> 2aea82b45835bc64348b1f8b4517730a3320670c
     description:
       'Join Innovaft, a fast-growing IT company in Hisar. Learn Full Stack Development, UI/UX Design, and Web Development while working on real-world projects.',
     url: 'https://innovaft.com',
