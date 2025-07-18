@@ -18,7 +18,7 @@ const CommonButton: React.FC<ButtonProps> = ({
   return (
     <button
       onClick={onClick}
-      className={`bg-gradient-to-t from-darkprimary to-primary cursor-pointer text-white px-8 py-4 rounded-full font-bold text-sm md:text-base transition flex items-center hover:scale-105 duration-300 ${
+      className={`bg-gradient-to-t from-darkprimary to-primary cursor-pointer text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base transition flex items-center hover:scale-105 duration-300 ${
         noShadow ? '' : 'customShadow'
       } ${className ?? ''}`}
     >

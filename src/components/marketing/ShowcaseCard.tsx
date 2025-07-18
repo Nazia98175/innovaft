@@ -67,7 +67,7 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
 
   return (
     <article
-      className={`flex-shrink-0 ${cardWidth} rounded-[16px] bg-white shadow-light-grey`}
+      className={`flex-shrink-0 ${cardWidth} rounded-xl bg-white shadow-light-grey`}
     >
       {/* Project Image Section */}
       <div className="relative rounded-t-2xl">
@@ -76,7 +76,7 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
             src={cleanImageUrl(project.image)}
             alt={project.title}
             fill
-            className="object-cover object-top pointer-events-none rounded-[16px_16px_0_0]"
+            className="object-top pointer-events-none rounded-[16px_16px_0_0]"
           />
         </div>
 

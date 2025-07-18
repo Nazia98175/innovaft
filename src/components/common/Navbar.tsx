@@ -26,6 +26,11 @@ const Navbar = () => {
     }
   }, [isOpen])
 
+  // Function to check if a regular link is active
+  const isLinkActive = (link: string) => {
+    return pathname === link || (link !== '/' && pathname.startsWith(link))
+  }
+
   // Function to render navigation items with conditional portfolio/our-skills logic
   interface NavItem {
     link: string
@@ -48,7 +53,9 @@ const Navbar = () => {
           smooth={true}
           duration={500}
           offset={300}
-          className="font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer"
+          className={`font-normal text-base hover:text-primary transition duration-200 cursor-pointer ${
+            isLinkActive('/#our-skills') ? 'text-primary' : 'text-[#4F4F4F]'
+          }`}
           activeClass="text-primary"
           spy={true}
         >
@@ -67,7 +74,9 @@ const Navbar = () => {
           duration={10000}
           offset={-80}
           onClick={() => setIsOpen(false)}
-          className="w-fit py-4 text-xl font-medium text-shadeGrey hover:text-primary transition duration-200 cursor-pointer"
+          className={`w-fit py-4 text-xl font-medium hover:text-primary transition duration-200 cursor-pointer ${
+            isLinkActive('/#our-skills') ? 'text-primary' : 'text-shadeGrey'
+          }`}
           activeClass="text-primary"
           spy={true}
         >
@@ -88,8 +97,10 @@ const Navbar = () => {
             duration={isOpen ? 10000 : 500}
             offset={isOpen ? -80 : 300}
             onClick={isOpen ? () => setIsOpen(false) : undefined}
-            className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 cursor-pointer ${
-              isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+            className={`font-normal text-base hover:text-primary transition duration-200 cursor-pointer ${
+              isOpen 
+                ? `w-fit py-4 text-xl font-medium ${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-shadeGrey'}`
+                : `${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-[#4F4F4F]'}`
             }`}
             activeClass="text-primary"
             spy={true}
@@ -104,8 +115,10 @@ const Navbar = () => {
             key={idx}
             href={`/#${obj.link}`}
             onClick={isOpen ? () => setIsOpen(false) : undefined}
-            className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 ${
-              isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+            className={`font-normal text-base hover:text-primary transition duration-200 ${
+              isOpen 
+                ? `w-fit py-4 text-xl font-medium ${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-shadeGrey'}`
+                : `${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-[#4F4F4F]'}`
             }`}
           >
             {obj.title}
@@ -119,8 +132,10 @@ const Navbar = () => {
           key={idx}
           href={obj.link}
           onClick={isOpen ? () => setIsOpen(false) : undefined}
-          className={`font-normal text-base text-[#4F4F4F] hover:text-primary transition duration-200 ${
-            isOpen ? 'w-fit py-4 text-xl font-medium text-shadeGrey' : ''
+          className={`font-normal text-base hover:text-primary transition duration-200 ${
+            isOpen 
+              ? `w-fit py-4 text-xl font-medium ${isLinkActive(obj.link) ? 'text-primary' : 'text-shadeGrey'}`
+              : `${isLinkActive(obj.link) ? 'text-primary' : 'text-[#4F4F4F]'}`
           }`}
         >
           {obj.title}

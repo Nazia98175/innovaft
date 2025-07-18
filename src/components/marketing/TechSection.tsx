@@ -111,7 +111,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
     <div ref={containerRef}>
       <section className="relative overflow-visible px-4 sm:px-6 lg:px-8">
         <div className="relative max-lg:max-w-[640px] mx-auto">
-          <div className="absolute z-10 bg-white-fade left-1/2 translate-x-[-50%] top-[-50px] sm:top-[-100px] h-[100px] sm:h-[170px] w-screen"></div>
+          <div className="absolute z-10 bg-white-fade left-1/2 translate-x-[-50%] top-[-50px] sm:top-[-90px] h-[100px] sm:h-[170px] w-screen"></div>
           <div className="max-w-[866px] relative z-0 translate-y-[-50px] sm:translate-y-[-100px] mx-auto justify-center">
             <svg
               ref={svgRef}
@@ -178,7 +178,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
           alt="right ellipse"
         />
 
-        <div className="middle-content max-w-[751px] pb-12 sm:pb-12 mx-auto text-center z-10 relative pt-4 sm:pt-8 md:pt-12">
+        <div className="middle-content max-w-[751px] pb-12 sm:pb-12 mx-auto text-center z-10 relative pt-4">
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#151515] tracking-tight leading-[1.1] sm:leading-[1]">
             Learn. Build. Launch <br />
             <span className="bg-gradient-to-t from-darkprimary to-[#3A5AFF] bg-clip-text text-transparent">
@@ -186,7 +186,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
             </span>
           </h1>
 
-          <p className="text-[#4F4F4F] text-sm sm:text-base md:text-lg mt-3 sm:mt-4 md:mt-5 max-w-[90%] sm:max-w-[599px] mx-auto leading-[1.4] sm:leading-[1.3]">
+          <p className="text-[#4F4F4F] text-sm md:text-base  mt-3 sm:mt-4 md:mt-5 max-w-[90%] sm:max-w-[599px] mx-auto leading-[1.4] sm:leading-[1.3]">
             From creating standout websites to empowering future tech talent —
             Innovaft blends expertise, innovation, and mentorship to deliver
             real results.
@@ -199,7 +199,7 @@ const TechSection = ({ isLoaderComplete = true }: TechSectionProps) => {
             />
           </Link>
 
-          <p className="mt-2 sm:mt-2.5 text-[#4F4F4F] text-xs sm:text-sm md:text-base font-normal">
+          <p className="mt-2 sm:mt-2.5 text-[#4F4F4F] text-xs sm:text-sm  font-normal">
             No consultation fee. Talk to our experts today.
           </p>
         </div>

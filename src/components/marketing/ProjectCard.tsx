@@ -53,7 +53,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
   return (
     <div
-      className="bg-white rounded-2xl w-full h-auto md:h-[511px] shadow-[0_6px_20px_rgba(0,0,0,0.06)] px-4 py-4 transition cursor-pointer transform hover:scale-102 mt-5 mb-5"
+      className="bg-white rounded-xl w-full h-auto md:h-[511px] shadow-[0_6px_20px_rgba(0,0,0,0.06)] px-4 py-4 transition cursor-pointer transform hover:scale-102 mt-5 mb-5"
       onClick={handleCardClick}
     >
       {/* Image Section */}
@@ -81,7 +81,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       </div>
 
       {/* Delivery Time Section */}
-      <div className="mt-3 inline-flex items-center gap-2 bg-[#F4F4F4]  py-1 px-2 rounded-full text-xs md:text-sm lg:text-base text-shadeGrey">
+      <div className="mt-3 inline-flex items-center gap-2 bg-[#F4F4F4]  p-1 rounded-full text-xs md:text-sm lg:text-base text-shadeGrey">
         <span className="bg-[#EAEAEA] rounded-full w-6 h-6 text-center text-xs font-bold leading-6 text-mattBlack">
           {project.deliveryTime}
         </span>

@@ -141,7 +141,7 @@ const WhatWeOffer = () => {
           </div>
 
           <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
-          <p className="text-light-slate text-sm font-normal mb-4">
+          <p className="text-light-slate text-sm sm:text-base font-normal mb-4">
             {offer.description}
           </p>
 

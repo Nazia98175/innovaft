@@ -12,7 +12,7 @@ const InterestedLearning = () => {
           interested in learning
         </p>
 
-        <h1 className="title-heading text-black pt-4 md:pt-6">
+        <h1 className="title-heading text-black pt-4">
           Want to <span className="gradient-text">Build Websites</span> Like
           These?
         </h1>
@@ -38,7 +38,7 @@ const InterestedLearning = () => {
         </ul>
         <Link
           href={"/book-a-free-demo"}
-          className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-10 lg:mt-[52px] font-semibold inline-block w-fit"
+          className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-8 lg:mt-12 font-semibold inline-block w-fit"
         >
           <CommonButton text="Book A Demo" />
         </Link>

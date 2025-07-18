@@ -16,30 +16,47 @@ const FAQItem: React.FC<FAQItemProps> = ({
   onClick,
 }) => {
   return (
-    <div className="bg-white rounded-xl p-4 md:p-6 shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] transition-all duration-300 cursor-pointer">
-      <button
-        onClick={onClick}
-        className="flex items-start justify-between w-full text-left"
+    <div
+      className={` rounded-xl transition-all duration-300 ${
+        isOpen
+          ? "bg-gradient-blue p-[1px]"
+          : "bg-gradient-blue  p-[0.5px]"
+      }`}
+    >
+      <div
+        className={`bg-white rounded-xl p-4 md:p-6 w-full transition-all duration-300 cursor-pointer ${
+          isOpen
+            ? "shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C]"
+            : "shadow-none"
+        }`}
       >
-        <div className="flex items-center gap-3 cursor-pointer">
+        <button
+          onClick={onClick}
+          aria-expanded={isOpen}
+          className="flex items-center justify-between w-full text-left"
+        >
+          <div className="flex items-center gap-3 cursor-pointer">
+            <h3
+              className={`font-semibold text-base md:text-lg ${
+                isOpen ? "text-gray-900" : "text-gray-800"
+              }`}
+            >
+              {question}
+            </h3>
+          </div>
+
           <span className="text-[#0923AD] text-xl font-bold">
             {isOpen ? <MinusIcon /> : <PlusIcon />}
           </span>
-          <h3
-            className={`font-semibold text-base md:text-lg ${
-              isOpen ? "text-gray-900" : "text-gray-800"
-            }`}
-          >
-            {question}
-          </h3>
+        </button>
+
+        <div
+          className={`overflow-hidden transition-all duration-300 ease-in-out ${
+            isOpen ? "max-h-60 mt-3" : "max-h-0"
+          }`}
+        >
+          <p className="text-sm md:text-base text-gray-500 mb-4">{answer}</p>
         </div>
-      </button>
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-60 mt-3" : "max-h-0"
-        }`}
-      >
-        <p className="text-sm md:text-base text-gray-500 mb-4 pl-9">{answer}</p>
       </div>
     </div>
   );

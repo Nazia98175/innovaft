@@ -13,7 +13,7 @@ export default function FAQSection() {
 
   return (
     <section id="faqs">
-      <div className="py-8 md:py-16 px-4 max-w-[1184px] mx-auto bg-transparent relative z-10 font-poppins max-md:py-12">
+      <div className="py-8 px-4 max-w-[1184px] mx-auto bg-transparent relative z-10 font-poppins max-md:py-12">
         <div className="text-center max-w-[534px] w-full mx-auto">
           <p className="text-center gradient-text text-lg font-medium">FAQ's</p>
           <h2 className="heading-title text-mattBlack">
@@ -30,7 +30,7 @@ export default function FAQSection() {
               {column.map((q, i) => {
                 const actualIndex = colIdx * 3 + i;
                 return (
-                  <FAQItem
+                  <FAQItem  
                     key={actualIndex}
                     question={q.question}
                     answer={q.answer}
@@ -47,7 +47,7 @@ export default function FAQSection() {
           ))}
         </div>
 
-        <div className="flex justify-center mt-6 md:mt-10">
+        <div className="flex justify-center pt-6 md:pt-10">
           <Link href="/book-a-free-demo">
             <CommonButton text="Ask More Questions" />
           </Link>

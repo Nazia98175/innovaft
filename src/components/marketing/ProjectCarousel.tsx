@@ -25,7 +25,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
   if (validProjects.length === 0) {
     return (
       <div className="relative overflow-visible">
-        <section className="py-12 md:py-16 px-4 max-w-[1184px] mx-auto z-10 font-poppins relative overflow-visible">
+        <section className="py-12 md:py-10 px-4 max-w-[1184px] mx-auto z-10 font-poppins relative overflow-visible">
           <div className="text-center">
             <h2 className="flex flex-col font-semibold text-mattBlack leading-[120%] heading-title mb-4">
               Recent Work
@@ -52,7 +52,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
 
       <section
         id="portfolio"
-        className="py-12 md:py-16 px-4 max-w-[1184px] mx-auto z-10 font-poppins relative overflow-visible"
+        className="py-10 md:py-8 px-4 max-w-[1184px] mx-auto z-10 font-poppins relative overflow-visible"
       >
         {/* Header */}
         <div className="flex justify-between items-center md:mb-8 flex-wrap gap-4">

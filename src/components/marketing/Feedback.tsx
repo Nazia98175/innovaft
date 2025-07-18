@@ -145,22 +145,22 @@ const Feedback = () => {
       >
         <div className="flex justify-between gap-3 sm:gap-4 flex-col lg:flex-row">
           {/* Testimonial Card */}
-          <div className="bg-white h-[220px] relative shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
+          <div className="bg-white h-[220px] relative shadow-[0px_2px_24px_0px_#00000014] rounded-xl max-w-full lg:max-w-[558px] w-full flex flex-col space-y-3 transition duration-500 ease-in-out">
             <div
               className={`absolute flex flex-col space-y-3 p-3 md:p-6 top-0 left-0 w-full h-full`}
             >
               <div className="flex items-center space-x-3">
                 <div
                   id="review-img-box"
-                  className="flex justify-center items-center"
+                  className="flex justify-center items-center space-y-3"
                 >
                   {/* Initial Avatar with Theme Gradient */}
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-darkprimary to-[#3A5AFF] flex items-center justify-center text-white font-semibold text-lg">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-darkprimary to-[#3A5AFF] flex items-center justify-center text-white font-semibold text-lg">
                     {getInitials(clienttestimonials[currentIndex].name)}
                   </div>
                 </div>
                 <div className="text-[22px] font-medium text-mattBlack leading-[120%]">
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-center space-x-2">
                     <div
                       className={`h-[26px] flex items-center overflow-hidden`}
                     >
@@ -197,7 +197,7 @@ const Feedback = () => {
                     <p
                       key={idx}
                       id={`desc-text-${idx}`}
-                      className={`text-sm text-shadeGrey font-normal leading-[1.5]`}
+                      className={`text-sm md:text-base text-shadeGrey font-normal leading-[1.5]`}
                     >
                       {obj.quote}
                     </p>
@@ -220,8 +220,8 @@ const Feedback = () => {
           </div>
           <div className="flex gap-3 sm:gap-4 w-full">
             {/* Stats: Projects Delivered */}
-            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
-              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-5xl font-medium text-mattBlack leading-[120%]">
+            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-xl p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] italic lg:text-5xl font-semibold text-mattBlack leading-[120%]">
                 500+
               </h3>
               <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">
@@ -230,9 +230,9 @@ const Feedback = () => {
             </div>
 
             {/* Stats: Trusted Client */}
-            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-[16px] p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
-              <h3 className="text-3xl sm:text-[32px] md:text-[40px] lg:text-5xl font-medium text-mattBlack leading-[120%]">
-                <span className="flex items-center">250+</span>
+            <div className="bg-white shadow-[0px_2px_24px_0px_#00000014] rounded-xl p-3 sm:p-6 max-w-full w-full flex flex-col justify-center items-center text-center">
+              <h3 className="text-3xl sm:text-[32px] md:text-[40px] italic lg:text-5xl font-semibold text-mattBlack leading-[120%]">
+                <span className="flex items-center ">250+</span>
               </h3>
               <p className="text-shadeGrey text-sm sm:text-lg xl:text-[22px] mt-1 leading-[120%]">
                 Trusted Clients

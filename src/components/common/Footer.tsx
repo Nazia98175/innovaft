@@ -173,8 +173,8 @@ const Footer = () => {
       </div>
 
       {/* Divider */}
-      <span className="md:hidden flex bg-white h-[1px] w-full"></span>
-      <span className="w-full h-full hidden md:block">
+      <span className="md:hidden flex bg-white h-[1px] w-full opacity-[70%]"></span>
+      <span className="w-full h-full hidden md:block opacity-[70%]">
         <FooterDividerIcon />
       </span>
 
@@ -182,16 +182,16 @@ const Footer = () => {
       <div className="hidden md:flex flex-col sm:flex-row text-center justify-between items-center gap-2 max-w-[1140px] mx-auto px-4 py-4">
         <Link
           href="/terms-and-conditions"
-          className="text-sm md:text-base text-white font-poppins"
+          className="text-sm md:text-base text-white font-poppins opacity-[70%]"
         >
           Terms and Condition
         </Link>
-        <h3 className="text-xs md:text-sm text-white font-poppins">
+        <h3 className="text-xs md:text-sm text-white font-poppins opacity-[70%]">
           @Innovaft. All Rights Reserved.
         </h3>
         <Link
           href="/privacy-policy"
-          className="text-sm md:text-base text-white font-poppins"
+          className="text-sm md:text-base text-white font-poppins opacity-[70%]"
         >
           Privacy Policy
         </Link>

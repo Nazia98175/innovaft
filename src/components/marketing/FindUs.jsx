@@ -25,7 +25,7 @@ export default function FindUs() {
           </p>
 
           {/* Info Card */}
-          <div className="bg-[#EDF0FF] rounded-[20px] w-full shadow-md relative mt-10 sm:mt-[50px] xl:mt-[70px] border border-[#3A5AFF33]">
+          <div className="bg-[#EDF0FF] rounded-xl w-full shadow-md relative mt-10 sm:mt-[50px] border border-[#3A5AFF33]">
             <div className="flex flex-wrap justify-between mb-4">
               <span className="font-medium text-base xl:text-lg flex items-center justify-center bg-white rounded-br-[20px] rounded-tl-[20px] py-2.5 px-[18px] shadow-[0px_4px_24.2px_0px_#0000001F]">
                 Company Info
