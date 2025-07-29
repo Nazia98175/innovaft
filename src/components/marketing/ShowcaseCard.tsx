@@ -75,8 +75,9 @@ export const ShowcaseCard: React.FC<ShowcaseCardProps> = ({
           <Image
             src={cleanImageUrl(project.image)}
             alt={project.title}
-            fill
-            className="object-top pointer-events-none rounded-[16px_16px_0_0]"
+            width={500}
+            height={300}
+            className="w-full h-auto object-contain pointer-events-none rounded-[16px_16px_0_0]"
           />
         </div>
 
