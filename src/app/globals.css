@@ -159,9 +159,7 @@ body {
 .water-flow-button {
   position: relative;
   overflow: hidden;
-  transition:
-    background-color 0.3s ease-in-out,
-    border-color 0.3s ease-in-out;
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
 }
 
 /* Button text styles to keep text above animation */
@@ -216,9 +214,7 @@ body {
 }
 
 .customShadow {
-  box-shadow:
-    0px 2px 1px 0px #ffffff40 inset,
-    0px -4px 2px 0px #00000040 inset,
+  box-shadow: 0px 2px 1px 0px #ffffff40 inset, 0px -4px 2px 0px #00000040 inset,
     0px 0px 1px 4px #ffffff1a;
 }
 
@@ -347,9 +343,7 @@ body {
   border-radius: 50px;
   border: 1px solid transparent;
   background: linear-gradient(#0923ad, #3a5aff) border-box;
-  mask: /*4*/
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
+  mask: /*4*/ linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
   mask-composite: exclude; /*5*/
 }
 
@@ -358,4 +352,8 @@ body {
   height: 5px !important;
 }
 
-
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}

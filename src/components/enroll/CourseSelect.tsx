@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { CourseIcon } from "../common/AppIcons";
 import { DropdownIcon } from "../common/Icons";
+import { CourseIcon } from "../common/AppIcons";
+
 
 const mainCourses = [
   "FRONTEND DEVELOPMENT",

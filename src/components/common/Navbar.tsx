@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Link as ScrollLink } from 'react-scroll'
-import CommonButton from './CommonButton'
 import { navData } from './Helper'
 import Logo from './Logo'
+import CommonButton from './CommonButton'
 
 const Navbar = () => {
   const pathname = usePathname()
@@ -44,46 +44,6 @@ const Navbar = () => {
   }
 
   const renderNavItem = (obj: NavItem, idx: number): React.ReactNode => {
-    // Check if this is the portfolio item and we're on learn page
-    if (obj.link === 'portfolio' && isLearnPage) {
-      return (
-        <ScrollLink
-          key={idx}
-          to="our-skills"
-          smooth={true}
-          duration={500}
-          offset={300}
-          className={`font-normal text-base hover:text-primary transition duration-200 cursor-pointer ${
-            isLinkActive('/#our-skills') ? 'text-primary' : 'text-[#4F4F4F]'
-          }`}
-          activeClass="text-primary"
-          spy={true}
-        >
-          Our Skills
-        </ScrollLink>
-      )
-    }
-
-    // For mobile menu version on learn page
-    if (obj.link === 'portfolio' && isLearnPage && isOpen) {
-      return (
-        <ScrollLink
-          key={idx}
-          to="our-skills"
-          smooth={true}
-          duration={10000}
-          offset={-80}
-          onClick={() => setIsOpen(false)}
-          className={`w-fit py-4 text-xl font-medium hover:text-primary transition duration-200 cursor-pointer ${
-            isLinkActive('/#our-skills') ? 'text-primary' : 'text-shadeGrey'
-          }`}
-          activeClass="text-primary"
-          spy={true}
-        >
-          Our Skills
-        </ScrollLink>
-      )
-    }
 
     // Handle section-based navigation
     if (obj.type === 'section') {

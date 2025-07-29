@@ -13,11 +13,9 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "plugins": [{
+      "name": "next"
+    }],
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -27,7 +25,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/components/common/Loader.jsx"
-, "src/components/common/ContactUs.jsx"  ],
+    "src/componentscommon/Loader.jsx", "src/componentscommon/ContactUs.jsx"
+  ],
   "exclude": ["node_modules"]
 }

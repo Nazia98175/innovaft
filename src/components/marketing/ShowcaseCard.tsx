@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { ProjectsWhiteicon } from "../common/Icons";
-import { MarketingProject } from "../common/types";
-import { ProjectMiniImages } from "../common/ProjectMiniImages";
+import { MarketingProject } from "..common/types";
+import { ProjectMiniImages } from "..common/ProjectMiniImages";
 import { cleanImageUrl } from "@/lib/utils";
 import { projectTraceSource } from "next/dist/build/swc/generated-native";
 

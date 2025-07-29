@@ -1,5 +1,5 @@
 import React from "react";
-import { SpecializedIcon } from "../common/MainIcons";
+import { SpecializedIcon } from "..common/MainIcons";
 
 const ChooseBox = ({
   className,
