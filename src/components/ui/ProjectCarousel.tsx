@@ -8,7 +8,7 @@ import {
   HTMLIcon,
   PrevChevron,
   NextChevron,
-} from '@/components/Common/Icons'
+} from '../common/Icons'
 
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation } from 'swiper/modules'

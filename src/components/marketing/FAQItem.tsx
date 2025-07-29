@@ -17,7 +17,7 @@ const FAQItem: React.FC<FAQItemProps> = ({
 }) => {
   return (
     <div
-      className={` rounded-xl transition-all duration-300 ${
+      className={`rounded-xl transition-all duration-300 ${
         isOpen
           ? "bg-gradient-blue p-[1px]"
           : "bg-gradient-blue  p-[1px]"
