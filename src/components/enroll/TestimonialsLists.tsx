@@ -143,7 +143,7 @@ const TestimonialsLists: React.FC = () => {
             </Swiper>
 
             {/* Custom Navigation Buttons */}
-            <div className="relative flex gap-[25px] w-full mt-8">
+            <div className="relative flex gap-[25px] w-full mt-5">
               <button
                 onClick={goPrev}
                 className={`px-6 py-3 max-w-[60px] w-full rounded-full transition cursor-pointer hover:scale-105 border
