@@ -6,7 +6,7 @@ interface ButtonProps {
   text: string
   onClick?: () => void
   className?: string
-  noShadow?: boolean // new prop to disable shadow
+  noShadow?: boolean
 }
 
 const CommonButton: React.FC<ButtonProps> = ({

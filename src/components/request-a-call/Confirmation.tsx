@@ -1,5 +1,5 @@
 interface ConfirmationProps {
-  handleGoToHome: () => void;
+  handleGoToHome: () => void
 }
 
 const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
@@ -131,10 +131,10 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
         onClick={handleGoToHome}
         className="button text-white h-14 w-[189px] mt-5 mx-auto"
       >
-        <p className="">Go to Home</p>
+        <p>Go to Home</p>
       </button>
     </div>
-  );
-};
+  )
+}
 
-export default Confirmation;
+export default Confirmation
