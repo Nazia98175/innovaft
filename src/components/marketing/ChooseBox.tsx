@@ -1,5 +1,4 @@
-import React from "react";
-import { SpecializedIcon } from "..common/MainIcons";
+import React from 'react'
 
 const ChooseBox = ({
   className,
@@ -7,10 +6,10 @@ const ChooseBox = ({
   desc,
   icon,
 }: {
-  icon: string;
-  title: string;
-  desc: string;
-  className?: string;
+  icon: string
+  title: string
+  desc: string
+  className?: string
 }) => {
   return (
     <div
@@ -35,7 +34,7 @@ const ChooseBox = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ChooseBox;
+export default ChooseBox
