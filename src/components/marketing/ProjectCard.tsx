@@ -1,8 +1,9 @@
 "use client";
 import { cleanImageUrl } from "@/lib/utils";
 import Image from "next/image";
-import TechIcon from "../common/TechIcon";
+// import TechIcon from "..common/TechIcon";
 import { Project } from "../common/types";
+import TechIcon from "../common/TechIcon";
 
 interface ProjectCardProps {
   project: Project;

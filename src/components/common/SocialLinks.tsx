@@ -9,7 +9,7 @@ import {
   TwitterIcon,
   WhatappIcon,
   YoutubeIcon,
-} from '@/components/Common/Icons'
+} from '@/components/common/Icons'
 
 const SocialLinks = () => {
   // Create refs for animation
@@ -52,13 +52,8 @@ const SocialLinks = () => {
     {
       name: 'WhatsApp',
       icon: WhatappIcon,
-<<<<<<< HEAD:src/components/common/SocialLinks.tsx
-      url: "https://wa.me/919114244000",
-      label: "Chat with us on WhatsApp",
-=======
-      url: 'https://wa.me/919512844000',
+      url: 'https://wa.me/919114244000',
       label: 'Chat with us on WhatsApp',
->>>>>>> 2aea82b45835bc64348b1f8b4517730a3320670c:src/components/Common/SocialLinks.tsx
     },
   ]
 

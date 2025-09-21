@@ -1,5 +1,5 @@
 "use client";
-import CommonButton from "@/components/common/CommonButton";
+
 import { ourcourseslist } from "@/components/common/Helper";
 import { useEnrollWhatWeOffer } from "@/hooks/useEnrollWhatWeOffer";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import React from "react";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ToolCarousel } from "./ToolCarousel";
+import CommonButton from "../common/CommonButton";
 
 export const OurCourses: React.FC = () => {
   const { cardsRef, isMobile, handleMouseEnter, handleMouseLeave } =
@@ -87,7 +88,7 @@ export const OurCourses: React.FC = () => {
               <Swiper
                 spaceBetween={24}
                 centeredSlides={true}
-                slidesPerView={1.1}
+                slidesPerView={1.3}
                 loop={true}
                 autoplay={{
                   delay: 3000,

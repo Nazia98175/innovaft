@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import CommonButton from "../common/CommonButton";
 import Link from "next/link";
 import { questions } from "../common/Helper";
 import FAQItem from "./FAQItem";
+import CommonButton from "../common/CommonButton";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

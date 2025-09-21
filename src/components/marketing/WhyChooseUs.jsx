@@ -48,11 +48,11 @@ export default function WhyChooseUs() {
         {/* Heading */}
         <div className="mx-auto text-center max-w-[770px]">
           {/* <span className="font-medium text-lg text-white">Why Choose Us</span> */}
-           <div className="inline-block p-[1px] rounded-xl bg-gradient-to-r from-[#181819] to-white/90 mb-4">
-              <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-xl">
+          <div className="inline-block p-[1px] rounded-xl bg-gradient-to-r from-[#181819] to-white/90 mb-4">
+            <span className="block px-3 py-2 text-sm md:text-base font-medium bg-[#181819] rounded-xl">
               Why Choose Us
-              </span>
-            </div>
+            </span>
+          </div>
           <h2 className="heading-title mb-3 mt-2">Trusted Solutions</h2>
           <p className="text-[#B2B2B2] font-normal text-base max-w-xl mx-auto">
             Expert IT solutions to elevate your business and digital presence.
