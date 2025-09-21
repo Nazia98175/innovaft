@@ -9,6 +9,7 @@ import { Metadata } from 'next'
 import BackToTop from '@/components/common/BackToTop'
 import 'swiper/css'
 import 'swiper/css/navigation'
+import 'react-toastify/dist/ReactToastify.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
@@ -92,7 +93,6 @@ export default function RootLayout({
         {children}
         <Footer />
         <BackToTop />
-
         <ToastContainer />
 
         {/* Google Analytics */}

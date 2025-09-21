@@ -70,7 +70,7 @@ async function fetchMarketingProjects(): Promise<{
     // Updated API call with proper populate syntax
     const apiUrl = `${STRAPI_URL}/api/marketing-projects?sort=sortOrder:asc&populate=*`
 
-    console.log(apiUrl,"message")
+    console.log(apiUrl, 'message')
 
     const response = await fetch(apiUrl, {
       next: { revalidate: 300 }, // Revalidate every 5 minutes
@@ -117,12 +117,43 @@ export default async function Page() {
     { marketingProjects, error: marketingProjectsError },
   ] = await Promise.all([fetchProjects(), fetchMarketingProjects()])
 
+  const domain = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://innovaft.com'
+  const logoUrl = `${domain}/images/logo.png`
+
   return (
-    <HomePage
-      projects={projects}
-      projectsError={projectsError}
-      marketingProjects={marketingProjects}
-      marketingProjectsError={marketingProjectsError}
-    />
+    <>
+      <HomePage
+        projects={projects}
+        projectsError={projectsError}
+        marketingProjects={marketingProjects}
+        marketingProjectsError={marketingProjectsError}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Innovaft',
+            url: 'https://innovaft.com',
+            logo: logoUrl,
+            description:
+              'Innovaft is a leading IT company in Hisar offering powerful tech solutions and hands-on training in Full Stack Development, UI/UX Design, Web Development, and more. Join our upcoming launch and start your tech journey!',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Hisar',
+              addressRegion: 'Haryana',
+              addressCountry: 'India',
+            },
+            sameAs: [
+              'https://x.com/InnovaftCo',
+              'https://www.facebook.com/profile.php?id=61572956934556',
+              'https://www.linkedin.com/company/innovaft',
+            ],
+          }),
+        }}
+      />
+    </>
   )
 }

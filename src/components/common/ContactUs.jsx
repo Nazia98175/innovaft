@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import "react-toastify/dist/ReactToastify.css";
 import { Email, PhoneIcn } from "./Icons";
 import ContactUsForm from "./ContactUsForm";
 

@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function WhyChooseUs() {
   const [isMobile, setIsMobile] = useState(false);
 
-  // Check screen width on mount and resize
+  // Check screen width on mount and resizeO
   useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 768);

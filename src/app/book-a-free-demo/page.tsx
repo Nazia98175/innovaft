@@ -1,6 +1,5 @@
 import BookaDemoForm from '@/components/enroll/BookaDemoForm'
 import InfoCard from '@/components/enroll/InfoCard'
-import 'react-toastify/dist/ReactToastify.css'
 import { ToastContainer } from 'react-toastify'
 import { Metadata } from 'next'
 import GetStarted from '@/components/marketing/GetStarted'
