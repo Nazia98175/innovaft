@@ -2,9 +2,7 @@
 import MarketingShowcases from '@/components/common/MarketingShowcases'
 import PageLoader from '@/components/common/PageLoader'
 import { MarketingProject, Project } from '@/components/common/types'
-import FAQSection from '@/components/marketing/FAQSection'
 import Feedback from '@/components/marketing/Feedback'
-import InterestedLearning from '@/components/marketing/InterestedLearning'
 import ProjectCarousel from '@/components/marketing/ProjectCarousel'
 import TechSection from '@/components/marketing/TechSection'
 import WhatWeOffer from '@/components/marketing/WhatWeOffer'
@@ -13,6 +11,10 @@ import dynamic from 'next/dynamic'
 const WhyChooseUs = dynamic(() => import('@/components/marketing/WhyChooseUs'))
 const FindUs = dynamic(() => import('@/components/marketing/FindUs'))
 const GetStarted = dynamic(() => import('@/components/marketing/WhyChooseUs'))
+const InterestedLearning = dynamic(() =>
+  import('@/components/marketing/InterestedLearning'),
+)
+const FAQSection = dynamic(() => import('@/components/marketing/FAQSection'))
 
 interface HomePageProps {
   projects: Project[]

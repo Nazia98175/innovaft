@@ -103,6 +103,7 @@ const ProjectCarousel = () => {
         <div className="relative w-full max-w-[1148px] overflow-visible">
           {/* Prev Button */}
           <button
+            aria-label="Previous Slide"
             onClick={() => swiperRef.current?.slidePrev()}
             disabled={currentIndex === 0}
             className={`absolute -left-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border
@@ -118,6 +119,7 @@ const ProjectCarousel = () => {
 
           {/* Next Button */}
           <button
+            aria-label="Next Slide"
             onClick={() => swiperRef.current?.slideNext()}
             disabled={currentIndex >= projects.length - 2}
             className={`absolute -right-2 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full transition cursor-pointer hover:scale-105 border

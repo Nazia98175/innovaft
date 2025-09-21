@@ -32,6 +32,7 @@ export default function FindUs() {
               </span>
               <div className="flex space-x-3 space-y-2 text-primary text-xl mt-4 me-4 max-sm:mx-auto flex-wrap justify-center">
                 <a
+                  aria-label="Instagram"
                   href="https://www.instagram.com/innovaft.co/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -40,6 +41,7 @@ export default function FindUs() {
                   <InstaIcon />
                 </a>
                 <a
+                  aria-label="YouTube"
                   href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -48,6 +50,7 @@ export default function FindUs() {
                   <UtubeIcon />
                 </a>
                 <a
+                  aria-label="Facebook"
                   href="https://www.facebook.com/profile.php?id=61572956934556"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -56,6 +59,7 @@ export default function FindUs() {
                   <FBIcon />
                 </a>
                 <a
+                  aria-label="Twitter"
                   href="https://x.com/InnovaftCo"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -64,6 +68,7 @@ export default function FindUs() {
                   <XIcon />
                 </a>
                 <a
+                  aria-label="LinkedIn"
                   href="https://www.linkedin.com/company/innovaft/posts/?feedView=all"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -72,6 +77,7 @@ export default function FindUs() {
                   <LinkedinIcon />
                 </a>
                 <a
+                  aria-label="WhatsApp"
                   href="https://wa.me/919114244000"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -107,6 +113,7 @@ export default function FindUs() {
         {/* Right Content - Map */}
         <div className="w-full lg:w-1/2 border-1 border-white md:border-[#EAEAEA] h-[350px] sm:h-[550px] xl:h-[669px] rounded-[20px] shadow-[-1px_-3px_31.8px_0px_#3A5AFF1C] p-3 sm:p-4 xl:p-6">
           <iframe
+            title="Innovaft Location"
             className="max-w-full w-full h-full rounded-[12px]"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3484.3001764904852!2d75.71838097570733!3d29.155825360125043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39123343647f51e3%3A0xc5ac22dd63813211!2sInnovaft%20Private%20Limited!5e0!3m2!1sen!2sin!4v1749196721797!5m2!1sen!2sin"
             allowFullScreen=""

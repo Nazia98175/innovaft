@@ -57,6 +57,7 @@ const Footer = () => {
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="https://www.facebook.com/profile.php?id=61572956934556"
               target="_blank"
+              aria-label="Facebook"
             >
               <FacebookFooterIcon />
             </Link>
@@ -64,6 +65,7 @@ const Footer = () => {
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="https://www.instagram.com/innovaft.co/"
               target="_blank"
+              aria-label="Instagram"
             >
               <InstaFooterIcon />
             </Link>
@@ -71,6 +73,7 @@ const Footer = () => {
               className="hover:-translate-y-1 duration-300 ease-in-out"
               href="https://x.com/InnovaftCo"
               target="_blank"
+              aria-label="Twitter"
             >
               <TwitterFooterIcon />
             </Link>
@@ -82,6 +85,7 @@ const Footer = () => {
             className="hover:-translate-y-1 duration-300 ease-in-out"
             href="https://www.linkedin.com/company/innovaft/posts/?feedView=all"
             target="_blank"
+            aria-label="LinkedIn"
           >
             <LinkedInFooterIcon />
           </Link>
@@ -90,6 +94,7 @@ const Footer = () => {
             href="https://wa.me/919114244000"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="WhatsApp"
           >
             <WhatsAppFooterIcon />
           </Link>
@@ -97,6 +102,7 @@ const Footer = () => {
             className="hover:-translate-y-1 duration-300 ease-in-out"
             href="https://youtube.com/@innovaft?si=1xZ7PIJpeCXPVmX8"
             target="_blank"
+            aria-label="YouTube"
           >
             <YouTubeFooterIcon />
           </Link>
@@ -104,6 +110,7 @@ const Footer = () => {
             className="hover:-translate-y-1 duration-300 ease-in-out"
             href="https://www.facebook.com/profile.php?id=61572956934556"
             target="_blank"
+            aria-label="Facebook"
           >
             <FacebookFooterIcon />
           </Link>
@@ -111,6 +118,7 @@ const Footer = () => {
             className="hover:-translate-y-1 duration-300 ease-in-out"
             href="https://www.instagram.com/innovaft.co/"
             target="_blank"
+            aria-label="Instagram"
           >
             <InstaFooterIcon />
           </Link>
@@ -118,6 +126,7 @@ const Footer = () => {
             className="hover:-translate-y-1 duration-300 ease-in-out"
             href="https://x.com/InnovaftCo"
             target="_blank"
+            aria-label="Twitter"
           >
             <TwitterFooterIcon />
           </Link>

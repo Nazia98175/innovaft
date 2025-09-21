@@ -170,6 +170,7 @@ const WhatWeOffer = () => {
 
         <div>
           <Link
+            aria-label="Get a Quote"
             className="inline-block px-6 py-2 rounded-full border border-white text-white font-semibold text-sm md:text-base hover:bg-white/10 transition-colors duration-300"
             href="/request-a-call"
           >

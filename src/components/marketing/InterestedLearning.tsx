@@ -1,8 +1,8 @@
-import Image from "next/image";
+import Image from 'next/image'
 
-import Link from "next/link";
-import desktop from "/public/images/display-mockup.webp";
-import CommonButton from "../common/CommonButton";
+import Link from 'next/link'
+import desktop from '/public/images/display-mockup.webp'
+import CommonButton from '../common/CommonButton'
 
 const InterestedLearning = () => {
   return (
@@ -37,7 +37,8 @@ const InterestedLearning = () => {
           </li>
         </ul>
         <Link
-          href={"/book-a-free-demo"}
+          href={'/book-a-free-demo'}
+          aria-label="Book A Demo"
           className="mt-6 mx-auto md:mx-0 sm:mt-5: md:mt-8 lg:mt-12 font-semibold inline-block w-fit"
         >
           <CommonButton text="Book A Demo" />
@@ -56,7 +57,7 @@ const InterestedLearning = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default InterestedLearning;
+export default InterestedLearning
