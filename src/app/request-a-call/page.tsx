@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Request a Call - Get Your Project Quote | Innovaft',
     description:
       'Join a free demo at Innovaft to explore real-world training in Full Stack, Web Development, and UI/UX. Limited seats available – book now!',
-    url: 'https://innovaft.com/book-demo',
+    url: 'https://innovaft.com/request-a-call',
     siteName: 'Innovaft',
     images: [
       {
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://innovaft.com/book-demo',
+    canonical: 'https://innovaft.com/request-a-call',
   },
   authors: [{ name: 'Innovaft Team' }],
   category: 'Information Technology',
