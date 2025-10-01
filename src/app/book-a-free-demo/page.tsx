@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     title: "Book a Free Demo | Innovaft – Hisar's Best IT Training Institute",
     description:
       'Join a free demo at Innovaft to explore real-world training in Full Stack, Web Development, and UI/UX. Limited seats available – book now!',
-    url: 'https://innovaft.com/book-demo',
+    url: 'https://innovaft.com/book-a-free-demo',
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-demo-banner.webp',
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
         alt: 'Book a Free Demo – Innovaft',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Book a Free Demo | Innovaft – Web, UI/UX & Full Stack Courses',
     description:
       'Reserve your spot for a free demo at Innovaft. Learn from expert mentors and build real-world projects in Web, UI/UX, and Full Stack.',
-    images: ['/images/innovaft-demo-banner.webp'],
+    images: ['/images/open-graph-innovaft.png'],
   },
   robots: {
     index: true,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://innovaft.com/book-demo',
+    canonical: 'https://innovaft.com/book-a-free-demo',
   },
   authors: [{ name: 'Innovaft Team' }],
   category: 'Information Technology',

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-terms-banner.webp',
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
         alt: 'Innovaft Terms and Conditions',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Terms and Conditions | Innovaft – Understand Our Service Agreement',
     description:
       "Before you enroll, read Innovaft's terms and conditions to understand how we operate, what you can expect, and your responsibilities as a student.",
-    images: ['/images/innovaft-terms-banner.webp'],
+    images: ['/images/open-graph-innovaft.png'],
   },
   robots: {
     index: true,

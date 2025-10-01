@@ -11,41 +11,46 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://innovaft.com'),
+
   title:
-    'Innovaft – Build Your Future in Tech | Web Development, UI/UX & Full Stack Training in Hisar',
+    'Build Your Future in Tech | Best Coding Institute in Hisar - Innovaft',
+
   description:
-    'Innovaft helps you build a strong tech career through hands-on training in Web Development, UI/UX Design, and Full Stack Development. Visit our Hisar center, join our demo, and experience real-world learning with expert mentorship.',
+    "Join Hisar's best coding institute offering 6-month job-ready programs in Full Stack Development, Frontend, Backend, and UI/UX Design. Learn from industry experts with 10+ live projects.",
+
   keywords:
-    'Build your future in tech, IT training Hisar, Web development Hisar, UI UX Design Hisar, Full Stack Development Hisar, coding classes Hisar, Hisar software company, Innovaft Hisar, Innovaft training, best IT institute Hisar, frontend development course Hisar, backend development course Hisar',
+    'build your future in tech, best coding institute hisar, learn coding hisar, full stack development hisar, frontend backend course hisar, UI UX design hisar, coding classes hisar, programming training hisar, web development course hisar, computer classes near me hisar, IT training hisar, job ready coding course, 6 month coding program hisar, live project training hisar',
+
   icons: {
     icon: '/images/favicon.ico',
   },
+
   openGraph: {
-    title:
-      "Innovaft – Build Your Future in Tech | Hisar's Leading IT Training Institute",
+    title: 'Build Your Future in Tech | Best Coding Institute in Hisar',
     description:
-      'Explore industry-ready programs in Full Stack, UI/UX, and Web Development at Innovaft. Book your demo and kickstart your tech journey today.',
-    url: 'https://innovaft.com',
+      "Join Hisar's best coding institute. 6-month programs in Full Stack, Frontend, Backend & UI/UX. 500+ students placed. 10+ live projects. Industry expert mentors.",
+    url: 'https://innovaft.com/learn',
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-twitter-image.webp',
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
-        alt: 'Innovaft – Build Your Future in Tech',
+        alt: 'Build Your Future in Tech - Innovaft Coding Institute Hisar',
       },
     ],
     locale: 'en_US',
     type: 'website',
   },
+
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Innovaft – Build Your Future in Tech | Web, UI/UX & Full Stack Courses',
+    title: 'Build Your Future in Tech | Best Coding Institute Hisar',
     description:
-      "Join Innovaft's offline programs in Hisar and master Web Development, UI/UX Design, and Full Stack with expert mentors and real projects.",
-    images: ['/images/innovaft-twitter-image.webp'],
+      'Learn Full Stack, Frontend, Backend & UI/UX in 6 months. 10+ live projects, expert mentors, job placement support in Hisar.',
+    images: ['/images/open-graph-innovaft.png'],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -57,11 +62,14 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+
   alternates: {
-    canonical: 'https://innovaft.com',
+    canonical: 'https://innovaft.com/learn',
   },
+
   authors: [{ name: 'Innovaft Team' }],
   category: 'Information Technology',
+
   other: {
     'geo.region': 'IN-HR',
     'geo.placename': 'Hisar',

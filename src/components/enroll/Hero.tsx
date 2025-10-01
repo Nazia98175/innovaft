@@ -17,7 +17,7 @@ const Hero = () => {
         <Image
           className="absolute left-[5%] -top-18 md:left-[0%] md:top-20 sm:left-[5%] sm:top-16 w-[30px] md:w-[85.35px] h-[30px] md:h-[85.35px]"
           src={herocss}
-          alt="CSS Icon"
+          alt="CSS3 - Learn web styling at Innovaft Hisar"
           width={85.35}
           height={85.35}
         />
@@ -25,15 +25,15 @@ const Hero = () => {
         <Image
           className="absolute z-11 right-[5%] -top-18 md:right-[5%] md:top-40 sm:right-[5%] sm:top-[20%] w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src={herofigma}
-          alt="Figma Icon"
+          alt="Figma - UI/UX design course in Hisar"
           width={78}
           height={78}
         />
 
         <Image
-          className=" absolute right-[40%] -top-14 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
+          className="absolute right-[40%] -top-14 md:right-[20%] md:-top-16 sm:right-[10%] sm:-top-12 w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src={herojs}
-          alt="JS Icon"
+          alt="JavaScript - Learn coding in Hisar"
           width={78}
           height={78}
         />
@@ -42,13 +42,14 @@ const Hero = () => {
       <Image
         className="absolute left-0 top-1/4 w-24 sm:w-32 md:w-40 blur-md"
         src={leftellipse}
-        alt="Left Ellipse"
+        alt="Background decoration"
       />
       <Image
         className="absolute right-0 top-1/2 w-24 sm:w-32 md:w-40 blur-md"
         src={rightellipse}
-        alt="Right Ellipse"
+        alt="Background decoration"
       />
+
       {/* Text Content */}
       <div className="max-w-[800px] mx-auto text-center z-10 relative">
         <p className="text-mattBlack text-sm md:text-lg font-medium mb-2">
@@ -73,8 +74,20 @@ const Hero = () => {
           </h1>
         </div>
 
+        {/* Updated Subtitle - No Price */}
+        <p className="text-base md:text-lg text-gray-700 mt-4 mb-6 max-w-2xl mx-auto">
+          Join Hisar's <strong>best coding institute</strong> offering 6-month
+          job-ready programs in{' '}
+          <strong>Full Stack Development, Frontend, Backend,</strong> and{' '}
+          <strong>UI/UX Design</strong>. Learn from industry experts with 20+
+          live projects.
+        </p>
+
         {/* CTA Button */}
-        <Link href="/book-a-free-demo">
+        <Link
+          href="/book-a-free-demo"
+          aria-label="Book free demo for coding classes in Hisar"
+        >
           <CommonButton
             text="Book Free Demo"
             className="mx-auto mt-4 md:mt-6"
