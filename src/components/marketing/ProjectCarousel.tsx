@@ -1,25 +1,25 @@
-'use client'
-import Image from 'next/image'
-import { useRef, useState } from 'react'
-import { Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { NextChevron, PrevChevron } from '../common/Icons'
-import { ProjectCarouselProps } from '../common/types'
-import ProjectCard from './ProjectCard'
+"use client";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { Navigation } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { NextChevron, PrevChevron } from "../common/Icons";
+import { ProjectCarouselProps } from "../common/types";
+import ProjectCard from "./ProjectCard";
 
 const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
-  const swiperRef = useRef<any>(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const swiperRef = useRef<any>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   // Filter out any invalid projects
   const validProjects =
     projects?.filter((project) => {
       if (!project || !project.id) {
-        console.warn('Invalid project found:', project)
-        return false
+        console.warn("Invalid project found:", project);
+        return false;
       }
-      return true
-    }) || []
+      return true;
+    }) || [];
 
   // If no projects, show empty state
   if (validProjects.length === 0) {
@@ -37,7 +37,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           </div>
         </section>
       </div>
-    )
+    );
   }
 
   return (
@@ -97,7 +97,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
           {/* Swiper Carousel */}
           <Swiper
             onSwiper={(swiper) => {
-              swiperRef.current = swiper
+              swiperRef.current = swiper;
             }}
             onSlideChange={(swiper) => setCurrentIndex(swiper.activeIndex)}
             modules={[Navigation]}
@@ -119,13 +119,13 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
                 >
                   <ProjectCard project={project} />
                 </SwiperSlide>
-              )
+              );
             })}
           </Swiper>
         </div>
       </section>
     </div>
-  )
-}
+  );
+};
 
-export default ProjectCarousel
+export default ProjectCarousel;
