@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-privacy-banner.webp', // You can replace with actual image
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
         alt: 'Innovaft Privacy Policy',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy | Innovaft – Your Data, Our Priority',
     description:
       "Learn about Innovaft's privacy practices. Your personal information is handled with care and transparency.",
-    images: ['/images/innovaft-privacy-banner.webp'], // Same image or update accordingly
+    images: ['/images/open-graph-innovaft.png'],
   },
   robots: {
     index: true,

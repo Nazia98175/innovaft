@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-demo-banner.webp',
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
         alt: 'Request a Call - Get Your Project Quote | Innovaft',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'Book a Free Demo | Innovaft – Web, UI/UX & Full Stack Courses',
     description:
       'Reserve your spot for a free demo at Innovaft. Learn from expert mentors and build real-world projects in Web, UI/UX, and Full Stack.',
-    images: ['/images/innovaft-demo-banner.webp'],
+    images: ['/images/open-graph-innovaft.png'],
   },
   robots: {
     index: true,

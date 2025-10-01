@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: 'Innovaft',
     images: [
       {
-        url: '/images/innovaft-twitter-image.webp',
+        url: '/images/open-graph-innovaft.png',
         width: 1200,
         height: 630,
         alt: 'Innovaft – Build Your Future in Tech',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       'Innovaft – Build Your Future in Tech | Web, UI/UX & Full Stack Courses',
     description:
       "Join Innovaft's offline programs in Hisar and master Web Development, UI/UX Design, and Full Stack with expert mentors and real projects.",
-    images: ['/images/innovaft-twitter-image.webp'],
+    images: ['/images/open-graph-innovaft.png'],
   },
   robots: {
     index: true,
