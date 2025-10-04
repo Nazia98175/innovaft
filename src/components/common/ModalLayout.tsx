@@ -1,25 +1,25 @@
-"use client";
+'use client'
 
-import React from "react";
+import React from 'react'
 import {
   DialogContent,
   DialogTitle,
   DialogHeader,
   DialogClose,
   DialogDescription,
-} from "@/components/ui/dialog";
-import { CrossIcon } from "./Icons";
+} from '@/components/ui/dialog'
+import { CrossIcon } from './Icons'
 
 type ModalLayoutProps = {
-  title?: string | React.ReactElement;
-  popupClose?: boolean;
-  children: React.ReactNode;
-  dialogPanelClassName?: string;
-  titleClassName?: string;
-  headerClassName?: string;
-  open?: boolean;
-  onClose?: boolean;
-};
+  title?: string | React.ReactElement
+  popupClose?: boolean
+  children: React.ReactNode
+  dialogPanelClassName?: string
+  titleClassName?: string
+  headerClassName?: string
+  open?: boolean
+  onClose?: boolean
+}
 
 const ModalLayout: React.FC<ModalLayoutProps> = ({
   title,
@@ -32,11 +32,11 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
   return (
     <DialogContent
       className={`p-4 flex h-full justify-content-center overflow-auto ${
-        dialogPanelClassName || ""
+        dialogPanelClassName || ''
       }`}
       onCloseAutoFocus={(e) => {
         // Prevent default behavior
-        e.preventDefault();
+        e.preventDefault()
       }}
     >
       <div className="md:p-6 p-3 md:rounded-2xl rounded-lg shadow-xl w-full bg-white h-fit overflow-auto my-auto">
@@ -60,14 +60,14 @@ const ModalLayout: React.FC<ModalLayoutProps> = ({
 
           {popupClose && (
             <DialogClose className="ml-auto rounded-full w-fit cursor-pointer hover:rotate-180 duration-500 ease-in-out transition-all hover:scale-110 top-0 right-0 z-50">
-              <CrossIcon />
+              <CrossIcon color="#170F49" />
             </DialogClose>
           )}
         </div>
         <div>{children}</div>
       </div>
     </DialogContent>
-  );
-};
+  )
+}
 
-export default ModalLayout;
+export default ModalLayout

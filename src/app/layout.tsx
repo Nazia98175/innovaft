@@ -7,6 +7,7 @@ import Footer from '@/components/common/Footer'
 import { ToastContainer } from 'react-toastify'
 import { Metadata } from 'next'
 import BackToTop from '@/components/common/BackToTop'
+import WhatsAppWidget from '@/components/common/WhatsAppWidget'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'react-toastify/dist/ReactToastify.css'
@@ -92,7 +93,17 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
-        <BackToTop />
+        {/* <BackToTop /> */}
+
+        <WhatsAppWidget
+          phoneNumber="919114244000"
+          message="Hi! I'm interested in learning more about your courses and training programs."
+          position="right"
+          title="Innovaft Student Support"
+          subtitle="We're here to help! 🚀"
+          greetingMessage="👋 Hey! Want to kickstart your career in tech? Ask us about our Full Stack, UI/UX, or Web Development courses!"
+        />
+
         <ToastContainer />
 
         {/* Google Analytics */}
