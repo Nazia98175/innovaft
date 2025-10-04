@@ -1,11 +1,8 @@
-# Block all bots from these paths
+# *
 User-agent: *
 Allow: /
 Disallow: /api
 Disallow: /admin
-
-# Block URLs with query parameters (optional - use carefully)
-Disallow: /*?step=*
 
 # Host
 Host: https://innovaft.com
