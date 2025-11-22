@@ -1,14 +1,26 @@
+// components/learn/WhyWeBest.tsx
 import Link from 'next/link'
 import React from 'react'
 import CommonButton from '../common/CommonButton'
 
-const WhyWeBest = () => {
+// ✅ Correct interface definition
+interface WhyWeBestData {
+  title: string
+  description: string
+  bottomText?: string
+}
+
+// ✅ Fixed props type
+interface WhyWeBestProps {
+  data: WhyWeBestData
+}
+
+const WhyWeBest = ({ data }: WhyWeBestProps) => {
   const features = [
     {
       title: 'Expert Instructors',
       desc:
         '15+ industry professionals with 5-10 years of real-world development experience',
-      gradient: 'from-blue-500/10 to-purple-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -30,7 +42,6 @@ const WhyWeBest = () => {
       title: 'Hands-On Learning',
       desc:
         '20+ live projects covering real-world scenarios and industry challenges',
-      gradient: 'from-green-500/10 to-teal-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -52,7 +63,6 @@ const WhyWeBest = () => {
       title: '100% Job Support',
       desc:
         'Resume building, interview prep, and direct company connections for placement',
-      gradient: 'from-orange-500/10 to-red-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -74,7 +84,6 @@ const WhyWeBest = () => {
       title: 'Small Batch Size',
       desc:
         'Maximum 15 students per batch ensuring personalized attention and guidance',
-      gradient: 'from-pink-500/10 to-rose-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -96,7 +105,6 @@ const WhyWeBest = () => {
       title: 'Latest Curriculum',
       desc:
         'Updated course content matching 2025 industry requirements and tech trends',
-      gradient: 'from-indigo-500/10 to-blue-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -118,7 +126,6 @@ const WhyWeBest = () => {
       title: 'Flexible Timings',
       desc:
         'Weekend and weekday batches designed for students and working professionals',
-      gradient: 'from-cyan-500/10 to-blue-500/10',
       iconBg: 'bg-gradient-to-br from-darkprimary to-[#3A5AFF]',
       icon: (
         <svg
@@ -137,6 +144,7 @@ const WhyWeBest = () => {
       ),
     },
   ]
+
   return (
     <section className="py-12 md:py-20 bg-white relative overflow-hidden">
       {/* Background decoration */}
@@ -153,14 +161,18 @@ const WhyWeBest = () => {
             </span>
           </div>
           <h2 className="heading-title text-mattBlack mb-4">
-            Why Innovaft is the{' '}
-            <span className="gradient-text">Best Coding Institute</span> in
-            Hisar?
+            {data.title.includes('Best Coding Institute') ? (
+              <>
+                {data.title.split('Best Coding Institute')[0]}
+                <span className="gradient-text">Best Coding Institute</span>
+                {data.title.split('Best Coding Institute')[1]}
+              </>
+            ) : (
+              data.title
+            )}
           </h2>
           <p className="text-[#4F4F4F] max-w-2xl mx-auto text-sm md:text-base">
-            We don't just teach coding — we transform students into job-ready
-            professionals through practical, industry-aligned training that
-            delivers real results.
+            {data.description}
           </p>
         </div>
 
@@ -168,7 +180,7 @@ const WhyWeBest = () => {
           {features.map((item, i) => (
             <div
               key={i}
-              className={`group relative backdrop-blur-sm p-6 rounded-2xl border border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}
+              className="group relative backdrop-blur-sm p-6 rounded-2xl border border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
             >
               <div
                 className={`${item.iconBg} w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}
@@ -188,7 +200,8 @@ const WhyWeBest = () => {
         {/* Bottom CTA */}
         <div className="text-center mt-12 flex flex-col items-center justify-center">
           <p className="text-mattBlack font-medium mb-4">
-            Join 500+ students who chose Hisar's best coding institute
+            {data.bottomText ||
+              "Join hundreds of students who chose Hisar's best coding institute"}
           </p>
           <Link href="/book-a-free-demo">
             <CommonButton text="Start Your Journey Today" />

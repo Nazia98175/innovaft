@@ -135,14 +135,39 @@ const LocalBusinessSchema = () => {
 }
 
 const BestCodingInstitutePage = () => {
+  const hero = {
+    badge: 'Rated #1 Coding Institute in Hisar',
+    topText: 'Best Coding Institute in Hisar',
+    mainHeading: {
+      part1: "Hisar's",
+      highlight: '#1 Rated',
+      part2: 'Coding Institute',
+    },
+    locationText: 'Located in Red Square Market, Railway Road, Hisar',
+    description:
+      'Join 500+ students who chose Innovaft as their coding institute in Hisar. Get trained by 15+ industry experts through hands-on projects and real-world applications.',
+    stats: [
+      { label: '100%', sub: 'Job Support' },
+      { label: '20+', sub: 'Live Projects' },
+      { label: '6 Months', sub: 'Job-Ready' },
+      { label: '15+', sub: 'Expert Mentors' },
+    ],
+  }
+
+  const whywebset = {
+    title: 'Why Learn to Code with Innovaft?',
+    description:
+      'From complete beginner to job-ready developer - we make coding accessible to everyone with practical, step-by-step training.',
+    bottomText: "Start your coding journey with Hisar's most trusted institute",
+  }
   return (
     <>
       <LocalBusinessSchema />
       <div className="bg-[#F2F4FF]">
-        <BestCodingInstituteHero />
+        <BestCodingInstituteHero data={hero} />
         <StatsSection />
       </div>
-      <WhyWeBest />
+      <WhyWeBest data={whywebset} />
       <OurCourses />
       <WhyInnovaft />
       <TestimonialsLists />

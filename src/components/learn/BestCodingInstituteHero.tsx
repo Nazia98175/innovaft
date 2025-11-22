@@ -1,23 +1,34 @@
+// components/learn/BestCodingInstituteHero.tsx
 import Image from 'next/image'
 import { HeadingIcon } from '@/components/common/AppIcons'
 import React from 'react'
 import Link from 'next/link'
 import CommonButton from '../common/CommonButton'
 
-const BestCodingInstituteHero = () => {
-  const stats = [
-    { label: '100%', sub: 'Job Support' },
-    { label: '20+', sub: 'Live Projects' },
-    { label: '6 Months', sub: 'Job-Ready' },
-    { label: '15+', sub: 'Expert Mentors' },
-  ]
+interface HeroData {
+  badge: string
+  topText: string
+  mainHeading: {
+    part1: string
+    highlight: string
+    part2: string
+  }
+  locationText: string
+  description: string
+  stats: Array<{
+    label: string
+    sub: string
+  }>
+}
+
+const BestCodingInstituteHero = ({ data }: { data: HeroData }) => {
   return (
     <section className="relative overflow-visible px-4 sm:px-6 lg:px-8 pt-20 pb-10">
       <div className="max-w-[1138px] w-full mx-auto relative">
         <Image
           className="absolute left-[5%] -top-18 md:left-[0%] md:top-20 w-[30px] md:w-[85.35px] h-[30px] md:h-[85.35px]"
           src="/images/svg/hero-css.svg"
-          alt="Learn CSS at best coding institute Hisar"
+          alt="Learn CSS"
           width={85.35}
           height={85.35}
         />
@@ -25,7 +36,7 @@ const BestCodingInstituteHero = () => {
         <Image
           className="absolute z-11 right-[5%] -top-18 md:right-[5%] md:top-40 w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src="/images/svg/hero-figma.svg"
-          alt="UI/UX Design course Hisar"
+          alt="UI/UX Design"
           width={78}
           height={78}
         />
@@ -33,7 +44,7 @@ const BestCodingInstituteHero = () => {
         <Image
           className="absolute right-[40%] -top-14 md:right-[20%] md:-top-16 w-[30px] md:w-[78px] h-[30px] md:h-[78px]"
           src="/images/svg/hero-js.svg"
-          alt="JavaScript training Hisar"
+          alt="JavaScript training"
           width={78}
           height={78}
         />
@@ -44,22 +55,22 @@ const BestCodingInstituteHero = () => {
         <div className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-md mb-4">
           <span className="text-yellow-500 text-xl">⭐⭐⭐⭐⭐</span>
           <span className="text-sm font-medium text-gray-700">
-            Rated #1 Coding Institute in Hisar
+            {data.badge}
           </span>
         </div>
 
         <p className="text-primary text-sm md:text-lg font-semibold mb-3">
-          Best Coding Institute in Hisar
+          {data.topText}
         </p>
 
         <div className="inline-block relative">
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[110%] text-mattBlack relative">
-            Hisar's{' '}
+            {data.mainHeading.part1}{' '}
             <span className="bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent">
-              #1 Rated
+              {data.mainHeading.highlight}
             </span>
             <br />
-            <span className="text-[#151515]">Coding Institute</span>
+            <span className="text-[#151515]">{data.mainHeading.part2}</span>
             <span className="absolute left-4 sm:left-8 -top-5 sm:-top-6 text-primary">
               <HeadingIcon />
             </span>
@@ -79,22 +90,17 @@ const BestCodingInstituteHero = () => {
               clipRule="evenodd"
             />
           </svg>
-          <span className="text-sm font-medium">
-            Located in Red Square Market, Railway Road, Hisar
-          </span>
+          <span className="text-sm font-medium">{data.locationText}</span>
         </div>
 
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-            <strong>Join 500+ students</strong> who chose Innovaft as their
-            coding institute in Hisar. Get trained by{' '}
-            <strong>15+ industry experts</strong> through{' '}
-            <strong>hands-on projects</strong> and real-world applications.
+            {data.description}
           </p>
 
           {/* Key Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-            {stats.map((item, i) => (
+            {data.stats.map((item, i) => (
               <div
                 key={i}
                 className="bg-white rounded-lg p-4 shadow-md border border-primary/10"
