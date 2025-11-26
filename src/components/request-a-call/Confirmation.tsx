@@ -1,5 +1,5 @@
 interface ConfirmationProps {
-  handleGoToHome: () => void
+  handleGoToHome: () => void;
 }
 
 const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
@@ -58,8 +58,8 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
             <path
               d="M61.5801 81.6188L74.5606 94.5993L107.012 62.148"
               stroke="white"
-              stroke-width="8"
-              stroke-linecap="round"
+              strokeWidth="8"
+              strokeLinecap="round"
               stroke-linejoin="round"
             />
           </g>
@@ -134,7 +134,7 @@ const Confirmation = ({ handleGoToHome }: ConfirmationProps) => {
         <p>Go to Home</p>
       </button>
     </div>
-  )
-}
+  );
+};
 
-export default Confirmation
+export default Confirmation;

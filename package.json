@@ -22,6 +22,7 @@
     "next-sitemap": "^4.2.3",
     "nextjs-toploader": "^3.8.16",
     "react": "^19.0.0",
+    "react-animate-height": "^3.2.3",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.0.0",
     "react-gsap": "^3.2.1",

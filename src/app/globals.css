@@ -102,7 +102,9 @@ body {
 .title-heading {
   @apply text-2xl md:text-3xl lg:text-5xl font-semibold font-poppins leading-[120%];
 }
-
+.section-heading {
+  @apply text-3xl md:text-4xl lg:text-5xl xl:text-[54px] font-bold font-quickSand;
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -370,4 +372,70 @@ select {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+.recent-work-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1.11px 0 0 rgba(0, 0, 0, 0.05),
+    0 4.44px 4.44px 0 rgba(0, 0, 0, 0.05),
+    0 11.099px 11.099px 0 rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(11.098855972290039px);
+}
+.recent-work-swiper .swiper-pagination {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.recent-work-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  border-radius: 100px;
+  opacity: 0.14;
+  background: var(
+    --prime-color,
+    linear-gradient(180deg, #3a5aff 0%, #233699 100%)
+  );
+  transition: all 0.3s ease;
+}
+
+.recent-work-swiper .swiper-pagination-bullet-active {
+  width: 32px;
+  height: 8px;
+  border-radius: 100px;
+  opacity: 1;
+  background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
+}
+
+.faq-bg {
+  background: linear-gradient(
+      180deg,
+      #110f20 19.64%,
+      rgba(17, 15, 32, 0) 62.17%
+    ),
+    #110f20;
+  background-blend-mode: normal, screen, normal;
+  position: relative;
+}
+
+.faq-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background-image: url("/images/new-home/boxes.svg");
+  background-repeat: no-repeat;
+  pointer-events: none;
+  background-position: top;
+}
+.faq-item-opened {
+  background: linear-gradient(
+    180deg,
+    rgba(205, 233, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(0px);
+  border: 1px solid #494b5c;
 }

@@ -59,8 +59,44 @@ export const LogoIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-)
-
+);
+export const ArrowRightIcon = () => (
+  <svg
+    width="18"
+    height="13"
+    viewBox="0 0 18 13"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M0.75 5.75C0.335786 5.75 0 6.08579 0 6.5C0 6.91421 0.335786 7.25 0.75 7.25L0.75 6.5L0.75 5.75ZM12.2803 7.03033C12.5732 6.73744 12.5732 6.26256 12.2803 5.96967L7.50736 1.1967C7.21447 0.903806 6.73959 0.903806 6.4467 1.1967C6.15381 1.48959 6.15381 1.96447 6.4467 2.25736L10.6893 6.5L6.4467 10.7426C6.15381 11.0355 6.15381 11.5104 6.4467 11.8033C6.73959 12.0962 7.21447 12.0962 7.50736 11.8033L12.2803 7.03033ZM0.75 6.5L0.75 7.25L11.75 7.25V6.5V5.75L0.75 5.75L0.75 6.5Z"
+      fill="currentColor"
+    />
+    <line
+      x1="16.75"
+      y1="1"
+      x2="16.75"
+      y2="12"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+export const FaqMinusIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="2"
+    viewBox="0 0 16 2"
+    fill="none"
+  >
+    <path
+      d="M15 0H1C0.734783 0 0.48043 0.105357 0.292893 0.292893C0.105357 0.48043 0 0.734783 0 1C0 1.26522 0.105357 1.51957 0.292893 1.70711C0.48043 1.89464 0.734783 2 1 2H15C15.2652 2 15.5196 1.89464 15.7071 1.70711C15.8946 1.51957 16 1.26522 16 1C16 0.734783 15.8946 0.48043 15.7071 0.292893C15.5196 0.105357 15.2652 0 15 0Z"
+      fill="#F6F6F6"
+    />
+  </svg>
+);
 export const SquareIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +111,7 @@ export const SquareIcon = ({ className }: { className?: string }) => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 
 export const SquareIcon2 = () => (
   <svg
@@ -90,7 +126,7 @@ export const SquareIcon2 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon3 = () => (
   <svg
     width="100%"
@@ -104,7 +140,7 @@ export const SquareIcon3 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon4 = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -118,7 +154,7 @@ export const SquareIcon4 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon5 = () => (
   <svg
     width="100%"
@@ -132,7 +168,7 @@ export const SquareIcon5 = () => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const SquareIcon6 = () => (
   <svg
     width="100%"
@@ -189,7 +225,7 @@ export const SquareIcon6 = () => (
       </filter>
     </defs>
   </svg>
-)
+);
 export const SquareIcon7 = () => (
   <svg
     width="100%"
@@ -246,7 +282,7 @@ export const SquareIcon7 = () => (
       </filter>
     </defs>
   </svg>
-)
+);
 export const InnovaftIcon = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -291,7 +327,7 @@ export const InnovaftIcon = ({ className }: { className?: string }) => (
       />
     </g>
   </svg>
-)
+);
 export const CrossIcon = ({ color }: { color?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -316,7 +352,7 @@ export const CrossIcon = ({ color }: { color?: string }) => (
       strokeLinejoin="round"
     />
   </svg>
-)
+);
 export const FacebookIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -332,7 +368,7 @@ export const FacebookIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const InnovaftHalfIcon = () => (
   <svg
     width="21"
@@ -351,7 +387,7 @@ export const InnovaftHalfIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const InstagramIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -369,7 +405,7 @@ export const InstagramIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const LinkdhinIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -385,7 +421,7 @@ export const LinkdhinIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 
 export const TwitterIcon = () => (
   <svg
@@ -414,7 +450,7 @@ export const TwitterIcon = () => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 
 export const YoutubeIcon = () => (
   <svg
@@ -431,7 +467,7 @@ export const YoutubeIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const WhatappIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -447,7 +483,7 @@ export const WhatappIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 
 export const FooterDividerIcon = () => (
   <svg
@@ -480,7 +516,7 @@ export const FooterDividerIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-)
+);
 
 export const FooterLogoIcon = () => (
   <svg
@@ -614,7 +650,7 @@ export const FooterLogoIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-)
+);
 
 export const InstaFooterIcon = () => (
   <svg
@@ -630,7 +666,7 @@ export const InstaFooterIcon = () => (
       className="group-hover:fill-primary transition-all duration-300 ease-in-out"
     />
   </svg>
-)
+);
 
 export const YouTubeFooterIcon = () => (
   <svg
@@ -645,7 +681,7 @@ export const YouTubeFooterIcon = () => (
       fill="#151515"
     />
   </svg>
-)
+);
 
 export const FacebookFooterIcon = () => (
   <svg
@@ -660,7 +696,7 @@ export const FacebookFooterIcon = () => (
       fill="#151515"
     />
   </svg>
-)
+);
 
 export const TwitterFooterIcon = () => (
   <svg
@@ -678,7 +714,7 @@ export const TwitterFooterIcon = () => (
         x="9"
         y="9"
         maskUnits="userSpaceOnUse"
-        style={{ maskType: 'luminance' }}
+        style={{ maskType: "luminance" }}
       >
         <path fill="#fff" d="M9 9h22v22H9z"></path>
       </mask>
@@ -695,7 +731,7 @@ export const TwitterFooterIcon = () => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 
 export const ThoughtIcon = () => (
   <svg
@@ -737,7 +773,7 @@ export const ThoughtIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-)
+);
 
 export const WhatsappBtnIcon = () => (
   <svg
@@ -800,13 +836,13 @@ export const WhatsappBtnIcon = () => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 
 export const PrevChevron = ({ isWhite = false }: { isWhite?: boolean }) => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
     <path
       d="M8 2L4 6L8 10"
-      stroke={isWhite ? 'white' : 'url(#paint0_radial)'}
+      stroke={isWhite ? "white" : "url(#paint0_radial)"}
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -827,19 +863,19 @@ export const PrevChevron = ({ isWhite = false }: { isWhite?: boolean }) => (
       </defs>
     )}
   </svg>
-)
+);
 
 export const NextChevron = ({ isWhite = false }: { isWhite?: boolean }) => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
     <path
       d="M4 2L8 6L4 10"
-      stroke={isWhite ? 'white' : 'black'}
+      stroke={isWhite ? "white" : "black"}
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
   </svg>
-)
+);
 
 export const ExploreArrow = () => (
   <svg
@@ -854,7 +890,7 @@ export const ExploreArrow = () => (
       fill="white"
     />
   </svg>
-)
+);
 
 export const FigmaIcon = () => (
   <svg
@@ -897,7 +933,7 @@ export const FigmaIcon = () => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 export const CSSIcon = () => (
   <svg
     width="30"
@@ -946,7 +982,7 @@ export const CSSIcon = () => (
       </linearGradient>
     </defs>
   </svg>
-)
+);
 
 export const HTMLIcon = () => (
   <svg
@@ -969,7 +1005,7 @@ export const HTMLIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const SendIcon = ({ className }: { className?: string }) => (
   <svg
     className={`${className}`}
@@ -984,7 +1020,7 @@ export const SendIcon = ({ className }: { className?: string }) => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 export const MinusIcon = () => (
   <svg
     width="18"
@@ -1014,7 +1050,7 @@ export const MinusIcon = () => (
       </radialGradient>
     </defs>
   </svg>
-)
+);
 
 export const PlusIcon = () => (
   <svg
@@ -1035,7 +1071,7 @@ export const PlusIcon = () => (
       fill="#151515"
     />
   </svg>
-)
+);
 
 export const HandIcon = () => {
   return (
@@ -1053,7 +1089,7 @@ export const HandIcon = () => {
         y="0"
         width="21"
         height="18"
-        style={{ maskType: 'luminance' }}
+        style={{ maskType: "luminance" }}
       >
         <path
           d="M3.82794 16.9997L3.82794 6.63049H0.99999L0.99999 16.9997H3.82794Z"
@@ -1076,8 +1112,8 @@ export const HandIcon = () => {
         />
       </g>
     </svg>
-  )
-}
+  );
+};
 
 export const SaveIcon = () => {
   return (
@@ -1092,8 +1128,8 @@ export const SaveIcon = () => {
       <path d="M18.4365 20.948H5.5625C4.9386 20.9837 4.32587 20.7715 3.85766 20.3576C3.38946 19.9437 3.10367 19.3616 3.0625 18.7381V7.73805C3.10342 7.11431 3.3891 6.53199 3.85733 6.11789C4.32556 5.70378 4.93844 5.49142 5.5625 5.52705H6.0245C6.15711 5.52705 6.28429 5.57973 6.37805 5.6735C6.47182 5.76726 6.5245 5.89444 6.5245 6.02705C6.5245 6.15966 6.47182 6.28683 6.37805 6.3806C6.28429 6.47437 6.15711 6.52705 6.0245 6.52705H5.5625C5.20388 6.49321 4.84625 6.60093 4.56598 6.8272C4.28571 7.05347 4.10502 7.38036 4.0625 7.73805V18.7381C4.10526 19.0956 4.28605 19.4222 4.5663 19.6483C4.84654 19.8743 5.20404 19.9819 5.5625 19.948H18.4365C18.795 19.9819 19.1525 19.8743 19.4327 19.6483C19.7129 19.4222 19.8937 19.0956 19.9365 18.7381V7.73805C19.894 7.38036 19.7133 7.05347 19.433 6.8272C19.1528 6.60093 18.7951 6.49321 18.4365 6.52705H17.9745C17.8419 6.52705 17.7147 6.47437 17.6209 6.3806C17.5272 6.28683 17.4745 6.15966 17.4745 6.02705C17.4745 5.89444 17.5272 5.76726 17.6209 5.6735C17.7147 5.57973 17.8419 5.52705 17.9745 5.52705H18.4365C19.0606 5.49142 19.6734 5.70378 20.1417 6.11789C20.6099 6.53199 20.8956 7.11431 20.9365 7.73805V18.7381C20.8953 19.3616 20.6095 19.9437 20.1413 20.3576C19.6731 20.7715 19.0604 20.9837 18.4365 20.948Z" />
       <path d="M15.357 10.592L12.357 13.592C12.2647 13.6862 12.1389 13.7401 12.007 13.742C11.9401 13.7424 11.8737 13.7293 11.8118 13.7035C11.75 13.6778 11.6939 13.6398 11.647 13.592L8.64705 10.592C8.55289 10.4978 8.5 10.3702 8.5 10.237C8.5 10.1039 8.55289 9.97615 8.64705 9.882C8.7412 9.78785 8.86889 9.73496 9.00205 9.73496C9.1352 9.73496 9.26289 9.78785 9.35705 9.882L11.497 12.021V3.552C11.4996 3.4202 11.5531 3.2945 11.6463 3.20128C11.7395 3.10806 11.8652 3.05456 11.997 3.052C12.1297 3.052 12.2568 3.10468 12.3506 3.19845C12.4444 3.29222 12.497 3.41939 12.497 3.552V12.042L14.647 9.882C14.6937 9.83538 14.749 9.7984 14.8099 9.77317C14.8708 9.74794 14.9361 9.73496 15.002 9.73496C15.068 9.73496 15.1333 9.74794 15.1942 9.77317C15.2551 9.7984 15.3104 9.83538 15.357 9.882C15.4037 9.92862 15.4406 9.98397 15.4659 10.0449C15.4911 10.1058 15.5041 10.1711 15.5041 10.237C15.5041 10.3029 15.4911 10.3682 15.4659 10.4291C15.4406 10.49 15.4037 10.5454 15.357 10.592Z" />
     </svg>
-  )
-}
+  );
+};
 
 export const UIIcon = () => {
   return (
@@ -1137,8 +1173,8 @@ export const UIIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const DevelopmentIcon = () => {
   return (
     <svg
@@ -1226,8 +1262,8 @@ export const DevelopmentIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const LaunchIcon = () => {
   return (
@@ -1301,8 +1337,8 @@ export const LaunchIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const HostingIcon = () => {
   return (
     <svg
@@ -1390,8 +1426,8 @@ export const HostingIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const InstaIcon = () => {
   return (
@@ -1428,8 +1464,8 @@ export const InstaIcon = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const UtubeIcon = () => {
   return (
     <svg
@@ -1465,8 +1501,8 @@ export const UtubeIcon = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const FBIcon = () => {
   return (
     <svg
@@ -1502,8 +1538,8 @@ export const FBIcon = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const XIcon = () => {
   return (
     <svg
@@ -1524,7 +1560,7 @@ export const XIcon = () => {
       <g clipPath="url(#clip0_2_1740)">
         <mask
           id="mask0_2_1740"
-          style={{ maskType: 'luminance' }}
+          style={{ maskType: "luminance" }}
           maskUnits="userSpaceOnUse"
           x="12"
           y="11"
@@ -1562,8 +1598,8 @@ export const XIcon = () => {
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const LinkedInFooterIcon = () => (
   <svg
@@ -1578,7 +1614,7 @@ export const LinkedInFooterIcon = () => (
       fill="#151515"
     />
   </svg>
-)
+);
 
 export const WhatsAppFooterIcon = () => (
   <svg
@@ -1593,7 +1629,7 @@ export const WhatsAppFooterIcon = () => (
       fill="#151515"
     />
   </svg>
-)
+);
 export const CrossWhiteIcon = ({ className }: { className?: string }) => (
   <svg
     className={`${className}`}
@@ -1611,7 +1647,7 @@ export const CrossWhiteIcon = ({ className }: { className?: string }) => (
       strokeLinejoin="round"
     />
   </svg>
-)
+);
 export const ChatBoxIcon = ({ className }: { className?: string }) => (
   <svg
     className={`${className}`}
@@ -1642,7 +1678,7 @@ export const ChatBoxIcon = ({ className }: { className?: string }) => (
       fill="#3A5AFF"
     />
   </svg>
-)
+);
 
 export const LogoBlueBgIcon = ({ className }: { className?: string }) => (
   <svg
@@ -1670,7 +1706,7 @@ export const LogoBlueBgIcon = ({ className }: { className?: string }) => (
       fill="white"
     />
   </svg>
-)
+);
 export const ProjectsWhiteicon = ({ className }: { className?: string }) => (
   <svg
     className={`${className}`}
@@ -1701,7 +1737,7 @@ export const ProjectsWhiteicon = ({ className }: { className?: string }) => (
       </clipPath>
     </defs>
   </svg>
-)
+);
 export const SmileIcon = ({ className }: { className?: string }) => (
   <svg
     className={`${className}`}
@@ -1722,7 +1758,7 @@ export const SmileIcon = ({ className }: { className?: string }) => (
       strokeLinejoin="round"
     />
   </svg>
-)
+);
 export const PlusWhiteIcon = () => (
   <svg
     width="8"
@@ -1736,7 +1772,7 @@ export const PlusWhiteIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 export const RightArrowLineIcon = () => (
   <svg
     width="14"
@@ -1750,7 +1786,7 @@ export const RightArrowLineIcon = () => (
       fill="white"
     />
   </svg>
-)
+);
 
 export const ProfileIcon = () => {
   return (
@@ -1776,8 +1812,8 @@ export const ProfileIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 export const EmailIcon = () => {
   return (
     <svg
@@ -1802,8 +1838,8 @@ export const EmailIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 export const PhoneIcon = () => {
   return (
     <svg
@@ -1828,8 +1864,8 @@ export const PhoneIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 export const CompanyIcon = () => {
   return (
     <svg
@@ -1889,8 +1925,8 @@ export const CompanyIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 export const ServiceWebDesign = () => {
   return (
     <svg
@@ -1944,8 +1980,8 @@ export const ServiceWebDesign = () => {
         fill="#4A3AFF"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const DevelopIcon = () => {
   return (
@@ -1976,8 +2012,8 @@ export const DevelopIcon = () => {
         fill="#4A3AFF"
       />
     </svg>
-  )
-}
+  );
+};
 export const WebIcon = () => {
   return (
     <svg
@@ -2006,8 +2042,8 @@ export const WebIcon = () => {
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 export const SettingIcon = () => {
   return (
     <svg
@@ -2023,8 +2059,8 @@ export const SettingIcon = () => {
         fill="#4A3AFF"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const UploadIcon = () => {
   return (
@@ -2052,8 +2088,8 @@ export const UploadIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 export const Email = () => {
   return (
     <svg
@@ -2071,8 +2107,8 @@ export const Email = () => {
         fill="white"
       />
     </svg>
-  )
-}
+  );
+};
 export const PhoneIcn = () => {
   return (
     <svg
@@ -2086,8 +2122,8 @@ export const PhoneIcn = () => {
         fill="white"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const DropdownIcon = () => {
   return (
@@ -2106,8 +2142,8 @@ export const DropdownIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const LeftSideIcon = () => {
   return (
@@ -2123,8 +2159,8 @@ export const LeftSideIcon = () => {
         fill="#151515"
       />
     </svg>
-  )
-}
+  );
+};
 export const BrochureDownload = () => {
   return (
     <svg
@@ -2167,8 +2203,8 @@ export const BrochureDownload = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const ServiceEmailIcon = () => {
   return (
@@ -2194,8 +2230,8 @@ export const ServiceEmailIcon = () => {
         strokeLinejoin="round"
       />
     </svg>
-  )
-}
+  );
+};
 
 export const BookedDemo = () => {
   return (
@@ -2906,8 +2942,8 @@ export const BookedDemo = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const BackendIcon = () => {
   return (
@@ -2944,8 +2980,8 @@ export const BackendIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const CmsIcon = () => {
   return (
@@ -2987,8 +3023,8 @@ export const CmsIcon = () => {
         </clipPath>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const UiUxIcon = () => {
   return (
@@ -3025,8 +3061,8 @@ export const UiUxIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const MobileIcon = () => {
   return (
@@ -3057,8 +3093,8 @@ export const MobileIcon = () => {
         </radialGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const PuzzlePiece = () => {
   return (
@@ -3131,8 +3167,8 @@ export const PuzzlePiece = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const BookOpen = () => {
   return (
@@ -3205,8 +3241,8 @@ export const BookOpen = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const Comments = () => {
   return (
@@ -3279,8 +3315,8 @@ export const Comments = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const BriefCase = () => {
   return (
@@ -3353,8 +3389,8 @@ export const BriefCase = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
 
 export const ClipboardCheck = () => {
   return (
@@ -3427,5 +3463,19 @@ export const ClipboardCheck = () => {
         </linearGradient>
       </defs>
     </svg>
-  )
-}
+  );
+};
+export const FaqPlusIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+  >
+    <path
+      d="M15 7H9V1C9 0.734784 8.89464 0.48043 8.70711 0.292893C8.51957 0.105357 8.26522 0 8 0C7.73478 0 7.48043 0.105357 7.29289 0.292893C7.10536 0.48043 7 0.734784 7 1V7H1C0.734784 7 0.48043 7.10536 0.292893 7.29289C0.105357 7.48043 0 7.73478 0 8C0 8.26522 0.105357 8.51957 0.292893 8.70711C0.48043 8.89464 0.734784 9 1 9H7V15C7 15.2652 7.10536 15.5196 7.29289 15.7071C7.48043 15.8946 7.73478 16 8 16C8.26522 16 8.51957 15.8946 8.70711 15.7071C8.89464 15.5196 9 15.2652 9 15V9H15C15.2652 9 15.5196 8.89464 15.7071 8.70711C15.8946 8.51957 16 8.26522 16 8C16 7.73478 15.8946 7.48043 15.7071 7.29289C15.5196 7.10536 15.2652 7 15 7Z"
+      fill="#F6F6F6"
+    />
+  </svg>
+);
