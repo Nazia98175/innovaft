@@ -13,7 +13,7 @@ const HowWeHelp: React.FC = () => {
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
         bg-cover bg-center lg:bg-top bg-fixed bg-no-repeat 
         py-20 px-4 
-        overflow-hidden mb-20
+        overflow-hidden
       "
     >
       <div className="max-w-[1140px] w-full mx-auto relative z-10">
@@ -24,7 +24,7 @@ const HowWeHelp: React.FC = () => {
             className="mx-auto max-w-[150px]"
             alt=""
           />
-          <h2 className="heading text-white mb-4 mt-10">
+          <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow
           </h2>
           <p className="paragraph-text text-[#B2B2B2]! text-center">

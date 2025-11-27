@@ -13,7 +13,7 @@ export default function RecentWorkSlider() {
       <h2 className="section-heading text-mattBlack text-center">
         Recent Work <span className="gredient-text-1">We're Proud Of</span>
       </h2>
-      <p className="text-center text-mattBlack mt-2 max-w-[656px] mx-auto text-sm md:text-base">
+      <p className="text-center text-mattBlack/70 mt-4 max-w-[656px] mx-auto paragraph-text">
         Real products. Real clients. Real impact. We build custom websites,
         dashboards, e-commerce stores, SaaS platforms, and more.
       </p>
