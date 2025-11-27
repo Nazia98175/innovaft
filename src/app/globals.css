@@ -90,7 +90,9 @@ body {
 .page-subheading {
   @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
 }
-
+.hero-img-border {
+  @apply border-2 rounded-[20px] border-[#D9E9FD] hidden lg:block shadow-[12px_12px_90px_0_rgba(11,18,54,0.40)];
+}
 .logo {
   @apply text-black lg:text-[55px] md:text-[45px] text-[32px] leading-none text-start lowercase font-alata;
 }
@@ -124,7 +126,9 @@ body {
 .heading-title {
   @apply font-semibold text-[28px] md:text-[40px] lg:text-5xl leading-[120%];
 }
-
+.main-heading {
+  @apply text-4xl md:text-5xl lg:text-6xl xl:text-[70px] font-quickSand font-bold text-mattBlack leading-[110%];
+}
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -144,7 +148,9 @@ body {
 .bg-gradient-blue {
   background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
-
+.paragraph-text {
+  @apply text-center text-mattBlack/70 font-poppins text-sm md:text-base;
+}
 .gradient-text {
   @apply bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent;
 }
@@ -438,4 +444,10 @@ select {
   );
   backdrop-filter: blur(0px);
   border: 1px solid #494b5c;
+}
+.hero-bg {
+  background: url("/images/new-home/hero-bg.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
 }

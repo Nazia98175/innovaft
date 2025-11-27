@@ -1,8 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import AnimateHeight from "react-animate-height";
 import { FaqMinusIcon, FaqPlusIcon } from "../common/Icons";
+import { faqData } from "./Helper";
 
 interface FAQItemType {
   q: string;
@@ -11,49 +11,6 @@ interface FAQItemType {
 
 export default function FAQs() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
-
-  const data: FAQItemType[] = [
-    {
-      q: "How can I enroll in a program?",
-      a: `To enroll, first submit a request through our Demo Form. You'll be invited to visit our office, meet our team and founder, and attend a live demo session. After the demo and environment walkthrough, we'll discuss the course and guide you through the next steps for enrollment.`,
-    },
-    {
-      q: "What payment methods are accepted?",
-      a: "We accept multiple payment methods including UPI, bank transfer, and cards.",
-    },
-    {
-      q: "Do you provide job assistance?",
-      a: "Yes, we provide full job assistance after successful course completion.",
-    },
-    {
-      q: "Are the courses beginner-friendly?",
-      a: "Yes, the courses are designed for beginners with step-by-step guidance.",
-    },
-    {
-      q: "Do I get a certificate after completing a course?",
-      a: "Yes, every course includes a completion certificate.",
-    },
-    {
-      q: "Are classes online or offline?",
-      a: "We provide both online and offline class options.",
-    },
-    {
-      q: "Do you provide job assistance?",
-      a: "Yes, job assistance is part of every major program.",
-    },
-    {
-      q: "How long is each course?",
-      a: "Course duration varies from 1 month to 6 months, depending on the program.",
-    },
-    {
-      q: "Is support available after course?",
-      a: "Yes, lifetime support is available for all students.",
-    },
-    {
-      q: "Are certificates industry-recognized?",
-      a: "Yes, certificates provided are recognized in the industry.",
-    },
-  ];
 
   return (
     <section className="w-full min-h-screen faq-bg px-4 py-16 md:py-20 overflow-hidden">
@@ -71,7 +28,7 @@ export default function FAQs() {
         <div className="flex gap-5 mt-10 md:mt-14">
           {/* Left column (first 5 FAQs) */}
           <div className="space-y-5 w-full">
-            {data.slice(0, 5).map((item, i) => (
+            {faqData.slice(0, 5).map((item, i) => (
               <FAQItem
                 key={i}
                 q={item.q}
@@ -84,7 +41,7 @@ export default function FAQs() {
 
           {/* Right column (remaining FAQs) */}
           <div className="space-y-5 w-full">
-            {data.slice(5).map((item, i) => (
+            {faqData.slice(5).map((item, i) => (
               <FAQItem
                 w-full
                 key={i + 5}

@@ -5,53 +5,15 @@ import "swiper/css/pagination";
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ArrowRightIcon } from "../common/Icons";
+import { recentWorkSlider } from "./Helper";
 
 export default function RecentWorkSlider() {
-  const slides = [
-    {
-      title: "Swiigg Meets",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-1.webp",
-      subtitle: "Streaming Platform",
-    },
-    {
-      title: "Blockchain AI",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-2.webp",
-      subtitle: " Web Development",
-    },
-    {
-      title: "E-Sports",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-3.webp",
-      subtitle: " Web Development",
-    },
-    {
-      title: "Swiigg Meets",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-1.webp",
-      subtitle: "Streaming Platform",
-    },
-    {
-      title: "Blockchain AI",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-2.webp",
-      subtitle: " Web Development",
-    },
-    {
-      title: "E-Sports",
-      desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-      img: "/images/new-home/recent-work-3.webp",
-      subtitle: " Web Development",
-    },
-  ];
-
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-16">
+    <section id="recent-work" className="w-full max-w-7xl mx-auto px-4 py-16">
       <h2 className="section-heading text-mattBlack text-center">
         Recent Work <span className="gredient-text-1">We're Proud Of</span>
       </h2>
-      <p className="text-center text-[#595959] mt-2 max-w-[656px] mx-auto text-sm md:text-base">
+      <p className="text-center text-mattBlack mt-2 max-w-[656px] mx-auto text-sm md:text-base">
         Real products. Real clients. Real impact. We build custom websites,
         dashboards, e-commerce stores, SaaS platforms, and more.
       </p>
@@ -74,7 +36,7 @@ export default function RecentWorkSlider() {
           }}
           className="!px-4"
         >
-          {slides.map((slide, i) => (
+          {recentWorkSlider.map((slide, i) => (
             <SwiperSlide key={i} className="py-5">
               <div className="recent-work-card p-4 rounded-[20px] max-w-[400px]">
                 <div className="relative w-full rounded-xl h-auto overflow-hidden shadow-[0_4px_16px_0_rgba(0,0,0,0.32)]">

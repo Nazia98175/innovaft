@@ -60,6 +60,51 @@ export const LogoIcon = () => (
     </defs>
   </svg>
 );
+export const BlueLogoIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="100%"
+    height="100%"
+    className="w-10 xl:w-14 h-auto"
+    viewBox="0 0 56 55"
+    fill="none"
+  >
+    <path
+      d="M51.2521 40.0302C48.7735 47.1109 43.4205 49.8998 41.0538 50.4092L42.4092 52.1921C44.578 54.9429 47.659 55.1636 48.9284 54.9302C53.6273 54.8283 55.4475 50.7701 55.7702 48.7537C56.9579 44.7803 53.253 41.2825 51.2521 40.0302Z"
+      fill="url(#paint0_linear_39_155751)"
+    />
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M20.7604 0C9.29475 0 0 9.16934 0 20.4803V32.0902C0 43.4012 9.29475 52.5705 20.7604 52.5705H33.1547C44.6204 52.5705 53.9151 43.4012 53.9151 32.0902V20.4803C53.9151 9.16936 44.6204 0 33.1547 0H20.7604ZM43.3669 49.0011C45.2707 48.14 47.2066 47.2644 51.2514 40.8644C48.156 39.0661 43.904 34.2615 43.6159 28.2425C44.7108 20.1567 38.1958 11.8876 31.0277 10.3274C25.6073 8.72012 16.9123 10.7753 12.8676 17.8599C10.1646 21.5411 8.63712 30.5225 13.1771 35.5713C13.2709 35.6884 13.3706 35.8154 13.477 35.951C15.2826 38.2512 19.0042 42.9925 28.0354 42.6967C31.5193 42.6077 36.9727 43.8646 41.449 50.0255C42.1325 49.5594 42.748 49.281 43.3669 49.0011Z"
+      fill="url(#paint1_linear_39_155751)"
+    />
+    <defs>
+      <linearGradient
+        id="paint0_linear_39_155751"
+        x1="28"
+        y1="0"
+        x2="28"
+        y2="55"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
+      </linearGradient>
+      <linearGradient
+        id="paint1_linear_39_155751"
+        x1="28"
+        y1="0"
+        x2="28"
+        y2="55"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
 export const ArrowRightIcon = () => (
   <svg
     width="18"

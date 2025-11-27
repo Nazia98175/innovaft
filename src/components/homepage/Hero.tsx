@@ -1,102 +1,105 @@
 import Image from "next/image";
-import Link from "next/link";
+import CommonButton from "../common/CommonButton";
+import { BlueLogoIcon } from "../common/Icons";
+import ProfileCircle from "./ProfileCircle";
+import ScrollToggle from "./ScrollToggle";
 
 export default function Hero() {
+  const images = [
+    "/images/new-home/user-1.webp",
+    "/images/new-home/user-2.webp",
+    "/images/new-home/user-1.webp",
+    "/images/new-home/user-2.webp",
+    "/images/new-home/user-1.webp",
+    "/images/new-home/user-2.webp",
+  ];
   return (
-    <section className="relative w-full bg-white overflow-hidden pt-20 pb-24">
-      {/* Background pattern */}
-      <div className="absolute inset-0 mx-auto max-w-7xl px-4">
-        <div className="h-full w-full opacity-40 bg-[radial-gradient(circle,_#dbe0f2_1px,_transparent_1px)] [background-size:24px_24px]"></div>
-      </div>
+    <section className="relative w-full bg-white overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl border border-[#D9E9FD] max-w-[1440px] mx-auto mt-3 hero-bg xl:rounded-4xl pb-6">
+      <div className="absolute bg-[#3A5AFF]/80  aspect-square bottom-0 right-0 blur-[200px] w-[250px] pointer-events-none h-[250px]"></div>
 
-      <div className="relative max-w-7xl mx-auto px-4 text-center">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 leading-tight">
-          Learn. Build. Launch
-          <span className="block text-blue-600 font-bold">with Innovaft</span>
+      <div className="relative px-4 text-center pt-24  md:pt-28">
+        <div className="mx-auto  bg-white h-16 w-16 xl:h-[90px] rounded-[20px] xl:w-[90px] drop-shadow-[9px_9px_24px_rgba(58,90,255,0.20)] flex justify-center items-center">
+          <BlueLogoIcon />
+        </div>
+
+        <h1 className="main-heading mt-8">
+          Learn. Build. Launch <br />
+          <span className="gredient-text-1">with Innovaft</span>
         </h1>
 
-        <p className="mt-5 max-w-2xl mx-auto text-gray-600 text-base md:text-lg">
+        <p className="mt-3 xl:mt-4 max-w-[656px] w-full mx-auto paragraph-text">
           From creating standout websites to empowering future tech talent —
           Innovaft blends expertise, innovation, and mentorship to deliver real
           results.
         </p>
 
         {/* Trusted Clients Row */}
-        <div className="flex items-center justify-center gap-2 mt-6">
-          <Image
-            src="/avatars.png"
-            alt="avatars"
-            width={120}
-            height={40}
-            className="rounded-full"
-          />
-          <p className="text-gray-700 text-sm md:text-base">
+        <div className="flex items-center flex-wrap justify-center gap-2 mt-10">
+          <div className="flex -space-x-2 justify-center items-center">
+            {images.map((img, i) => (
+              <ProfileCircle key={i} src={img} />
+            ))}
+          </div>
+          <p className="text-mattBlack/70 font-poppins text-sm">
             230+ trusted clients
           </p>
         </div>
 
         {/* Call Button */}
-        <div className="mt-8">
-          <Link
-            href="#"
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm md:text-base shadow-lg transition duration-200"
-          >
-            Request a Call →
-          </Link>
-        </div>
 
-        <p className="text-gray-500 text-xs md:text-sm mt-4">
+        <CommonButton
+          text="Request a Call"
+          className="mx-auto my-3 md:my-4 font-semibold text-[12px] sm:text-[14px] md:text-base lg:text-lg px-4 py-2 sm:px-6 sm:py-3"
+        />
+
+        <p className="text-mattBlack/70 text-center text-sm font-poppins mt-4 pb-24 xl:pb-[123px]">
           No consultation fee. Talk to our experts today.
         </p>
       </div>
 
       {/* Floating Screens */}
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 hidden lg:block">
+      <div className="absolute -left-8 top-[65%] -translate-y-1/2 hidden xl:block">
         <Image
-          src="/screen-left-1.png"
+          src="/images/new-home/recent-work-2.webp"
           alt="left screen"
-          width={260}
-          height={160}
-          className="rounded-xl shadow-xl rotate-[-8deg]"
+          width={300}
+          height={220}
+          className="rotate-[8deg] hero-img-border"
         />
       </div>
 
-      <div className="absolute left-14 bottom-10 hidden lg:block">
+      <div className="absolute left-28 bottom-10 hidden xl:block">
         <Image
-          src="/screen-left-2.png"
+          src="/images/new-home/recent-work-1.webp"
           alt="left bottom screen"
           width={240}
-          height={150}
-          className="rounded-xl shadow-xl rotate-[6deg]"
+          height={180}
+          className="-rotate-[10deg] hero-img-border"
         />
       </div>
 
-      <div className="absolute right-6 top-1/3 hidden lg:block">
+      <div className="absolute -right-4 z-10 top-1/2 hidden xl:block">
         <Image
-          src="/screen-right-1.png"
+          src="/images/new-home/recent-work-3.webp"
           alt="right screen"
-          width={250}
-          height={160}
-          className="rounded-xl shadow-xl rotate-[10deg]"
+          width={280}
+          height={208}
+          className="hero-img-border -rotate-[10deg]"
         />
       </div>
 
-      <div className="absolute right-20 bottom-12 hidden lg:block">
+      <div className="absolute right-[10%] bottom-14 hidden xl:block">
         <Image
-          src="/screen-right-2.png"
+          src="/images/new-home/recent-work-4.webp"
           alt="right bottom screen"
           width={240}
-          height={150}
-          className="rounded-xl shadow-xl rotate-[-4deg]"
+          height={180}
+          className="hero-img-border rotate-[10deg]"
         />
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="h-6 w-6 rounded-full border border-gray-400 flex items-center justify-center">
-          <div className="h-2 w-2 rounded-full bg-gray-700"></div>
-        </div>
-      </div>
+      <ScrollToggle />
     </section>
   );
 }
