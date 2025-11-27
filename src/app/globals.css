@@ -129,6 +129,9 @@ body {
 .main-heading {
   @apply text-4xl md:text-5xl lg:text-6xl xl:text-[70px] font-quickSand font-bold text-mattBlack leading-[110%];
 }
+.heading {
+  @apply text-3xl md:text-4xl lg:text-5xl xl:text-[54px] font-bold font-quickSand leading-[100%];
+}
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -149,7 +152,7 @@ body {
   background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
 }
 .paragraph-text {
-  @apply text-center text-mattBlack/70 font-poppins text-sm md:text-base;
+  @apply text-mattBlack/70 font-poppins text-sm md:text-base;
 }
 .gradient-text {
   @apply bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent;
