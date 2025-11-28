@@ -452,3 +452,7 @@ select {
   background-repeat: no-repeat;
   background-position: top;
 }
+.want-build-bg {
+  background: url("/images/new-home/want-to-build-website-bg.webp");
+  background-size: 100% 100%;
+}
