@@ -1,3 +1,12 @@
+import {
+  CommittedManagerIcon,
+  EffectiveCommunicationIcon,
+  EfficientExcutionIcon,
+  FullStackIcon,
+  SpecializedExpertiseIcon,
+  TrustedSupportIcon,
+} from "../common/Icons";
+
 export const recentWorkSlider = [
   {
     title: "Swiigg Meets",
@@ -36,6 +45,45 @@ export const recentWorkSlider = [
     subtitle: " Web Development",
   },
 ];
+export const trustedsolutionsData = [
+  {
+    icon: <FullStackIcon />,
+    title: "Full Stack Development",
+    description:
+      "We deliver complete end-to-end solutions, seamlessly managing both frontend and backend — ensuring high performance, scalability, and a consistent user experience.",
+  },
+  {
+    icon: <SpecializedExpertiseIcon />,
+    title: "Specialized Expertise",
+    description:
+      "Our team consists of experts highly proficient in modern programming languages, frameworks, and scalable database systems — ensuring advanced technical solutions for your needs.",
+  },
+  {
+    icon: <CommittedManagerIcon />,
+    title: "Committed Manager",
+    description:
+      "Every project is assigned a dedicated manager who partners with you throughout the journey — from planning and design to development and deployment.",
+  },
+  {
+    icon: <EfficientExcutionIcon />,
+    title: "Efficient Execution",
+    description:
+      "We turn ideas into reality with speed and precision. Our UI/UX design strategies focus on boosting user engagement and maximizing conversions.",
+  },
+  {
+    icon: <EffectiveCommunicationIcon />,
+    title: "Effective Communication",
+    description:
+      "We ensure transparent, timely communication throughout the project. Our process is built on trust and collaboration for smooth execution and quality delivery.",
+  },
+  {
+    icon: <TrustedSupportIcon />,
+    title: "Trusted Support",
+    description:
+      "We provide reliable, ongoing support to keep your systems running smoothly — whether it's regular updates, new feature rollouts, or technical maintenance.",
+  },
+];
+
 export const faqData = [
   {
     q: "How can I enroll in a program?",
