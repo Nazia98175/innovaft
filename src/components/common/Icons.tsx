@@ -3704,3 +3704,47 @@ export const TrustedSupportIcon = () => (
     </defs>
   </svg>
 );
+
+export const StarIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="48"
+    height="49"
+    viewBox="0 0 48 49"
+    fill="none"
+  >
+    <path
+      d="M21.5 0L26.821 16.179L43 21.5L26.821 26.821L21.5 43L16.179 26.821L0 21.5L16.179 16.179L21.5 0Z"
+      fill="url(#paint0_linear_55_66720)"
+    />
+    <path
+      opacity="0.2"
+      d="M40 32.9999L41.9799 39.02L48 40.9999L41.9799 42.9798L40 48.9999L38.0201 42.9798L32 40.9999L38.0201 39.02L40 32.9999Z"
+      fill="url(#paint1_linear_55_66720)"
+    />
+    <defs>
+      <linearGradient
+        id="paint0_linear_55_66720"
+        x1="21.5"
+        y1="0"
+        x2="21.5"
+        y2="43"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
+      </linearGradient>
+      <linearGradient
+        id="paint1_linear_55_66720"
+        x1="40"
+        y1="32.9999"
+        x2="40"
+        y2="48.9999"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#3A5AFF" />
+        <stop offset="1" stopColor="#233699" />
+      </linearGradient>
+    </defs>
+  </svg>
+);

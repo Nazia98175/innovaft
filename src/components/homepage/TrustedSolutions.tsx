@@ -1,45 +1,17 @@
 import React from "react";
 import { trustedsolutionsData } from "./Helper";
 import CommonButton from "../common/CommonButton";
-
-interface SolutionCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-}
-
-const SolutionCard: React.FC<SolutionCardProps> = ({
-  icon,
-  title,
-  description,
-}) => {
-  return (
-    <div className="group relative">
-      <div className="flex flex-col gap-4 xl:gap-[18px] items-start rounded-lg transition-all duration-300">
-        {/* Icon Container */}
-        <div className="p-2 rounded-lg bg-[linear-gradient(230deg,_rgba(110,255,255,0.16)_-7.97%,_rgba(73,144,244,0.16)_114.24%)] transition-colors duration-300 h-[50px] w-[50px] flex justify-center items-center">
-          {icon}
-        </div>
-
-        {/* Title */}
-        <h4 className="text-2xl max-w-[251px] md:text-3xl xl:text-[32px] font-quickSand leading-[125%] font-semibold text-white">
-          {title}
-        </h4>
-
-        {/* Description */}
-        <p className="paragraph-text !text-[#B2B2B2] leading-[160%] max-w-[324px] w-full">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-};
+import SolutionCard from "./SolutionCard";
 
 const TrustedSolutions: React.FC = () => {
   return (
-    <section className="relative w-full bg-gradient-to-b from-slate-900 to-slate-950 py-16 md:py-24 lg:py-32 px-4">
+    <section className="relative w-full solution-bg pb-16 md:pb-24 lg:pb-32 px-4">
+      <img
+        className="object-cover"
+        src="/images/new-home/solution-heading.webp"
+        alt=""
+      />
       <div className="max-w-[1140px] mx-auto w-full">
-        {/* Header Section */}
         <div className="text-center mb-12 md:mb-16 lg:mb-20">
           <h2 className="section-heading text-white mb-4 md:mb-6">
             Trusted Solutions

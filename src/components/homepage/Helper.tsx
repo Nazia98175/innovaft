@@ -29,7 +29,7 @@ export const recentWorkSlider = [
   {
     title: "Swiigg Meets",
     desc: "Lorem ipsum dolor sit amet and lorem consectetur Libero hendrerit.",
-    img: "/images/new-home/recent-work-4.webp",
+    img: "/images/new-home/recent-work-1.webp",
     subtitle: "Streaming Platform",
   },
   {
