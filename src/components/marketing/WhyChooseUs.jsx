@@ -54,7 +54,7 @@ export default function WhyChooseUs() {
             </span>
           </div>
           <h2 className="heading-title mb-3 mt-2">Trusted Solutions</h2>
-          <p className="text-[#B2B2B2] font-normal text-base max-w-xl mx-auto">
+          <p className="text-palladium font-normal text-base max-w-xl mx-auto">
             Expert IT solutions to elevate your business and digital presence.
             We measure our success by your growth, delivering innovative
             solutions that support your goals, vision, and long-term digital

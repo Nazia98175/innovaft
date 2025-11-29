@@ -237,7 +237,7 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         <div
           ref={timeButtonRef}
           onClick={handleTimePickerToggle}
-          className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-[#B2B2B2] cursor-pointer rounded-[32px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] md:px-5 w-[230px] justify-between"
+          className="relative max-xs:!w-full flex items-center gap-2 xs:gap-3 text-palladium cursor-pointer rounded-[32px] border border-richGrey px-2.5 py-1.5 xs:py-2 sm:py-2.5 md:py-3 lg:py-[13.2px] md:px-5 w-[230px] justify-between"
         >
           <span className="text-sm xs:text-base !leading-[150%] font-normal tracking-normal text-shadeGrey">
             {time || "Select Time"}
@@ -265,8 +265,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
                       time === slot.display
                         ? "bg-gradient-blue text-white border-primary"
                         : slot.disabled
-                          ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
-                          : "bg-white text-mattBlack border-gray-200 hover:bg-primary/10 hover:border-primary/50"
+                        ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+                        : "bg-white text-mattBlack border-gray-200 hover:bg-primary/10 hover:border-primary/50"
                     }`}
                     onClick={() => !slot.disabled && handleTimeSelect(slot)}
                   >
@@ -292,8 +292,8 @@ const PreferredTimeSlot: React.FC<PreferredTimeSlotProps> = ({
         {selectedOption === "today"
           ? "Today"
           : selectedOption === "tomorrow"
-            ? "Tomorrow"
-            : "Custom Date"}{" "}
+          ? "Tomorrow"
+          : "Custom Date"}{" "}
         - {date ? date.toLocaleDateString("en-GB") : "No date"} at{" "}
         {time || "No time"}
       </div>

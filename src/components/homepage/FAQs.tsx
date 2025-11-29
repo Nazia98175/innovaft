@@ -13,14 +13,14 @@ export default function FAQs() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section className="w-full min-h-screen faq-bg px-4 py-16 md:py-20 overflow-hidden">
+    <section className="w-full min-h-screen faq-bg px-4 py-16 md:py-20 xl:py-[100px] overflow-hidden">
       <div className="absolute left-1/2 -translate-x-1/2 max-w-[754px] w-full h-full blur-[300px] pointer-events-none -top-[30%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(58,90,255,0.20)0%,rgba(58,90,255,0.00)_100%)]"></div>
 
-      <div className="max-w-7xl mx-auto">
+      <div className="custom-container">
         <h2 className="text-center section-heading text-white">
           Frequently Asked Questions
         </h2>
-        <p className="text-center text-gray-400 mt-3 md:mt-4 text-sm md:text-base max-w-2xl mx-auto">
+        <p className="text-center !text-palladium mt-3 md:mt-4 paragraph-text max-w-[540px] mx-auto">
           We're here to help. If you didn't find the answer you were looking
           for, feel free to contact us anytime.
         </p>

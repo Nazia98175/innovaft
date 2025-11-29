@@ -12,8 +12,10 @@ import ClientTestimonial from "@/components/homepage/ClientTestimonial";
 const page = () => {
   return (
     <main>
-      <Hero />
-      <RecentWorkSlider />
+      <div className="overflow-hidden">
+        <Hero />
+        <RecentWorkSlider />
+      </div>
       <HowWeHelp />
       <WantToBuild />
       <TrustedSolutions />

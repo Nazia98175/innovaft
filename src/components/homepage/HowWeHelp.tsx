@@ -11,29 +11,26 @@ const HowWeHelp: React.FC = () => {
       className="
         relative 
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
-        bg-cover bg-center lg:bg-top bg-fixed bg-no-repeat 
-        py-20 px-4 
-        overflow-hidden
-      "
+        bg-cover bg-center lg:bg-top bg-fixed bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20"
     >
-      <div className="max-w-[1140px] w-full mx-auto relative z-10">
+      <div className="custom-container relative z-10">
         {/* Header */}
-        <div className="text-center mb-16 lg:mb-24 mt-[130px]">
+        <div className="text-center mb-10 xl:mb-14 mt-[130px]">
           <img
             src="/images/new-home/logo.webp"
             className="mx-auto max-w-[150px]"
-            alt=""
+            alt="Logo"
           />
           <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow
           </h2>
-          <p className="paragraph-text text-[#B2B2B2]! text-center">
+          <p className="paragraph-text !text-palladium text-center">
             We build custom solutions that drive your business forward
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 xl:gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 xl:gap-6 mb-10">
           {/* UI/UX Design */}
           <article className={`${cardBaseClasses} lg:col-span-2`}>
             <div className="bg-[url('/images/new-home/how-we-help-card.webp')] bg-cover pt-5 flex justify-center items-center">
@@ -48,7 +45,7 @@ const HowWeHelp: React.FC = () => {
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 UI/UX Design
               </h3>
-              <p className="paragraph-text text-[#B2B2B2]! leading-[160%]">
+              <p className="paragraph-text text-palladium! leading-[160%]">
                 Design modern, intuitive interfaces that elevate user
                 engagement. Focused on usability, brand alignment, and seamless
                 experience.
@@ -70,7 +67,7 @@ const HowWeHelp: React.FC = () => {
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Frontend Development
               </h3>
-              <p className="paragraph-text text-[#B2B2B2]! leading-[160%]">
+              <p className="paragraph-text text-palladium! leading-[160%]">
                 Build fast, responsive UIs optimized for all devices and
                 browsers. We follow clean coding practices and scalable design
                 systems.
@@ -92,7 +89,7 @@ const HowWeHelp: React.FC = () => {
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Backend Development
               </h3>
-              <p className="paragraph-text text-[#B2B2B2]! leading-[160%]">
+              <p className="paragraph-text text-palladium! leading-[160%]">
                 Create secure APIs and scalable databases for robust
                 functionality. Optimized for performance, flexibility, and data
                 integrity.
@@ -114,7 +111,7 @@ const HowWeHelp: React.FC = () => {
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Launch & Deployment
               </h3>
-              <p className="paragraph-text text-[#B2B2B2]! leading-[160%]">
+              <p className="paragraph-text text-palladium! leading-[160%]">
                 Deploy seamlessly with reliable CI/CD and version control
                 systems. We handle end-to-end delivery with zero-downtime
                 launches
@@ -136,7 +133,7 @@ const HowWeHelp: React.FC = () => {
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Hosting & Maintenance
               </h3>
-              <p className="paragraph-text text-[#B2B2B2]! leading-[160%]">
+              <p className="paragraph-text text-palladium! leading-[160%]">
                 Deliver fast, secure, and scalable hosting with active
                 monitoring. Includes regular updates, security patches, and
                 uptime checks.
@@ -149,10 +146,10 @@ const HowWeHelp: React.FC = () => {
         <CommonButton
           text="Book a Free Consultation"
           className="
-            mx-auto my-3 md:my-4 
+            mx-auto
             font-semibold 
-            text-[12px] sm:text-[14px] md:text-base lg:text-lg 
-            px-4 py-2 sm:px-6 sm:py-3
+            text-[12px] sm:text-sm md:text-base 
+            px-4 py-2 sm:px-6 xl:px-8 sm:py-3
           "
         />
       </div>

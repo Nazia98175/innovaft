@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { testimonials } from "./Helper";
 
 // Register ScrollTrigger plugin
 if (typeof window !== "undefined") {
@@ -16,45 +17,6 @@ interface Testimonial {
   position: string;
   image?: string;
 }
-
-const testimonials: Testimonial[] = [
-  {
-    id: 1,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    author: "John Doe",
-    position: "CEO, Company Name",
-  },
-  {
-    id: 2,
-    text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    author: "Jane Smith",
-    position: "Marketing Director",
-  },
-  {
-    id: 3,
-    text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    author: "Mike Johnson",
-    position: "Product Manager",
-  },
-  {
-    id: 4,
-    text: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    author: "Sarah Williams",
-    position: "Lead Designer",
-  },
-  {
-    id: 5,
-    text: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
-    author: "David Brown",
-    position: "CTO",
-  },
-  {
-    id: 6,
-    text: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
-    author: "Emily Davis",
-    position: "Operations Manager",
-  },
-];
 
 const ClientTestimonial = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -86,7 +48,7 @@ const ClientTestimonial = () => {
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=200%",
+        end: "+=250%",
         pin: true,
         scrub: 1,
         anticipatePin: 1,
@@ -107,18 +69,18 @@ const ClientTestimonial = () => {
         opacity: 1,
         scale: 1,
         duration: 0.5,
-        stagger: 0.1,
+        stagger: 0.08,
       },
       "+=0.2"
     );
 
-    // Scatter cards to their positions
+    // Scatter cards to their positions (overlapping scattered pattern)
     tl.to(
       ".card-0",
       {
-        x: -450,
-        y: -100,
-        rotation: -6,
+        x: -550,
+        y: -150,
+        rotation: -8,
         duration: 1,
       },
       "scatter"
@@ -126,9 +88,9 @@ const ClientTestimonial = () => {
       .to(
         ".card-1",
         {
-          x: -450,
-          y: 50,
-          rotation: 3,
+          x: -350,
+          y: -80,
+          rotation: 5,
           duration: 1,
         },
         "scatter"
@@ -137,8 +99,8 @@ const ClientTestimonial = () => {
         ".card-2",
         {
           x: -450,
-          y: 200,
-          rotation: -2,
+          y: 100,
+          rotation: -3,
           duration: 1,
         },
         "scatter"
@@ -146,8 +108,8 @@ const ClientTestimonial = () => {
       .to(
         ".card-3",
         {
-          x: 150,
-          y: -150,
+          x: -100,
+          y: -200,
           rotation: 6,
           duration: 1,
         },
@@ -156,9 +118,9 @@ const ClientTestimonial = () => {
       .to(
         ".card-4",
         {
-          x: 100,
-          y: -50,
-          rotation: -3,
+          x: -50,
+          y: 0,
+          rotation: -4,
           duration: 1,
         },
         "scatter"
@@ -166,9 +128,39 @@ const ClientTestimonial = () => {
       .to(
         ".card-5",
         {
-          x: 250,
-          y: 100,
-          rotation: 2,
+          x: 50,
+          y: 150,
+          rotation: 7,
+          duration: 1,
+        },
+        "scatter"
+      )
+      .to(
+        ".card-6",
+        {
+          x: 350,
+          y: -180,
+          rotation: -5,
+          duration: 1,
+        },
+        "scatter"
+      )
+      .to(
+        ".card-7",
+        {
+          x: 450,
+          y: -30,
+          rotation: 8,
+          duration: 1,
+        },
+        "scatter"
+      )
+      .to(
+        ".card-8",
+        {
+          x: 550,
+          y: 120,
+          rotation: -6,
           duration: 1,
         },
         "scatter"
@@ -183,7 +175,7 @@ const ClientTestimonial = () => {
     <>
       <section
         ref={sectionRef}
-        className="relative h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 overflow-hidden"
+        className="relative min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 overflow-hidden py-20 lg:py-0"
       >
         {/* Background decorative elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -195,7 +187,7 @@ const ClientTestimonial = () => {
           {/* Header */}
           <div
             ref={headerRef}
-            className="absolute top-20 left-1/2 -translate-x-1/2 text-center z-10 opacity-0"
+            className="absolute top-20 left-1/2 -translate-x-1/2 text-center z-10 opacity-0 lg:opacity-100 px-4"
           >
             <h2 className="section-heading mb-4">
               Clients <span className="gredient-text-1">Testimonials</span>
@@ -205,16 +197,16 @@ const ClientTestimonial = () => {
             </p>
           </div>
 
-          {/* Cards Container - Desktop */}
+          {/* Cards Container - Desktop (Large screens with animation) */}
           <div
             ref={cardsContainerRef}
-            className="hidden lg:block relative w-full max-w-7xl mx-auto h-full"
+            className="hidden xl:block relative w-full max-w-[1800px] mx-auto h-screen"
           >
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              {testimonials.slice(0, 6).map((testimonial, index) => (
+              {testimonials.map((testimonial, index) => (
                 <div
                   key={testimonial.id}
-                  className={`testimonial-card card-${index} absolute top-0 left-0 w-[320px] xl:w-[470px] `}
+                  className={`testimonial-card card-${index} absolute top-0 left-0 w-[340px]`}
                 >
                   <TestimonialCard testimonial={testimonial} />
                 </div>
@@ -222,10 +214,18 @@ const ClientTestimonial = () => {
             </div>
           </div>
 
-          {/* Tablet Layout - Grid (No animation) */}
-          <div className="hidden md:block lg:hidden w-full max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-2 gap-6 mt-32">
-              {testimonials.map((testimonial, index) => (
+          {/* Tablet/Small Desktop Layout - 3 Column Grid */}
+          <div className="hidden md:block xl:hidden w-full max-w-7xl mx-auto px-6">
+            <div className="mb-16 text-center">
+              <h2 className="section-heading mb-4">
+                Clients <span className="gredient-text-1">Testimonials</span>
+              </h2>
+              <p className="paragraph-text text-mattBlack/70">
+                Discover what our clients are saying about our services
+              </p>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+              {testimonials.map((testimonial) => (
                 <TestimonialCard
                   key={testimonial.id}
                   testimonial={testimonial}
@@ -234,9 +234,17 @@ const ClientTestimonial = () => {
             </div>
           </div>
 
-          {/* Mobile Layout - Single Column (No animation) */}
-          <div className="block md:hidden w-full max-w-7xl mx-auto px-4">
-            <div className="space-y-6 mt-32">
+          {/* Mobile Layout - Single Column */}
+          <div className="block md:hidden w-full max-w-lg mx-auto px-4">
+            <div className="mb-12 text-center">
+              <h2 className="section-heading mb-4">
+                Clients <span className="gredient-text-1">Testimonials</span>
+              </h2>
+              <p className="paragraph-text text-mattBlack/70">
+                Discover what our clients are saying about our services
+              </p>
+            </div>
+            <div className="space-y-6">
               {testimonials.map((testimonial) => (
                 <TestimonialCard
                   key={testimonial.id}
@@ -257,7 +265,7 @@ interface TestimonialCardProps {
 
 const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
   return (
-    <div className="group testimonial-bg p-6 max-w-[470px] w-full">
+    <div className="group testimonial-bg p-6 w-full h-full">
       {/* Quote Icon */}
       <div className="flex items-start mb-4">
         <svg
@@ -275,13 +283,13 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial }) => {
       </div>
 
       {/* Testimonial Text */}
-      <p className="paragraph-text text-mattBlack/70 mb-6 line-clamp-3">
+      <p className="paragraph-text text-mattBlack/70 mb-6 line-clamp-4">
         {testimonial.text}
       </p>
 
       {/* Author Info */}
       <div className="flex items-center gap-3 pt-4 border-t border-blue-200/50">
-        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0090AA]  text-white font-semibold text-sm shadow-md">
+        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0090AA] text-white font-semibold text-sm shadow-md">
           {testimonial.author
             .split(" ")
             .map((n) => n[0])

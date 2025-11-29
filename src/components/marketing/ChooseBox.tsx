@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 
 const ChooseBox = ({
   className,
@@ -6,10 +6,10 @@ const ChooseBox = ({
   desc,
   icon,
 }: {
-  icon: string
-  title: string
-  desc: string
-  className?: string
+  icon: string;
+  title: string;
+  desc: string;
+  className?: string;
 }) => {
   return (
     <div
@@ -28,13 +28,13 @@ const ChooseBox = ({
           <h2 className="text-xl leading-[1.2] text-center font-medium font-poppins text-white">
             {title}
           </h2>
-          <p className="text-[#B2B2B2] text-sm md:text-base text-center font-poppins font-raleway">
+          <p className="text-palladium text-sm md:text-base text-center font-poppins font-raleway">
             {desc}
           </p>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ChooseBox
+export default ChooseBox;

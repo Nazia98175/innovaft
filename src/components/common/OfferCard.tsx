@@ -134,7 +134,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
               "0px 1px 2px rgba(255, 255, 255, 0.05), inset 0px 1px 1px rgba(255, 255, 255, 0.1)",
           }}
         >
-          <button className="text-[#B2B2B2] text-xs md:text-sm font-normal leading-[150%]">
+          <button className="text-palladium text-xs md:text-sm font-normal leading-[150%]">
             In 24 Weeks
           </button>
         </div>
@@ -144,7 +144,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         <h3 className="text-white text-base md:text-xl font-semibold mb-1">
           {offer.title}
         </h3>
-        <p className="text-[#B2B2B2] text-sm md:text-base mb-4">
+        <p className="text-palladium text-sm md:text-base mb-4">
           {offer.description}
         </p>
 

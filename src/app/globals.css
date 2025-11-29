@@ -13,6 +13,7 @@
   --color-glaze: #000403;
   --color-successfull: #3a5aff1a;
   --color-mattBlack: #151515;
+  --color-palladium: #b2b2b2;
   --color-shadeGrey: #4f4f4f;
   --color-titanWhite: #edf0ff;
   --color-limeGreen: #d7ff81;
@@ -396,8 +397,8 @@ select {
 }
 
 .recent-work-swiper .swiper-pagination-bullet {
-  width: 8px;
-  height: 8px;
+  width: 14px;
+  height: 14px;
   border-radius: 100px;
   border-radius: 100px;
   opacity: 0.14;
@@ -409,8 +410,8 @@ select {
 }
 
 .recent-work-swiper .swiper-pagination-bullet-active {
-  width: 32px;
-  height: 8px;
+  width: 40px;
+  height: 14px;
   border-radius: 100px;
   opacity: 1;
   background: linear-gradient(180deg, #3a5aff 0%, #233699 100%);
@@ -471,5 +472,4 @@ select {
 .solution-bg {
   background: url("/images/new-home/solution-bg.webp");
   background-size: 100% 100%;
-  background-position: top;
 }

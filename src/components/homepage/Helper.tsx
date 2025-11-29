@@ -45,6 +45,62 @@ export const recentWorkSlider = [
     subtitle: " Web Development",
   },
 ];
+export const testimonials = [
+  {
+    id: 1,
+    text: "Great communication, and delivered before the deadline. I'm a developer myself, and the code is of high quality. Really recommend them. 10/10.",
+    author: "John Doe",
+    position: "CEO, Company Name",
+  },
+  {
+    id: 2,
+    text: "Innovaft understood our vision perfectly and brought it to life with clean, scalable code. We couldn't be happier with the results.",
+    author: "Jane Smith",
+    position: "Marketing Director",
+  },
+  {
+    id: 3,
+    text: "Working with Innovaft was a seamless experience. Their team is highly professional, responsive, and committed to quality.",
+    author: "Mike Johnson",
+    position: "Product Manager",
+  },
+  {
+    id: 4,
+    text: "Working with Innovaft was a seamless experience. Their team is highly professional, responsive, and committed to quality.",
+    author: "Sarah Williams",
+    position: "Lead Designer",
+  },
+  {
+    id: 5,
+    text: "Every milestone was delivered on time, and the final product exceeded expectations. A trustworthy partner!",
+    author: "David Brown",
+    position: "CTO",
+  },
+  {
+    id: 6,
+    text: "Innovaft understood our vision perfectly and brought it to life with clean, scalable code. We couldn't be happier with the results.",
+    author: "Emily Davis",
+    position: "Operations Manager",
+  },
+  {
+    id: 7,
+    text: "The experience from start to finish with Innovaft was exceptional, they delivered clean code exceeding all expectations! We will definitely delegate some of our future projects to them.",
+    author: "Robert Wilson",
+    position: "Founder & CEO",
+  },
+  {
+    id: 8,
+    text: "The experience from start to finish with Innovaft was exceptional, they delivered clean code exceeding all expectations! We will definitely delegate some of our future projects to them.",
+    author: "Lisa Anderson",
+    position: "VP of Engineering",
+  },
+  {
+    id: 9,
+    text: "Great communication, and delivered before the deadline. I'm a developer myself, and the code is of high quality. Really recommend them. 10/10.",
+    author: "James Taylor",
+    position: "Tech Lead",
+  },
+];
 export const trustedsolutionsData = [
   {
     icon: <FullStackIcon />,

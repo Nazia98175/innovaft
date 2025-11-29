@@ -37,7 +37,7 @@ export const OurCourses: React.FC = () => {
               <Icon />
             </div>
             <div className="px-4 py-2 rounded-[16px] border border-white/20 flex items-center gap-2 backdrop-blur-sm">
-              <span className="text-[#B2B2B2] text-xs md:text-sm font-normal">
+              <span className="text-palladium text-xs md:text-sm font-normal">
                 Duration: {offer.duration}
               </span>
             </div>
@@ -45,14 +45,13 @@ export const OurCourses: React.FC = () => {
           <h3 className="text-white text-lg md:text-xl font-semibold mb-2">
             {offer.title}
           </h3>
-          <p className="text-[#B2B2B2] text-sm md:text-base mb-2 leading-relaxed">
+          <p className="text-palladium text-sm md:text-base mb-2 leading-relaxed">
             {offer.description}
           </p>
-           <div className="mb-2">
-          <ToolCarousel tools={offer.tools} />
+          <div className="mb-2">
+            <ToolCarousel tools={offer.tools} />
           </div>
         </div>
-       
 
         <div className=" md:px-6 px-3 md:pb-6 pb-3">
           <Link
@@ -78,7 +77,7 @@ export const OurCourses: React.FC = () => {
                 </span>
               </div>
               <h2 className="heading-title !text-white mb-4">What we offer</h2>
-              <p className="text-[#B2B2B2] font-normal text-sm md:text-base">
+              <p className="text-palladium font-normal text-sm md:text-base">
                 Industry-ready IT training programs to boost your career and
                 skills.
               </p>

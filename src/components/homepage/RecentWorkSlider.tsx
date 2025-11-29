@@ -15,7 +15,7 @@ export default function RecentWorkSlider() {
         <StarIcon />
       </div>
       <div className="absolute bg-[linear-gradient(180deg,_#3A5AFF_0%,_#233699_100%)] top-4 rotate-[-28deg] max-w-[245px] w-full h-auto aspect-square right-0 rounded-full blur-[200px] opacity-80 pointer-events-none"></div>
-      <div className="custom-container pt-[140px] pb-[150px]">
+      <div className="custom-container pt-28 pb-32 md:pt-[140px] md:pb-[150px]">
         <h2 className="section-heading text-mattBlack text-center">
           Recent Work <span className="gredient-text-1">We're Proud Of</span>
         </h2>
@@ -25,12 +25,12 @@ export default function RecentWorkSlider() {
         </p>
 
         {/* Swiper Slider */}
-        <div className="mt-12 recent-work-swiper">
+        <div className="mt-8 recent-work-swiper">
           <Swiper
             modules={[Pagination, Autoplay]}
             pagination={{ clickable: true }}
             spaceBetween={24}
-            slidesPerView={1.1}
+            slidesPerView={1}
             breakpoints={{
               640: { slidesPerView: 1.5 },
               768: { slidesPerView: 2 },
