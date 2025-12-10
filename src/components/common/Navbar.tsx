@@ -1,52 +1,51 @@
-'use client'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { Link as ScrollLink } from 'react-scroll'
-import { navData } from './Helper'
-import Logo from './Logo'
-import CommonButton from './CommonButton'
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Link as ScrollLink } from "react-scroll";
+import { navData } from "./Helper";
+import Logo from "./Logo";
+import CommonButton from "./CommonButton";
 
 const Navbar = () => {
-  const pathname = usePathname()
-  const isLearnPage = pathname === '/learn'
-  const isHomePage = pathname === '/'
+  const pathname = usePathname();
+  const isLearnPage = pathname === "/learn";
+  const isHomePage = pathname === "/";
 
   // Pages that have sections available for scrolling
-  const pagesWithSections = ['/', '/learn']
-  const canScrollToSections = pagesWithSections.includes(pathname)
+  const pagesWithSections = ["/", "/learn"];
+  const canScrollToSections = pagesWithSections.includes(pathname);
 
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
-    document.body.classList.toggle('overflow-hidden', isOpen)
+    document.body.classList.toggle("overflow-hidden", isOpen);
     return () => {
-      document.body.classList.remove('overflow-hidden')
-    }
-  }, [isOpen])
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [isOpen]);
 
   // Function to check if a regular link is active
   const isLinkActive = (link: string) => {
-    return pathname === link || (link !== '/' && pathname.startsWith(link))
-  }
+    return pathname === link || (link !== "/" && pathname?.startsWith(link));
+  };
 
   // Function to render navigation items with conditional portfolio/our-skills logic
   interface NavItem {
-    link: string
-    title: string
-    type?: 'section' | string
+    link: string;
+    title: string;
+    type?: "section" | string;
   }
 
   interface RenderNavItemProps {
-    obj: NavItem
-    idx: number
+    obj: NavItem;
+    idx: number;
   }
 
   const renderNavItem = (obj: NavItem, idx: number): React.ReactNode => {
-
     // Handle section-based navigation
-    if (obj.type === 'section') {
+    if (obj.type === "section") {
       // If we're on a page that has sections (home or learn), use ScrollLink for smooth scrolling
       if (canScrollToSections) {
         return (
@@ -58,16 +57,24 @@ const Navbar = () => {
             offset={isOpen ? -80 : 300}
             onClick={isOpen ? () => setIsOpen(false) : undefined}
             className={`font-normal text-base hover:text-primary transition duration-200 cursor-pointer ${
-              isOpen 
-                ? `w-fit py-4 text-xl font-medium ${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-shadeGrey'}`
-                : `${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-[#4F4F4F]'}`
+              isOpen
+                ? `w-fit py-4 text-xl font-medium ${
+                    isLinkActive(`/#${obj.link}`)
+                      ? "text-primary"
+                      : "text-shadeGrey"
+                  }`
+                : `${
+                    isLinkActive(`/#${obj.link}`)
+                      ? "text-primary"
+                      : "text-[#4F4F4F]"
+                  }`
             }`}
             activeClass="text-primary"
             spy={true}
           >
             {obj.title}
           </ScrollLink>
-        )
+        );
       } else {
         // If we're on pages like /contact, /request-a-call, /book-a-free-demo, redirect to home page with hash
         return (
@@ -76,14 +83,22 @@ const Navbar = () => {
             href={`/#${obj.link}`}
             onClick={isOpen ? () => setIsOpen(false) : undefined}
             className={`font-normal text-base hover:text-primary transition duration-200 ${
-              isOpen 
-                ? `w-fit py-4 text-xl font-medium ${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-shadeGrey'}`
-                : `${isLinkActive(`/#${obj.link}`) ? 'text-primary' : 'text-[#4F4F4F]'}`
+              isOpen
+                ? `w-fit py-4 text-xl font-medium ${
+                    isLinkActive(`/#${obj.link}`)
+                      ? "text-primary"
+                      : "text-shadeGrey"
+                  }`
+                : `${
+                    isLinkActive(`/#${obj.link}`)
+                      ? "text-primary"
+                      : "text-[#4F4F4F]"
+                  }`
             }`}
           >
             {obj.title}
           </Link>
-        )
+        );
       }
     } else {
       // Regular page navigation
@@ -93,20 +108,22 @@ const Navbar = () => {
           href={obj.link}
           onClick={isOpen ? () => setIsOpen(false) : undefined}
           className={`font-normal text-base hover:text-primary transition duration-200 ${
-            isOpen 
-              ? `w-fit py-4 text-xl font-medium ${isLinkActive(obj.link) ? 'text-primary' : 'text-shadeGrey'}`
-              : `${isLinkActive(obj.link) ? 'text-primary' : 'text-[#4F4F4F]'}`
+            isOpen
+              ? `w-fit py-4 text-xl font-medium ${
+                  isLinkActive(obj.link) ? "text-primary" : "text-shadeGrey"
+                }`
+              : `${isLinkActive(obj.link) ? "text-primary" : "text-[#4F4F4F]"}`
           }`}
         >
           {obj.title}
         </Link>
-      )
+      );
     }
-  }
+  };
 
   return (
     <>
-      <nav className={isLearnPage ? 'bg-[#F2F4FF]' : ''}>
+      <nav className={isLearnPage ? "bg-[#F2F4FF]" : ""}>
         {/* Top Navbar */}
         <div className="flex items-center justify-between py-3 px-4 md:px-6 xl:px-[150px] relative z-50 bg-transparent max-w-[1440px] w-full mx-auto">
           {/* Logo */}
@@ -138,19 +155,19 @@ const Navbar = () => {
               {/* Top Line */}
               <span
                 className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                  isOpen ? 'rotate-45 top-1/2' : 'top-[6px]'
+                  isOpen ? "rotate-45 top-1/2" : "top-[6px]"
                 }`}
               />
               {/* Middle Line */}
               <span
                 className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                  isOpen ? 'opacity-0 top-1/2' : 'top-[12px] opacity-100'
+                  isOpen ? "opacity-0 top-1/2" : "top-[12px] opacity-100"
                 }`}
               />
               {/* Bottom Line */}
               <span
                 className={`absolute left-0 w-full border-b-[3px] rounded-sm border-mattBlack transition-all duration-300 ease-in-out ${
-                  isOpen ? '-rotate-45 top-1/2' : 'top-[18.5px]'
+                  isOpen ? "-rotate-45 top-1/2" : "top-[18.5px]"
                 }`}
               />
             </div>
@@ -160,7 +177,7 @@ const Navbar = () => {
         {/* Full-Screen Slide-in Menu */}
         <div
           className={`fixed inset-0 z-40 bg-white transform transition-transform duration-300 ease-in-out ${
-            isOpen ? 'translate-x-0' : 'translate-x-full'
+            isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div className="flex flex-col items-center justify-center px-6 gap-0 text-left min-h-screen">
@@ -169,7 +186,7 @@ const Navbar = () => {
         </div>
       </nav>
     </>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
