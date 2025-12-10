@@ -19,19 +19,88 @@ const Footer = () => {
   const isLearnPage = pathname === "/learn";
 
   return (
-    <footer className="relative pt-10 md:pt-24 lg:pt-10 bg-inkblue">
-      <div className="max-w-[1140px] w-full mx-auto px-4">
+    <footer className="relative pt-10 md:pt-24 lg:pt-10 bg-[linear-gradient(0deg,#110F20,#110F20),linear-gradient(180deg,rgba(17,15,32,0)_37.83%,#110F20_80.36%)]">
+      <div className="custom-container flex justify-between">
+        <ul className="space-y-4">
+          <li className="text-white font-quickSand font-semibold text-[20px]">
+            Quick Links
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              About Us
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Portfolio
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Blog
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Customer Stories
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Careers
+            </Link>
+          </li>
+        </ul>
+        <ul className="space-y-4">
+          <li className="text-white font-quickSand font-semibold text-[20px]">
+            Support
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Terms and Condition
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Privacy Policy
+            </Link>
+          </li>
+        </ul>
+        <ul className="space-y-4">
+          <li className="text-white font-quickSand font-semibold text-[20px]">
+            Websites
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              Learn
+            </Link>
+          </li>
+          <li>
+            <Link className="text-palladium" href="#">
+              innov,certificate
+            </Link>
+          </li>
+        </ul>
+        <ul className="space-y-4">
+          <li className="text-white font-quickSand font-semibold text-[20px]">
+            Say Hello!
+          </li>
+          <li>
+            <Link className="w-[180px] h-11" href="#"></Link>
+          </li>
+        </ul>
+      </div>
+      <div className="custom-container">
         {/* Logo */}
-        <div className="flex justify-center items-center pb-5 px-4">
+        <div className="flex justify-center items-center pb-5">
           <FooterLogoIcon />
         </div>
       </div>
-
-      {/* Divider */}
-      <span className="md:hidden flex bg-white h-[1px] w-full opacity-[70%]"></span>
-      <span className="w-full h-full hidden md:block opacity-[70%]">
-        <FooterDividerIcon />
-      </span>
     </footer>
   );
 };
