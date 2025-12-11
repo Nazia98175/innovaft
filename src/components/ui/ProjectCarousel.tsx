@@ -60,7 +60,7 @@ const TechIcon = ({ Icon }: { Icon: React.ElementType }) => (
   </div>
 )
 
-const ProjectCarousel = () => {
+export const ProjectCarousel = () => {
   const swiperRef = useRef<any>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
 

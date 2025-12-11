@@ -1,6 +1,8 @@
 // components/HowWeHelp.tsx
 import React from "react";
 import CommonButton from "../common/CommonButton";
+import RippleLoader from "../lightswind/ripple-loader";
+import logo from "./images/new-home/logoIcon_Container.png";
 
 const cardBaseClasses =
   "group relative bg-[#141226] max-w-[500px] md:max-w-[800px] mx-auto md:mx-0 backdrop-blur-sm rounded-2xl border border-[#211E3E] transition-all duration-500 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-2 overflow-hidden";
@@ -11,16 +13,18 @@ const HowWeHelp: React.FC = () => {
       className="
         relative 
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
-        bg-cover bg-center lg:bg-top bg-fixed bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20"
+        bg-cover bg-center  bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20"
     >
       <div className="custom-container relative z-10">
         {/* Header */}
         <div className="text-center mb-10 xl:mb-14 mt-[130px]">
-          <img
-            src="/images/new-home/logo.webp"
-            className="mx-auto max-w-[150px]"
-            alt="Logo"
-          />
+          <div className="max-w-fit m-auto">
+            <RippleLoader
+              size={100}
+              duration={2}
+              logoColor="dodgerblue"
+            />
+          </div>
           <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow
           </h2>
