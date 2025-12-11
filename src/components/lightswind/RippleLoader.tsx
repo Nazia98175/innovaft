@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+
 type RippleLoaderProps = {
   icon?: React.ReactNode;
   size?: number;
@@ -11,12 +12,12 @@ type RippleLoaderProps = {
 
 const RippleLoader: React.FC<RippleLoaderProps> = ({
   icon,
-  size = 250,
+  size = 300,
   duration = 2, // use number for easier calculations
-  logoColor = "grey",
+  logoColor = "blue",
 }) => {
   const baseInset = 40;
-  const rippleBoxes = Array.from({ length: 5 }, (_, i) => ({
+  const rippleBoxes = Array.from({ length: 3 }, (_, i) => ({
     inset: `${baseInset - i * 10}%`,
     zIndex: 99 - i,
     delay: i * 0.2,
@@ -24,10 +25,7 @@ const RippleLoader: React.FC<RippleLoaderProps> = ({
   }));
 
   return (
-    <div
-      className="relative"
-      style={{ width: size, height: size }}
-    >
+    <div className="relative" style={{ width: size, height: size }}>
       {rippleBoxes.map((box, i) => (
         <motion.div
           key={i}
@@ -56,30 +54,26 @@ const RippleLoader: React.FC<RippleLoaderProps> = ({
         />
       ))}
 
-      <div className="absolute inset-0 grid place-content-center p-[30%]">
-        <motion.span
-          className="w-full h-full"
-          animate={{ color: [logoColor, "#ffffff", logoColor] }}
-          transition={{
-            repeat: Infinity,
-            duration,
-            ease: "easeInOut",
+      <div className="absolute inset-0 flex items-center justify-center">
+        <motion.div
+          className="relative rounded-full overflow-hidden"
+          style={{
+            width: size * 0.45,
+            height: size * 0.45,
           }}
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ repeat: Infinity, duration, ease: "easeInOut" }}
         >
-          <span
-            className="w-full h-full"
-            style={{ display: "inline-block", width: "100%", height: "100%" }}
-          >
-            {icon &&
-              React.cloneElement(icon as React.ReactElement, {
-                style: {
-                  width: "100%",
-                  height: "100%",
-                  fill: "currentColor",
-                },
-              })}
-          </span>
-        </motion.span>
+          {icon &&
+            React.cloneElement(icon as React.ReactElement, {
+              style: {
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                ...(icon as any).props?.style,
+              },
+            })}
+        </motion.div>
       </div>
     </div>
   );
