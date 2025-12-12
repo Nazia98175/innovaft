@@ -89,7 +89,6 @@ export default function RootLayout({
           easing="ease"
           speed={200}
         />
-
         <Navbar />
         {children}
         <Footer />

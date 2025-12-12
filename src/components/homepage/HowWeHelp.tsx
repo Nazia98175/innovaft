@@ -1,26 +1,40 @@
 // components/HowWeHelp.tsx
 import React from "react";
 import CommonButton from "../common/CommonButton";
+import RippleLoader from "../lightswind/RippleLoader";
+import WeHelpCard from "../common/WeHelpCard";
 
-const cardBaseClasses =
-  "group relative bg-[#141226] max-w-[500px] md:max-w-[800px] mx-auto md:mx-0 backdrop-blur-sm rounded-2xl border border-[#211E3E] transition-all duration-500 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-2 overflow-hidden";
 
 const HowWeHelp: React.FC = () => {
+   const cardBaseClasses =
+     "group relative bg-[#141226] max-w-[500px] md:max-w-[800px] mx-auto md:mx-0 backdrop-blur-sm rounded-2xl border border-[#211E3E] transition-all duration-500 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-2 overflow-hidden";
   return (
     <section
       className="
         relative 
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
-        bg-cover bg-center lg:bg-top bg-fixed bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20"
+        bg-cover bg-center bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20.5"
     >
       <div className="custom-container relative z-10">
         {/* Header */}
         <div className="text-center mb-10 xl:mb-14 mt-[130px]">
-          <img
-            src="/images/new-home/logo.webp"
-            className="mx-auto max-w-[150px]"
-            alt="Logo"
-          />
+          <div className="max-w-fit m-auto">
+            <RippleLoader
+              icon={
+                <img
+                  src="public/images/new-homelogoIcon_Container.png"
+                  alt="logo"
+                  style={{
+                    objectFit: "contain",
+                    width: "100%",
+                    height: "100%",
+                  }}
+                />
+              }
+              size={160}
+              duration={2}
+            />
+          </div>
           <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow
           </h2>
@@ -30,76 +44,38 @@ const HowWeHelp: React.FC = () => {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 xl:gap-6 mb-10">
+        <div className=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 xl:gap-6 ">
           {/* UI/UX Design */}
-          <article className={`${cardBaseClasses} lg:col-span-2`}>
-            <div className="bg-[url('/images/new-home/how-we-help-card.webp')] bg-cover pt-5 flex justify-center items-center">
-              <img
-                src="/images/new-home/ui-ux-img.webp"
-                alt="UI/UX"
-                className="max-w-[174px] object-contain"
-              />
-            </div>
-
-            <div className="relative z-10 w-full p-6">
-              <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
-                UI/UX Design
-              </h3>
-              <p className="paragraph-text text-palladium! leading-[160%]">
-                Design modern, intuitive interfaces that elevate user
-                engagement. Focused on usability, brand alignment, and seamless
-                experience.
-              </p>
-            </div>
-          </article>
+          <WeHelpCard
+            img="/images/new-home/ui-ux-img.webp"
+            heading="UI/UX"
+            subHeading="  Design modern, intuitive interfaces that elevate user engagement.
+          Focused on usability, brand alignment, and seamless experience."
+            maxwidth="max-w-[152px]"
+          />
 
           {/* Frontend Development */}
-          <article className={`${cardBaseClasses} lg:col-span-2`}>
-            <div className="bg-[url('/images/new-home/how-we-help-card.webp')] bg-cover pt-5 flex justify-center items-center">
-              <img
-                src="/images/new-home/frontent-develoment.webp"
-                alt="Frontend"
-                className="max-w-[300px] object-contain"
-              />
-            </div>
-
-            <div className="relative z-10 w-full p-6">
-              <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
-                Frontend Development
-              </h3>
-              <p className="paragraph-text text-palladium! leading-[160%]">
-                Build fast, responsive UIs optimized for all devices and
+          <WeHelpCard
+            img="/images/new-home/frontent-develoment.webp"
+            heading="Frontend Development"
+            subHeading=" Build fast, responsive UIs optimized for all devices and
                 browsers. We follow clean coding practices and scalable design
-                systems.
-              </p>
-            </div>
-          </article>
-
+                systems."
+            maxwidth="max-w-[280px]"
+          />
           {/* Backend Development */}
-          <article className={`${cardBaseClasses} lg:col-span-2`}>
-            <div className="bg-[url('/images/new-home/how-we-help-card.webp')] bg-cover pt-5 flex justify-center items-center">
-              <img
-                src="/images/new-home/backend-development.webp"
-                alt="Backend"
-                className="max-w-[280px] object-contain"
-              />
-            </div>
-
-            <div className="relative z-10 w-full p-6">
-              <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
-                Backend Development
-              </h3>
-              <p className="paragraph-text text-palladium! leading-[160%]">
-                Create secure APIs and scalable databases for robust
+          <WeHelpCard
+            img="/images/new-home/backend-development.webp"
+            heading="Backend Development"
+            subHeading="Create secure APIs and scalable databases for robust
                 functionality. Optimized for performance, flexibility, and data
-                integrity.
-              </p>
-            </div>
-          </article>
+                integrity."
+            maxwidth="max-w-[280px]"
+          />
 
           {/* Launch & Deployment */}
           <article className={`${cardBaseClasses} lg:col-span-3`}>
-            <div className="relative">
+            <div className="relative -mb-30">
               <img
                 src="/images/new-home/git.webp"
                 alt="Launch"
@@ -107,7 +83,7 @@ const HowWeHelp: React.FC = () => {
               />
             </div>
 
-            <div className="relative z-10 w-full p-6">
+            <div className="  -mt-11 relative z-10 w-full p-6">
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Launch & Deployment
               </h3>
@@ -129,7 +105,7 @@ const HowWeHelp: React.FC = () => {
               />
             </div>
 
-            <div className="relative z-10 w-full p-6">
+            <div className="relative z-10 -mt-11 w-full p-6">
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Hosting & Maintenance
               </h3>
@@ -149,7 +125,7 @@ const HowWeHelp: React.FC = () => {
             mx-auto
             font-semibold 
             text-[12px] sm:text-sm md:text-base 
-            px-4 py-2 sm:px-6 xl:px-8 sm:py-3
+            px-4 py-2 mt-10.5 sm:px-6 xl:px-8 sm:py-4
           "
         />
       </div>
