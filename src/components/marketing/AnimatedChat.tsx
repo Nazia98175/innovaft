@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import ChatWindow from "./ChatWindow";
 import { chatMessages } from "../common/Helper";
-import { ChatMessage } from "../common/Helper";
 
 const AnimatedChat: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);

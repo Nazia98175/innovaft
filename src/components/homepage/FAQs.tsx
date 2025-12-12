@@ -26,7 +26,6 @@ export default function FAQs() {
         </p>
 
         <div className="flex gap-5 mt-10 md:mt-14">
-          {/* Left column (first 5 FAQs) */}
           <div className="space-y-5 w-full">
             {faqData.slice(0, 5).map((item, i) => (
               <FAQItem
@@ -39,7 +38,6 @@ export default function FAQs() {
             ))}
           </div>
 
-          {/* Right column (remaining FAQs) */}
           <div className="space-y-5 w-full">
             {faqData.slice(5).map((item, i) => (
               <FAQItem

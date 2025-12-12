@@ -40,8 +40,8 @@ const GetStarted = () => {
           <p className="small-title text-shadeGrey pt-2 pb-3 md:pb-6 xl:max-w-[80%]">
             Innovaft is your gateway to industry-ready IT education and expert
             website development. Join our courses or explore our client services
-            — we’re just a message away!{" "}
-            <span className="block mt-2"> Instant replies</span>{" "}
+            — we’re just a message away!
+            <span className="block mt-2"> Instant replies</span>
             <span className="block"> Personalized guidance</span> Free
             consultation
           </p>
