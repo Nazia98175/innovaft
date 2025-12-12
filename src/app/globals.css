@@ -86,11 +86,20 @@ body {
 .secondary-button {
   @apply text-primary border-primary font-inter border-2 px-12 rounded-[8px] font-bold lg:py-3 py-2 text-lg flex justify-center items-center bg-white cursor-pointer duration-300 ease-in-out transition-all;
 }
+.footer-links-underline {
+  @apply absolute left-1/2 -translate-x-1/2 -bottom-px
+  w-0 h-px bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500/50
+  rounded-full opacity-0 
+  transition-all duration-300 ease-in-out
+  group-hover:w-full group-hover:opacity-100;
+}
 
 .page-heading {
   @apply text-black 3xl:text-[100px] xl:text-[100px] lg:text-[75px] md:text-6xl sm:text-[52px] text-5xl leading-[100%] capitalize font-alata;
 }
-
+.footer-box-links {
+  @apply bg-white/20 backdrop-blur-xl border border-white/50 lg:py-2.5 lg:px-4 rounded-full  font-medium text-white flex items-center gap-1.5 hover:scale-105 transition-all duration-300 ease-in-out;
+}
 .page-subheading {
   @apply text-black sm:text-xl text-lg leading-[135%] font-normal font-alata;
 }
@@ -158,6 +167,11 @@ body {
 }
 .gradient-text {
   @apply bg-gradient-to-t from-darkprimary to-primary bg-clip-text text-transparent;
+}
+@media (max-width: 640px) {
+  .custom-padding {
+    padding-bottom: 115px;
+  }
 }
 
 @keyframes fillFromLeft {
