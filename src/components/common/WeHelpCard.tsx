@@ -9,7 +9,7 @@ const WeHelpCard: React.FC<WeHelpCardProps> = ({ heading, subHeading,img ,maxwid
   const cardBaseClasses =
     "group relative bg-[#141226] max-w-[500px] md:max-w-[800px] mx-auto md:mx-0 backdrop-blur-sm rounded-2xl border border-[#211E3E] transition-all duration-500 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-2 overflow-hidden";
   return (
-    <article className={`${cardBaseClasses} lg:col-span-2`}>
+    <article className={`${cardBaseClasses} lg:col-span-2 lg:h-[395px]`}>
       <div className="bg-[url('/images/new-home/how-we-help-card.webp')] bg-cover pt-5 flex justify-center items-center">
         <img
           src={img}
