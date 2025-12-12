@@ -13,27 +13,25 @@ const HowWeHelp: React.FC = () => {
       className="
         relative 
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
-        bg-cover bg-center bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20.5"
+        bg-cover bg-top bg-center bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20.5"
     >
       <div className="custom-container relative z-10">
         {/* Header */}
         <div className="text-center mb-10 xl:mb-14 mt-[130px]">
-          <div className="max-w-fit m-auto">
-            <RippleLoader
-              icon={
-                <img
-                  src="public/images/new-homelogoIcon_Container.png"
-                  alt="logo"
-                  style={{
-                    objectFit: "contain",
-                    width: "100%",
-                    height: "100%",
-                  }}
-                />
-              }
-              size={160}
-              duration={2}
-            />
+          <div className="max-w-fit relative m-auto">
+            <RippleLoader size={160} duration={2} />
+            <div className="absolute top-1/2 left-1/2 -translate-1/2  ">
+              <img
+                className="z-50"
+                src="/images/new-home/logoIcon_Container.png"
+                alt="logo"
+                style={{
+                  objectFit: "contain",
+                  width: "82px",
+                  height: "82px",
+                }}
+              />
+            </div>
           </div>
           <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow
@@ -75,7 +73,7 @@ const HowWeHelp: React.FC = () => {
 
           {/* Launch & Deployment */}
           <article className={`${cardBaseClasses} lg:col-span-3`}>
-            <div className="relative -mb-30">
+            <div className="relative -mb-10">
               <img
                 src="/images/new-home/git.webp"
                 alt="Launch"
@@ -83,7 +81,7 @@ const HowWeHelp: React.FC = () => {
               />
             </div>
 
-            <div className="  -mt-11 relative z-10 w-full p-6">
+            <div className="  -mt-11 relative z-10 w-full py-[29px] px-[23px]  ">
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Launch & Deployment
               </h3>
@@ -105,7 +103,7 @@ const HowWeHelp: React.FC = () => {
               />
             </div>
 
-            <div className="relative z-10 -mt-11 w-full p-6">
+            <div className="relative z-10 -mt-11 w-full py-[29px] px-[23px]">
               <h3 className="text-xl font-quickSand font-semibold text-white mb-1.5">
                 Hosting & Maintenance
               </h3>

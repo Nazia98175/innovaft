@@ -14,12 +14,11 @@ const RippleLoader: React.FC<RippleLoaderProps> = ({
   icon,
   size = 300,
   duration = 2, // use number for easier calculations
-  logoColor = "blue",
 }) => {
   const baseInset = 40;
-  const rippleBoxes = Array.from({ length: 3 }, (_, i) => ({
+  const rippleBoxes = Array.from({length: 4 }, (_, i) => ({
     inset: `${baseInset - i * 10}%`,
-    zIndex: 99 - i,
+    zIndex:  - i,
     delay: i * 0.2,
     opacity: 1 - i * 0.2,
   }));
@@ -35,7 +34,7 @@ const RippleLoader: React.FC<RippleLoaderProps> = ({
             zIndex: box.zIndex,
             borderColor: `rgba(100,100,100,${box.opacity})`,
             background:
-              "linear-gradient(0deg, rgba(50, 50, 50, 0.2), rgba(100, 100, 100, 0.2))",
+              "linear-gradient(166.52deg, rgba(51, 133, 255, 0.2) 28.35%, rgba(0, 102, 255, 0) 91.57%)",
           }}
           animate={{
             scale: [1, 1.3, 1],
@@ -58,8 +57,8 @@ const RippleLoader: React.FC<RippleLoaderProps> = ({
         <motion.div
           className="relative rounded-full overflow-hidden"
           style={{
-            width: size * 0.45,
-            height: size * 0.45,
+            width: size * 0.40,
+            height: size * 0.40,
           }}
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ repeat: Infinity, duration, ease: "easeInOut" }}
