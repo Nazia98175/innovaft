@@ -11,9 +11,10 @@ const RainEffect: React.FC<RainEffectProps> = ({
   className = "",
   lineCount = 20,
   displayText,
-  beamColorClass = "black",
+  beamColorClass = "cyan-400",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [responsiveCount, setResponsiveCount] = React.useState(lineCount);
 
   const dynamicStyles = `
     .fall-beam-line {
@@ -25,10 +26,10 @@ const RainEffect: React.FC<RainEffectProps> = ({
     }
 
     .fall-beam-line::after {
-      filter:blur(0.6px);
       content: "";
       position: absolute;
       opacity: 0.4;
+      filter:blur(0.6px);
       left: 0;
       width: 100%;
       height: 200px;

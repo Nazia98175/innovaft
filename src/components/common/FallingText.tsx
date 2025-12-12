@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import Matter from "matter-js";
 
 interface FallingTextProps {
@@ -28,7 +28,6 @@ const FallingText: React.FC<FallingTextProps> = ({
 
   const [effectStarted, setEffectStarted] = useState(false);
 
-  // Render text + highlight
   useEffect(() => {
     if (!textRef.current) return;
     const words = text.split(" ");
@@ -37,7 +36,9 @@ const FallingText: React.FC<FallingTextProps> = ({
       .map((word) => {
         const isHighlighted = highlightWords.some((hw) => word.startsWith(hw));
         return `<span
-          class=" ${isHighlighted ? "text-cyan-500 font-bold" : ""}"
+          class="inline-block mx-[2px] select-none ${
+            isHighlighted ? "footer-box-links w-fit" : ""
+          }"
         >
           ${word}
         </span>`;
@@ -47,13 +48,11 @@ const FallingText: React.FC<FallingTextProps> = ({
     textRef.current.innerHTML = newHTML;
   }, [text, highlightWords]);
 
-  // Handle triggers (auto, scroll, click, hover)
   useEffect(() => {
     if (trigger === "auto") {
       setEffectStarted(true);
       return;
     }
-
     if (trigger === "scroll" && containerRef.current) {
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -97,12 +96,10 @@ const FallingText: React.FC<FallingTextProps> = ({
       },
     });
 
-    // Walls
     const boundaryOptions = {
       isStatic: true,
       render: { fillStyle: "transparent" },
     };
-
     const floor = Bodies.rectangle(
       width / 2,
       height + 25,
@@ -134,7 +131,6 @@ const FallingText: React.FC<FallingTextProps> = ({
 
     if (!textRef.current) return;
     const wordSpans = textRef.current.querySelectorAll("span");
-
     const wordBodies = [...wordSpans].map((elem) => {
       const rect = elem.getBoundingClientRect();
 
@@ -147,26 +143,26 @@ const FallingText: React.FC<FallingTextProps> = ({
         frictionAir: 0.01,
         friction: 0.2,
       });
-
       Matter.Body.setVelocity(body, {
         x: (Math.random() - 0.5) * 5,
         y: 0,
       });
-
       Matter.Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.05);
 
       return { elem, body };
     });
 
-    // Convert text to absolute positioned elements
     wordBodies.forEach(({ elem, body }) => {
       elem.style.position = "absolute";
-      elem.style.left = `${body.position.x}px`;
-      elem.style.top = `${body.position.y}px`;
-      elem.style.transform = "translate(-50%, -50%)";
+      elem.style.left = `${
+        body.position.x - body.bounds.max.x + body.bounds.min.x / 2
+      }px`;
+      elem.style.top = `${
+        body.position.y - body.bounds.max.y + body.bounds.min.y / 2
+      }px`;
+      elem.style.transform = "none";
     });
 
-    // Mouse drag support
     const mouse = Mouse.create(containerRef.current);
     const mouseConstraint = MouseConstraint.create(engine, {
       mouse,
@@ -191,26 +187,25 @@ const FallingText: React.FC<FallingTextProps> = ({
     Render.run(render);
 
     const updateLoop = () => {
-      wordBodies.forEach(({ elem, body }) => {
+      wordBodies.forEach(({ body, elem }) => {
         const { x, y } = body.position;
         elem.style.left = `${x}px`;
         elem.style.top = `${y}px`;
         elem.style.transform = `translate(-50%, -50%) rotate(${body.angle}rad)`;
       });
+      Matter.Engine.update(engine);
       requestAnimationFrame(updateLoop);
     };
-
     updateLoop();
 
     return () => {
       Render.stop(render);
       Runner.stop(runner);
-      World.clear(engine.world, false);
-      Engine.clear(engine);
-
       if (render.canvas && canvasContainerRef.current) {
         canvasContainerRef.current.removeChild(render.canvas);
       }
+      World.clear(engine.world, false);
+      Engine.clear(engine);
     };
   }, [
     effectStarted,
@@ -229,7 +224,7 @@ const FallingText: React.FC<FallingTextProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[200px] cursor-pointer text-center pt-8 overflow-hidden"
+      className="relative z-[1] w-full h-full cursor-pointer text-center pt-8 overflow-hidden"
       onClick={trigger === "click" ? handleTrigger : undefined}
       onMouseEnter={trigger === "hover" ? handleTrigger : undefined}
     >
@@ -241,11 +236,7 @@ const FallingText: React.FC<FallingTextProps> = ({
           lineHeight: 1.4,
         }}
       />
-
-      <div
-        className="absolute top-0 left-0 pointer-events-none"
-        ref={canvasContainerRef}
-      />
+      <div className="absolute top-0 left-0 z-0" ref={canvasContainerRef} />
     </div>
   );
 };
