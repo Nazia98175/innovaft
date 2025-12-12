@@ -13,27 +13,24 @@ const HowWeHelp: React.FC = () => {
       className="
         relative 
         bg-[url('/images/new-home/how-we-help-bg.webp')] 
-        bg-cover bg-center bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20.5"
+        bg-cover  bg-no-repeat overflow-hidden pb-14 md:pb-16 xl:pb-20.5"
     >
       <div className="custom-container relative z-10">
         {/* Header */}
         <div className="text-center mb-10 xl:mb-14 mt-[130px]">
-          <div className="max-w-fit m-auto">
-            <RippleLoader
-              icon={
-                <img
-                  src="public/images/new-homelogoIcon_Container.png"
-                  alt="logo"
-                  style={{
-                    objectFit: "contain",
-                    width: "100%",
-                    height: "100%",
-                  }}
-                />
-              }
-              size={160}
-              duration={2}
-            />
+          <div className="max-w-fit relative m-auto">
+            <RippleLoader size={160} duration={2} />
+            <div className="absolute top-1/2 left-1/2 -translate-1/2  ">
+              <img className="z-50"
+                src="/images/new-home/logoIcon_Container.png"
+                alt="logo"
+                style={{
+                  objectFit: "contain",
+                  width: "82px",
+                  height: "82px",
+                }}
+              />
+            </div>
           </div>
           <h2 className="section-heading text-white mb-4 mt-10">
             How We Help You Grow

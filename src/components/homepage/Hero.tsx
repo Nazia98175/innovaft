@@ -15,7 +15,7 @@ export default function Hero() {
   ];
   return (
     <section className="px-4">
-      <div className="relative w-full bg-white overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl border border-[#D9E9FD] max-w-[1440px] mx-auto mt-3 hero-bg xl:rounded-4xl pb-6">
+      <div className="relative w-full bg-white overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl border-2 border-[#D9E9FD] max-w-[1440px] mx-auto mt-3 hero-bg xl:rounded-4xl pb-6">
         {" "}
         <div className="absolute bg-[#3A5AFF]/80  aspect-square bottom-0 right-0 blur-[200px] w-[250px] pointer-events-none h-[250px]"></div>
         <div className="relative px-4 text-center pt-24  md:pt-28">
